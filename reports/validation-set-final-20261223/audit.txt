@@ -1,0 +1,135 @@
+# plan9-asm 验证集最终六门禁独立审计（audit.txt）
+
+- 审计日期：2026-12-23（Asia/Shanghai）
+- 审计对象：/home/ashes/Workspace/Github/plan9-asm（最终仓库状态，含 t16/t17/t18 修复）
+- 验收依据：reports/final-closure-plan-20261223.md Step 5
+- 审计结论：**六门禁全部 PASS**（Gate 1/2/3/4/5/6）
+- 独立审计人：verifier；Gate 1/3/4/5 由 t19 最终复验；Gate 2/6 由 t12 独立复核
+
+## 汇总表
+
+| 门禁 | 结果 | 核心计数 |
+|---|---|---|
+| Gate 1 原件零篡改 | PASS | 基线 4,151；changed=0；missing=29 == expected；missing_unexpected=0；index 1,189 变体 / 1,673 文件引用存在且 SHA-256 匹配 |
+| Gate 2 双机全量 100% 实测 | PASS | AMD64 1,189/1,189 单测 + 1,185/1,185 非终止基准 + 4 BENCH_EXEMPT；nobody 1,189/1,189；ARM64 484/484 + 480/480 + 4 BENCH_EXEMPT；入口 243/243、144/144；26 修复目录 nm 47/47、objdump 47/47（ARM64 18/18） |
+| Gate 3 Go AST 全库质量 | PASS | 1,189 变体 / 1,673 符号；NO_TEST_FUNC=0；NOT_REACHED_FROM_TEST=0；ZERO_ASSERT=0（白名单 amd64/testSPWrite）；失效 -test.run=0；硬编码路径=0 |
+| Gate 4 离线自包含与入口 | PASS | 软链=0；go.work=0；go.mod 1,171 个 require=0/replace=0/module 绝对路径=0；sources.json 177/2,710/1,384 bad=0；入口漏派发=0；活动范围断链=0 |
+| Gate 5 索引统计四方一致 | PASS | 69 项独立检查 PASS；879 目录 / 1,189 变体 / excluded 1,455 零交集 / entry_path 1,189/1,189 / test_entries 1,185+4+0 / README 一致 |
+| Gate 6 历史报告与环境整洁 | PASS | 4 个历史报告目录 38 文件哈希与集合未变；`__pycache__`/.pyc=0；无未登记临时产物；双机远端 plan9 残留=0 |
+
+---
+
+## Gate 1：原件零篡改（PASS）
+
+审计脚本：`/tmp/plan9-final-closure-20261223/verifier/scripts/gate1.py`  
+证据：`/tmp/plan9-final-closure-20261223/verifier/logs/gate1.txt`
+
+- 基线 `backup/originals_sha256.tsv` SHA-256 = `fdc624eceb683cbf78f80867aa0c17b14df64f5fb0ce91f62e12287a9c8696c1`，共 4,151 条。
+- `backup/removed_11.tar.gz` 独立取证包含 10 个删除目录：amd64/GetPkgInfo、Sti、Wrmsr、cpu_halt、invlpg、jumpToKernel、jumpToUser、fakesig、asmFunc；amd64_arm64/Prefetch。
+- 现存保留原件：changed = **0**。
+- 缺失原件：missing = **29**；expected missing（基线中位于上述 10 目录内）= **29**；missing_unexpected = **0**；missing_expected_not_missing = **0**；10 个已删目录磁盘上均不存在。
+- `index.json`：1,189 变体；`files` 引用 **1,673** 个架构文件（705 个单架构×1 + 484 个双架构×2），全部存在且 SHA-256 匹配；interface 文件全部存在。
+- t17 新增的 addMulVVW helper 汇编（`nat_arm64_helper_arm64.s`）为新增文件，不在 originals 基线内，不计篡改；所有基线原件哈希零变化。
+
+## Gate 2：双机全量 100% 实测绿灯（PASS）
+
+独立复核脚本：`/tmp/plan9-final-closure-20261223/verifier/scripts/gate2.py`（52 项检查全部 PASS）  
+证据：`/tmp/plan9-final-closure-20261223/verifier/logs/gate2.txt`；runner 证据 `/tmp/plan9-final-closure-20261223/results/full-verify-amd64.json`、`full-verify-arm64.json`、`full-logs/`、`layer1-amd64.json`、`layer1-arm64.json`、`layer1-logs/`；独立抽复验 `verifier/logs/gate2_spot_amd64.log`、`gate2_spot_arm64.log`。
+
+### 2.1 全量扫描复核（full-verify-attempt2）
+
+- 变体集合与当前 index.json 完全一致：AMD64 1,189 个全部变体；ARM64 484 个 amd64_arm64 变体；逐变体 `path`/`test_path`/`category` 与当前 index 一致。
+- **shanghai（AMD64）**：
+  - 单测：1,189/1,189 PASS（其中 1,167 普通 PASS + 22 PASS_WITH_SKIP），0 FAIL；错误摘要 0。
+  - 基准：1,185/1,185 非终止 PASS，4 BENCH_EXEMPT（v_b52115a8f8cfc073 exit/linux_biscuit、v_accd4f999370f65a exit/linux_tango_and_cloudflare_go、v_79a2d577e52436e4 exitThread/linux_golang_go、v_af4d9fb0d0b43596 sys_exit），0 FAIL。
+  - 模块：1,077/1,077（= 全库去重 test_path 数）；每个模块 test/bench 日志存在、exit 0、含 PASS、非豁免基准含真实 ns/op 行。
+  - nobody 复测：1,077 模块 / 1,189 变体全部 PASS（1,063 普通 + 14 含允许 SKIP），0 FAIL；22 个变体状态为 passed_with_skip。
+- **920B（ARM64）**：
+  - 单测：484/484 PASS（462 普通 + 22 PASS_WITH_SKIP），0 FAIL。
+  - 基准：480/480 非终止 PASS，4 BENCH_EXEMPT（同上 4 个终止类），0 FAIL。
+  - 模块：452/452（= amd64_arm64 去重 test_path 数）；日志校验全部通过。
+- **PASS_WITH_SKIP 唯一允许范围**：双机各 22 个变体，全部位于 `amd64_arm64/sequenceDecs_decode`、`sequenceDecs_decode_56`、`sequenceDecs_executeSimple_amd64`、`sequenceDecs_executeSimple_safe_amd64` 共享模板；跳过项仅为 `TestC15Execute`（16）、`TestC15Decode`（6）、`TestC15DecodeErrors`（6），原因分别为 “no execute assembly for this architecture” / “no decode assembly for this architecture”。无 `sequenceDecs_*` 之外的 SKIP。
+- **decompress4x_main_loop 专项**：3 个版本 6 个变体 `test_status=passed`、无 skip；shanghai 原始日志中 `TestD4xBmi2Flagged`、`TestD4xCBmi2Flagged`、`TestD4xPBmi2Flagged` 均为 `--- PASS`，无 `--- SKIP`。
+- **入口**：AMD64 243/243 PASS（179 run_test + 64 versions_test），与磁盘全部 243 个入口文件集合完全一致；ARM64 144/144 PASS（111 + 33），与磁盘 amd64_arm64 下全部 144 个入口集合完全一致；所有入口 test/bench 日志存在且通过，含 benchmark 行或 `BENCH_EXEMPT` 标记。
+- 源树哈希：AMD64 `sha_tree` 9,028→9,028 unchanged；ARM64 4,544→4,544 unchanged；failures 全部为空。
+- findings 文件 `full-verify-findings.json` 状态 passed，F1–F4 全部 resolved：
+  - F1：6 个变体 entry/test 指向 isolated（v_373ec2e4656a0699、v_dcc0705551622cb2、v_7371d037dfe38f33、v_dd44051d321b9142、v_b689b95f4539fe42、v_a23ee35c0aeef8d7），双机通过；
+  - F2：10 个 addMulVVW ARM64 根模块补 helper 后 920B 通过；
+  - F3：loadUint128 竞态测试修复，双机顺序重复 20/20 PASS；
+  - F4：memcpy 根 versions_test 改指 isolated，入口实际执行 TestMemcpy/BenchmarkMemcpy。
+
+### 2.2 第 1 层干净副本与目标命中证据（layer1）
+
+- shanghai：26 函数目录 / 39 模块 / 46 变体，117 条命令 + 9 个根入口 27 条命令全部 PASS；nm 命中 47/47；objdump TEXT 来源 47/47 指向原 `.s` 或 `_body_*.s`；26 个目录运行前后 SHA-256 未变。
+- 920B：11 双架构函数目录 / 18 模块 / 24 变体，54 条命令 + 3 个根入口 9 条命令全部 PASS；nm 18/18；objdump 18/18；11 个目录 SHA-256 未变。
+- 逐目录/逐变体状态与全部日志文件均存在且通过；26 个修复函数目录清单与计划一致（含 amd64 侧的 invNttAVX2、validatePrefixAndSuffixLengthValuesAVX2）。
+
+### 2.3 独立抽重复核
+
+verifier 在 shanghai 与 920B 分别复制完整函数目录到独立临时目录，以离线隔离环境（GOENV=off GOWORK=off GOTOOLCHAIN=local GOPROXY=off GOFLAGS=，独立空 GOCACHE/GOMODCACHE/TMPDIR/HOME）独立重跑 test + bench 1x：
+
+- shanghai 5 例：amd64/sumVec、amd64/Cpuid/linux_biscuit_runtime/isolated、amd64_arm64/sequenceDecs_decode_56/linux_compress、amd64_arm64/decompress4x_main_loop/linux_buildkit_and_2_more、amd64/invNttAVX2/linux_circl_and_2_more_common；全部 test/bench exit 0，含 TestD4xBmi2Flagged PASS。
+- 920B 7 例：closeonexec/linux_ehoney/isolated、addMulVVW1024/linux_gmsm、loadUint128/isolated、sequenceDecs_decode_56/linux_compress、decompress4x_main_loop/linux_buildkit_and_2_more、gcmAesInit/linux_ehoney_aes、rawVforkSyscall/linux_golang_go_and_2_more；全部 test/bench exit 0。
+- 复核后两端临时目录均已删除（残留 0）。
+
+## Gate 3：Go AST 全库质量门禁（PASS）
+
+独立工具：`/tmp/plan9-final-closure-20261223/verifier/scripts/gate3_ast.go`、`gate3_testrun.go`  
+证据：`/tmp/plan9-final-closure-20261223/verifier/logs/gate3_ast.txt` / `gate3_ast.json`、`gate3_testrun.txt` / `gate3_testrun.json`、`gate3_paths.txt`
+
+- 审计变体 1,189；架构符号可达性检查 1,673（705 个单架构×1 + 484 个双架构×2）；解析/读取错误 0。
+- `NO_TEST_FUNC` = **0**；`NOT_REACHED_FROM_TEST` = **0**；`ZERO_ASSERT` = **0**（唯一白名单 `amd64/testSPWrite` / v_370462f0da81bf7a，断言数为 0）。
+- 断言定义：Test* 可达函数内 `Error/Errorf/Fatal/Fatalf/Fail/FailNow/panic`；调用图包含 build tag、全局函数变量别名、init 赋值与 asm TEXT/CALL/LEAQ 桥接。
+- 失效 `-test.run` 正则 = **0**：23 处全部有效并命中当前包真实 Test*（含 8 处动态拼接）。
+- `run_test.go` 目标 480 个：Test/Bench 正则全部有效（14 个 `BENCH_EXEMPT` 哨兵按语义豁免）。
+- 硬编码路径：`.go/.s/.h` 中 `/tmp/`、`/home/`、`/root/` = **0**；go.mod 中三类绝对路径 = **0**。
+- F1 六变体 isolated test_path 复核全部可达且断言存在：Cpuid（assertions=1）、closeonexec（2）、epollcreate（2）、epollcreate1（2）、epollwait（2）、getrlimit（2）。
+- F4 loadUint128 测试修复后可达且断言存在；Gate 3 全库零断言/未达均为 0。
+
+## Gate 4：离线自包含与入口完整性（PASS）
+
+独立脚本：`/tmp/plan9-final-closure-20261223/verifier/scripts/gate4.py`  
+证据：`/tmp/plan9-final-closure-20261223/verifier/logs/gate4.txt`
+
+- 软链 = **0**；`go.work` / `go.work.sum` = **0**。
+- go.mod：1,171 个；`require`=0、`replace`=0、exclude/retract=0、module 行 `/tmp|/home|/root` 绝对路径=0；Go 源码 import 无外部模块依赖。
+- `testdata/sources.json`：177 文件、2,710 artifact records、1,384 originals；artifact sha256/size bad=**0**；路径 bad=**0**；originals sha256 bad=**0**（原 36 条 baseline 测试哈希已按当前测试刷新并更新 role 为 test entry (current)）。
+- 入口派发：164 个根入口目录 + 78 个子版本本地入口目录；按每变体每架构被入口 WorkDir 包（或 variants 列表/变体 ID）覆盖口径，漏派发=**0**。
+  - 信息项（不阻断）：3 个同目录多实现 variant ID 未在根 run_test.go targets 中单独列 ID（amd64/accum/xxhash3 v_22faa096dfebee36；amd64/swizzleOpaque v_29671aab075e5ac3、v_b5fa490c2fe110db）；其包目标 SFiles 已含正文且 AST 可达。
+- 活动范围相对 Markdown 断链 = **0**（活动范围：amd64/、amd64_arm64/ README 排除 archive 目标 + 顶层当前文档 + 本报告目录）。
+- 历史快照遗留断链 = **37**（35 条在 reports/ 历史报告快照，其中 1 条在 Gate 6 保护的 reports/optimize-20261223/validation-set-cleanup-plan.md；2 条在顶层历史方案文档；5 条因删除 amd64/GetPkgInfo 变悬空）；按只读快照保留并如实记录。
+
+## Gate 5：索引、统计与磁盘四方零矛盾（PASS）
+
+独立脚本：`/tmp/plan9-final-closure-20261223/verifier/scripts/gate5.py`  
+证据：`/tmp/plan9-final-closure-20261223/verifier/logs/gate5.txt`（69 项 PASS，0 FAIL）
+
+- 磁盘函数目录 = index 去重 group_path = **879**（544 amd64 + 335 amd64_arm64），集合一致。
+- index.json 变体 = index.csv 数据行 = **1,189**（705 / 484）；index.csv 47 列、UTF-8 BOM+CRLF、ID 集合及每行 函数目录/原函数名/入口相对路径/用例所在目录/架构 与 index.json 一致（含 t16 的 6 个 F1 路径改动）。
+- entry_path 覆盖 **1,189/1,189**、test_path 覆盖 **1,189/1,189**，目录均存在。
+- excluded.csv = **1,455** 行（13 列、唯一），与保留集零交集；11 个已删变体全部在 excluded 中；基线 1,200→1,189 差值 11。
+- direct-tests.csv = **139**（81/58），0 悬空；assemblies.csv = **1,582**（1,159/423），正文存在、SHA-256 匹配、均被保留 ID 引用；1,673 个保留架构正文全部登记。
+- statistics.json 独立复算全部一致：retained 1,189/879/705/484，functions 942、groups 859、direct 377；excluded 1,455/525/59/263/1192 及 reasons 逐项一致；assembly_files 1,159/423；by_directory 聚合一致；family_grouping flat 577 / nested 302 / shared 20。
+- test_entries 独立扫描：with_both **1,185** / functional_only **4** / missing **0**；direct_with_both 377；by_directory 879/0/0；by_function 942/0/0；by_category 705/484。
+- README.md 顶部表格三行（544/705/225/705/0/0、335/484/152/480/4/0、879/1,189/377/1,185/4/0）与独立计算一致；正文关键计数（1,582、1,159/423、942、1,189/1,189、1,185、1,455、1,299−99−11、859/20、577/302、484/423、139）一致，无 517/683/1,200 当前口径残留；筛选方案.md、直接关联测试整理.md 同步一致。
+
+## Gate 6：历史报告保护与环境整洁（PASS）
+
+独立脚本：`/tmp/plan9-final-closure-20261223/verifier/scripts/gate6.py`  
+证据：`/tmp/plan9-final-closure-20261223/verifier/logs/gate6.txt`
+
+- 历史基线 `backup/historical_reports_sha256.tsv` SHA-256 = `26982d8e228a9b33c8069bcac2c22fcf8f7ef27c38767e8ea8a0e6ed0679f727`，38 条。
+- 4 个只读保护目录（reports/phase2-20261222、reports/pilot-20261222、reports/optimize-20261223、reports/validation-set-20261223）：38 个文件哈希全部未变；文件集合与基线完全一致（无新增/删除）。
+- 仓库卫生：`__pycache__` = 0、`.pyc` = 0；临时/日志类文件仅 `reports/plan9-analyzer-20261222/run.log`，为 t1 基线已登记历史产物且哈希保持 `b09a9d64...` 未变；无未登记临时编译产物或日志。
+- 远端清理：shanghai 与 920B 的 `/var/tmp/plan9-final-*`、`/tmp/plan9-final-*`、`/tmp/plan9-*`、`/var/tmp/plan9-*` 计数全部为 0。
+- 本报告目录仅含登记文件：README.md、audit.txt、removed.csv、fixed.csv、full-verify-amd64.json、full-verify-arm64.json。
+
+## 附：证据路径
+
+- 独立审计脚本：`/tmp/plan9-final-closure-20261223/verifier/scripts/{gate1,gate2,gate3_ast.go,gate3_testrun.go,gate4,gate5,gate6}.py`
+- 独立审计日志：`/tmp/plan9-final-closure-20261223/verifier/logs/`
+- runner 全量结果与原始日志：`/tmp/plan9-final-closure-20261223/results/{full-verify-amd64.json,full-verify-arm64.json,full-verify-findings.json,full-logs/,layer1-amd64.json,layer1-arm64.json,layer1-logs/}`
+- 仓外备份与基线：`/tmp/plan9-final-closure-20261223/backup/`
+- 本报告目录：`reports/validation-set-final-20261223/`
+
+**最终裁定：六门禁全部 PASS，验证集最终交付通过。**

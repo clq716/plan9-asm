@@ -1,0 +1,666 @@
+{
+  "directory": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+  "implementations": [
+    {
+      "implementation_id": "v_0d4f2c6f3317980c",
+      "arch": "amd64",
+      "version_path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+      "symbol": "sequenceDecs_decodeSync_safe_amd64",
+      "signature": "func(*sequenceDecs, *bitReader, *decodeSyncAsmContext) int",
+      "source": {
+        "project": "moby/buildkit (merged origins neuvector, u-root)",
+        "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+        "upstream_file": "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s and seqdec_arm64.s",
+        "caller": "vendor/github.com/klauspost/compress/zstd/seqdec_asm.go, seqdec_amd64.go, seqdec_arm64.go (decodeSyncAsmContext sizeof 232; useSafeDecodeSync geometry)"
+      },
+      "test": "TestSequenceDecsDecodeSyncSafeAmd64",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncSafeAmd64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/go.mod",
+          "sha256": "788c3177a32079113c174370dac3ea7649321ced626c99f65fe0d9f2a5e51a1f",
+          "size": 95,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/run_test.go",
+          "sha256": "138d7d49e192a44116813917fd325b670f9b3fa1ffe167f35f01328c2bbcf161",
+          "size": 10108,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/support_zstd.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/support_zstd.go",
+          "sha256": "1e318880293b3cd97cac86b330b1aa5d1c3e484e3b0d7462d9196fd559fc1e7f",
+          "size": 9529,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package zstd",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_amd64_test.go",
+          "sha256": "0a121a9578795fe6e6e594f7a880765e9e3fea662f699b1623104672d1df4130",
+          "size": 1010,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_arm64_test.go",
+          "sha256": "bf42e3e4ca4c56f30e078de8e10b43960fc85ea4a282347e34abc3a8faf3e16d",
+          "size": 548,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "sha256": "292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0",
+          "size": 20740,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "sha256": "9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e",
+          "size": 18533,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "sha256": "584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5",
+          "size": 15385,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "sha256": "50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498",
+          "size": 50,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_layout_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_layout_test.go",
+          "sha256": "9b3ff1dbfce2ebec1d4de75628896d57ff27d4cea865b4075667da37f13b9f2a",
+          "size": 5166,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_sync_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_sync_test.go",
+          "sha256": "d452aa1fdf3285f409424683ee8ee7d9b9b1d73499da4ceeebd271a390ec9f7a",
+          "size": 7292,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_amd64.go",
+          "sha256": "7e4e1bd943ee539ac2a6a853d139e20500b1d621b584d71b171c45a0fde78f7f"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_arm64.go",
+          "sha256": "5415ee14cc2295482ceb65f2ec5d62481fe7c496a661a084aae456654ec19076"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_bmi2_amd64.go",
+          "sha256": "2b76b1239c2d9cf85d5f0f39f7bfa21a4fbb490d604ea087f947d86662b94d62"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_amd64.s",
+          "sha256": "73dc9d5dc437710ab987de69642cc075b96b61781b7cf05334f2629807e9b4c5"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_arm64.s",
+          "sha256": "1b915e04709251326b58b52e25cb71f9bb4e40b8fce9b2969322c69f99287aa1"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_bmi2_amd64.s",
+          "sha256": "c826c5525ad9c06f413f815223d2f89af7c4e980a7e540c2d68bd630c4bdcc04"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_0d4f2c6f3317980c",
+      "arch": "arm64",
+      "version_path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+      "symbol": "sequenceDecs_decodeSync_safe_arm64",
+      "signature": "func(*sequenceDecs, *bitReader, *decodeSyncAsmContext) int",
+      "source": {
+        "project": "moby/buildkit (merged origins neuvector, u-root)",
+        "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+        "upstream_file": "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s and seqdec_arm64.s",
+        "caller": "vendor/github.com/klauspost/compress/zstd/seqdec_asm.go, seqdec_amd64.go, seqdec_arm64.go (decodeSyncAsmContext sizeof 232; useSafeDecodeSync geometry)"
+      },
+      "test": "TestSequenceDecsDecodeSyncSafeArm64",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncSafeArm64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/go.mod",
+          "sha256": "788c3177a32079113c174370dac3ea7649321ced626c99f65fe0d9f2a5e51a1f",
+          "size": 95,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/run_test.go",
+          "sha256": "138d7d49e192a44116813917fd325b670f9b3fa1ffe167f35f01328c2bbcf161",
+          "size": 10108,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/support_zstd.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/support_zstd.go",
+          "sha256": "1e318880293b3cd97cac86b330b1aa5d1c3e484e3b0d7462d9196fd559fc1e7f",
+          "size": 9529,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package zstd",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_amd64_test.go",
+          "sha256": "0a121a9578795fe6e6e594f7a880765e9e3fea662f699b1623104672d1df4130",
+          "size": 1010,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_arm64_test.go",
+          "sha256": "bf42e3e4ca4c56f30e078de8e10b43960fc85ea4a282347e34abc3a8faf3e16d",
+          "size": 548,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "sha256": "292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0",
+          "size": 20740,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "sha256": "9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e",
+          "size": 18533,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "sha256": "584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5",
+          "size": 15385,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "sha256": "50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498",
+          "size": 50,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_layout_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_layout_test.go",
+          "sha256": "9b3ff1dbfce2ebec1d4de75628896d57ff27d4cea865b4075667da37f13b9f2a",
+          "size": 5166,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_sync_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_sync_test.go",
+          "sha256": "d452aa1fdf3285f409424683ee8ee7d9b9b1d73499da4ceeebd271a390ec9f7a",
+          "size": 7292,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_amd64.go",
+          "sha256": "7e4e1bd943ee539ac2a6a853d139e20500b1d621b584d71b171c45a0fde78f7f"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_arm64.go",
+          "sha256": "5415ee14cc2295482ceb65f2ec5d62481fe7c496a661a084aae456654ec19076"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_bmi2_amd64.go",
+          "sha256": "2b76b1239c2d9cf85d5f0f39f7bfa21a4fbb490d604ea087f947d86662b94d62"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_amd64.s",
+          "sha256": "73dc9d5dc437710ab987de69642cc075b96b61781b7cf05334f2629807e9b4c5"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_arm64.s",
+          "sha256": "1b915e04709251326b58b52e25cb71f9bb4e40b8fce9b2969322c69f99287aa1"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_bmi2_amd64.s",
+          "sha256": "c826c5525ad9c06f413f815223d2f89af7c4e980a7e540c2d68bd630c4bdcc04"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_31a37a92314fe633",
+      "arch": "amd64",
+      "version_path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+      "symbol": "sequenceDecs_decodeSync_safe_bmi2",
+      "signature": "func(*sequenceDecs, *bitReader, *decodeSyncAsmContext) int",
+      "source": {
+        "project": "moby/buildkit (merged origins neuvector, u-root)",
+        "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+        "upstream_file": "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s and seqdec_arm64.s",
+        "caller": "vendor/github.com/klauspost/compress/zstd/seqdec_asm.go, seqdec_amd64.go, seqdec_arm64.go (decodeSyncAsmContext sizeof 232; useSafeDecodeSync geometry)"
+      },
+      "test": "TestSequenceDecsDecodeSyncSafeBmi2",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncSafeBmi2",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/go.mod",
+          "sha256": "788c3177a32079113c174370dac3ea7649321ced626c99f65fe0d9f2a5e51a1f",
+          "size": 95,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/run_test.go",
+          "sha256": "138d7d49e192a44116813917fd325b670f9b3fa1ffe167f35f01328c2bbcf161",
+          "size": 10108,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/support_zstd.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/support_zstd.go",
+          "sha256": "1e318880293b3cd97cac86b330b1aa5d1c3e484e3b0d7462d9196fd559fc1e7f",
+          "size": 9529,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package zstd",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_amd64_test.go",
+          "sha256": "0a121a9578795fe6e6e594f7a880765e9e3fea662f699b1623104672d1df4130",
+          "size": 1010,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_arm64_test.go",
+          "sha256": "bf42e3e4ca4c56f30e078de8e10b43960fc85ea4a282347e34abc3a8faf3e16d",
+          "size": 548,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "sha256": "292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0",
+          "size": 20740,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "sha256": "9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e",
+          "size": 18533,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "sha256": "584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5",
+          "size": 15385,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "sha256": "50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498",
+          "size": 50,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_layout_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_layout_test.go",
+          "sha256": "9b3ff1dbfce2ebec1d4de75628896d57ff27d4cea865b4075667da37f13b9f2a",
+          "size": 5166,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_sync_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_sync_test.go",
+          "sha256": "d452aa1fdf3285f409424683ee8ee7d9b9b1d73499da4ceeebd271a390ec9f7a",
+          "size": 7292,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_amd64.go",
+          "sha256": "7e4e1bd943ee539ac2a6a853d139e20500b1d621b584d71b171c45a0fde78f7f"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_arm64.go",
+          "sha256": "5415ee14cc2295482ceb65f2ec5d62481fe7c496a661a084aae456654ec19076"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_bmi2_amd64.go",
+          "sha256": "2b76b1239c2d9cf85d5f0f39f7bfa21a4fbb490d604ea087f947d86662b94d62"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_amd64.s",
+          "sha256": "73dc9d5dc437710ab987de69642cc075b96b61781b7cf05334f2629807e9b4c5"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_arm64.s",
+          "sha256": "1b915e04709251326b58b52e25cb71f9bb4e40b8fce9b2969322c69f99287aa1"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_bmi2_amd64.s",
+          "sha256": "c826c5525ad9c06f413f815223d2f89af7c4e980a7e540c2d68bd630c4bdcc04"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_31a37a92314fe633",
+      "arch": "arm64",
+      "version_path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+      "symbol": "sequenceDecs_decodeSync_safe_arm64",
+      "signature": "func(*sequenceDecs, *bitReader, *decodeSyncAsmContext) int",
+      "source": {
+        "project": "moby/buildkit (merged origins neuvector, u-root)",
+        "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+        "upstream_file": "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s and seqdec_arm64.s",
+        "caller": "vendor/github.com/klauspost/compress/zstd/seqdec_asm.go, seqdec_amd64.go, seqdec_arm64.go (decodeSyncAsmContext sizeof 232; useSafeDecodeSync geometry)"
+      },
+      "test": "TestSequenceDecsDecodeSyncSafeArm64",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncSafeArm64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/go.mod",
+          "sha256": "788c3177a32079113c174370dac3ea7649321ced626c99f65fe0d9f2a5e51a1f",
+          "size": 95,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/run_test.go",
+          "sha256": "138d7d49e192a44116813917fd325b670f9b3fa1ffe167f35f01328c2bbcf161",
+          "size": 10108,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/support_zstd.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/support_zstd.go",
+          "sha256": "1e318880293b3cd97cac86b330b1aa5d1c3e484e3b0d7462d9196fd559fc1e7f",
+          "size": 9529,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package zstd",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_amd64_test.go",
+          "sha256": "0a121a9578795fe6e6e594f7a880765e9e3fea662f699b1623104672d1df4130",
+          "size": 1010,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sync_arm64_test.go",
+          "sha256": "bf42e3e4ca4c56f30e078de8e10b43960fc85ea4a282347e34abc3a8faf3e16d",
+          "size": 548,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "sha256": "292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0",
+          "size": 20740,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "sha256": "9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e",
+          "size": 18533,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "sha256": "584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5",
+          "size": 15385,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "sha256": "50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498",
+          "size": 50,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_layout_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_layout_test.go",
+          "sha256": "9b3ff1dbfce2ebec1d4de75628896d57ff27d4cea865b4075667da37f13b9f2a",
+          "size": 5166,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_sync_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/zstd_sync_test.go",
+          "sha256": "d452aa1fdf3285f409424683ee8ee7d9b9b1d73499da4ceeebd271a390ec9f7a",
+          "size": 7292,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_amd64.go",
+          "sha256": "7e4e1bd943ee539ac2a6a853d139e20500b1d621b584d71b171c45a0fde78f7f"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_arm64.go",
+          "sha256": "5415ee14cc2295482ceb65f2ec5d62481fe7c496a661a084aae456654ec19076"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_safe_bmi2_amd64.go",
+          "sha256": "2b76b1239c2d9cf85d5f0f39f7bfa21a4fbb490d604ea087f947d86662b94d62"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_amd64.s",
+          "sha256": "73dc9d5dc437710ab987de69642cc075b96b61781b7cf05334f2629807e9b4c5"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_arm64.s",
+          "sha256": "1b915e04709251326b58b52e25cb71f9bb4e40b8fce9b2969322c69f99287aa1"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more/sequenceDecs_decodeSync_safe_bmi2_amd64.s",
+          "sha256": "c826c5525ad9c06f413f815223d2f89af7c4e980a7e540c2d68bd630c4bdcc04"
+        }
+      ]
+    }
+  ],
+  "notes": "Version-specific zstd package using upstream seqs.zip fixtures n-1525 and n-2; positive path compares against independent applySequences; boundary: short history -> errorMatchOffTooBig(3), zero output room -> errorNotEnoughSpace(5) with guarded backing for safe copies."
+}

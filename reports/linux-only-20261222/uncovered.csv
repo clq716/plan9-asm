@@ -1,0 +1,846 @@
+﻿原函数名,分类,版本路径,包名,平台,指令集,标签,签名,上游直接关联,说明,来源项目,实现 ID
+__finalize_structurals,amd64,amd64/__finalize_structurals,simdjson,linux,Default,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_d87c30dc5a8d4b61
+__finalize_structurals_avx512,amd64,amd64/__finalize_structurals,simdjson,linux,AVX512,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_4ecab2222a712e78
+__find_newline_delimiters,amd64,amd64/__find_newline_delimiters,simdjson,linux,Default,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_dca43afdd79bfd92
+__find_newline_delimiters_avx512,amd64,amd64/__find_newline_delimiters,simdjson,linux,AVX512,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_3419f8e3d7f2346b
+__find_quote_mask_and_bits,amd64,amd64/__find_quote_mask_and_bits,simdjson,linux,Default,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_5c47e2226d2af84d
+__find_quote_mask_and_bits_avx512,amd64,amd64/__find_quote_mask_and_bits,simdjson,linux,AVX512,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_b18036d0dd45e111
+__find_whitespace_and_structurals,amd64,amd64/__find_whitespace_and_structurals,simdjson,linux,Default,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_3026ba239eb8f6d3
+__find_whitespace_and_structurals_avx512,amd64,amd64/__find_whitespace_and_structurals,simdjson,linux,AVX512,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_83f6577670650419
+__flatten_bits_incremental,amd64,amd64/__flatten_bits_incremental,simdjson,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_e2b00f7ff9842dd7
+__init_newline_delimiters_avx512,amd64,amd64/__init_newline_delimiters_avx512,simdjson,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_72738f38d851f336
+__init_odd_backslash_sequences_avx512,amd64,amd64/__init_odd_backslash_sequences_avx512,simdjson,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_eff6faafc743c648
+__init_quote_mask_and_bits_avx512,amd64,amd64/__init_quote_mask_and_bits_avx512,simdjson,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_4cfb9dafb9ebc621
+__init_whitespace_and_structurals_avx512,amd64,amd64/__init_whitespace_and_structurals_avx512,simdjson,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/simdjson-go,v_23d8a50f2976aefc
+_Gscpu,amd64,amd64/_Gscpu,runtime,linux,,,func()(*cpu_t),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_b321d1142068b0aa
+_hasAVX2,amd64,amd64/_hasAVX2,roaring,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_cace00d545afea94
+_neg,amd64,amd64/_neg/linux_celo_blockchain_bls12377,bls12377,linux,,,"func(*fe,*fe)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,celo-org/celo-blockchain,v_bd834081c95d668a
+_neg,amd64,amd64/_neg/linux_quorum_and_go_wallet_sdk_bls12381,bls12381,linux,,blsadx,"func(*fe,*fe)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Consensys-inc-archive/quorum | celo-org/celo-blockchain | okx/go-wallet-sdk,v_2f03f2645d0f4fea
+_sysentry,amd64,amd64/_sysentry,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_a08bbd16adeff8ee
+_userint,amd64,amd64/_userint,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_a7cd62f474d09d5b
+access,amd64_arm64,amd64_arm64/access/linux_golang_go,runtime,linux,,,"func(*byte,int32)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | seccome/Ehoney,v_e26c8f1f30cd8971
+accumAVX2,amd64,amd64/accum/xxh3,xxh3,linux,AVX2,,"func(*[8]u64,unsafe.Pointer,unsafe.Pointer,u64)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zeebo/xxh3,v_101bc04ee7b5e52b
+accumAVX2,amd64,amd64/accum/xxhash3,xxhash3,linux,AVX2,,"func(*[8]uint64,unsafe.Pointer,unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/gopkg,v_22faa096dfebee36
+accumAVX512,amd64,amd64/accum/xxh3,xxh3,linux,AVX512,,"func(*[8]u64,unsafe.Pointer,unsafe.Pointer,u64)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zeebo/xxh3,v_d6261928f2685b3b
+accumBlockAVX2,amd64,amd64/accumBlock,xxh3,linux,AVX2,,"func(*[8]u64,unsafe.Pointer,unsafe.Pointer)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zeebo/xxh3,v_7fb30cf51463739d
+accumBlockAVX512,amd64,amd64/accumBlock,xxh3,linux,AVX512,,"func(*[8]u64,unsafe.Pointer,unsafe.Pointer)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zeebo/xxh3,v_b9f5cc6ebe365d07
+accumBlocksAVX2,amd64,amd64/accumBlocks,xxh3,linux,AVX2,,"func(*[8]u64,unsafe.Pointer,unsafe.Pointer,u64)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zeebo/xxh3,v_b137c33de93076d9
+accumBlocksAVX512,amd64,amd64/accumBlocks,xxh3,linux,AVX512,,"func(*[8]u64,unsafe.Pointer,unsafe.Pointer,u64)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zeebo/xxh3,v_d99183a62b0fe206
+accumBlockSSE,amd64,amd64/accumBlock,xxh3,linux,SSE2,,"func(*[8]u64,unsafe.Pointer,unsafe.Pointer)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zeebo/xxh3,v_30dfc9f2761723c3
+accumBlocksSSE,amd64,amd64/accumBlocks,xxh3,linux,SSE2,,"func(*[8]u64,unsafe.Pointer,unsafe.Pointer,u64)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zeebo/xxh3,v_62e12d4e281ba041
+accumSSE,amd64,amd64/accum/xxh3,xxh3,linux,SSE2,,"func(*[8]u64,unsafe.Pointer,unsafe.Pointer,u64)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zeebo/xxh3,v_12bffa8b0288ad51
+accumSSE2,amd64,amd64/accum/xxhash3,xxhash3,linux,SSE2,,"func(*[8]uint64,unsafe.Pointer,unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/gopkg,v_b652cf607c3f61d8
+ActivePDT,amd64,amd64/ActivePDT,cpu,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gopher-os/gopher-os,v_9b590a2f2866f8c2
+Add2,amd64,amd64/Add2,instr,linux,,,"func(int64,int64)(int64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_e7855f5801b52ed3
+addAmd64,amd64,amd64/addAmd64/linux_circl_and_3_more_fp25519,fp25519,linux,,,"func(*Elt,*Elt,*Elt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_afc212e5c0b3d969
+addAmd64,amd64,amd64/addAmd64/linux_circl_and_3_more_fp448,fp448,linux,,,"func(*Elt,*Elt,*Elt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_28696f8bc710bfbb
+addAVX2,amd64,amd64/addAVX2/linux_circl_and_2_more_common,common,linux,,,"func(*[256]int16,*[256]int16,*[256]int16)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_e8f92a5ecc2ac9e6
+addAVX2,amd64,amd64/addAVX2/linux_circl_and_buildah_dilithium,dilithium,linux,,,"func(*[256]uint32,*[256]uint32,*[256]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_60769a9ed53f24b9
+addMulVVW1024,amd64_arm64,amd64_arm64/addMulVVW1024/linux_gmsm,bigmod,linux,,,"func(*uint,*uint,uint)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_8713b43b0b595ee6
+addMulVVW1024,amd64_arm64,amd64_arm64/addMulVVW1024/linux_golang_go_and_tango,bigmod,linux,,,"func(*uint,*uint,uint)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | dedis/kyber | golang/go,v_f196d83b4994a4f5
+addMulVVW1024,amd64_arm64,amd64_arm64/addMulVVW1024/linux_supermicro_product_key,bigmod,linux,,,"func(*uint,*uint,uint)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zsrv/supermicro-product-key,v_08f3f86bf297cfac
+addMulVVW1536,amd64_arm64,amd64_arm64/addMulVVW1536/linux_gmsm,bigmod,linux,,,"func(*uint,*uint,uint)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_9c38eb0c8396fc59
+addMulVVW1536,amd64_arm64,amd64_arm64/addMulVVW1536/linux_golang_go_and_tango,bigmod,linux,,,"func(*uint,*uint,uint)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | dedis/kyber | golang/go,v_ec35a101d56d50fb
+addMulVVW1536,amd64_arm64,amd64_arm64/addMulVVW1536/linux_supermicro_product_key,bigmod,linux,,,"func(*uint,*uint,uint)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zsrv/supermicro-product-key,v_b424e5cb99775de4
+addMulVVW2048,amd64_arm64,amd64_arm64/addMulVVW2048/linux_gmsm,bigmod,linux,,,"func(*uint,*uint,uint)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_b9a1c36d3b2d93ee
+addMulVVW2048,amd64_arm64,amd64_arm64/addMulVVW2048/linux_golang_go_and_tango,bigmod,linux,,,"func(*uint,*uint,uint)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | dedis/kyber | golang/go,v_3e86b9b40860ec3e
+addMulVVW2048,amd64_arm64,amd64_arm64/addMulVVW2048/linux_supermicro_product_key,bigmod,linux,,,"func(*uint,*uint,uint)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zsrv/supermicro-product-key,v_a36cd380a917dc9d
+addMulVVW256,amd64_arm64,amd64_arm64/addMulVVW256,bigmod,linux,,,"func(*uint,*uint,uint)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_4e56dc6891150eeb
+addMulVVWW,amd64_arm64,amd64_arm64/addMulVVWW,big,linux,,,"func([]Word,[]Word,[]Word,Word,Word)(Word)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_b6dacff45f743286
+addrOfBluepillUserHandler,amd64,amd64/addrOfBluepillUserHandler,kvm,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_1bd4ec27f873c3be
+addrOfCheckXstate,amd64,amd64/addrOfCheckXstate,safecopy,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_df0145177f97ac70
+addrOfCompareAndSwapUint32,amd64_arm64,amd64_arm64/addrOfCompareAndSwapUint32,safecopy,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_5b43c74747930a4f
+addrOfDieTrampoline,amd64_arm64,amd64_arm64/addrOfDieTrampoline,kvm,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_22f61af7c58dab33
+addrOfEnd,amd64,amd64/addrOfEnd,trampoline,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,u-root/u-root,v_1ca0e3d94b80fe25
+addrOfEntry,amd64,amd64/addrOfEntry,trampoline,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,u-root/u-root,v_5c4bb330ac453e5e
+addrOfHobAddr,amd64_arm64,amd64_arm64/addrOfHobAddr,universalpayload,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,u-root/u-root,v_64f49af011890f4d
+addrOfInfo,amd64,amd64/addrOfInfo,trampoline,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,u-root/u-root,v_345ccb5e0cd7c314
+addrOfInitStubProcess,amd64_arm64,amd64_arm64/addrOfInitStubProcess,systrap,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_a4949d4d0cbe3958
+addrOfLoadUint32,amd64_arm64,amd64_arm64/addrOfLoadUint32,safecopy,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_63ccdb56b1b22014
+addrOfMagic,amd64,amd64/addrOfMagic,trampoline,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,u-root/u-root,v_beefc3c66b90b27e
+addrOfMemclr,amd64_arm64,amd64_arm64/addrOfMemclr,safecopy,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_b77534ac1f5e6cc5
+addrOfMemcpy,amd64_arm64,amd64_arm64/addrOfMemcpy,safecopy,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_3876d21555318a8f
+addrOfSighandler,amd64,amd64/addrOfSighandler,slimvm,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_6b355b0929c43335
+addrOfSignalHandler,amd64_arm64,amd64_arm64/addrOfSignalHandler,safecopy,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_50f38b1a9b0165ce
+addrOfSigsysHandler,amd64_arm64,amd64_arm64/addrOfSigsysHandler,kvm,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_9b9f3e96b00f11e3
+addrOfSpinning,amd64,amd64/addrOfSpinning/linux_clash_legacy,sync,linux,,,func()(*int32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy,v_24511a332d9c723c
+addrOfSpinning,amd64,amd64/addrOfSpinning/linux_yaklang,sync,linux,,,func()(*int32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,yaklang/yaklang,v_131c90aa96cde68b
+addrOfStackTop,amd64_arm64,amd64_arm64/addrOfStackTop,universalpayload,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,u-root/u-root,v_b18bb4bbac54c4a8
+addrOfStart,amd64,amd64/addrOfStart,trampoline,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,u-root/u-root,v_0c5516b33ce34e7b
+addrOfStart,amd64_arm64,amd64_arm64/addrOfStart,universalpayload,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,u-root/u-root,v_2e32939d4b8e6c04
+addrOfStub,amd64_arm64,amd64_arm64/addrOfStub,ptrace,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_a8d2fd480f479b39
+addrOfSwapUint32,amd64_arm64,amd64_arm64/addrOfSwapUint32,safecopy,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_c6e96855f46f285d
+addrOfSwapUint64,amd64_arm64,amd64_arm64/addrOfSwapUint64,safecopy,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_9e3a8ea26ec21f8a
+Addrs,amd64,amd64/Addrs,cdata,linux,,,"func()(uintptr,uintptr)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,go-qml/qml,v_525cc23b05f35798
+addsubAmd64,amd64,amd64/addsubAmd64/linux_circl_and_3_more_fp25519,fp25519,linux,,,"func(*Elt,*Elt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_78a7fb57cbb7689f
+addsubAmd64,amd64,amd64/addsubAmd64/linux_circl_and_3_more_fp448,fp448,linux,,,"func(*Elt,*Elt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_87a28f8a4c61ab97
+aesBytesBatchGenHashStates,amd64_arm64,amd64_arm64/aesBytesBatchGenHashStates,hashtable,linux,,,"func(*[]byte,*[3]uint64,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,matrixorigin/matrixone,v_ea560c4ee8ed76d3
+aesEncBlock,amd64,amd64/aesEncBlock,aes,linux,,,"func(*[16]byte,*[16]byte,[]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_0400be7941783863
+aesInt192BatchGenHashStates,amd64_arm64,amd64_arm64/aesInt192BatchGenHashStates,hashtable,linux,,,"func(*[3]uint64,*[3]uint64,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,matrixorigin/matrixone,v_afd9f1fd81f41e4b
+aesInt256BatchGenHashStates,amd64_arm64,amd64_arm64/aesInt256BatchGenHashStates,hashtable,linux,,,"func(*[4]uint64,*[3]uint64,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,matrixorigin/matrixone,v_459d6687f984a819
+aesInt320BatchGenHashStates,amd64_arm64,amd64_arm64/aesInt320BatchGenHashStates,hashtable,linux,,,"func(*[5]uint64,*[3]uint64,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,matrixorigin/matrixone,v_e1b9c166673c232b
+afterGoFunctionCallEntrypoint,amd64,amd64/afterGoFunctionCallEntrypoint,amd64,linux,,,"func(*byte,uintptr,uintptr,uintptr)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,wazero/wazero,v_838842d22801ef57
+And64,amd64,amd64/And64,runtime,linux,,,"func(*uint64,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_99af21b8f39478f2
+andCardSliceAVX512,amd64,amd64/andCardSliceAVX512,roaring,linux,,,"func([]uint64,[]uint64,[]uint64)(uint64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_1c1cdf3eacaa36b2
+andNotSliceAVX512,amd64,amd64/andNotSliceAVX512,roaring,linux,,,"func([]uint64,[]uint64,[]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_6fb71e030b18b743
+andSliceAVX512,amd64,amd64/andSliceAVX512,roaring,linux,,,"func([]uint64,[]uint64,[]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_ec9f2277afa9951c
+asanpoison,amd64_arm64,amd64_arm64/asanpoison/linux_tango_and_cloudflare_go,runtime,linux,,asan,"func(unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go,v_f301a3e545eb0f55
+asanregisterglobals,amd64_arm64,amd64_arm64/asanregisterglobals/linux_tango_and_cloudflare_go,runtime,linux,,asan,"func(unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go,v_e2647c54e36aba33
+asanunpoison,amd64_arm64,amd64_arm64/asanunpoison/linux_tango_and_cloudflare_go,runtime,linux,,asan,"func(unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go,v_4d5ac16e44483991
+AsmAddSlice__todo,amd64,amd64/AsmAddSlice__todo,add,linux,,,"func([]int,[]int,[]int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_e0e6bc87893b9ff9
+asmCpuid,amd64,amd64/asmCpuid/linux_huatuo_and_psiphon_tunnel_core_cpuid,cpuid,linux,,,"func(uint32)(uint32,uint32,uint32,uint32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass | Psiphon-Labs/psiphon-tunnel-core | ccfos/huatuo | google/go-sev-guest | klauspost/cpuid,v_32c5fe05230e33a2
+asmCpuidex,amd64,amd64/asmCpuidex/linux_huatuo_and_psiphon_tunnel_core,cpuid,linux,,,"func(uint32,uint32)(uint32,uint32,uint32,uint32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass | Psiphon-Labs/psiphon-tunnel-core | ccfos/huatuo | klauspost/cpuid,v_58b9875dbfba994a
+asmFunc,amd64,amd64/asmFunc/linux_delve_nodisasm,main,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,go-delve/delve,v_a1e3662e73396dd7
+asmFunc,amd64,amd64/asmFunc/linux_delve_setymmreg,main,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,go-delve/delve,v_1eae39e646d468c5
+asmFunc,amd64_arm64,amd64_arm64/asmFunc,main,linux,,,func(*int)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,go-delve/delve,v_a445c70b4a3328b2
+asmFunTwiceClosureAddr,amd64,amd64/asmFunTwiceClosureAddr,main,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_3a1166325622fbdc
+asmFunTwiceClosureBody,amd64,amd64/asmFunTwiceClosureBody,main,linux,,,func()(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_b5a156b9dba0376b
+AsmSumInt16Slice,amd64,amd64/AsmSumInt16Slice,slice,linux,,,func([]int16)(int16),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_1edd4ab57ae82cdb
+atomicTestAndSetFirstBit,amd64_arm64,amd64_arm64/atomicTestAndSetFirstBit,lscq,linux,,,func(*uint64)(uint64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/gopkg,v_6e0a8b83876808ad
+atomicTestAndSetSecondBit,amd64_arm64,amd64_arm64/atomicTestAndSetSecondBit,lscq,linux,,,func(*uint64)(uint64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/gopkg,v_576d297a263b48a4
+avxInit,amd64,amd64/avxInit,kernel,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_b5b4bfb355be1a79
+barrettReduceAVX2,amd64,amd64/barrettReduceAVX2/linux_circl_and_2_more,common,linux,,,func(*[256]int16)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_1beb104bc7ef1318
+bgra16,amd64,amd64/bgra16,swizzle,linux,,,func([]byte)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,diamondburned/gotk4 | golang/exp | oakmound/oak,v_afe89590553445a7
+bgra4,amd64,amd64/bgra4,swizzle,linux,,,func([]byte)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,diamondburned/gotk4 | golang/exp | oakmound/oak,v_2a0c9746809bbef5
+BinarySearch,amd64,amd64/BinarySearch,bsearch,linux,,,"func([]int,int)(bool)",是,右侧分支移动数组指针却不缩短长度，原有查找 8 的样例有越界风险。已将原用例与基准保存到 testdata，未接入默认执行。,chai2010/advanced-go-programming-book,v_13665865f349f92b
+blamkaSSE4,amd64,amd64/blamkaSSE4/linux_crypto_and_5_more,argon2,linux,,,func(*block)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,eolinker/goku_lite | golang/crypto | moby/buildkit | occupysaas/zeroauthy | podman-container-tools/buildah | status-im/status-go | t8y2/motty,v_9bef046efc77787f
+Blend,amd64,amd64/Blend,mem,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_6f5457a157083438
+blockAMD64,amd64,amd64/block/linux_biscuit_and_2_more_sha512,sha512,linux,AMD64,,"func(*digest,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_64ef379b788bd728
+blockAVX2,amd64,amd64/block/linux_biscuit_and_2_more_sha512,sha512,linux,AVX2,,"func(*digest,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_28292831d2077124
+blockAVX2,amd64,amd64/block/linux_golang_go_and_2_more_sha256,sha256,linux,AVX2,,"func(*Digest,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_9e39aa9061168949
+blockAVX2,amd64,amd64/block/linux_golang_go_and_tango_sha1,sha1,linux,AVX2,,"func(*digest,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_cfce721ce1067bac
+blockAVX2,amd64,amd64/blockAVX2/linux_gmsm_sm3,sm3,linux,,,"func(*digest,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_078d7bd73e381e7d
+blockAVX2,amd64,amd64/blockAVX2/linux_golang_go_and_2_more_sha512,sha512,linux,,,"func(*Digest,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_bc15118365195f99
+blockCheck,amd64,amd64/blockCheck,bloom,linux,,,"func(*Block,uint32)(bool)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_0237d4f88b207809
+blockDeltaInt32AVX2,amd64,amd64/blockDeltaInt32AVX2,delta,linux,,,"func(*[blockSize]int32,int32)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_79f661a1f39f750f
+blockDeltaInt64AVX2,amd64,amd64/blockDeltaInt64AVX2,delta,linux,,,"func(*[blockSize]int64,int64)(int64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_fc7a527b33e314e0
+blockInsert,amd64,amd64/blockInsert,bloom,linux,,,"func(*Block,uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_29593e990a555c13
+blockMinInt32AVX2,amd64,amd64/blockMinInt32AVX2,delta,linux,,,func(*[blockSize]int32)(int32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_5670661a1f78b96f
+blockMinInt64AVX2,amd64,amd64/blockMinInt64AVX2,delta,linux,,,func(*[blockSize]int64)(int64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_43ce09176c1e4754
+blocks,amd64,amd64/blocks/linux_psiphon_tunnel_core_siphash,siphash,linux,,,"func(*digest,[]uint8)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | piotrnar/gocoin,v_32bf4ee23f301bda
+blocksAmd64SSE2,amd64,amd64/blocksAmd64SSE2/linux_codeclass,chacha20,linux,,,"func(*uint32,*byte,*byte,uint)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_81246739424a5016
+blocksAmd64SSE2,amd64,amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core,chacha20,linux,,,"func(*uint32,*byte,*byte,uint)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_ffd433f54f972c4a
+blocksAVX,amd64,amd64/blocks/linux_dcrd_compress,compress,linux,AVX,,"func(*State,[]byte,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,decred/dcrd,v_0b2b669aba9dbb1c
+blocksAVX2,amd64,amd64/blocks/linux_iox_hardware,hardware,linux,AVX2,,"func(*[api.StateSize]uint32,[]byte,[]byte)() api=iox/crypto/chacha20/internal/api",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,EddieIvan01/iox,v_e1503fd384ec3c2d
+blockSHANI,amd64,amd64/block/linux_golang_go_and_2_more_sha256,sha256,linux,SHANI,,"func(*Digest,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_6a0a2c4e75011ee0
+blockSHANI,amd64,amd64/block/linux_golang_go_and_tango_sha1,sha1,linux,SHANI,,"func(*digest,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_7b3dff4098e307ec
+blockSIMD,amd64,amd64/blockSIMD,sm3,linux,,,"func(*digest,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_0c58c313abd3893b
+blocksSSE2,amd64,amd64/blocks/linux_dcrd_compress,compress,linux,SSE2,,"func(*State,[]byte,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,decred/dcrd,v_e896801ececb1d8a
+blocksSSE41,amd64,amd64/blocks/linux_dcrd_compress,compress,linux,SSE41,,"func(*State,[]byte,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,decred/dcrd,v_ad031bb3494687cb
+blocksSSSE3,amd64,amd64/blocks/linux_iox_hardware,hardware,linux,SSSE3,,"func(*[api.StateSize]uint32,[]byte,[]byte)() api=iox/crypto/chacha20/internal/api",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,EddieIvan01/iox,v_55e552ff4b7f2a64
+blockSubInt32AVX2,amd64,amd64/blockSubInt32AVX2,delta,linux,,,"func(*[blockSize]int32,int32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_17a4960939ed5bf0
+blockSubInt64AVX2,amd64,amd64/blockSubInt64AVX2,delta,linux,,,"func(*[blockSize]int64,int64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_ff93894b2201a40f
+broadcastAVX2,amd64,amd64/broadcastAVX2,bytealg,linux,,,"func([]byte,byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_d67537954b7c1f18
+broadcastRangeInt32AVX2,amd64,amd64/broadcastRangeInt32AVX2,parquet,linux,,,"func([]int32,int32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_60adbc77307f6574
+BSF,amd64,amd64/BSF,instr,linux,,,func(int64)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_f0bbb501357eba9b
+BSF32,amd64,amd64/BSF32,instr,linux,,,func(int32)(int32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_707b31670fb00f9d
+buildDtable_asm,amd64_arm64,amd64_arm64/buildDtable_asm/linux_buildah_and_2_more,zstd,linux,,,"func(*fseDecoder,*buildDtableAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | podman-container-tools/buildah | skycoin/skycoin,v_0fec5206bdc4f419
+buildDtable_asm,amd64_arm64,amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more,zstd,linux,,,"func(*fseDecoder,*buildDtableAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo | moby/buildkit | neuvector/neuvector | u-root/u-root,v_82893dbc2b805b41
+buildDtable_asm,amd64_arm64,amd64_arm64/buildDtable_asm/linux_compress,zstd,linux,,,"func(*fseDecoder,*buildDtableAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_da949723c9d6cec5
+bytesAVX2mini,amd64,amd64/xorBytesMini,xor,linux,AVX2,,"func([]byte,[]byte,[]byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_e2ccb80785bbb8f1
+bytesAVX2small,amd64,amd64/xorBytesSmall,xor,linux,AVX2,,"func([]byte,[]byte,[]byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_7f703cf40c75bb5b
+bytesSSE2mini,amd64,amd64/xorBytesMini,xor,linux,SSE2,,"func([]byte,[]byte,[]byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_c72beeefd3c2f2c4
+bytesSSE2small,amd64,amd64/xorBytesSmall,xor,linux,SSE2,,"func([]byte,[]byte,[]byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_bfbeb7834a1d6eb6
+bytesToLower,amd64,amd64/bytesToLower,main,linux,,,"func([]byte,[]byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,svent/sift,v_57399a92aea1d602
+calcBlockSize,amd64_arm64,amd64_arm64/calcBlockSize,s2,linux,,,"func([]byte,*[32768]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_ad71d5b0563c4ad1
+calcBlockSizeSmall,amd64_arm64,amd64_arm64/calcBlockSizeSmall,s2,linux,,,"func([]byte,*[2048]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_a3afadc19a9fee83
+Casp1,amd64_arm64,amd64_arm64/Casp1/linux_biscuit_and_golang_runtime_reading,atomic,linux,,,"func(*unsafe.Pointer,unsafe.Pointer,unsafe.Pointer)(bool) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_dc1c8a8e32017c27
+Casp1,amd64_arm64,amd64_arm64/Casp1/linux_golang_go,atomic,linux,,,"func(*unsafe.Pointer,unsafe.Pointer,unsafe.Pointer)(bool) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go,v_15e1c41caed7ed3f
+checkAVX,amd64,amd64/checkAVX,main,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_033b80bc380fda58
+checksumAMD64,amd64,amd64/Checksum,tschecksum,linux,AMD64,,"func([]byte,uint16)(uint16)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy,v_2a38d5eabfb078de
+checksumAVX2,amd64,amd64/Checksum,tschecksum,linux,AVX2+BMI2,,"func([]byte,uint16)(uint16)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy,v_ad068cd408de9ea8
+checksumAVX2,amd64,amd64/checksumAVX2,checksum,linux,,,"func([]byte,uint16)(uint16)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,slackhq/nebula,v_bee6d00320ba5660
+checksumSSE2,amd64,amd64/Checksum,tschecksum,linux,SSE2,,"func([]byte,uint16)(uint16)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy,v_2ece1220ead26d48
+cipherBlocksAVX2,amd64,amd64/cipherBlocks,ws,linux,AVX2,,"func([]byte,uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gobwas/ws,v_cf1c333fd3c51ae3
+cipherBlocksSSE2,amd64,amd64/cipherBlocks,ws,linux,SSE2,,"func([]byte,uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gobwas/ws,v_5572cf7c170cdec9
+Cli,amd64,amd64/Cli,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_5b1a758bb8bb4921
+closefd,amd64_arm64,amd64_arm64/closefd/linux_tango_and_cloudflare_go,runtime,linux,,,func(int32)(int32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_2797a81f502ca723
+closeonexec,amd64_arm64,amd64_arm64/closeonexec/linux_ehoney,runtime,linux,,,func(int32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_dcc0705551622cb2
+cmovAmd64,amd64,amd64/cmovAmd64/linux_circl_and_3_more_fp25519,fp25519,linux,,,"func(*Elt,*Elt,uint)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_2910225234200471
+cmovAmd64,amd64,amd64/cmovAmd64/linux_circl_and_3_more_fp448,fp448,linux,,,"func(*Elt,*Elt,uint)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_a7c2087677da84ba
+CnRoundsAsm,amd64,amd64/CnRoundsAsm,aes,linux,,,"func(*uint64,*uint64,*uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Ptkatz/OrcaC2,v_fb7236235288d34b
+CnSingleRoundAsm,amd64,amd64/CnSingleRoundAsm,aes,linux,,,"func(*uint64,*uint64,*uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Ptkatz/OrcaC2,v_1fda907736144671
+combinedBoundsFloat32,amd64,amd64/combinedBoundsFloat32,parquet,linux,,,"func([]float32)(float32,float32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_245b527b1d1c5d93
+combinedBoundsFloat64,amd64,amd64/combinedBoundsFloat64,parquet,linux,,,"func([]float64)(float64,float64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_84034d38ba95a228
+combinedBoundsInt32,amd64,amd64/combinedBoundsInt32,parquet,linux,,,"func([]int32)(int32,int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_b8670f079e1f24e0
+combinedBoundsInt64,amd64,amd64/combinedBoundsInt64,parquet,linux,Default,,"func([]int64)(int64,int64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_48afab931e5a0b7b
+combinedBoundsInt64AVX512,amd64,amd64/combinedBoundsInt64,parquet,linux,AVX512,,"func([]int64)(int64,int64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_d66fc7160b0249a0
+combinedBoundsUint32,amd64,amd64/combinedBoundsUint32,parquet,linux,,,"func([]uint32)(uint32,uint32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_cdde35e6af72e59b
+combinedBoundsUint64,amd64,amd64/combinedBoundsUint64,parquet,linux,,,"func([]uint64)(uint64,uint64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_b0f5476c95ce8d61
+Compare,amd64_arm64,amd64_arm64/Compare,bytealg,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,seccome/Ehoney,v_a86f9eda042b4cd2
+compareAndSwapUint128,amd64_arm64,amd64_arm64/compareAndSwapUint128,lscq,linux,,,"func(*uint128,uint64,uint64,uint64,uint64)(bool)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/gopkg,v_b840d370f7544d1e
+Compress,amd64,amd64/Compress,compress_sse41,linux,,,"func(*[8]uint32,*[16]uint32,uint64,uint32,uint32,*[16]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_2a92490ba2a54ee4
+connect,amd64_arm64,amd64_arm64/connect/linux_golang_go,runtime,linux,,,"func(int32,unsafe.Pointer,int32)(int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | seccome/Ehoney,v_450143790d35b69a
+convertGray,amd64_arm64,amd64_arm64/convertGray,imagecodec,linux,,,"func(*float64,*byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Mag1cFall/AIStudio2API,v_dc71d3a1b56bce5e
+Copy,amd64,amd64/Copy,mem,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_1cc303c6621587f6
+copyOut4AVX2,amd64,amd64/copyOut4AVX2,keccakx4,linux,,,"func(*State4,*byte,*byte,*byte,*byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_ab1601fa176581c4
+copyResultsBy8,amd64,amd64/copyResultsBy8,sm3,linux,,,"func(*uint32,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_6af51f2ace3b4a66
+CopySlice_AVX2,amd64,amd64/CopySlice_AVX2,asmpkg,linux,,,"func([]byte,[]byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_6e00e1162cb7a92d
+countNewlines,amd64,amd64/countNewlines,main,linux,,,"func([]byte,int)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,svent/sift,v_c507520c197dad01
+countPair1,amd64,amd64/countPair1,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_826e196be610d2f6
+countPair16,amd64,amd64/countPair16,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_a0e8dfa75ab04614
+countPair2,amd64,amd64/countPair2,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_4a4dcd040bb8d36c
+countPair32,amd64,amd64/countPair32,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_eda7f6ccb9c69e0a
+countPair4,amd64,amd64/countPair4,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_fc6da83b8a2af740
+countPair8,amd64,amd64/countPair8,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_709e5cca14c30915
+cpu_halt,amd64,amd64/cpu_halt,runtime,linux,,,func(uintptr)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_6c133e0990ed87b3
+cpuArchLevel,amd64,amd64/cpuArchLevel,cpu,linux,,,func()(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_724e440368fa73c5
+cpuHasAVX2,amd64,amd64/cpuHasAVX2,lz4block,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,pierrec/lz4,v_d16f212c38d5467f
+cpuHasPrefetchW,amd64,amd64/cpuHasPrefetchW,lz4block,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,pierrec/lz4,v_0b1090c0160d4657
+Cpuid,amd64,amd64/Cpuid/linux_biscuit_runtime,runtime,linux,,,"func(uint32,uint32)(uint32,uint32,uint32,uint32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_373ec2e4656a0699
+Cpuid,amd64,amd64/Cpuid/linux_huatuo_cpuutil,cpuutil,linux,,,"func(uint32,uint32)(uint32,uint32,uint32,uint32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_ba5d4e0f0eb930fa
+cpuid_low,amd64,amd64/cpuid_low/linux_u_root,cpuid,linux,,,"func(uint32,uint32)(uint32,uint32,uint32,uint32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/cpuid | u-root/u-root,v_7c491ce882bd4eab
+cpuidAmd64,amd64,amd64/cpuidAmd64/linux_codeclass,chacha20,linux,,,func(*uint32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass | Psiphon-Labs/psiphon-tunnel-core,v_0324c1488f7d10ec
+cpuidAsm,amd64,amd64/cpuidAsm/linux_3z9wopt_main,main,linux,,,"func(uint32,uint32,*[4]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,3z9w/3z9wopt,v_970eab5b6b996e04
+cpuidAsm,amd64,amd64/cpuidAsm/linux_node_feature_discovery_cpuid,cpuid,linux,,,"func(uint32,uint32)(uint32,uint32,uint32,uint32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,kubernetes-sigs/node-feature-discovery,v_4b26b78f5fb9f1a1
+Cr2,amd64,amd64/Cr2,sys,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_f95931c245a38df7
+crc32Int64BatchHash,amd64_arm64,amd64_arm64/crc32Int64BatchHash,hashtable,linux,,,"func(unsafe.Pointer,*uint64,int)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,matrixorigin/matrixone,v_c8c8b62268fca29f
+CS,amd64,amd64/CS,sys,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_7563ad68bfb06f88
+cswap,amd64,amd64/cswap/linux_bytom_and_4_more,curve25519,linux,,,"func(*[5]uint64,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass | eolinker/goku_lite | kubernetes-retired/contrib | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_642ec5f060cbf99d
+cswap512Amd64,amd64,amd64/cswap512Amd64/linux_circl,csidh,linux,,,"func(*fp,*fp,uint8)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | qtgolang/SunnyNet,v_5be2a39f5697ff16
+cswapAmd64,amd64,amd64/cswapAmd64/linux_circl_and_3_more_fp25519,fp25519,linux,,,"func(*Elt,*Elt,uint)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_df955a2e28efdba7
+cswapAmd64,amd64,amd64/cswapAmd64/linux_circl_and_3_more_fp448,fp448,linux,,,"func(*Elt,*Elt,uint)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_f0e278d091af9639
+ctrBlocks1Asm,amd64_arm64,amd64_arm64/ctrBlocks1Asm/linux_tango_and_psiphon_tunnel_core,aes,linux,,,"func(int,*[60]uint32,*[BlockSize]byte,*[BlockSize]byte,uint64,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_d5c3c440322afe3d
+ctrBlocks2Asm,amd64_arm64,amd64_arm64/ctrBlocks2Asm/linux_tango_and_psiphon_tunnel_core,aes,linux,,,"func(int,*[60]uint32,*[2 * BlockSize]byte,*[2 * BlockSize]byte,uint64,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_15dfa8569096e61c
+ctrBlocks4Asm,amd64_arm64,amd64_arm64/ctrBlocks4Asm/linux_tango_and_psiphon_tunnel_core,aes,linux,,,"func(int,*[60]uint32,*[4 * BlockSize]byte,*[4 * BlockSize]byte,uint64,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_94ad7af38bc5bdc0
+ctrBlocks8Asm,amd64_arm64,amd64_arm64/ctrBlocks8Asm/linux_tango_and_psiphon_tunnel_core,aes,linux,,,"func(int,*[60]uint32,*[8 * BlockSize]byte,*[8 * BlockSize]byte,uint64,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_ac15995f9444a59a
+Current,amd64_arm64,amd64_arm64/Current,hosttid,linux,,,func()(uint64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy,v_868fea53d3571bcf
+currentCPU,amd64,amd64/currentCPU,kvm,linux,,,func()(*vCPU),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_a32576fb7042f1b4
+cvtLZ4BlockAsm,amd64_arm64,amd64_arm64/cvtLZ4BlockAsm,s2,linux,,,"func([]byte,[]byte)(int,int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_2a2f0a8140f23b84
+cvtLZ4BlockSnappyAsm,amd64_arm64,amd64_arm64/cvtLZ4BlockSnappyAsm,s2,linux,,,"func([]byte,[]byte)(int,int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_71a36b9c8bd2978a
+cvtLZ4sBlockAsm,amd64_arm64,amd64_arm64/cvtLZ4sBlockAsm,s2,linux,,,"func([]byte,[]byte)(int,int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_04b2c37e82742a0c
+cvtLZ4sBlockSnappyAsm,amd64_arm64,amd64_arm64/cvtLZ4sBlockSnappyAsm,s2,linux,,,"func([]byte,[]byte)(int,int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_3cff6c0974c7827a
+decode32AVX2,amd64,amd64/decode32AVX2,base58,linux,,,"func(*byte,int,*[32]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,solana-foundation/solana-go,v_465274ae04a61133
+decode64AVX2,amd64,amd64/decode64AVX2,base58,linux,,,"func(*byte,int,*[64]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,solana-foundation/solana-go,v_9ab16234795a0db7
+decodeAVX2,amd64,amd64/decodeAVX2/linux_asm,base64,linux,,,"func([]byte,[]byte,*int8)(int,int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo | segmentio/asm,v_48c067ca655eaa14
+decodeAVX2URI,amd64,amd64/decodeAVX2URI/linux_asm,base64,linux,,,"func([]byte,[]byte,*int8)(int,int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo | segmentio/asm,v_7d97aa2dbd6ef0b8
+decodeBlockInt64Default,amd64,amd64/decodeBlockInt64Default,delta,linux,,,"func([]int64,int64,int64)(int64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_e996b78116ca91d0
+decodeBlocks,amd64_arm64,amd64_arm64/decodeBlocks,hexutil,linux,,,"func(*byte,*byte,int)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,erigontech/erigon,v_55f6eb7d45a6e100
+decodeByteArrayAVX2,amd64,amd64/decodeByteArrayAVX2,delta,linux,,,"func([]byte,[]byte,[]int32,[]int32)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_3ff228489991f15d
+decodeByteArrayAVX2x128bits,amd64,amd64/decodeByteArrayAVX2x128bits,delta,linux,,,"func([]byte,[]byte,[]int32,[]int32)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_7b5da1ecb3028cca
+decodeByteArrayOffsets,amd64,amd64/decodeByteArrayOffsets,delta,linux,,,"func([]uint32,[]int32,[]int32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_d6e3bc7c9f019865
+decodeBytesBitpackBMI2,amd64,amd64/decodeBytesBitpackBMI2,rle,linux,,,"func([]byte,[]byte,uint,uint)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_e340911abbc648e8
+decodeDouble,amd64,amd64/decodeDouble,bytestreamsplit,linux,,,"func([]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_40f4be5c73b2c4da
+decodeFloat,amd64,amd64/decodeFloat,bytestreamsplit,linux,,,"func([]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_1b2a89b9f664788d
+decodeHuffmanAsmArchV3,amd64,amd64/decodeHuffmanAsmArchV3,flate,linux,,,"func(*inflate,[]byte,int)(int,int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_424f89aadf1dacf5
+decodeMatMul32,amd64_arm64,amd64_arm64/decodeMatMul32,base58,linux,,,"func(*[intermediateSz32]uint64,*[binarySz32]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,solana-foundation/solana-go,v_30876b68ed4109e1
+decompress1x_4b_main_loop_amd64,amd64_arm64,amd64_arm64/decompress1x_4b_main_loop/linux_buildkit_and_2_more,huff0,linux,AMD64,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_a2ea3d7e8f939ef0
+decompress1x_4b_main_loop_amd64,amd64_arm64,amd64_arm64/decompress1x_4b_main_loop/linux_compress_and_3_more,huff0,linux,AMD64,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_e78109ab69611a07
+decompress1x_4b_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress1x_4b_main_loop/linux_buildkit_and_2_more,huff0,linux,BMI2,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_04c04a1f3c1e756c
+decompress1x_4b_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress1x_4b_main_loop/linux_compress_and_3_more,huff0,linux,BMI2,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_477bb005cb21e9e0
+decompress1x_8b_main_loop_amd64,amd64_arm64,amd64_arm64/decompress1x_8b_main_loop/linux_buildkit_and_2_more,huff0,linux,AMD64,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_0bba47405cf5a8b1
+decompress1x_8b_main_loop_amd64,amd64_arm64,amd64_arm64/decompress1x_8b_main_loop/linux_compress_and_3_more,huff0,linux,AMD64,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_e6e08f6f3304c77f
+decompress1x_8b_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress1x_8b_main_loop/linux_buildkit_and_2_more,huff0,linux,BMI2,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_aa15637ab1ac647b
+decompress1x_8b_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress1x_8b_main_loop/linux_compress_and_3_more,huff0,linux,BMI2,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_2604f75ed25839fc
+decompress1x_main_loop_amd64,amd64,amd64/decompress1x_main_loop,huff0,linux,AMD64,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_071cbf2574f93095
+decompress1x_main_loop_amd64,amd64_arm64,amd64_arm64/decompress1x_main_loop/linux_buildkit_and_2_more,huff0,linux,AMD64,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_61934905901f1fd4
+decompress1x_main_loop_amd64,amd64_arm64,amd64_arm64/decompress1x_main_loop/linux_compress_and_3_more,huff0,linux,AMD64,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_70a03db69e4dc808
+decompress1x_main_loop_bmi2,amd64,amd64/decompress1x_main_loop,huff0,linux,BMI2,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_b816f219a19a4730
+decompress1x_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress1x_main_loop/linux_buildkit_and_2_more,huff0,linux,BMI2,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_d55bb873e3701b2c
+decompress1x_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress1x_main_loop/linux_compress_and_3_more,huff0,linux,BMI2,,func(*decompress1xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_099044cf98dcd99b
+decompress4x_4b_main_loop_amd64,amd64_arm64,amd64_arm64/decompress4x_4b_main_loop/linux_buildkit_and_2_more,huff0,linux,AMD64,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_78e8b58906b74290
+decompress4x_4b_main_loop_amd64,amd64_arm64,amd64_arm64/decompress4x_4b_main_loop/linux_compress_and_2_more,huff0,linux,AMD64,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_dd3fceadea00a51c
+decompress4x_4b_main_loop_amd64,amd64_arm64,amd64_arm64/decompress4x_4b_main_loop/linux_psiphon_tunnel_core,huff0,linux,AMD64,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_e214d3fb9a071051
+decompress4x_4b_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress4x_4b_main_loop/linux_buildkit_and_2_more,huff0,linux,BMI2,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_f02dc0a3c3ed15c2
+decompress4x_4b_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress4x_4b_main_loop/linux_compress_and_2_more,huff0,linux,BMI2,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_2c8df27404103253
+decompress4x_4b_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress4x_4b_main_loop/linux_psiphon_tunnel_core,huff0,linux,BMI2,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_a467b72152762a45
+decompress4x_8b_main_loop_amd64,amd64,amd64/decompress4x_8b_main_loop_amd64,huff0,linux,,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_c65339d1eef6033b
+decompress4x_8b_main_loop_amd64,amd64_arm64,amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more,huff0,linux,AMD64,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_f1f8f4b08c6e44a6
+decompress4x_8b_main_loop_amd64,amd64_arm64,amd64_arm64/decompress4x_8b_main_loop/linux_compress_and_2_more,huff0,linux,AMD64,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_1e69368f2e06de3f
+decompress4x_8b_main_loop_amd64,amd64_arm64,amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core,huff0,linux,AMD64,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_84d396ca8fb288c9
+decompress4x_8b_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more,huff0,linux,BMI2,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_64ef54438f319510
+decompress4x_8b_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress4x_8b_main_loop/linux_compress_and_2_more,huff0,linux,BMI2,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_d01a3ce514e92820
+decompress4x_8b_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core,huff0,linux,BMI2,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_51ab250e086b66cf
+decompress4x_main_loop_amd64,amd64,amd64/decompress4x_main_loop_amd64,huff0,linux,,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_b3fbc4678608fadc
+decompress4x_main_loop_amd64,amd64_arm64,amd64_arm64/decompress4x_main_loop/linux_buildkit_and_2_more,huff0,linux,AMD64,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_dc61c68a74e45f70
+decompress4x_main_loop_amd64,amd64_arm64,amd64_arm64/decompress4x_main_loop/linux_compress_and_2_more,huff0,linux,AMD64,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_6c4ab6c77bb3ac84
+decompress4x_main_loop_amd64,amd64_arm64,amd64_arm64/decompress4x_main_loop/linux_psiphon_tunnel_core,huff0,linux,AMD64,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_1eb786e72044e1e8
+decompress4x_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress4x_main_loop/linux_buildkit_and_2_more,huff0,linux,BMI2,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_45b6a477b3c67370
+decompress4x_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress4x_main_loop/linux_compress_and_2_more,huff0,linux,BMI2,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_82e9150e20d08c46
+decompress4x_main_loop_bmi2,amd64_arm64,amd64_arm64/decompress4x_main_loop/linux_psiphon_tunnel_core,huff0,linux,BMI2,,func(*decompress4xContext)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_84181accad483b0d
+decryptBlockAsm,amd64_arm64,amd64_arm64/decryptBlockAsm/linux_ehoney,aes,linux,,,"func(int,*uint32,*byte,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_395e71ca5cf9a76a
+decryptBlockAsm,amd64_arm64,amd64_arm64/decryptBlockAsm/linux_tango_and_psiphon_tunnel_core,aes,linux,,,"func(int,*uint32,*byte,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_7aa1243742289c58
+decryptBlocksChain,amd64_arm64,amd64_arm64/decryptBlocksChain,sm4,linux,,,"func(*uint32,[]byte,[]byte,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_90cdac14dfa06a0c
+decryptSm4Xts,amd64_arm64,amd64_arm64/decryptSm4Xts,sm4,linux,,,"func(*uint32,*[BlockSize]byte,[]byte,[]byte,bool)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_ea99290dd3a26362
+dedupe1,amd64,amd64/dedupe1,sortedset,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_99b37daef29c8556
+dedupe16,amd64,amd64/dedupe16,sortedset,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_076bc44f6ef6bf86
+dedupe2,amd64,amd64/dedupe2,sortedset,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_4066ab87e071156f
+dedupe32,amd64,amd64/dedupe32,sortedset,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_79443565ad33caae
+dedupe4,amd64,amd64/dedupe4,sortedset,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_9493b2e4b3225e9f
+dedupe8,amd64,amd64/dedupe8,sortedset,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_78b42b2380a22afb
+detangleAVX2,amd64,amd64/detangleAVX2/linux_circl_and_2_more,common,linux,,,func(*[256]int16)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_d2f269e319b7639e
+dictionaryBoundsBE128,amd64,amd64/dictionaryBoundsBE128,parquet,linux,,,"func([][16]byte,[]int32)(*[16]byte,*[16]byte,errno)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_5846ee0ae6b8722d
+dictionaryBoundsFloat32,amd64,amd64/dictionaryBoundsFloat32,parquet,linux,,,"func([]float32,[]int32)(float32,float32,errno)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_5142eee099818a13
+dictionaryBoundsFloat64,amd64,amd64/dictionaryBoundsFloat64,parquet,linux,,,"func([]float64,[]int32)(float64,float64,errno)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_dc046d9e1a4d5f76
+dictionaryBoundsInt32,amd64,amd64/dictionaryBoundsInt32,parquet,linux,,,"func([]int32,[]int32)(int32,int32,errno)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_d5a3594cb84d49b8
+dictionaryBoundsInt64,amd64,amd64/dictionaryBoundsInt64,parquet,linux,,,"func([]int64,[]int32)(int64,int64,errno)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_eae5224f6dad4e79
+dictionaryBoundsUint32,amd64,amd64/dictionaryBoundsUint32,parquet,linux,,,"func([]uint32,[]int32)(uint32,uint32,errno)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_bc0104261942f18a
+dictionaryBoundsUint64,amd64,amd64/dictionaryBoundsUint64,parquet,linux,,,"func([]uint64,[]int32)(uint64,uint64,errno)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_f3abf87117d44c83
+dieTrampoline,amd64_arm64,amd64_arm64/dieTrampoline,kvm,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_9d1c988d0153d2b2
+diffAddAmd64,amd64,amd64/diffAddAmd64/linux_circl_and_3_more_x25519,x25519,linux,,,"func(*[5]fp.Elt,uint)() fp=github.com/cloudflare/circl/math/fp25519",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_acc6603763ecd497
+diffAddAmd64,amd64,amd64/diffAddAmd64/linux_circl_and_3_more_x448,x448,linux,,,"func(*[5]fp.Elt,uint)() fp=github.com/cloudflare/circl/math/fp448",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_57179e4f97e0f472
+DisableInterrupts,amd64,amd64/DisableInterrupts,cpu,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gopher-os/gopher-os,v_bdd81acd00d46030
+distributeBackward128,amd64,amd64/distributeBackward128,qsort,linux,,,"func([]struct {
+	hi uint64
+	lo uint64
+},[]struct {
+	hi uint64
+	lo uint64
+},int,int,int)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_2875240853065116
+distributeBackward256,amd64,amd64/distributeBackward256,qsort,linux,,,"func([]struct {
+	a uint64
+	b uint64
+	c uint64
+	d uint64
+},[]struct {
+	a uint64
+	b uint64
+	c uint64
+	d uint64
+},int,int,int)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_5a66b2e6bd326378
+distributeBackward64,amd64,amd64/distributeBackward64,qsort,linux,,,"func([]uint64,[]uint64,int,int,int)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_05c9f2ea047d2243
+distributeForward128,amd64,amd64/distributeForward128,qsort,linux,,,"func([]struct {
+	hi uint64
+	lo uint64
+},[]struct {
+	hi uint64
+	lo uint64
+},int,int,int)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_482943a1a2a1d98a
+distributeForward256,amd64,amd64/distributeForward256,qsort,linux,,,"func([]struct {
+	a uint64
+	b uint64
+	c uint64
+	d uint64
+},[]struct {
+	a uint64
+	b uint64
+	c uint64
+	d uint64
+},int,int,int)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_3eb435d2a38da913
+distributeForward64,amd64,amd64/distributeForward64,qsort,linux,,,"func([]uint64,[]uint64,int,int,int)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_e15dff92e0541c5c
+doasanread,amd64_arm64,amd64_arm64/doasanread/linux_tango_and_cloudflare_go,runtime,linux,,asan,"func(unsafe.Pointer,uintptr,uintptr,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go,v_081cd697f24d21dd
+doasanwrite,amd64_arm64,amd64_arm64/doasanwrite/linux_tango_and_cloudflare_go,runtime,linux,,asan,"func(unsafe.Pointer,uintptr,uintptr,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go,v_eadaa7b6627b702f
+domsanread,amd64_arm64,amd64_arm64/domsanread/linux_tango_and_cloudflare_go,runtime,linux,,msan,"func(unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_68e113e91c16ca1a
+dot64AVX2,amd64,amd64/dot64AVX2,vecmath,linux,,,"func([]float64,[]float64)(float64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,vllm-project/semantic-router,v_3cfaa15d8d69517a
+dotAVX2,amd64,amd64/dotAVX2/linux_semantic_router_vecmath,vecmath,linux,,,"func([]float32,[]float32)(float32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,vllm-project/semantic-router,v_44d1ef64dbd6da31
+dotAVX2,amd64,amd64/dotAVX2/linux_sourcegraph_public_snapshot_embeddings,embeddings,linux,,,"func([]int8,[]int8)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,sourcegraph/sourcegraph-public-snapshot,v_200d7293b3f12cf7
+dotVNNI,amd64,amd64/dotVNNI,embeddings,linux,,,"func([]int8,[]int8)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,sourcegraph/sourcegraph-public-snapshot,v_be934bb98a643558
+doubleAmd64,amd64,amd64/doubleAmd64/linux_circl_and_3_more_x25519,x25519,linux,,,"func(*fp.Elt,*fp.Elt)() fp=github.com/cloudflare/circl/math/fp25519",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_07a541ef9b8b272a
+doubleAmd64,amd64,amd64/doubleAmd64/linux_circl_and_3_more_x448,x448,linux,,,"func(*fp.Elt,*fp.Elt)() fp=github.com/cloudflare/circl/math/fp448",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_59fed6a05f18e4e9
+eia256RoundTag16,amd64_arm64,amd64_arm64/eia256RoundTag16,zuc,linux,,,"func(*uint32,*uint32,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_ec6ad794bd8c035a
+eia256RoundTag8,amd64_arm64,amd64_arm64/eia256RoundTag8,zuc,linux,,,"func(*uint32,*uint32,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_a4781803b7ae9322
+eiaRoundTag4,amd64_arm64,amd64_arm64/eiaRoundTag4,zuc,linux,,,"func(*uint32,*uint32,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_617bda7493bc8de1
+emitCopyNoRepeat,amd64_arm64,amd64_arm64/emitCopyNoRepeat,s2,linux,,,"func([]byte,int,int)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_09537ab33fcb9b7f
+emitRepeat,amd64_arm64,amd64_arm64/emitRepeat,s2,linux,,,"func([]byte,int,int)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_67d0a3cfdc0b9d21
+EnableInterrupts,amd64,amd64/EnableInterrupts,cpu,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gopher-os/gopher-os,v_36696fea1be69233
+encode32AVX2,amd64,amd64/encode32AVX2,base58,linux,,,"func(*[32]byte,*[48]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,solana-foundation/solana-go,v_db0b0462934258f4
+encode64AVX2,amd64,amd64/encode64AVX2,base58,linux,,,"func(*[64]byte,*[96]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,solana-foundation/solana-go,v_4637b9d4e0d4c7a1
+encodeAVX2,amd64,amd64/encodeAVX2/linux_asm,base64,linux,,,"func([]byte,[]byte,*int8)(int,int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo | segmentio/asm,v_568d741cece05613
+encodeBetterBlockAsm,amd64_arm64,amd64_arm64/encodeBetterBlockAsm,s2,linux,,,"func([]byte,[]byte,*[589824]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_c0b0271afcabd1b9
+encodeBetterBlockAsm10B,amd64_arm64,amd64_arm64/encodeBetterBlockAsm10B,s2,linux,,,"func([]byte,[]byte,*[20480]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_676d06e16685a647
+encodeBetterBlockAsm12B,amd64_arm64,amd64_arm64/encodeBetterBlockAsm12B,s2,linux,,,"func([]byte,[]byte,*[81920]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_240895cac2c8009a
+encodeBetterBlockAsm4MB,amd64_arm64,amd64_arm64/encodeBetterBlockAsm4MB,s2,linux,,,"func([]byte,[]byte,*[589824]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_f23d71f78863b3a5
+encodeBetterBlockAsm8B,amd64_arm64,amd64_arm64/encodeBetterBlockAsm8B,s2,linux,,,"func([]byte,[]byte,*[5120]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_e1ccd27bac56ed0a
+encodeBlockAsm,amd64_arm64,amd64_arm64/encodeBlockAsm,s2,linux,,,"func([]byte,[]byte,*[65536]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_d65c13a4b78fc354
+encodeBlockAsm10B,amd64_arm64,amd64_arm64/encodeBlockAsm10B,s2,linux,,,"func([]byte,[]byte,*[4096]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_60e28cf520e6f4f4
+encodeBlockAsm12B,amd64_arm64,amd64_arm64/encodeBlockAsm12B,s2,linux,,,"func([]byte,[]byte,*[16384]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_222b66b31527753b
+encodeBlockAsm4MB,amd64_arm64,amd64_arm64/encodeBlockAsm4MB,s2,linux,,,"func([]byte,[]byte,*[65536]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_25493b9c703ee5b5
+encodeBlockAsm8B,amd64_arm64,amd64_arm64/encodeBlockAsm8B,s2,linux,,,"func([]byte,[]byte,*[1024]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_782e97e315a6d569
+encodeBlocks,amd64_arm64,amd64_arm64/encodeBlocks,hexutil,linux,,,"func(*byte,*byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,erigontech/erigon,v_4a11deaf6f696baf
+encodeByteArraySuffixesAVX2,amd64,amd64/encodeByteArraySuffixesAVX2,delta,linux,,,"func([]byte,[]byte,[]int32,[]int32)(int,int,int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_d2a7f8f315d4de13
+encodeBytesBitpackBMI2,amd64,amd64/encodeBytesBitpackBMI2,rle,linux,,,"func([]byte,[]uint64,uint)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_b45839df8fed99cc
+encodeDouble,amd64,amd64/encodeDouble,bytestreamsplit,linux,,,"func([]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_58b506bcd648a691
+encodeFloat,amd64,amd64/encodeFloat,bytestreamsplit,linux,,,"func([]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_9f445dd620143144
+encodeHuffmansArchV4,amd64,amd64/encodeHuffmansArchV4,deflate,linux,,,"func(*histogram,[]byte,*BitBuf)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_7107f50206134041
+encodeInt32Bitpack1to16bitsAVX2,amd64,amd64/encodeInt32Bitpack1to16bitsAVX2,rle,linux,,,"func([]byte,[][8]int32,uint)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_b84c883920c90c89
+encodeInt32IndexEqual8ContiguousAVX2,amd64,amd64/encodeInt32IndexEqual8Contiguous,rle,linux,AVX2,,func([][8]int32)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_417d3740700e5da7
+encodeInt32IndexEqual8ContiguousSSE,amd64,amd64/encodeInt32IndexEqual8Contiguous,rle,linux,SSE,,func([][8]int32)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_867524d335f96495
+encodeMatMul32,amd64_arm64,amd64_arm64/encodeMatMul32,base58,linux,,,"func(*[32]byte,*[intermediateSz32]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,solana-foundation/solana-go,v_cc9852a37da1ca8c
+encodeMiniBlockInt32Default,amd64,amd64/encodeMiniBlockInt32Default,delta,linux,,,"func(*byte,*[miniBlockSize]int32,uint)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_6289d3fd293a8cbe
+encodeMiniBlockInt32x1bitAVX2,amd64,amd64/encodeMiniBlockInt32x1bitAVX2,delta,linux,,,"func(*byte,*[miniBlockSize]int32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_70aded232cf70ddc
+encodeMiniBlockInt32x2bitsAVX2,amd64,amd64/encodeMiniBlockInt32x2bitsAVX2,delta,linux,,,"func(*byte,*[miniBlockSize]int32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_909d7310533029b1
+encodeMiniBlockInt32x32bitsAVX2,amd64,amd64/encodeMiniBlockInt32x32bitsAVX2,delta,linux,,,"func(*byte,*[miniBlockSize]int32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_e438da09232ea6ef
+encodeMiniBlockInt32x3to16bitsAVX2,amd64,amd64/encodeMiniBlockInt32x3to16bitsAVX2,delta,linux,,,"func(*byte,*[miniBlockSize]int32,uint)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_0c54b6a3dde39bd2
+encodeMiniBlockInt64Default,amd64,amd64/encodeMiniBlockInt64Default,delta,linux,,,"func(*byte,*[miniBlockSize]int64,uint)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_76b5464c3a9278a6
+encodeMiniBlockInt64x1bitAVX2,amd64,amd64/encodeMiniBlockInt64x1bitAVX2,delta,linux,,,"func(*byte,*[miniBlockSize]int64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_efdcbb5231084fa0
+encodeMiniBlockInt64x2bitsAVX2,amd64,amd64/encodeMiniBlockInt64x2bitsAVX2,delta,linux,,,"func(*byte,*[miniBlockSize]int64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_ac68b469bb1818dd
+encodeMiniBlockInt64x64bitsAVX2,amd64,amd64/encodeMiniBlockInt64x64bitsAVX2,delta,linux,,,"func(*byte,*[miniBlockSize]int64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_8d6bf3c6f8330293
+encodeSnappyBetterBlockAsm,amd64_arm64,amd64_arm64/encodeSnappyBetterBlockAsm,s2,linux,,,"func([]byte,[]byte,*[589824]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_269cf8a4f9e30ae0
+encodeSnappyBetterBlockAsm10B,amd64_arm64,amd64_arm64/encodeSnappyBetterBlockAsm10B,s2,linux,,,"func([]byte,[]byte,*[20480]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_fce17c0d9ff979a6
+encodeSnappyBetterBlockAsm12B,amd64_arm64,amd64_arm64/encodeSnappyBetterBlockAsm12B,s2,linux,,,"func([]byte,[]byte,*[81920]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_0a67d9903bc24b3e
+encodeSnappyBetterBlockAsm64K,amd64_arm64,amd64_arm64/encodeSnappyBetterBlockAsm64K,s2,linux,,,"func([]byte,[]byte,*[294912]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_8f531677cdfc3d93
+encodeSnappyBetterBlockAsm8B,amd64_arm64,amd64_arm64/encodeSnappyBetterBlockAsm8B,s2,linux,,,"func([]byte,[]byte,*[5120]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_b949a0961a8d6469
+encodeSnappyBlockAsm,amd64_arm64,amd64_arm64/encodeSnappyBlockAsm,s2,linux,,,"func([]byte,[]byte,*[65536]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_9fa2653d35315865
+encodeSnappyBlockAsm10B,amd64_arm64,amd64_arm64/encodeSnappyBlockAsm10B,s2,linux,,,"func([]byte,[]byte,*[4096]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_20ee63730879b00d
+encodeSnappyBlockAsm12B,amd64_arm64,amd64_arm64/encodeSnappyBlockAsm12B,s2,linux,,,"func([]byte,[]byte,*[16384]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_0cf640467643243c
+encodeSnappyBlockAsm64K,amd64_arm64,amd64_arm64/encodeSnappyBlockAsm64K,s2,linux,,,"func([]byte,[]byte,*[65536]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_aef45317e52cd308
+encodeSnappyBlockAsm8B,amd64_arm64,amd64_arm64/encodeSnappyBlockAsm8B,s2,linux,,,"func([]byte,[]byte,*[1024]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_115e6ff2c499f970
+encodeTokensArchV3,amd64,amd64/encodeTokensArchV3,deflate,linux,,,"func(*histogram,[]token,*BitBuf)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_e5112891da30a9c7
+encodeTokensArchV4,amd64,amd64/encodeTokensArchV4,deflate,linux,,,"func(*histogram,[]token,*BitBuf)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_c299e238e2df6945
+encryptBlockAsm,amd64_arm64,amd64_arm64/encryptBlockAsm/linux_ehoney,aes,linux,,,"func(int,*uint32,*byte,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_764c4aacf7872bad
+encryptBlockAsm,amd64_arm64,amd64_arm64/encryptBlockAsm/linux_tango_and_psiphon_tunnel_core,aes,linux,,,"func(int,*uint32,*byte,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_cff9a2b9ae796a60
+encryptSm4Ecb,amd64_arm64,amd64_arm64/encryptSm4Ecb,sm4,linux,,,"func(*uint32,[]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_2f774c5b9e6c64f3
+encryptSm4Xts,amd64_arm64,amd64_arm64/encryptSm4Xts,sm4,linux,,,"func(*uint32,*[BlockSize]byte,[]byte,[]byte,bool)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_62a3a04300198da3
+entrypoint,amd64,amd64/entrypoint,amd64,linux,,,"func(*byte,*byte,uintptr,*byte,*uint64,uintptr)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,wazero/wazero,v_2dc795ed35d6d7c6
+epollcreate,amd64_arm64,amd64_arm64/epollcreate/linux_ehoney,runtime,linux,,,func(int32)(int32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_7371d037dfe38f33
+epollcreate1,amd64_arm64,amd64_arm64/epollcreate1/linux_ehoney,runtime,linux,,,func(int32)(int32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_dd44051d321b9142
+epollwait,amd64_arm64,amd64_arm64/epollwait/linux_ehoney,runtime,linux,,,"func(int32,*epollevent,int32,int32)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_b689b95f4539fe42
+escapeStringAVX2,amd64,amd64/escapeStringAVX2,jsonstring,linux,,,"func(unsafe.Pointer,unsafe.Pointer,int,*nibbleTables,*[256]uint64)(int,int) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,goccy/go-json,v_633d7a60a4729145
+escapeUTF8AVX2,amd64,amd64/escapeUTF8AVX2,jsonstring,linux,,,"func(unsafe.Pointer,unsafe.Pointer,int,*nibbleTables,*[256]uint64,*utf8Tables)(int,int) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,goccy/go-json,v_c4cb2ddfb408fb6c
+exceedsAVX2,amd64,amd64/exceedsAVX2/linux_circl_and_buildah_dilithium,dilithium,linux,,,"func(*[256]uint32,uint32)(uint8)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_e7363bfc61145fba
+exit,amd64_arm64,amd64_arm64/exit/linux_biscuit,runtime,linux,,,func(int32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_b52115a8f8cfc073
+exit,amd64_arm64,amd64_arm64/exit/linux_tango_and_cloudflare_go,runtime,linux,,,func(int32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | seccome/Ehoney | zboya/golang_runtime_reading,v_accd4f999370f65a
+exitThread,amd64_arm64,amd64_arm64/exitThread/linux_golang_go,runtime,linux,,,func(*atomic.Uint32)() atomic=internal/runtime/atomic,否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_79a2d577e52436e4
+expSubAVX2,amd64,amd64/expSubAVX2,guard,linux,,,"func(*float32,int,float32,*[23][8]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,yetone/magpie,v_9d8d6bd9b88638e8
+f1600x4AVX2,amd64,amd64/f1600x4AVX2/linux_circl_and_2_more,keccakf1600,linux,,,"func(*uint64,*[24]uint64,bool)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_be76802aaecf362e
+fakesig,amd64,amd64/fakesig,runtime,linux,,,"func(int32,unsafe.Pointer,*ucontext_t)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_14138484b91b0187
+fillArrayANDNOTVector,amd64,amd64/fillArrayANDNOTVector,roaring,linux,,,"func([]uint16,[]uint64,[]uint64)(bool)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_5052aa6d92f2bd2a
+fillArrayANDVector,amd64,amd64/fillArrayANDVector,roaring,linux,,,"func([]uint16,[]uint64,[]uint64)(bool)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_b3a89cd5c521e59f
+fillArraySkipVector,amd64,amd64/fillArraySkipVector,roaring,linux,,,"func([]uint64,[]uint16)(bool)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_5fc6f0e18e8443f7
+fillArrayVector,amd64,amd64/fillArrayVector,roaring,linux,,,"func([]uint64,[]uint16)(bool)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_c3586bc6e144dc8c
+fillArrayXORVector,amd64,amd64/fillArrayXORVector,roaring,linux,,,"func([]uint16,[]uint64,[]uint64)(bool)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_a507b445a48c4363
+fillLeastSignificant16bitsVector,amd64,amd64/fillLeastSignificant16bitsVector,roaring,linux,,,"func([]uint64,[]uint32,int,uint32)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_1f41144979e66773
+fillLeastSignificant16bitsVectorUnchecked,amd64,amd64/fillLeastSignificant16bitsVectorUnchecked,roaring,linux,,,"func([]uint64,[]uint32,int,uint32)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_d89d4c600bcbaace
+filterCheck,amd64,amd64/filterCheck,bloom,linux,,,"func([]Block,uint64)(bool)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_722035c5730a2cab
+filterInsert,amd64,amd64/filterInsert,bloom,linux,,,"func([]Block,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_ac39766e903a81f7
+filterInsertBulk,amd64,amd64/filterInsertBulk,bloom,linux,,,"func([]Block,[]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_c5a1bcdc8b7ef673
+FilterNilAVX512,amd64,amd64/FilterNilAVX512/linux_golang_go,scan,linux,,,"func(*uintptr,int32)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go,v_40020b470a7b76e6
+FilterNilAVX512,amd64,amd64/FilterNilAVX512/linux_tango,scan,linux,,,"func(*uintptr,int32)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango,v_4ce7056488523603
+finalize,amd64,amd64/finalize/linux_psiphon_tunnel_core,siphash,linux,,,func(*digest)(uint64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | piotrnar/gocoin,v_8a9fb9fea9309ac4
+finalizeSSE4,amd64,amd64/finalizeSSE4/linux_highwayhash,highwayhash,linux,,,"func([]byte,*[16]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/highwayhash | vitessio/vitess,v_f0435c61dbbeaf85
+Fingerprint32,amd64,amd64/Fingerprint32,farm,linux,,,func([]byte)(uint32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_dad7ecbdcb341d5f
+Fingerprint64,amd64,amd64/Fingerprint64,farm,linux,,,func([]byte)(uint64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_1c9a9d295f5117b5
+finit,amd64,amd64/finit,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_67ee1163b2fe39af
+Flags,amd64,amd64/Flags,sys,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_f2c317fc9d700159
+FlushTLBEntry,amd64,amd64/FlushTLBEntry,cpu,linux,,,func(uintptr)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gopher-os/gopher-os,v_c39054385d65217e
+fpHlf,amd64,amd64/fpHlf,fourq,linux,,,"func(*Fp,*Fp)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | qtgolang/SunnyNet,v_5dabb0b875565b6a
+fqCmov,amd64,amd64/fqCmov/linux_circl,fourq,linux,,,"func(*Fq,*Fq,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | qtgolang/SunnyNet,v_3e9c0e22844c7876
+freeze,amd64,amd64/freeze/linux_codeclass_and_2_more,curve25519,linux,,,func(*[5]uint64)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass | eolinker/goku_lite | kubernetes-retired/contrib | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_92ca0a35494fbb1d
+fs_null,amd64,amd64/fs_null,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_69012afb47d9904a
+Full,amd64_arm64,amd64_arm64/Full,barrier,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,hanwen/go-fuse,v_977b07c755c47362
+futex,amd64_arm64,amd64_arm64/futex/linux_biscuit,runtime,linux,,,"func(unsafe.Pointer,int32,uint32,unsafe.Pointer,unsafe.Pointer,uint32)(int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_581c90d51c33925f
+futex,amd64_arm64,amd64_arm64/futex/linux_golang_go,runtime,linux,,,"func(unsafe.Pointer,int32,uint32,*timespec,unsafe.Pointer,uint32)(int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go | seccome/Ehoney | zboya/golang_runtime_reading,v_403b113f92fbd773
+fwht256AVX,amd64,amd64/fwht256AVX,compression,linux,,,func(*float32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,weaviate/weaviate,v_2867f1f3dad3be4b
+fwht64AVX,amd64,amd64/fwht64AVX,compression,linux,,,func(*float32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,weaviate/weaviate,v_735c21933323fe79
+Fxsave,amd64,amd64/Fxsave,sys,linux,,,func(uintptr)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_d8da6a0a7c1f2620
+galMulAVX2,amd64,amd64/galMulSlice,reedsolomon,linux,AVX2,,"func([]byte,[]byte,[]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_327baad9e3d898b1
+galMulAVX2Xor,amd64,amd64/galMulSliceXor,reedsolomon,linux,AVX2,,"func([]byte,[]byte,[]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_396a2ae88521c70a
+galMulSSSE3,amd64,amd64/galMulSlice,reedsolomon,linux,SSSE3,,"func([]byte,[]byte,[]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_78e250912d2cf726
+galMulSSSE3Xor,amd64,amd64/galMulSliceXor,reedsolomon,linux,SSSE3,,"func([]byte,[]byte,[]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_ff6c38c9f7001465
+gcmAesData,amd64_arm64,amd64_arm64/gcmAesData/linux_ehoney_aes,aes,linux,,,"func(*[256]byte,[]byte,*[16]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_92c22e875a6808bd
+gcmAesData,amd64_arm64,amd64_arm64/gcmAesData/linux_tango_and_psiphon_tunnel_core_gcm,gcm,linux,,,"func(*[256]byte,[]byte,*[16]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_e9ac0567315e5632
+gcmAesDec,amd64_arm64,amd64_arm64/gcmAesDec/linux_ehoney_aes,aes,linux,,,"func(*[256]byte,[]byte,[]byte,*[16]byte,*[16]byte,[]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_be57ebf14487a097
+gcmAesDec,amd64_arm64,amd64_arm64/gcmAesDec/linux_golang_go_gcm,gcm,linux,,,"func(*[256]byte,[]byte,[]byte,*[16]byte,*[16]byte,[]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go,v_b0cdf35004c726d6
+gcmAesEnc,amd64_arm64,amd64_arm64/gcmAesEnc/linux_ehoney_aes,aes,linux,,,"func(*[256]byte,[]byte,[]byte,*[16]byte,*[16]byte,[]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_f32de34bc1e33c13
+gcmAesEnc,amd64_arm64,amd64_arm64/gcmAesEnc/linux_golang_go_gcm,gcm,linux,,,"func(*[256]byte,[]byte,[]byte,*[16]byte,*[16]byte,[]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go,v_4b81ff558f029430
+gcmAesFinish,amd64_arm64,amd64_arm64/gcmAesFinish/linux_ehoney_aes,aes,linux,,,"func(*[256]byte,*[16]byte,*[16]byte,uint64,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_6223fd83eb63500f
+gcmAesFinish,amd64_arm64,amd64_arm64/gcmAesFinish/linux_tango_and_psiphon_tunnel_core_gcm,gcm,linux,,,"func(*[256]byte,*[16]byte,*[16]byte,uint64,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_6052a30acdba327b
+gcmAesInit,amd64_arm64,amd64_arm64/gcmAesInit/linux_ehoney_aes,aes,linux,,,"func(*[256]byte,[]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_d968b729a8fa9b75
+gcmAesInit,amd64_arm64,amd64_arm64/gcmAesInit/linux_tango_and_psiphon_tunnel_core_gcm,gcm,linux,,,"func(*[256]byte,[]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | golang/go,v_e28ad9fae15ab1a5
+gcmSm4Dec,amd64_arm64,amd64_arm64/gcmSm4Dec,sm4,linux,,,"func(*[256]byte,[]byte,[]byte,*[16]byte,*[16]byte,[]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_30f0aaa92bb77a9c
+gcmSm4Enc,amd64_arm64,amd64_arm64/gcmSm4Enc,sm4,linux,,,"func(*[256]byte,[]byte,[]byte,*[16]byte,*[16]byte,[]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_a6dec7140c843873
+geluAVX2,amd64,amd64/geluAVX2,guard,linux,,,"func(*float32,*float32,*float32,int,*[23][8]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,yetone/magpie,v_0a596aa111dd9c34
+GetCallerSkip1,amd64_arm64,amd64_arm64/GetCallerSkip1,pc,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bracesdev/errtrace,v_c4a4c6a920695df3
+getCPUID70,amd64,amd64/getCPUID70,main,linux,,,"func()(uint32,uint32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,go-delve/delve,v_a3c0b82fdc4957e2
+getFP,amd64_arm64,amd64_arm64/getFP,main,linux,,,func()(*uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go,v_5c486fa588970f94
+GetG,amd64_arm64,amd64_arm64/GetG,zenq,linux,,,func()(unsafe.Pointer) unsafe=unsafe,否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,alphadose/ZenQ,v_1341b926f1efe750
+getG,amd64_arm64,amd64_arm64/getG,tool,linux,,,func()(unsafe.Pointer) unsafe=unsafe,否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/mockey,v_57ef579705d9a119
+getg,amd64,amd64/getg/linux_advanced_go_programming_book_main,main,linux,,,func()(unsafe.Pointer) unsafe=unsafe,否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_386109b1935ec818
+getg,amd64,amd64/getg/linux_eggos_kernel,kernel,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_5b9bea2c391a969b
+getg,amd64_arm64,amd64_arm64/getg/linux_defenseclaw_hookpaths,hookpaths,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cisco-ai-defense/defenseclaw,v_74469501424a8112
+getg,amd64_arm64,amd64_arm64/getg/linux_glojure_goid,goid,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,glojurelang/glojure,v_4fb707b2286d192a
+getpid,amd64_arm64,amd64_arm64/getpid/linux_golang_go,runtime,linux,,,func()(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | seccome/Ehoney,v_44fd3b6dd340fa2d
+GetPkgInfo,amd64,amd64/GetPkgInfo,globalvar,linux,,,func()(PkgInfo),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_81388b3e27b8a34e
+GetPkgValue,amd64,amd64/GetPkgValue,globalvar,linux,,,func()(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_18e6fa15ec442960
+getrlimit,amd64_arm64,amd64_arm64/getrlimit,runtime,linux,,,"func(int32,unsafe.Pointer)(int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zboya/golang_runtime_reading,v_a23ee35c0aeef8d7
+gettid,amd64_arm64,amd64_arm64/gettid/linux_biscuit_and_golang_runtime_reading,runtime,linux,,,func()(uint32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_35350df1fd4a08df
+GetTSCStart,amd64,amd64/GetTSCStart/linux_svr_info,main,linux,,,func()(uint64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/PerfSpect | intel/svr-info,v_8389d8a31925082c
+goid,amd64_arm64,amd64_arm64/goid/linux_clash_legacy,goid,linux,,,func()(int64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy,v_a12ab7d477bb6bda
+goid,amd64_arm64,amd64_arm64/goid/linux_yaklang,goid,linux,,,func()(int64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,yaklang/yaklang,v_f5cbf8d523a84814
+gptr,amd64_arm64,amd64_arm64/gptr,goroutineid,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Pi-in-Go/PiG,v_ca8472bcd2a06dee
+gs_null,amd64,amd64/gs_null,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_7b2e546439d6ddbf
+Halt,amd64,amd64/Halt,cpu,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gopher-os/gopher-os,v_e6e60c188593a34f
+Halt,amd64_arm64,amd64_arm64/Halt,ring0,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_a8b303356e881954
+hasAESNI,amd64,amd64/hasAESNI,cipherhw,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,honeytrap/honeytrap | mit-pdos/biscuit | zboya/golang_runtime_reading,v_8f8ae528a33833f6
+hasGCMAsm,amd64,amd64/hasGCMAsm,aes,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_4c346a4ee9c506fd
+Hash64Str,amd64,amd64/Hash64Str,metro,linux,,,"func(string,uint64)(uint64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_3553d983bb576516
+hashBlocksSSE2,amd64,amd64/hashBlocks/linux_bytom_and_2_more,blake2s,linux,SSE2,,"func(*[8]uint32,*[2]uint32,uint32,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass | eolinker/goku_lite,v_efdd0d9ec30069c0
+hashBlocksSSE2,amd64,amd64/hashBlocks/linux_cloudflare_go,blake2s,linux,SSE2,,"func(*[8]uint32,*[2]uint32,uint32,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go,v_bc616395542ebb0a
+hashBlocksSSE2,amd64,amd64/hashBlocks/linux_crypto_and_2_more,blake2s,linux,SSE2,,"func(*[8]uint32,*[2]uint32,uint32,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | golang/crypto | podman-container-tools/buildah,v_0b835bcea9a713fd
+hashBlocksSSE4,amd64,amd64/hashBlocks/linux_bytom_and_2_more,blake2s,linux,SSE4,,"func(*[8]uint32,*[2]uint32,uint32,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass | eolinker/goku_lite,v_b03cf6a93c17aa36
+hashBlocksSSE4,amd64,amd64/hashBlocks/linux_cloudflare_go,blake2s,linux,SSE4,,"func(*[8]uint32,*[2]uint32,uint32,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go,v_3ac503726d98d080
+hashBlocksSSE4,amd64,amd64/hashBlocks/linux_crypto_and_2_more,blake2s,linux,SSE4,,"func(*[8]uint32,*[2]uint32,uint32,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | golang/crypto | podman-container-tools/buildah,v_69be439fa0c931aa
+hashBlocksSSE4,amd64,amd64/hashBlocksSSE4/linux_bytom_and_2_more,blake2b,linux,,,"func(*[8]uint64,*[2]uint64,uint64,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass | eolinker/goku_lite,v_0fd7d54f9adce91b
+hashBlocksSSE4,amd64,amd64/hashBlocksSSE4/linux_cloudflare_go,blake2b,linux,,,"func(*[8]uint64,*[2]uint64,uint64,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go,v_066e3f461dc7de8b
+hashBlocksSSE4,amd64,amd64/hashBlocksSSE4/linux_crypto_and_4_more,blake2b,linux,,,"func(*[8]uint64,*[2]uint64,uint64,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | golang/crypto | moby/buildkit | podman-container-tools/buildah | t8y2/motty,v_7637ef38afe21982
+hashBlocksSSSE3,amd64,amd64/hashBlocks/linux_bytom_and_2_more,blake2s,linux,SSSE3,,"func(*[8]uint32,*[2]uint32,uint32,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass | eolinker/goku_lite,v_1e01067ea93a27c1
+hashBlocksSSSE3,amd64,amd64/hashBlocks/linux_cloudflare_go,blake2s,linux,SSSE3,,"func(*[8]uint32,*[2]uint32,uint32,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go,v_0de03e7bddb7ecbc
+hashBlocksSSSE3,amd64,amd64/hashBlocks/linux_crypto_and_2_more,blake2s,linux,SSSE3,,"func(*[8]uint32,*[2]uint32,uint32,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | golang/crypto | podman-container-tools/buildah,v_7e4fc33c8694b486
+HashF,amd64,amd64/HashF,hash_avx2,linux,,,"func(*[8192]byte,uint64,uint64,uint32,*[8]uint32,*[64]uint32,*[8]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_3d6273da379ac04f
+HashP,amd64,amd64/HashP,hash_avx2,linux,,,"func(*[64]uint32,*[64]uint32,uint32,*[8]uint32,*[64]uint32,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_06d1bef2013b0e71
+hasSSE2,amd64,amd64/hasSSE2,xor,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_ea237ba5da288d3e
+havePOPCNT,amd64,amd64/havePOPCNT,intsets,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,alecthomas/gometalinter,v_c75a2f9b3d367cff
+haveSSE4_1,amd64,amd64/haveSSE4_1,main,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,google/font-go,v_91e7e18d385acf6e
+haveSSSE3,amd64,amd64/haveSSSE3,swizzle,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,diamondburned/gotk4 | golang/exp | oakmound/oak,v_e74f66bf68c28eef
+hChaChaAVX2,amd64,amd64/hChaCha,hardware,linux,AVX2,,"func([]byte,[]byte,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,EddieIvan01/iox,v_85d835309b82b589
+hChaChaSSSE3,amd64,amd64/hChaCha,hardware,linux,SSSE3,,"func([]byte,[]byte,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,EddieIvan01/iox,v_f9f978af18fd1c45
+Htpause,amd64,amd64/Htpause,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_9420e522e3b3f8bf
+In16,amd64,amd64/In16,reg,linux,,,func(uint16)(uint16),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_5f898cc633fd02f8
+In32,amd64,amd64/In32,reg,linux,,,func(uint16)(uint32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_f5b9e974826781d9
+In8,amd64,amd64/In8,reg,linux,,,func(uint16)(uint8),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_d85b3bcd69ebdc09
+Inb,amd64,amd64/Inb,sys,linux,,,func(uint16)(byte),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_a8f0ca0ad62dfa84
+Index,amd64_arm64,amd64_arm64/Index/linux_biscuit,bytealg,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_340355705e78b86b
+Index,amd64_arm64,amd64_arm64/Index/linux_ehoney,bytealg,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go | seccome/Ehoney,v_5ae9992d917ef0d6
+IndexByte,amd64_arm64,amd64_arm64/IndexByte/linux_cloudflare_go,bytealg,linux,,,"func([]byte,byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go | seccome/Ehoney,v_457926d66bc3c345
+IndexByteString,amd64_arm64,amd64_arm64/IndexByteString/linux_cloudflare_go,bytealg,linux,,,"func(string,byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go | mit-pdos/biscuit | seccome/Ehoney,v_e75290223339f47b
+indexPair1,amd64,amd64/indexPair1,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_63a722a687a1d67e
+indexPair16,amd64,amd64/indexPair16,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_99e634df3e69ab91
+indexPair2,amd64,amd64/indexPair2,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_981a1283ecdde5ce
+indexPair32,amd64,amd64/indexPair32,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_0475625203674187
+indexPair4,amd64,amd64/indexPair4,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_8f55e277130a6167
+indexPair8,amd64,amd64/indexPair8,mem,linux,,,func([]byte)(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_0bea7eef5b6a7fa0
+IndexString,amd64_arm64,amd64_arm64/IndexString/linux_biscuit,bytealg,linux,,,"func(string,string)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_02aa43b869624e31
+IndexString,amd64_arm64,amd64_arm64/IndexString/linux_ehoney,bytealg,linux,,,"func(string,string)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go | seccome/Ehoney,v_c7704d642166fd3b
+initializeAVX2,amd64,amd64/initialize/linux_highwayhash,highwayhash,linux,AVX2,,"func(*[16]uint64,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/highwayhash | vitessio/vitess,v_2465cb864eeae0ad
+initializeSSE4,amd64,amd64/initialize/linux_highwayhash,highwayhash,linux,SSE4,,"func(*[16]uint64,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/highwayhash | vitessio/vitess,v_b37ccdc46a2f8401
+initStubProcess,amd64_arm64,amd64_arm64/initStubProcess,systrap,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_4f1e305a13e970df
+Inl,amd64,amd64/Inl,sys,linux,,,func(uint16)(uint32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_531f9828f0e9d5f9
+insertionsort128NoSwap,amd64,amd64/insertionsort128NoSwap,qsort,linux,,,"func([]struct {
+	hi uint64
+	lo uint64
+},int,func(int, int))()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_a6be4ced5308ab68
+insertionsort256NoSwap,amd64,amd64/insertionsort256NoSwap,qsort,linux,,,"func([]struct {
+	a uint64
+	b uint64
+	c uint64
+	d uint64
+},int,func(int, int))()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_252a0b57490ec0c1
+installIDT,amd64,amd64/installIDT,gate,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gopher-os/gopher-os,v_54d2847af95d342f
+internalNTTMulAccKeyGenAVX2,amd64,amd64/internalNTTMulAccKeyGenAVX2,mlkem,linux,,,"func(*nttElement,*nttElement,*nttElement)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_53a4e3b3027d45a7
+internalNTTMulAVX2,amd64,amd64/internalNTTMulAVX2,mlkem,linux,,,"func(*nttElement,*nttElement,*nttElement)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_6cea2b842d8aa21a
+intersect16,amd64,amd64/intersect16,sortedset,linux,,,"func([]byte,[]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_00cbfed7a4bd688d
+Invlpg,amd64,amd64/Invlpg,runtime,linux,,,func(unsafe.Pointer)() unsafe=unsafe,否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_492c4c0253128b30
+invlpg,amd64,amd64/invlpg,runtime,linux,,,func(uintptr)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_adb48623aedb8b4c
+invNttAVX2,amd64,amd64/invNttAVX2/linux_circl_and_2_more_common,common,linux,,,func(*[256]int16)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_9d43e6ac26c37460
+invNttAVX2,amd64,amd64/invNttAVX2/linux_circl_and_buildah_dilithium,dilithium,linux,,,func(*[256]uint32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_f8f6c2ae036e318a
+jitcall,amd64,amd64/jitcall,compile,linux,,,"func(unsafe.Pointer,*[]uint64,*[]uint64,*[]uint64,*[]byte)(uint64) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,go-interpreter/wagon,v_067af4c760ca9958
+jumpdestBitmapSSE4,amd64,amd64/jumpdestBitmapSSE4,vm,linux,,,"func(*byte,int,*byte,*uint64)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,erigontech/erigon,v_322bd82446cc7c9a
+jumpToKernel,amd64,amd64/jumpToKernel,ring0,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_2b477c383473e40c
+jumpToUser,amd64,amd64/jumpToUser,ring0,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_f8b0cb587c87be41
+keccakF1600x4AVX2,amd64,amd64/keccakF1600x4AVX2,sha3,linux,,,"func(*[200]byte,*[200]byte,*[200]byte,*[200]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go,v_eb0d0af322e64f5c
+ladderstep,amd64,amd64/ladderstep/linux_codeclass_and_2_more,curve25519,linux,,,func(*[5][5]uint64)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass | kubernetes-retired/contrib | mit-pdos/biscuit | zboya/golang_runtime_reading,v_f28c44f09a8f8c0c
+ladderstep,amd64,amd64/ladderstep/linux_goku_lite_and_ehoney,curve25519,linux,,,func(*[5][5]uint64)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,eolinker/goku_lite | seccome/Ehoney,v_edab530f99197bd3
+ladderStepAmd64,amd64,amd64/ladderStepAmd64/linux_circl_and_3_more_x25519,x25519,linux,,,"func(*[5]fp.Elt,uint)() fp=github.com/cloudflare/circl/math/fp25519",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_1708eed5f4cd1fdc
+ladderStepAmd64,amd64,amd64/ladderStepAmd64/linux_circl_and_3_more_x448,x448,linux,,,"func(*[5]fp.Elt,uint)() fp=github.com/cloudflare/circl/math/fp448",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_6a025f21fbcaaabf
+Lcr0,amd64,amd64/Lcr0,runtime,linux,,,func(uintptr)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_5e26c25aaaad0018
+Lcr3,amd64,amd64/Lcr3,runtime,linux,,,func(uintptr)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_fb16a29a4930a0ab
+Lcr4,amd64,amd64/Lcr4,runtime,linux,,,func(uintptr)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_9ce1259f05e19f20
+ldmxcsr,amd64,amd64/ldmxcsr,ring0,linux,,,func(*uint32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_ce591c4b42d30d90
+le2qModQAVX2,amd64,amd64/le2qModQAVX2/linux_circl_and_buildah_dilithium,dilithium,linux,,,func(*[256]uint32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_7fbbe963029ba58d
+Lfence,amd64,amd64/Lfence,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_e7c5d40a04192282
+lfence,amd64,amd64/lfence,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,atmanos/atmanos,v_4863d1a9ab8c3dca
+loadSSInt3,amd64,amd64/loadSSInt3,testutil,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_c8632bcd85542597
+loadSSSyscall,amd64,amd64/loadSSSyscall,testutil,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_902d9c70853d46bc
+loadUint128,amd64_arm64,amd64_arm64/loadUint128,lscq,linux,,,func(*uint128)(uint128),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/gopkg,v_4096f676646ed949
+loadUint128_,amd64_arm64,amd64_arm64/loadUint128_,atomic2,linux,,,"func(*unsafe.Pointer)(unsafe.Pointer,uint64) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,vitessio/vitess,v_42fc77ebcfc8f039
+LoadUint16,amd64_arm64,amd64_arm64/LoadUint16,barrier,linux,,,func(*uint16)(uint16),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,hanwen/go-fuse,v_7e2da2dbd6e7ff15
+loadUint32,amd64_arm64,amd64_arm64/loadUint32,safecopy,linux,,,"func(unsafe.Pointer)(uint32,int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_d1fe0de507e2b10f
+LoopAdd,amd64,amd64/LoopAdd,main,linux,,,"func(int,int,int)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_7a366fba22fbee52
+lsandoleakcheck,amd64_arm64,amd64_arm64/lsandoleakcheck/linux_tango,runtime,linux,,asan,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_d608ade0441fdc41
+lsanregisterrootregion,amd64_arm64,amd64_arm64/lsanregisterrootregion/linux_tango,runtime,linux,,asan,"func(unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_b039f1a4e1b5c9af
+lsanunregisterrootregion,amd64_arm64,amd64_arm64/lsanunregisterrootregion/linux_tango,runtime,linux,,asan,"func(unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_2a245cf7e88d79df
+lshVU,amd64_arm64,amd64_arm64/lshVU,big,linux,,,"func([]Word,[]Word,uint)(Word)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_df921991ad64e76a
+lz77Asm32kL12V1,amd64,amd64/lz77Asm32kL12V1,deflate,linux,,,"func(*level1context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_f34df88c44cb176a
+lz77Asm32kL12V3,amd64,amd64/lz77Asm32kL12V3,deflate,linux,,,"func(*level1context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_4ce408769e1452db
+lz77Asm32kL12V4,amd64,amd64/lz77Asm32kL12V4,deflate,linux,,,"func(*level1context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_f46a734dc9d58f14
+lz77Asm32kL15V1,amd64,amd64/lz77Asm32kL15V1,deflate,linux,,,"func(*level2context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_1cf3d6d198806d09
+lz77Asm32kL15V3,amd64,amd64/lz77Asm32kL15V3,deflate,linux,,,"func(*level2context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_e600a0c1dd627c97
+lz77Asm32kL15V4,amd64,amd64/lz77Asm32kL15V4,deflate,linux,,,"func(*level2context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_47759ed98ce0ebb3
+lz77Asm4kL12V1,amd64,amd64/lz77Asm4kL12V1,deflate,linux,,,"func(*level1context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_9cc65ea1be845989
+lz77Asm4kL12V3,amd64,amd64/lz77Asm4kL12V3,deflate,linux,,,"func(*level1context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_889361729447bce2
+lz77Asm4kL12V4,amd64,amd64/lz77Asm4kL12V4,deflate,linux,,,"func(*level1context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_fcba143afc50439e
+lz77Asm4kL15V1,amd64,amd64/lz77Asm4kL15V1,deflate,linux,,,"func(*level2context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_52f14103f22c415d
+lz77Asm4kL15V3,amd64,amd64/lz77Asm4kL15V3,deflate,linux,,,"func(*level2context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_e4fa3f93a5b5a4b4
+lz77Asm4kL15V4,amd64,amd64/lz77Asm4kL15V4,deflate,linux,,,"func(*level2context,[]byte,int,int,[]token,int)(int,[]token)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,intel/fastgo,v_dad427d25ab0d79b
+madvise,amd64_arm64,amd64_arm64/madvise/linux_biscuit,runtime,linux,,,"func(unsafe.Pointer,uintptr,int32)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_d228bce0f53dd38f
+madvise,amd64_arm64,amd64_arm64/madvise/linux_golang_runtime_reading,runtime,linux,,,"func(unsafe.Pointer,uintptr,int32)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zboya/golang_runtime_reading,v_3ac689c1eb7a3917
+madvise,amd64_arm64,amd64_arm64/madvise/linux_tango_and_cloudflare_go,runtime,linux,,,"func(unsafe.Pointer,uintptr,int32)(int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | seccome/Ehoney,v_7c3ea4b9f6832579
+Mask,amd64,amd64/Mask,mem,linux,,,"func([]byte,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_0599f5191b594e21
+maskAsm,amd64_arm64,amd64_arm64/maskAsm,websocket,linux,,,"func(*byte,int,uint32)(uint32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,coder/websocket,v_b530400a5b535fa1
+MatchMetadata,amd64,amd64/MatchMetadata,simd,linux,,,"func(*[16]int8,int8)(uint16)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zuoyebang/bitalostored,v_74d39d56d507a9ff
+Matrix4_Mult,amd64,amd64/Matrix4_Mult,tetra3d,linux,,,"func(Matrix4,Matrix4)(Matrix4)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,SolarLune/tetra3d,v_084c939f0100ffba
+matrixAVX2small,amd64,amd64/xorMatrixSmall,xor,linux,AVX2,,"func([]byte,[][]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_f3b02cd157e53d54
+matrixSSE2small,amd64,amd64/xorMatrixSmall,xor,linux,SSE2,,"func([]byte,[][]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_f496dec19f2c8e35
+memcpy,amd64_arm64,amd64_arm64/memcpy/linux_clash_legacy,safecopy,linux,,,"func(uintptr,uintptr,uintptr)(uintptr,int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy,v_4318b774764ce033
+memcpy,amd64_arm64,amd64_arm64/memcpy/linux_gvisor,safecopy,linux,,,"func(uintptr,uintptr,uintptr)(uintptr,int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_96d8581ef5c83c1e
+memmove,amd64_arm64,amd64_arm64/memmove/linux_biscuit,runtime,linux,,,"func(unsafe.Pointer,unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_8ceeb9253d6d956e
+memmove,amd64_arm64,amd64_arm64/memmove/linux_golang_runtime_reading,runtime,linux,,,"func(unsafe.Pointer,unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zboya/golang_runtime_reading,v_de704f4eb19e3e78
+MemoryFenceReads,amd64_arm64,amd64_arm64/MemoryFenceReads,sync,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor | yaklang/yaklang,v_6d267d5856b53107
+Mfence,amd64,amd64/Mfence,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_57a55b5726aece60
+mincore,amd64_arm64,amd64_arm64/mincore/linux_golang_go,runtime,linux,,,"func(unsafe.Pointer,uintptr,*byte)(int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_09cd81441176fa68
+mixBlocksSSE2,amd64,amd64/mixBlocksSSE2/linux_crypto_and_5_more,argon2,linux,,,"func(*block,*block,*block,*block)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/crypto | moby/buildkit | occupysaas/zeroauthy | podman-container-tools/buildah | status-im/status-go | t8y2/motty,v_c4ee55373d75644c
+mixBlocksSSE2,amd64,amd64/mixBlocksSSE2/linux_goku_lite,argon2,linux,,,"func(*block,*block,*block,*block)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,eolinker/goku_lite,v_8125c377356bbf6f
+modpAmd64,amd64,amd64/modpAmd64/linux_circl_and_3_more,fp25519,linux,,,func(*Elt)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_fd6d31c71c5c649b
+montgomeryLoop,amd64,amd64/montgomeryLoop,bigmod,linux,,,"func([]uint,[]uint,[]uint,[]uint,uint)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_12ef04cc471d960c
+Move,amd64_arm64,amd64_arm64/Move,reg,linux,,,"func(uint32,uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_00cb2ce7b024822a
+msanfree,amd64_arm64,amd64_arm64/msanfree/linux_tango,runtime,linux,,msan,"func(unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_337f70a9850e6651
+msanmalloc,amd64_arm64,amd64_arm64/msanmalloc/linux_tango,runtime,linux,,msan,"func(unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_ae7adb5ad87e13b2
+msanmove,amd64_arm64,amd64_arm64/msanmove/linux_ehoney,runtime,linux,,msan,"func(unsafe.Pointer,unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go | seccome/Ehoney,v_75db0f8c4c761729
+msanmove,amd64_arm64,amd64_arm64/msanmove/linux_tango,runtime,linux,,msan,"func(unsafe.Pointer,unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_54717b33e13f1111
+msanwrite,amd64_arm64,amd64_arm64/msanwrite/linux_tango,runtime,linux,,msan,"func(unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_5ac00d69ffbe1a45
+mul,amd64,amd64/mul/linux_codeclass_and_2_more_curve25519,curve25519,linux,,,"func(*[5]uint64,*[5]uint64,*[5]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass | eolinker/goku_lite | kubernetes-retired/contrib | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_d23f35c38874413a
+mul128,amd64,amd64/mul128,cryptonight,linux,,,"func(uint64,uint64)(uint64,uint64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Ptkatz/OrcaC2,v_1c6d90cad5c30848
+mul512Amd64,amd64,amd64/mul512Amd64/linux_circl,csidh,linux,,,"func(*fp,*fp,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | qtgolang/SunnyNet,v_2a5aa090e438052e
+mulA24Amd64,amd64,amd64/mulA24Amd64/linux_circl_and_3_more_x25519,x25519,linux,,,"func(*fp.Elt,*fp.Elt)() fp=github.com/cloudflare/circl/math/fp25519",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_42718d005bec33c6
+mulA24Amd64,amd64,amd64/mulA24Amd64/linux_circl_and_3_more_x448,x448,linux,,,"func(*fp.Elt,*fp.Elt)() fp=github.com/cloudflare/circl/math/fp448",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_5bcc4d7022a7e334
+mulADX,amd64,amd64/mul/linux_quorum_and_go_wallet_sdk_bls12381,bls12381,linux,ADX,blsadx,"func(*fe,*fe,*fe)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Consensys-inc-archive/quorum | celo-org/celo-blockchain | okx/go-wallet-sdk,v_a962bc2902f29c77
+mulAmd64,amd64,amd64/mulAmd64/linux_circl_and_3_more_fp25519,fp25519,linux,,,"func(*Elt,*Elt,*Elt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_065c431da20d17e5
+mulAmd64,amd64,amd64/mulAmd64/linux_circl_and_3_more_fp448,fp448,linux,,,"func(*Elt,*Elt,*Elt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_a9a03fcbef81975b
+mulBmiAsm,amd64,amd64/mulBmiAsm/linux_circl,csidh,linux,,,"func(*fp,*fp,*fp)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | qtgolang/SunnyNet,v_0e65b98315895052
+mulBy2toDAVX2,amd64,amd64/mulBy2toDAVX2/linux_circl_and_buildah_dilithium,dilithium,linux,,,"func(*[256]uint32,*[256]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_21a087658c61b1e3
+mulHatAVX2,amd64,amd64/mulHatAVX2/linux_circl_and_2_more_common,common,linux,,,"func(*[256]int16,*[256]int16,*[256]int16)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_64d25b6a25631c5a
+mulHatAVX2,amd64,amd64/mulHatAVX2/linux_circl_and_buildah_dilithium,dilithium,linux,,,"func(*[256]uint32,*[256]uint32,*[256]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_8b785becd08c6c83
+mulNoADX,amd64,amd64/mul/linux_quorum_and_go_wallet_sdk_bls12381,bls12381,linux,NOADX,blsadx,"func(*fe,*fe,*fe)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Consensys-inc-archive/quorum | celo-org/celo-blockchain | okx/go-wallet-sdk,v_1d5612ff47a53560
+mulReduceADX,amd64,amd64/mulReduceADX,field4x64,linux,,,"func(*[4]uint64,*[4]uint64,*[4]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,decred/dcrd,v_417ff8263a48f5ac
+mulWW,amd64_arm64,amd64_arm64/mulWW/linux_biscuit_and_2_more,big,linux,,,"func(Word,Word)(Word,Word)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_90ded5a2297759fc
+native,amd64,amd64/native,cpuid,linux,,,func(In)(Out),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor | yaklang/yaklang,v_53ea36bee7a732da
+nativecall,amd64_arm64,amd64_arm64/nativecall,compiler,linux,,,"func(uintptr,uintptr,uintptr)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,wa-lang/wa,v_7936717d552707dc
+normalizeAVX2,amd64,amd64/normalizeAVX2/linux_circl_and_2_more,common,linux,,,func(*[256]int16)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_76c66c42b87e489e
+nttAVX2,amd64,amd64/nttAVX2/linux_circl_and_2_more_common,common,linux,,,func(*[256]int16)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_7f11332103416ff6
+nttAVX2,amd64,amd64/nttAVX2/linux_circl_and_buildah_dilithium,dilithium,linux,,,func(*[256]uint32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_d4908f9c0e262ea9
+nttMulAccAVX2,amd64,amd64/nttMulAccAVX2,mldsa,linux,,,"func(*nttElement,*nttElement,*nttElement)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_07501e38c7c4c0aa
+Objscmp,amd64,amd64/Objscmp,runtime,linux,,,"func(*Resobjs_t,*Resobjs_t)(uint)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_d1b2e40055faa757
+once,amd64,amd64/once/linux_psiphon_tunnel_core,siphash,linux,,,func(*digest)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | piotrnar/gocoin,v_dade136163db5186
+open,amd64_arm64,amd64_arm64/open/linux_tango_and_cloudflare_go,runtime,linux,,,"func(*byte,int32,int32)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_942e6564a9ca5c5a
+Or64,amd64,amd64/Or64,runtime,linux,,,"func(*uint64,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_7054c22533cdce76
+orCardSliceAVX512,amd64,amd64/orCardSliceAVX512,roaring,linux,,,"func([]uint64,[]uint64,[]uint64)(uint64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_69292277932d10ef
+orSliceAVX512,amd64,amd64/orSliceAVX512,roaring,linux,,,"func([]uint64,[]uint64,[]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_81830b1dc5c4edff
+osyield,amd64_arm64,amd64_arm64/osyield/linux_golang_go,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | seccome/Ehoney | zboya/golang_runtime_reading,v_254fe7e938246c6b
+Out16,amd64,amd64/Out16,reg,linux,,,"func(uint16,uint16)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_2c49412b1a838520
+Out32,amd64,amd64/Out32,reg,linux,,,"func(uint16,uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_0e2f33db5f86dfbc
+Out8,amd64,amd64/Out8,reg,linux,,,"func(uint16,uint8)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_439e44c7dbdca49e
+Outb,amd64,amd64/Outb,sys,linux,,,"func(uint16,byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_7867e2ae02e65fc0
+Outl,amd64,amd64/Outl,sys,linux,,,"func(uint16,uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_e549c1b7114bf4ee
+p256MovCond,amd64_arm64,amd64_arm64/p256MovCond/linux_cloudflare_go_nistec,nistec,linux,,,"func(*P256Point,*P256Point,*P256Point,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/go,v_e2fd382dc4f96db9
+p256MovCond,amd64_arm64,amd64_arm64/p256MovCond/linux_ehoney_elliptic,elliptic,linux,,,"func([]uint64,[]uint64,[]uint64,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_6ad131b97e249f76
+p256MovCond,amd64_arm64,amd64_arm64/p256MovCond/linux_gmsm_sm2ec,sm2ec,linux,,,"func(*SM2P256Point,*SM2P256Point,*SM2P256Point,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_5f63a616465eb021
+p256MovCond,amd64_arm64,amd64_arm64/p256MovCond/linux_tango_nistec,nistec,linux,,,"func(*P256Point,*P256Point,*P256Point,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_e53e5dd5552a85d2
+p256Mul,amd64,amd64/p256Mul,elliptic,linux,,,"func([]uint64,[]uint64,[]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_5cf0eafaa81486e8
+p256OrdReduce,amd64_arm64,amd64_arm64/p256OrdReduce,sm2ec,linux,,,func(*p256OrdElement)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_4ae0b9456a0133f4
+p256SelectBase,amd64,amd64/p256SelectBase,elliptic,linux,,,"func([]uint64,[]uint64,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_c655e8e58deb6bcb
+p256SelectBase,amd64_arm64,amd64_arm64/p256SelectBase/linux_ehoney,elliptic,linux,,,"func([]uint64,[]uint64,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,seccome/Ehoney,v_087d4e91652682a8
+p256Sqr,amd64,amd64/p256Sqr,elliptic,linux,,,"func([]uint64,[]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_044ecf65150b66b1
+packLe16AVX2,amd64,amd64/packLe16AVX2/linux_circl_and_buildah_dilithium,dilithium,linux,,,"func(*[256]uint32,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_730bfd8357af5193
+permute4AVX2,amd64,amd64/permute4AVX2,keccakx4,linux,,,func(*State4)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_7fc3d7f8c607661d
+poly1305,amd64,amd64/poly1305/linux_bytom_and_3_more,poly1305,linux,,,"func(*[16]byte,*byte,uint64,*[32]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass | mit-pdos/biscuit | skycoin/skycoin | zboya/golang_runtime_reading,v_1901950bf3bc7a1b
+Popcli,amd64,amd64/Popcli,runtime,linux,,,func(int)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_1d55766e98f49eca
+Prefetch,amd64_arm64,amd64_arm64/Prefetch,asm,linux,,,func(uintptr)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,weaviate/weaviate,v_67775b2a0b0b964f
+PrefetchN,amd64_arm64,amd64_arm64/PrefetchN,asm,linux,,,"func(uintptr,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,weaviate/weaviate,v_36597d4dc9403952
+ptrToFunc,amd64,amd64/ptrToFunc,main,linux,,,func(unsafe.Pointer)(func() int) unsafe=unsafe,否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_6c4d35fddbed75e2
+publicationBarrier,amd64_arm64,amd64_arm64/publicationBarrier/linux_biscuit,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_182ad3eb3edeb690
+Pushcli,amd64,amd64/Pushcli,runtime,linux,,,func()(int),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_2cb9301ae8d2f5e8
+racefuncenter,amd64,amd64/racefuncenter,runtime,linux,,race,func(uintptr)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_7b0f4b5ef73b3450
+racereadpc,amd64,amd64/racereadpc,runtime,linux,,race,"func(unsafe.Pointer,uintptr,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_7afbb25d472b4bc4
+racereadrangepc1,amd64,amd64/racereadrangepc1,runtime,linux,,race,"func(uintptr,uintptr,uintptr)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_3d18d5ecff8ddc58
+racewritepc,amd64,amd64/racewritepc,runtime,linux,,race,"func(unsafe.Pointer,uintptr,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_b07ac10c449c9f95
+racewriterangepc1,amd64,amd64/racewriterangepc1,runtime,linux,,race,"func(uintptr,uintptr,uintptr)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_9de9bfb69d2002cb
+raise,amd64_arm64,amd64_arm64/raise/linux_biscuit,runtime,linux,,,func(uint32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_c24dd31d2adf8c10
+raise,amd64_arm64,amd64_arm64/raise/linux_golang_go,runtime,linux,,,func(uint32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | seccome/Ehoney,v_e5b152c7f8fc3742
+raiseproc,amd64_arm64,amd64_arm64/raiseproc/linux_golang_go,runtime,linux,,,func(uint32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_31c1bb0181b09f1c
+RawSyscall6,amd64_arm64,amd64_arm64/RawSyscall6/linux_biscuit_and_golang_runtime_reading,syscall,linux,,,"func(uintptr,uintptr,uintptr,uintptr,uintptr,uintptr,uintptr)(uintptr,uintptr,Errno)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_d08a44dd6d785776
+RawSyscallNoError,amd64_arm64,amd64_arm64/RawSyscallNoError/linux_sys_and_14_more,unix,linux,,,"func(uintptr,uintptr,uintptr,uintptr)(uintptr,uintptr)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass | Psiphon-Labs/psiphon-tunnel-core | ZenGeekLabs/DJOneHub | bytedance/tango | ccfos/huatuo | cloudflare/cfssl | cloudflare/go | eolinker/goku_lite | go-delve/delve | golang/go | golang/sys | moby/buildkit | neuvector/neuvector | podman-container-tools/buildah | rogerbush007-a11y/DJOneHub-mac-enhanced | seccome/Ehoney | skycoin/skycoin | solo-io/unik | u-root/u-root,v_63d192e10cb2505a
+rawSyscallNoError,amd64_arm64,amd64_arm64/rawSyscallNoError/linux_biscuit,syscall,linux,,,"func(uintptr,uintptr,uintptr,uintptr)(uintptr,uintptr)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_88fe0b97666f8c74
+rawVforkSyscall,amd64_arm64,amd64_arm64/rawVforkSyscall/linux_ehoney,syscall,linux,,,"func(uintptr,uintptr)(uintptr,Errno)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_a48cfb6dd5a1caea
+rawVforkSyscall,amd64_arm64,amd64_arm64/rawVforkSyscall/linux_golang_go_and_2_more,syscall,linux,,,"func(uintptr,uintptr,uintptr,uintptr)(uintptr,Errno)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go,v_52a398d27d4558a2
+Rcr0,amd64,amd64/Rcr0,runtime,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_89d7fe138baf503b
+Rcr2,amd64,amd64/Rcr2,runtime,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_b04b3f14dfea2b00
+Rcr3,amd64,amd64/Rcr3,runtime,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_7bbbeaf036a2eda6
+Rcr4,amd64,amd64/Rcr4,runtime,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_9cbdfdba75668ab3
+rdDR6,amd64,amd64/rdDR6,kvm,linux,,,func()(uint64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_1c0f80ce6bb2bf36
+Rdmsr,amd64,amd64/Rdmsr,runtime,linux,,,func(int)(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_993bacbd80ced71f
+rdmsr,amd64,amd64/rdmsr,kernel,linux,,,func(uint32)(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_f9018594008c7699
+rdtsc,amd64_arm64,amd64_arm64/rdtsc,main,linux,,,func()(uint64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,3z9w/3z9wopt | gvisor/gvisor,v_1e5cc3a498de66fd
+Read,amd64_arm64,amd64_arm64/Read,barrier,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,hanwen/go-fuse,v_f0a51ed4a74d41a7
+Read8,amd64_arm64,amd64_arm64/Read8,reg,linux,,,func(uint32)(uint8),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_85c431d8dd2c7e91
+ReadCR2,amd64,amd64/ReadCR2,cpu,linux,,,func()(uint64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gopher-os/gopher-os,v_1bfe85362d6063dd
+ReadMSR,amd64,amd64/ReadMSR,reg,linux,,,func(uint64)(uint64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_a2302fa1df7287c3
+ReadX15,amd64,amd64/ReadX15,goasm,linux,,,func()(uint64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go,v_7471c1032a6509a3
+reduceLe2QAVX2,amd64,amd64/reduceLe2QAVX2/linux_circl_and_buildah_dilithium,dilithium,linux,,,func(*[256]uint32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_657d09a451a03871
+resetNode,amd64_arm64,amd64_arm64/resetNode,lscq,linux,,,func(unsafe.Pointer)() unsafe=unsafe,否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/gopkg,v_9a20d3fc48293140
+retjmp,amd64,amd64/retjmp,sigframe,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_26b2ffd307bb9530
+RewindAndSetgid,amd64_arm64,amd64_arm64/RewindAndSetgid/linux_golang_go_and_2_more,issue9400,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_f5c84ce832983302
+rflags,amd64,amd64/rflags,runtime,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_b78f6ec9221e598e
+rgbFromRGBA,amd64_arm64,amd64_arm64/rgbFromRGBA,imagecodec,linux,,,"func(*byte,*byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Mag1cFall/AIStudio2API,v_baf7c7ff6f596051
+rshVU,amd64_arm64,amd64_arm64/rshVU,big,linux,,,"func([]Word,[]Word,uint)(Word)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_d01a88fdad1ff75b
+rt_sigaction,amd64_arm64,amd64_arm64/rt_sigaction/linux_biscuit,runtime,linux,,,"func(uintptr,*sigactiont,*sigactiont,uintptr)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_95564e9defbd4b70
+rt_sigaction,amd64_arm64,amd64_arm64/rt_sigaction/linux_golang_go,runtime,linux,,,"func(uintptr,*sigactiont,*sigactiont,uintptr)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | seccome/Ehoney,v_42c6a4ab64802589
+rtsigprocmask,amd64_arm64,amd64_arm64/rtsigprocmask/linux_biscuit,runtime,linux,,,"func(int32,*sigset,*sigset,int32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_6900da8e4a708881
+rtsigprocmask,amd64_arm64,amd64_arm64/rtsigprocmask/linux_golang_go,runtime,linux,,,"func(int32,*sigset,*sigset,int32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | seccome/Ehoney | zboya/golang_runtime_reading,v_fec3e52c47a824ee
+runtimeEnableWriteBarrier,amd64_arm64,amd64_arm64/runtimeEnableWriteBarrier,lscq,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/gopkg,v_2514b7198dec5826
+salsa2020XORKeyStream,amd64,amd64/salsa2020XORKeyStream/linux_bytom_and_codeclass,salsa,linux,,,"func(*byte,*byte,uint64,*byte,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass,v_f2ed56bcae5344f1
+salsa2020XORKeyStream,amd64,amd64/salsa2020XORKeyStream/linux_crypto_and_4_more,salsa,linux,,,"func(*byte,*byte,uint64,*byte,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | golang/crypto | moby/buildkit | podman-container-tools/buildah | t8y2/motty,v_9bfd0fa8a2166705
+salsa2020XORKeyStream,amd64,amd64/salsa2020XORKeyStream/linux_goku_lite,salsa,linux,,,"func(*byte,*byte,uint64,*byte,*byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,eolinker/goku_lite,v_2d481212d38374c2
+sbrk0,amd64_arm64,amd64_arm64/sbrk0/linux_biscuit_and_golang_runtime_reading,runtime,linux,,,func()(uintptr),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_09ed21d21fbe8ed4
+scanBlockAVX2,amd64,amd64/scanBlockAVX2,decoder,linux,,,"func(unsafe.Pointer,*scanMasks)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,goccy/go-json,v_2e593d1c05501c7a
+sched_getaffinity,amd64_arm64,amd64_arm64/sched_getaffinity/linux_golang_go,runtime,linux,,,"func(uintptr,uintptr,*byte)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_2ad0485cc91fcb51
+secretEraseRegisters,amd64_arm64,amd64_arm64/secretEraseRegisters/linux_tango,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_98f3c0e487683257
+sequenceDecs_decode_56_amd64,amd64,amd64/sequenceDecs_decode_56,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_d5046b49dfb5b877
+sequenceDecs_decode_56_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decode_56/linux_buildah_and_skycoin,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,podman-container-tools/buildah | skycoin/skycoin,v_31f6bc0d11c1e644
+sequenceDecs_decode_56_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decode_56/linux_buildkit_and_2_more,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_ba0f8100e386ff89
+sequenceDecs_decode_56_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decode_56/linux_compress,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_b272ffd96f30877b
+sequenceDecs_decode_56_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decode_56/linux_psiphon_tunnel_core,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_1b6d42bf27b790c0
+sequenceDecs_decode_56_bmi2,amd64,amd64/sequenceDecs_decode_56,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_fd0e1bcc6d3c37fa
+sequenceDecs_decode_56_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decode_56/linux_buildah_and_skycoin,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,podman-container-tools/buildah | skycoin/skycoin,v_05e02543994bb8b2
+sequenceDecs_decode_56_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decode_56/linux_buildkit_and_2_more,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_f04e1cf1db08f545
+sequenceDecs_decode_56_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decode_56/linux_compress,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_b46633fa4a29f3ac
+sequenceDecs_decode_56_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decode_56/linux_psiphon_tunnel_core,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_0e761a740403c226
+sequenceDecs_decode_amd64,amd64,amd64/sequenceDecs_decode,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_c0607d21d16d5576
+sequenceDecs_decode_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decode/linux_buildah_and_skycoin,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,podman-container-tools/buildah | skycoin/skycoin,v_e2c58a88c193e307
+sequenceDecs_decode_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decode/linux_buildkit_and_2_more,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_61e0379b3106e6d8
+sequenceDecs_decode_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decode/linux_compress,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_78121d29a4cd16f7
+sequenceDecs_decode_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decode/linux_psiphon_tunnel_core,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_c2da9f2a8b201d28
+sequenceDecs_decode_bmi2,amd64,amd64/sequenceDecs_decode,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_9858bb3a6c5a5c04
+sequenceDecs_decode_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decode/linux_buildah_and_skycoin,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,podman-container-tools/buildah | skycoin/skycoin,v_576e4fa0d9a1b78f
+sequenceDecs_decode_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decode/linux_buildkit_and_2_more,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_6d114367b265afa5
+sequenceDecs_decode_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decode/linux_compress,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_a04354a25c64a884
+sequenceDecs_decode_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decode/linux_psiphon_tunnel_core,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_a74b6872dd344b2f
+sequenceDecs_decodeSync_56_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync_56,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_3e2823dd038a3fb6
+sequenceDecs_decodeSync_56_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync_56,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_4e13900f55090485
+sequenceDecs_decodeSync_amd64,amd64,amd64/sequenceDecs_decodeSync,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_b3e4bbacec0b3cf5
+sequenceDecs_decodeSync_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync/linux_buildah_and_skycoin,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,podman-container-tools/buildah | skycoin/skycoin,v_37d2e2a0dfbf2529
+sequenceDecs_decodeSync_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync/linux_buildkit_and_2_more,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_c227bd8c7b67e8cc
+sequenceDecs_decodeSync_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync/linux_compress,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_51076771c8fd5a14
+sequenceDecs_decodeSync_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync/linux_psiphon_tunnel_core,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_79c3f0ffd9737f63
+sequenceDecs_decodeSync_bmi2,amd64,amd64/sequenceDecs_decodeSync,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_04c516fbcda92661
+sequenceDecs_decodeSync_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync/linux_buildah_and_skycoin,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,podman-container-tools/buildah | skycoin/skycoin,v_5882253b4fd62b2f
+sequenceDecs_decodeSync_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync/linux_buildkit_and_2_more,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_f243aa6fb07c7035
+sequenceDecs_decodeSync_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync/linux_compress,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_a3049b0893b8100e
+sequenceDecs_decodeSync_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync/linux_psiphon_tunnel_core,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_4b3cb16a9233f3a9
+sequenceDecs_decodeSync_safe_amd64,amd64,amd64/sequenceDecs_decodeSync_safe,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_3aa1c4da21e6000d
+sequenceDecs_decodeSync_safe_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildah_and_skycoin,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,podman-container-tools/buildah | skycoin/skycoin,v_4de1f1cbb95307bb
+sequenceDecs_decodeSync_safe_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_0d4f2c6f3317980c
+sequenceDecs_decodeSync_safe_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync_safe/linux_compress,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_f35fcda6e516bf7d
+sequenceDecs_decodeSync_safe_amd64,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync_safe/linux_psiphon_tunnel_core,zstd,linux,AMD64,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_2d57731b3a446d8a
+sequenceDecs_decodeSync_safe_bmi2,amd64,amd64/sequenceDecs_decodeSync_safe,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_1276c8c557944660
+sequenceDecs_decodeSync_safe_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildah_and_skycoin,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,podman-container-tools/buildah | skycoin/skycoin,v_da000eac9686d97c
+sequenceDecs_decodeSync_safe_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_31a37a92314fe633
+sequenceDecs_decodeSync_safe_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync_safe/linux_compress,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress,v_223b1ea54b34aa9a
+sequenceDecs_decodeSync_safe_bmi2,amd64_arm64,amd64_arm64/sequenceDecs_decodeSync_safe/linux_psiphon_tunnel_core,zstd,linux,BMI2,,"func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_c4655a6a3876cc78
+sequenceDecs_executeSimple_amd64,amd64,amd64/sequenceDecs_executeSimple_amd64,zstd,linux,,,func(*executeAsmContext)(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_04b748ea9446894c
+sequenceDecs_executeSimple_amd64,amd64_arm64,amd64_arm64/sequenceDecs_executeSimple_amd64/linux_buildkit_and_2_more,zstd,linux,,,func(*executeAsmContext)(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_077162490542634e
+sequenceDecs_executeSimple_amd64,amd64_arm64,amd64_arm64/sequenceDecs_executeSimple_amd64/linux_compress_and_2_more,zstd,linux,,,func(*executeAsmContext)(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_76b5e7f0cd4e9d7e
+sequenceDecs_executeSimple_amd64,amd64_arm64,amd64_arm64/sequenceDecs_executeSimple_amd64/linux_psiphon_tunnel_core,zstd,linux,,,func(*executeAsmContext)(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_d74037b0fc1bb8be
+sequenceDecs_executeSimple_safe_amd64,amd64,amd64/sequenceDecs_executeSimple_safe_amd64,zstd,linux,,,func(*executeAsmContext)(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo,v_ec7b03e0d6b72e8b
+sequenceDecs_executeSimple_safe_amd64,amd64_arm64,amd64_arm64/sequenceDecs_executeSimple_safe_amd64/linux_buildkit_and_2_more,zstd,linux,,,func(*executeAsmContext)(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,moby/buildkit | neuvector/neuvector | u-root/u-root,v_d5b7acb2abc6a4c8
+sequenceDecs_executeSimple_safe_amd64,amd64_arm64,amd64_arm64/sequenceDecs_executeSimple_safe_amd64/linux_compress_and_2_more,zstd,linux,,,func(*executeAsmContext)(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,klauspost/compress | podman-container-tools/buildah | skycoin/skycoin,v_df8420a5ce5184d3
+sequenceDecs_executeSimple_safe_amd64,amd64_arm64,amd64_arm64/sequenceDecs_executeSimple_safe_amd64/linux_psiphon_tunnel_core,zstd,linux,,,func(*executeAsmContext)(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_516a454c0f7c1a4c
+set_crosscall2,amd64_arm64,amd64_arm64/set_crosscall2,cgo,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go,v_fdd87a447df9ffed
+SetAX,amd64,amd64/SetAX,sys,linux,,,func(uintptr)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_2b3a1ca78aa3f73d
+setitimer,amd64_arm64,amd64_arm64/setitimer/linux_biscuit,runtime,linux,,,"func(int32,*itimerval,*itimerval)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_9bcef2bee794e377
+setitimer,amd64_arm64,amd64_arm64/setitimer/linux_golang_go,runtime,linux,,,"func(int32,*itimerval,*itimerval)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | seccome/Ehoney | zboya/golang_runtime_reading,v_9b294924165cf077
+setNonblock,amd64_arm64,amd64_arm64/setNonblock/linux,runtime,linux,,,func(int32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,seccome/Ehoney,v_53c38ba6424292c0
+settls,amd64,amd64/settls/linux_golang_go,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | seccome/Ehoney,v_2e582e46c6588eb8
+Sfence,amd64,amd64/Sfence,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_753ca7e37cbcf40a
+sha256Blocks,amd64_arm64,amd64_arm64/sha256Blocks,cell,linux,,,"func(*Hash,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,xssnick/tonutils-go,v_dc5ae0c282fc5d84
+sigaltstack,amd64_arm64,amd64_arm64/sigaltstack/linux_biscuit,runtime,linux,,,"func(*stackt,*stackt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_b253c180bfc8c383
+sigaltstack,amd64_arm64,amd64_arm64/sigaltstack/linux_ehoney,runtime,linux,,,"func(*stackt,*stackt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,seccome/Ehoney | zboya/golang_runtime_reading,v_65dd453e07a47525
+sigaltstack,amd64_arm64,amd64_arm64/sigaltstack/linux_tango_and_cloudflare_go,runtime,linux,,,"func(*stackt,*stackt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go,v_840bf80850cb944a
+signalHandler,amd64_arm64,amd64_arm64/signalHandler,safecopy,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_b2781192372da505
+Sigreturn,amd64,amd64/Sigreturn,sigframe,linux,,,func(*arch.UContext64)() arch=gvisor.dev/gvisor/pkg/sentry/arch,否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_c95964ebb84dd18b
+sigreturn__sigaction,amd64,amd64/sigreturn__sigaction,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go,v_2b99366e301601a1
+socket,amd64_arm64,amd64_arm64/socket/linux_golang_go,runtime,linux,,,"func(int32,int32,int32)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | seccome/Ehoney,v_527e94311926c950
+spinHint,amd64_arm64,amd64_arm64/spinHint,disruptor,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,smarty/go-disruptor,v_357f241a2d5aa980
+spinloop,amd64_arm64,amd64_arm64/spinloop,systrap,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_769cf1733b9b0c13
+sqrAmd64,amd64,amd64/sqrAmd64/linux_circl_and_3_more_fp25519,fp25519,linux,,,"func(*Elt,*Elt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_01937ed4d37a0463
+sqrAmd64,amd64,amd64/sqrAmd64/linux_circl_and_3_more_fp448,fp448,linux,,,"func(*Elt,*Elt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_cf17e735506d858c
+square,amd64,amd64/square/linux_codeclass_and_2_more,curve25519,linux,,,"func(*[5]uint64,*[5]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass | eolinker/goku_lite | kubernetes-retired/contrib | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading,v_77f6cb4912586e3a
+squaredDistance64AVX2,amd64,amd64/squaredDistance64AVX2,vecmath,linux,,,"func([]float64,[]float64)(float64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,vllm-project/semantic-router,v_5d81105924682911
+squareReduceADX,amd64,amd64/squareReduceADX,field4x64,linux,,,"func(*[4]uint64,*[4]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,decred/dcrd,v_e4a860ae23609bdc
+sSE2XorSlice,amd64,amd64/sSE2XorSlice,reedsolomon,linux,,,"func([]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_8369503c91e85f40
+sseInit,amd64,amd64/sseInit,kernel,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_ffc1ea306cccd164
+Sti,amd64,amd64/Sti,runtime,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_7eb58ae854ca9acf
+Store8,amd64_arm64,amd64_arm64/Store8/linux_ehoney,atomic,linux,,,"func(*uint8,uint8)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,seccome/Ehoney,v_ded1a638fe41b88f
+storeRelease,amd64,amd64/storeRelease,disruptor,linux,,,"func(*atomic.Int64,int64)() atomic=sync/atomic",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,smarty/go-disruptor,v_84a99561099e5dfd
+stub,amd64_arm64,amd64_arm64/stub,ptrace,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_d2ae3b75669d011e
+stubCall,amd64_arm64,amd64_arm64/stubCall/linux_gvisor_ptrace,ptrace,linux,,,"func(uintptr,uintptr)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_303b6ab5ee91e394
+subAmd64,amd64,amd64/subAmd64/linux_circl_and_3_more_fp25519,fp25519,linux,,,"func(*Elt,*Elt,*Elt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_d14f63b94cd510b2
+subAmd64,amd64,amd64/subAmd64/linux_circl_and_3_more_fp448,fp448,linux,,,"func(*Elt,*Elt,*Elt)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | moby/buildkit | podman-container-tools/buildah | qtgolang/SunnyNet | u-root/u-root,v_58140d93a7d1e7ca
+subAVX2,amd64,amd64/subAVX2/linux_circl_and_2_more_common,common,linux,,,"func(*[256]int16,*[256]int16,*[256]int16)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_084be0a0999d4d1e
+subAVX2,amd64,amd64/subAVX2/linux_circl_and_buildah_dilithium,dilithium,linux,,,"func(*[256]uint32,*[256]uint32,*[256]uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_52d6d32405aa082e
+sumVec,amd64,amd64/sumVec,mamabear,linux,,,"func(*uint64,*Element,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Consensys-Incorporated/gnark-crypto,v_2730686df71ca99f
+sumVec16_AVX512,amd64,amd64/sumVec16_AVX512/linux_gnark_crypto_babybear,babybear,linux,,,"func(*uint64,*Element)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Consensys-Incorporated/gnark-crypto,v_eb8e99448cb7192c
+sumVec24_AVX512,amd64,amd64/sumVec24_AVX512/linux_gnark_crypto_babybear,babybear,linux,,,"func(*uint64,*Element)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Consensys-Incorporated/gnark-crypto,v_5c1700abac5030da
+supportsAVX,amd64,amd64/supportsAVX,blake2b,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass,v_836295c8d5dbbb42
+supportsAVX2,amd64,amd64/supportsAVX2,blake2b,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass,v_af17b99e4d0e38ef
+supportSSE4,amd64,amd64/supportSSE4,blake2s,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass,v_78152e9b35ca8d92
+supportSSSE3,amd64,amd64/supportSSSE3,blake2s,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass,v_8737a65dccdf0a84
+supportsSSE4,amd64,amd64/supportsSSE4,blake2b,linux,,,func()(bool),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass,v_0cce7f94fc44d1be
+swap64,amd64,amd64/swap64,bswap,linux,,,func([]byte)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_f4976bc5e05d856a
+swapUint32,amd64_arm64,amd64_arm64/swapUint32,safecopy,linux,,,"func(unsafe.Pointer,uint32)(uint32,int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_03d52171866c7dfb
+swapUint64,amd64_arm64,amd64_arm64/swapUint64,safecopy,linux,,,"func(unsafe.Pointer,uint64)(uint64,int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ProjectClash/Clash-Legacy | gvisor/gvisor,v_165262f243100f9e
+SwitchPDT,amd64,amd64/SwitchPDT,cpu,linux,,,func(uintptr)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gopher-os/gopher-os,v_f4ec78215dd74118
+swizzleKeepAlphaAVX2,amd64,amd64/swizzleKeepAlpha,pixelconv,linux,AVX2,,"func([]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,TCNOco/TcNo-Acc-Switcher,v_725be3d1835a0ad7
+swizzleKeepAlphaSSSE3,amd64,amd64/swizzleKeepAlpha,pixelconv,linux,SSSE3,,"func([]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,TCNOco/TcNo-Acc-Switcher,v_c2af9b69452ca37c
+swizzleOpaqueAVX2,amd64,amd64/swizzleOpaque,pixelconv,linux,AVX2,,"func([]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,TCNOco/TcNo-Acc-Switcher,v_29671aab075e5ac3
+swizzleOpaqueAVX2NT,amd64,amd64/swizzleOpaque,pixelconv,linux,AVX2+NT,,"func([]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,TCNOco/TcNo-Acc-Switcher,v_c7f825c0284a4ea1
+swizzleOpaqueSSSE3,amd64,amd64/swizzleOpaque,pixelconv,linux,SSSE3,,"func([]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,TCNOco/TcNo-Acc-Switcher,v_b5fa490c2fe110db
+sys_clock_gettime,amd64_arm64,amd64_arm64/sys_clock_gettime,linux_user,linux,,,func()(int64),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_db849a2f0c4a69d0
+sys_exit,amd64_arm64,amd64_arm64/sys_exit,linux_user,linux,,,func(int32)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_af4d9fb0d0b43596
+sys_getrandom,amd64_arm64,amd64_arm64/sys_getrandom,linux_user,linux,,,"func([]byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_ebb2422fd11b75a2
+sys_write,amd64_arm64,amd64_arm64/sys_write,linux_user,linux,,,func(*byte)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_936129ed71ab1c8c
+syscallLoop,amd64_arm64,amd64_arm64/syscallLoop,testutil,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_3c39491b511874d1
+SyscallWrite_Linux,amd64,amd64/SyscallWrite_Linux,asmpkg,linux,,,"func(int,string)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,chai2010/advanced-go-programming-book,v_2c0ce4a4ac95df99
+sysMmap,amd64,amd64/sysMmap/linux_biscuit,runtime,linux,,,"func(unsafe.Pointer,uintptr,int32,int32,int32,uint32)(unsafe.Pointer,int) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_ae09ba76aae14dde
+sysMmap,amd64_arm64,amd64_arm64/sysMmap/linux_tango_and_cloudflare_go,runtime,linux,,,"func(unsafe.Pointer,uintptr,int32,int32,int32,uint32)(unsafe.Pointer,int) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | seccome/Ehoney | zboya/golang_runtime_reading,v_a31afa09c8a6b8c0
+sysMunmap,amd64,amd64/sysMunmap/linux_biscuit,runtime,linux,,,"func(unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_6ab226d876157bd3
+sysMunmap,amd64_arm64,amd64_arm64/sysMunmap/linux_tango_and_cloudflare_go,runtime,linux,,,"func(unsafe.Pointer,uintptr)() unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | seccome/Ehoney | zboya/golang_runtime_reading,v_4d858184139e07d9
+sysSigaction,amd64,amd64/sysSigaction,runtime,linux,,,"func(uintptr,*sigactiont,*sigactiont,uintptr)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zboya/golang_runtime_reading,v_67f593ee3c7ee17b
+tangleAVX2,amd64,amd64/tangleAVX2/linux_circl_and_2_more,common,linux,,,func(*[256]int16)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet,v_684b0b7129e02b6d
+tgkill,amd64_arm64,amd64_arm64/tgkill/linux_golang_go,runtime,linux,,,"func(int,int,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go | seccome/Ehoney,v_adf24d1aa12ca976
+timer_create,amd64_arm64,amd64_arm64/timer_create/linux_golang_go,runtime,linux,,,"func(int32,*sigevent,*int32)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go,v_3ee48e5b5d888bea
+timer_delete,amd64_arm64,amd64_arm64/timer_delete/linux_golang_go,runtime,linux,,,func(int32)(int32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/go,v_1b3e1e62acad961b
+timer_settime,amd64_arm64,amd64_arm64/timer_settime/linux_golang_go,runtime,linux,,,"func(int32,int32,*itimerspec,*itimerspec)(int32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_ef8f86f943543b3a
+touch,amd64_arm64,amd64_arm64/touch,testutil,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_e71346dc4f5efc91
+trapret,amd64,amd64/trapret,runtime,linux,,,"func(*[TFSIZE]uintptr,uintptr)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_cf72c91ac2cbe217
+twiddleRegsFault,amd64_arm64,amd64_arm64/twiddleRegsFault,testutil,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_ae98bdb1bdc4b02f
+twiddleRegsSyscall,amd64_arm64,amd64_arm64/twiddleRegsSyscall,testutil,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,gvisor/gvisor,v_5d320499dff7e7f1
+union16,amd64,amd64/union16,sortedset,linux,,,"func([]byte,[]byte,[]byte)(int,int,int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_767b39700406f96f
+updateAsm,amd64_arm64,amd64_arm64/updateAsm,crc64nvme,linux,,,"func(uint64,[]byte)(uint64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_003122f303fd775c
+updateAsm512,amd64,amd64/updateAsm512,crc64nvme,linux,,,"func(uint64,[]byte)(uint64)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_c0795fc5df19fcf7
+updateSSE4,amd64,amd64/updateSSE4/linux_highwayhash,highwayhash,linux,,,"func(*[16]uint64,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,minio/highwayhash | vitessio/vitess,v_3916ec4b3961ba28
+valgrindClientRequest,amd64_arm64,amd64_arm64/valgrindClientRequest,runtime,linux,,valgrind,"func(uintptr,uintptr,uintptr,uintptr,uintptr,uintptr)(uintptr)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | golang/go,v_6b5d2844999866e8
+validateAvx,amd64,amd64/validateAvx,utf8,linux,,,func([]byte)(byte),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,segmentio/asm,v_21c946f2eecedb22
+validatePrefixAndSuffixLengthValuesAVX2,amd64,amd64/validatePrefixAndSuffixLengthValuesAVX2,delta,linux,,,"func([]int32,[]int32,int)(int,int,bool)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,parquet-go/parquet-go,v_6d536003c026254d
+vectorSum_avx512,amd64,amd64/vectorSum_avx512,extensions,linux,,,"func(*[4]uint64,*E4,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Consensys-Incorporated/gnark-crypto,v_e607518e4896acd6
+vectorSum_E6_avx512,amd64,amd64/vectorSum_E6_avx512,extensions,linux,,,"func(*[24]uint64,*E6,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Consensys-Incorporated/gnark-crypto,v_cb2c9c8aa4c1840f
+wrDR0,amd64,amd64/wrDR0,kvm,linux,,,func(uint64)(),是,原用例在虚拟化环境中使用调试寄存器。普通用户态不能执行该特权指令，未构造会触发异常的独立程序。,gvisor/gvisor,v_09691b1e00bae57f
+wrDR6,amd64,amd64/wrDR6,kvm,linux,,,func(uint64)(),是,原用例在虚拟化环境中使用调试寄存器。普通用户态不能执行该特权指令，未构造会触发异常的独立程序。,gvisor/gvisor,v_6042c7a0b423d68d
+wrDR7,amd64,amd64/wrDR7,kvm,linux,,,func(uint64)(),是,原用例在虚拟化环境中使用调试寄存器。普通用户态不能执行该特权指令，未构造会触发异常的独立程序。,gvisor/gvisor,v_b02d58d47c7d4b10
+Write,amd64_arm64,amd64_arm64/Write/linux_go_fuse_barrier,barrier,linux,,,func()(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,hanwen/go-fuse,v_95cffde3a27a6cab
+Write,amd64_arm64,amd64_arm64/Write/linux_tamago_reg,reg,linux,,,"func(uint32,uint32)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_c2d12693a3fe9125
+write,amd64_arm64,amd64_arm64/write/linux_biscuit,runtime,linux,,,"func(uintptr,unsafe.Pointer,int32)(int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_09a1fb9f575fd4f9
+write,amd64_arm64,amd64_arm64/write/linux_golang_runtime_reading,runtime,linux,,,"func(uintptr,unsafe.Pointer,int32)(int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,zboya/golang_runtime_reading,v_f70c4cb17d6f203a
+write1,amd64_arm64,amd64_arm64/write1/linux_tango_and_cloudflare_go,runtime,linux,,,"func(uintptr,unsafe.Pointer,int32)(int32) unsafe=unsafe",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,bytedance/tango | cloudflare/go | golang/go | seccome/Ehoney,v_2b3a7167b9b2e4d0
+Write64,amd64_arm64,amd64_arm64/Write64,reg,linux,,,"func(uint64,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_8b02714f958387c1
+Write8,amd64_arm64,amd64_arm64/Write8,reg,linux,,,"func(uint32,uint8)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_9cec66ea08b1a80f
+writeBlocks,amd64,amd64/writeBlocks/linux_goku_lite_and_ehoney,xxhash,linux,,,"func(*Digest,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,eolinker/goku_lite | seccome/Ehoney,v_6150b31116ba6a9b
+writeBlocks,amd64,amd64/writeBlocks/linux_psiphon_tunnel_core,xxhash,linux,,,"func(*xxh,[]byte)([]byte)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_f7dd98ccc7d2b33a
+writeBlocks,amd64_arm64,amd64_arm64/writeBlocks/linux_compress_and_3_more,xxhash,linux,,,"func(*Digest,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | klauspost/compress | moby/buildkit | neuvector/neuvector | podman-container-tools/buildah | skycoin/skycoin | u-root/u-root,v_98c27671b8b6bf42
+writeBlocks,amd64_arm64,amd64_arm64/writeBlocks/linux_xxhash_and_5_more,xxhash,linux,,,"func(*Digest,[]byte)(int)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,ccfos/huatuo | cespare/xxhash | cloudflare/cfssl | moby/buildkit | neuvector/neuvector | podman-container-tools/buildah,v_bb74082a42763e94
+WriteMSR,amd64,amd64/WriteMSR,reg,linux,,,"func(uint64,uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,usbarmory/tamago,v_efd7131b2397aa47
+Wrmsr,amd64,amd64/Wrmsr,runtime,linux,,,"func(int,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit,v_cd787f5f99fe8248
+wrmsr,amd64,amd64/wrmsr,kernel,linux,,,"func(uint32,uintptr)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,icexin/eggos,v_b0141f4ce66b6b95
+x86extensions,amd64,amd64/x86extensions/linux_compress_and_3_more,cpuinfo,linux,,,"func()(bool,bool)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | ccfos/huatuo | klauspost/compress | moby/buildkit | neuvector/neuvector | podman-container-tools/buildah | skycoin/skycoin | u-root/u-root,v_804882a3fbb2c182
+xgetbv,amd64,amd64/xgetbv/linux_biscuit_and_golang_runtime_reading_cpu,cpu,linux,,,"func()(uint32,uint32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,dvyukov/go-fuzz | mit-pdos/biscuit | zboya/golang_runtime_reading,v_57e8dcd0b8c528d1
+xgetbv,amd64,amd64/xgetbv/linux_dcrd_compress,compress,linux,,,func()(uint32),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,decred/dcrd,v_f649eae82c68993c
+xgetbv,amd64,amd64/xgetbv/linux_gmsm_and_11_more_cpu,cpu,linux,,,"func()(uint32,uint32)",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,BytomDAO/bytom | Golangltd/codeclass | Psiphon-Labs/psiphon-tunnel-core | ZenGeekLabs/DJOneHub | bytedance/tango | ccfos/huatuo | cloudflare/cfssl | cloudflare/go | emmansun/gmsm | eolinker/goku_lite | gobwas/ws | goccy/go-json | golang/go | golang/sys | mit-pdos/biscuit | moby/buildkit | nobiyou/wx_channel | podman-container-tools/buildah | qtgolang/SunnyNet | rogerbush007-a11y/DJOneHub-mac-enhanced | seccome/Ehoney | skycoin/skycoin | u-root/u-root | zboya/golang_runtime_reading,v_659f1fd1e028ff98
+xorbkd,amd64,amd64/xorbkd/linux_v2fly_v2ray_core_and_v2ray_v2ray_core_kcp,kcp,linux,,,func([]byte)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,XTLS/Xray-core | master-coder-ll/v2ray-web-manager | v2fly/v2ray-core | v2ray/v2ray-core,v_a9d94730459e8b7f
+xorBlocksSSE2,amd64,amd64/xorBlocksSSE2/linux_crypto_and_5_more,argon2,linux,,,"func(*block,*block,*block,*block)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,golang/crypto | moby/buildkit | occupysaas/zeroauthy | podman-container-tools/buildah | status-im/status-go | t8y2/motty,v_f18e49ecc233c23f
+xorBlocksSSE2,amd64,amd64/xorBlocksSSE2/linux_goku_lite,argon2,linux,,,"func(*block,*block,*block,*block)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,eolinker/goku_lite,v_c4a38c2839f6ea7c
+xorBytes,amd64_arm64,amd64_arm64/xorBytes/linux_tango_and_psiphon_tunnel_core,subtle,linux,,,"func(*byte,*byte,*byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core | bytedance/tango | cloudflare/go | golang/go,v_ebff5a94c80fed18
+xorBytesSSE2,amd64,amd64/xorBytesSSE2/linux_psiphon_tunnel_core_xor,xor,linux,,,"func(*byte,*byte,*byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Psiphon-Labs/psiphon-tunnel-core,v_05ea7b1d0c4d64eb
+xorfwd,amd64,amd64/xorfwd/linux_v2fly_v2ray_core_and_v2ray_v2ray_core_kcp,kcp,linux,,,func([]byte)(),否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,XTLS/Xray-core | master-coder-ll/v2ray-web-manager | v2fly/v2ray-core | v2ray/v2ray-core,v_dcbe1ba06c391189
+xorIn4AVX2,amd64,amd64/xorIn4AVX2,keccakx4,linux,,,"func(*State4,*byte,*byte,*byte,*byte,int)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,emmansun/gmsm,v_8a7aba1ed8da8de7
+xorKeyStream,amd64,amd64/xorKeyStream,rc4,linux,,,"func(*byte,*byte,int,*[256]uint32,*uint8,*uint8)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,mit-pdos/biscuit | zboya/golang_runtime_reading,v_fcbb4feb65e67df9
+xorSliceAVX512,amd64,amd64/xorSliceAVX512,roaring,linux,,,"func([]uint64,[]uint64,[]uint64)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,RoaringBitmap/roaring,v_b09fb67f03d27a7e
+xorSrc1,amd64,amd64/xorSrc1,xor,linux,,,"func([]byte,[]byte,[]byte)()",否,当前索引未标记直接关联的上游测试或基准，语料中无独立入口,Golangltd/codeclass,v_a915405e0871f305

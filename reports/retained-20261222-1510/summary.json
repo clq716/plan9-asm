@@ -1,0 +1,36 @@
+{
+  "scope": "reports/retained-20261222-1510",
+  "entries": 596,
+  "linux_applicable": 578,
+  "passed": 578,
+  "build_failed": 0,
+  "test_failed": 0,
+  "not_applicable": 18,
+  "bench_rows": 845,
+  "excluded_bench_rows": 0,
+  "by_arch": {
+    "amd64": {
+      "applicable": 578,
+      "test_passed": 578,
+      "bench_completed": 578,
+      "bench_rows": 605
+    },
+    "arm64": {
+      "applicable": 233,
+      "test_passed": 233,
+      "bench_completed": 233,
+      "bench_rows": 240
+    }
+  },
+  "source_report": "reports/retained-20261222-1438",
+  "exclusion_reason": "java_source",
+  "by_category": {
+    "amd64": {
+      "两项均通过": 345
+    },
+    "amd64_arm64": {
+      "两项均通过": 233,
+      "平台不适用": 18
+    }
+  }
+}

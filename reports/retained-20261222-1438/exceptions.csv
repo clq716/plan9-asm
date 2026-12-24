@@ -1,0 +1,21 @@
+﻿实现 ID,函数,类型,平台,用例目录,批次,首轮结论,修复前结论,最新结论,证据来源,功能入口,基准入口,amd64 功能,amd64 基准,amd64 日志编号,amd64 备注,arm64 功能,arm64 基准,arm64 日志编号,arm64 备注
+v_2da82d3fc335a8db,pipe,amd64_arm64,freebsd,amd64_arm64/pipe/freebsd/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestPipe,BenchmarkPipe,平台不适用,平台不适用,,仅适用于 freebsd,平台不适用,平台不适用,,仅适用于 freebsd
+v_afd3999d0bccb20d,pipe,amd64_arm64,netbsd,amd64_arm64/pipe/netbsd/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestPipe,BenchmarkPipe,平台不适用,平台不适用,,仅适用于 netbsd,平台不适用,平台不适用,,仅适用于 netbsd
+v_aafbd736bb139eb3,pipe2,amd64_arm64,freebsd,amd64_arm64/pipe2/freebsd_ehoney/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestPipe2,BenchmarkPipe2,平台不适用,平台不适用,,仅适用于 freebsd,平台不适用,平台不适用,,仅适用于 freebsd
+v_7304bbc6dcb962a7,pipe2,amd64_arm64,freebsd,amd64_arm64/pipe2/freebsd_golang_go/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestPipe2,BenchmarkPipe2,平台不适用,平台不适用,,仅适用于 freebsd,平台不适用,平台不适用,,仅适用于 freebsd
+v_138d8838930ca844,pipe2,amd64_arm64,freebsd,amd64_arm64/pipe2/freebsd_tango_and_cloudflare_go/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestPipe2,BenchmarkPipe2,平台不适用,平台不适用,,仅适用于 freebsd,平台不适用,平台不适用,,仅适用于 freebsd
+v_a89fe0e3f461f05a,pipe2,amd64_arm64,netbsd,amd64_arm64/pipe2/netbsd_ehoney/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestPipe2,BenchmarkPipe2,平台不适用,平台不适用,,仅适用于 netbsd,平台不适用,平台不适用,,仅适用于 netbsd
+v_36debc08f7caca3c,pipe2,amd64_arm64,netbsd,amd64_arm64/pipe2/netbsd_golang_go/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestPipe2,BenchmarkPipe2,平台不适用,平台不适用,,仅适用于 netbsd,平台不适用,平台不适用,,仅适用于 netbsd
+v_98e35374e6430de0,pipe2,amd64_arm64,netbsd,amd64_arm64/pipe2/netbsd_tango_and_2_more/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestPipe2,BenchmarkPipe2,平台不适用,平台不适用,,仅适用于 netbsd,平台不适用,平台不适用,,仅适用于 netbsd
+v_2378132c989b6443,read,amd64_arm64,freebsd,amd64_arm64/read/freebsd_ehoney/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestRead,BenchmarkRead,平台不适用,平台不适用,,仅适用于 freebsd,平台不适用,平台不适用,,仅适用于 freebsd
+v_78fe1eef3cdf3ab3,read,amd64_arm64,freebsd,amd64_arm64/read/freebsd_golang_go/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestRead,BenchmarkRead,平台不适用,平台不适用,,仅适用于 freebsd,平台不适用,平台不适用,,仅适用于 freebsd
+v_b8e22ede01c25274,read,amd64_arm64,freebsd,amd64_arm64/read/freebsd_tango_and_cloudflare_go/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestRead,BenchmarkRead,平台不适用,平台不适用,,仅适用于 freebsd,平台不适用,平台不适用,,仅适用于 freebsd
+v_e86e31376be46126,read,amd64_arm64,netbsd,amd64_arm64/read/netbsd_ehoney/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestRead,BenchmarkRead,平台不适用,平台不适用,,仅适用于 netbsd,平台不适用,平台不适用,,仅适用于 netbsd
+v_0752a5c01046671b,read,amd64_arm64,netbsd,amd64_arm64/read/netbsd_golang_go/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestRead,BenchmarkRead,平台不适用,平台不适用,,仅适用于 netbsd,平台不适用,平台不适用,,仅适用于 netbsd
+v_10791d25ec48eb1a,read,amd64_arm64,netbsd,amd64_arm64/read/netbsd_tango_and_cloudflare_go/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestRead,BenchmarkRead,平台不适用,平台不适用,,仅适用于 netbsd,平台不适用,平台不适用,,仅适用于 netbsd
+v_02edfcce8dc5fc69,sigprocmask,amd64_arm64,freebsd,amd64_arm64/sigprocmask/freebsd_ehoney/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestSigprocmask,BenchmarkSigprocmask,平台不适用,平台不适用,,仅适用于 freebsd,平台不适用,平台不适用,,仅适用于 freebsd
+v_1f747d51c3fbed7f,sigprocmask,amd64_arm64,freebsd,amd64_arm64/sigprocmask/freebsd_golang_go/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestSigprocmask,BenchmarkSigprocmask,平台不适用,平台不适用,,仅适用于 freebsd,平台不适用,平台不适用,,仅适用于 freebsd
+v_f74a033b05d1ab22,sigprocmask,amd64_arm64,freebsd,amd64_arm64/sigprocmask/freebsd_tango_and_cloudflare_go/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestSigprocmask,BenchmarkSigprocmask,平台不适用,平台不适用,,仅适用于 freebsd,平台不适用,平台不适用,,仅适用于 freebsd
+v_6e6fc8e1efddbc8f,sigprocmask,amd64_arm64,netbsd,amd64_arm64/sigprocmask/netbsd_ehoney/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestSigprocmask,BenchmarkSigprocmask,平台不适用,平台不适用,,仅适用于 netbsd,平台不适用,平台不适用,,仅适用于 netbsd
+v_671a68ae9290cb59,sigprocmask,amd64_arm64,netbsd,amd64_arm64/sigprocmask/netbsd_golang_go/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestSigprocmask,BenchmarkSigprocmask,平台不适用,平台不适用,,仅适用于 netbsd,平台不适用,平台不适用,,仅适用于 netbsd
+v_1f86f832715be9e0,sigprocmask,amd64_arm64,netbsd,amd64_arm64/sigprocmask/netbsd_tango_and_2_more/isolated,新增,平台不适用,平台不适用,平台不适用,沿用首轮,TestSigprocmask,BenchmarkSigprocmask,平台不适用,平台不适用,,仅适用于 netbsd,平台不适用,平台不适用,,仅适用于 netbsd

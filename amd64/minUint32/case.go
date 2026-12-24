@@ -1,0 +1,57 @@
+package parquet
+
+import "testing"
+
+// AVX-512 dispatch is disabled to test the portable assembly branch.
+var hasAVX512VL bool
+
+func sample(n, mode int) []uint32 {
+	a := make([]uint32, n)
+	for i := range a {
+		switch mode {
+		case 0:
+			a[i] = uint32((i*31+13)%137 - 68)
+		case 1:
+			a[i] = uint32(i / 2)
+		case 2:
+			a[i] = uint32((n - i) / 2)
+		case 3:
+			a[i] = uint32(7)
+		}
+	}
+	return a
+}
+
+func reference(a []uint32) uint32 {
+	if len(a) == 0 {
+		return 0
+	}
+	v := a[0]
+	for _, w := range a[1:] {
+		if w < v {
+			v = w
+		}
+	}
+	return v
+}
+func Check(t *testing.T) {
+
+	for _, n := range []int{0, 1, 2, 3, 15, 16, 17, 31, 32, 33, 127, 128, 1023} {
+		for mode := 0; mode < 4; mode++ {
+			a := sample(n, mode)
+			want := reference(a)
+			if got := minUint32(a); got != want {
+				t.Fatalf("n=%d mode=%d got=%v want=%v", n, mode, got, want)
+			}
+		}
+	}
+}
+func Measure(b *testing.B) {
+	a := sample(1024, 0)
+	b.SetBytes(int64(len(a) * 4))
+	b.ReportAllocs()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		minUint32(a)
+	}
+}

@@ -1,0 +1,7 @@
+﻿实现 ID,函数,类型,平台,用例目录,批次,首轮结论,修复前结论,最新结论,证据来源,功能入口,基准入口,amd64 功能,amd64 基准,amd64 日志编号,amd64 备注,arm64 功能,arm64 基准,arm64 日志编号,arm64 备注
+v_464dede57e6ac016,RaceUncheckedAtomicCompareAndSwapUintptr,amd64_arm64,linux,amd64_arm64/RaceUncheckedAtomicCompareAndSwapUintptr/linux_yaklang,补齐同名实现,未接入,未接入,功能未通过,本轮实测,TestImplementation,BenchmarkImplementation,通过,已产出,new-amd64-45,,失败,未运行,new-arm64-35,匹配旧值 0 时交换失败。old 和 new 都装入 R1，STLXR 写入的 R2 未装入 new。
+v_b15608ac7698ed48,RawSyscall,amd64_arm64,darwin,amd64_arm64/RawSyscall/darwin_biscuit_and_golang_runtime_reading,补齐同名实现,未接入,未接入,仅交叉编译,本轮交叉编译,TestRawSyscall,BenchmarkRawSyscall,仅交叉编译,未运行,,已核对目标汇编符号，缺少 Darwin 实机,仅交叉编译,未运行,,已核对目标汇编符号，缺少 Darwin 实机
+v_8726ed75b1efa687,RawSyscall,amd64_arm64,darwin,amd64_arm64/RawSyscall/darwin_golang_go_and_2_more,补齐同名实现,未接入,未接入,仅交叉编译,本轮交叉编译,TestRawSyscall,BenchmarkRawSyscall,仅交叉编译,未运行,,已核对目标汇编符号，缺少 Darwin 实机,仅交叉编译,未运行,,已核对目标汇编符号，缺少 Darwin 实机
+v_56df66b727cf0d1f,read,amd64_arm64,darwin,amd64_arm64/read/darwin/isolated,补齐同名实现,未接入,未接入,仅交叉编译,本轮交叉编译,TestRead,BenchmarkRead,仅交叉编译,未运行,,已核对目标汇编符号，缺少 Darwin 实机,仅交叉编译,未运行,,已核对目标汇编符号，缺少 Darwin 实机
+v_a1e3664b33dfd063,sub,amd64_arm64,linux,amd64_arm64/sub,补齐同名实现,未接入,未接入,功能未通过,本轮实测,TestImplementation,BenchmarkImplementation,通过,已产出,new-amd64-40,,失败,未运行,new-arm64-30,"13 − 5 得到 −8，按 x − y 应为 8。ARM64 的 SUB R0, R1, R0 计算 y − x。"
+v_a3fbd43fd2dd8ea1,usleep,amd64_arm64,darwin,amd64_arm64/usleep/darwin/isolated,补齐同名实现,未接入,未接入,仅交叉编译,本轮交叉编译,TestUsleep,BenchmarkUsleep,仅交叉编译,未运行,,已核对目标汇编符号，缺少 Darwin 实机,仅交叉编译,未运行,,已核对目标汇编符号，缺少 Darwin 实机

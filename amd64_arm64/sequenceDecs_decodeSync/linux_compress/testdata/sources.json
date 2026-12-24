@@ -1,0 +1,233 @@
+{
+  "directory": "amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+  "implementations": [
+    {
+      "implementation_id": "v_51076771c8fd5a14",
+      "arch": "amd64_arm64",
+      "version_path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+      "symbol": "sequenceDecs_decodeSync_amd64",
+      "signature": "func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",
+      "source": {
+        "projects": "klauspost/compress",
+        "commits": {
+          "klauspost/compress": "47aca017e71425e6c528438d41a755926da2198f"
+        },
+        "upstream_files": [
+          "zstd/seqdec_amd64.s",
+          "zstd/seqdec_arm64.s"
+        ]
+      },
+      "test": "TestSequenceDecsDecodeSyncAmd64/TestSequenceDecsDecodeSyncArm64",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncAmd64/BenchmarkSequenceDecsDecodeSyncArm64",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/go.mod",
+          "target": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "fb88686ac1e30d91934dbd684cb6c6ebdb6c1de47189cb9537444f10eb7e29eb",
+          "size": 79,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/run_test.go",
+          "target": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "1716c47e6a3aa415ba4471ac62f42dedb1060ce8aac44498388640423a3c8191",
+          "size": 9640,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/seqdec_impl_amd64_test.go",
+          "target": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/seqdec_impl_amd64_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "873d1c287b1ac5cc56a918fa222eeff18947f08d8cb315711aac92407f1fc2c8",
+          "size": 729,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build amd64 && !noasm && gc",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/seqdec_impl_arm64_test.go",
+          "target": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/seqdec_impl_arm64_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "f7ca4b0e4b3bd3bf10f137b11fe5c92ad7d2713b38f7d529a7bb5088af9ec2bb",
+          "size": 399,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build arm64 && !noasm && gc",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_test.go",
+          "target": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "fcd7cdda7d863f6ff49e934ec18b8a7c1b25b24d26aa22281c2c46f0522a3a8f",
+          "size": 24628,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/interface_sequenceDecs_decodeSync_amd64.go",
+          "sha256": "12bdd78421a8f69e3d1a1bea2fbc6e75272f4a512a47ea85407c8e98c39c6c53",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/interface_sequenceDecs_decodeSync_arm64.go",
+          "sha256": "4315eea9c920f6e2b75e06ddd0f7f81bfa69bd088504a040a1fbd8d74e47aeed",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/interface_sequenceDecs_decodeSync_bmi2_amd64.go",
+          "sha256": "1c689d534a223af512943709ea77a81a6a79614902ec1b1c72319ad85d26289e",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_amd64.s",
+          "sha256": "bf31567d42268d9801908cf46774b7acf188b5dfec965cc62cef1c99b8e9b0b2",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_arm64.s",
+          "sha256": "de723a934117b81f5f2337c57dd552e35b077ba0e9514020a01f6acc3d1bddda",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_bmi2_amd64.s",
+          "sha256": "b801e5583c408fb2c645e38946ab91bcf1dae92e502d0a148ed68a0bb4298347",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_test.go",
+          "sha256": "fcd7cdda7d863f6ff49e934ec18b8a7c1b25b24d26aa22281c2c46f0522a3a8f",
+          "role": "test entry (current)"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_a3049b0893b8100e",
+      "arch": "amd64_arm64",
+      "version_path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+      "symbol": "sequenceDecs_decodeSync_bmi2",
+      "signature": "func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",
+      "source": {
+        "projects": "klauspost/compress",
+        "commits": {
+          "klauspost/compress": "47aca017e71425e6c528438d41a755926da2198f"
+        },
+        "upstream_files": [
+          "zstd/seqdec_amd64.s",
+          "zstd/seqdec_arm64.s"
+        ]
+      },
+      "test": "TestSequenceDecsDecodeSyncBmi2",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncBmi2",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/go.mod",
+          "target": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "fb88686ac1e30d91934dbd684cb6c6ebdb6c1de47189cb9537444f10eb7e29eb",
+          "size": 79,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/run_test.go",
+          "target": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "1716c47e6a3aa415ba4471ac62f42dedb1060ce8aac44498388640423a3c8191",
+          "size": 9640,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/seqdec_impl_amd64_test.go",
+          "target": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/seqdec_impl_amd64_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "873d1c287b1ac5cc56a918fa222eeff18947f08d8cb315711aac92407f1fc2c8",
+          "size": 729,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build amd64 && !noasm && gc",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/seqdec_impl_arm64_test.go",
+          "target": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/seqdec_impl_arm64_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "f7ca4b0e4b3bd3bf10f137b11fe5c92ad7d2713b38f7d529a7bb5088af9ec2bb",
+          "size": 399,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build arm64 && !noasm && gc",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_test.go",
+          "target": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "fcd7cdda7d863f6ff49e934ec18b8a7c1b25b24d26aa22281c2c46f0522a3a8f",
+          "size": 24628,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64_arm64/sequenceDecs_decodeSync/linux_compress",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/interface_sequenceDecs_decodeSync_amd64.go",
+          "sha256": "12bdd78421a8f69e3d1a1bea2fbc6e75272f4a512a47ea85407c8e98c39c6c53",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/interface_sequenceDecs_decodeSync_arm64.go",
+          "sha256": "4315eea9c920f6e2b75e06ddd0f7f81bfa69bd088504a040a1fbd8d74e47aeed",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/interface_sequenceDecs_decodeSync_bmi2_amd64.go",
+          "sha256": "1c689d534a223af512943709ea77a81a6a79614902ec1b1c72319ad85d26289e",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_amd64.s",
+          "sha256": "bf31567d42268d9801908cf46774b7acf188b5dfec965cc62cef1c99b8e9b0b2",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_arm64.s",
+          "sha256": "de723a934117b81f5f2337c57dd552e35b077ba0e9514020a01f6acc3d1bddda",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_bmi2_amd64.s",
+          "sha256": "b801e5583c408fb2c645e38946ab91bcf1dae92e502d0a148ed68a0bb4298347",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/sequenceDecs_decodeSync/linux_compress/sequenceDecs_decodeSync_test.go",
+          "sha256": "fcd7cdda7d863f6ff49e934ec18b8a7c1b25b24d26aa22281c2c46f0522a3a8f",
+          "role": "test entry (current)"
+        }
+      ]
+    }
+  ]
+}

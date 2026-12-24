@@ -1,0 +1,371 @@
+{
+  "directory": "amd64_arm64/rt_sigaction",
+  "implementations": [
+    {
+      "implementation_id": "v_42c6a4ab64802589",
+      "arch": "amd64_arm64",
+      "arches_tested": [
+        "amd64",
+        "arm64"
+      ],
+      "version_path": "amd64_arm64/rt_sigaction/linux_golang_go",
+      "symbol": "rt_sigaction",
+      "signature": "func(uintptr,*sigactiont,*sigactiont,uintptr)(int32)",
+      "source": {
+        "project": "golang/go",
+        "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+        "upstream_files": [
+          "src/runtime/sys_linux_amd64.s",
+          "src/runtime/sys_linux_arm64.s",
+          "tool/go/src/runtime/sys_linux_amd64.s",
+          "tool/go/src/runtime/sys_linux_arm64.s"
+        ],
+        "projects": [
+          {
+            "project": "golang/go",
+            "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a"
+          },
+          {
+            "project": "seccome/Ehoney",
+            "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7"
+          }
+        ],
+        "body_owner_arm64": "amd64_arm64/rt_sigaction/linux_biscuit (resolved body amd64_arm64/rt_sigaction/linux_biscuit/rt_sigaction_arm64.s)"
+      },
+      "test": "TestRtSigaction",
+      "benchmark": "BenchmarkRtSigaction",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/_body_amd64.s",
+          "purpose": "Byte-identical copy of the original amd64 body amd64_arm64/rt_sigaction/linux_golang_go/rt_sigaction_amd64.s inside the test package.",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/_body_amd64.s",
+          "sha256": "8d8140b3820721727372812dc8fa2e0ca6b4e2c703528e7f5376f588fd71a372",
+          "size": 557,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_amd64.s",
+          "execution_path": "module plan9.local/amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone",
+          "verification": "sha256 equals original rt_sigaction_amd64.s"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/_body_arm64.s",
+          "purpose": "Byte-identical copy of the resolved arm64 body from amd64_arm64/rt_sigaction/linux_biscuit/rt_sigaction_arm64.s; removes the cross-directory include shim dependency.",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/_body_arm64.s",
+          "sha256": "7e50a9bf92bc578873c43559efc85c697084095e2f379914f220d4d90f0a34dd",
+          "size": 513,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_arm64.s",
+          "execution_path": "module plan9.local/amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone",
+          "verification": "sha256 equals amd64_arm64/rt_sigaction/linux_biscuit/rt_sigaction_arm64.s"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/entry_amd64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·rt_sigaction ·rt_sigaction + include local body.",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/entry_amd64.s",
+          "sha256": "e8aedd6669e7a1a2921b491ff930f69e7e0c5921d79225369c14f701e6402350",
+          "size": 327,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles=[entry_amd64.s]",
+          "verification": "nm/objdump standalone.rt_sigaction.abi0; required amd64 test"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/entry_arm64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·rt_sigaction ·rt_sigaction + include local body.",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/entry_arm64.s",
+          "sha256": "bd3be5eceea8a7a3e92cc6f0623d223c7f64e52fc020fdb47894cbaffd26fef6",
+          "size": 327,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled .s; SFiles=[entry_arm64.s]",
+          "verification": "nm/objdump standalone.rt_sigaction.abi0; required arm64 test"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/include/3d9fd4ba01e38625_go_tls.h",
+          "purpose": "Byte-identical copy of the version include header 3d9fd4ba01e38625_go_tls.h.",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/include/3d9fd4ba01e38625_go_tls.h",
+          "sha256": "3d9fd4ba01e38625f13f17d0c0755a8e20043871af3d860197861974f0d48d39",
+          "size": 1467,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/include/4b3c812cf116780f_go_tls.h",
+          "purpose": "Byte-identical copy of the version include header 4b3c812cf116780f_go_tls.h.",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/include/7832f3b0a3d91852_abi_amd64.h",
+          "purpose": "Byte-identical copy of the version include header 7832f3b0a3d91852_abi_amd64.h.",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/include/7832f3b0a3d91852_abi_amd64.h",
+          "sha256": "7832f3b0a3d91852a53705f3df6d16d69e1e785cfd1d733ee33229411cd26717",
+          "size": 2795,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/interface.go",
+          "purpose": "Test-package declaration: func(uintptr,*sigactiont,*sigactiont,uintptr)(int32).",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/interface.go",
+          "sha256": "20a35743384cb69dc29501be959131b899983f9812b84951cebaeb7889fecddf",
+          "size": 103,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "linked call used by test/bench"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/support.go",
+          "purpose": "Kernel type definitions and hackmode/hack_* placeholders required by the body; hackmode stays zero so the real syscall path runs.",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/support.go",
+          "sha256": "8c51d22c5349fac821cef0dfe6e872ef8507363515ddea88755386fa6dbd95ee",
+          "size": 369,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "unsafe.Sizeof/Offsetof assertions; test asserts hackmode==0"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/rt_sigaction_test.go",
+          "purpose": "Functional test and benchmark: independent kernel-side observations, error paths and state restoration; benchmark uses a safe query/error/idempotent path.",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/rt_sigaction_test.go",
+          "sha256": "763f64900fac556e1b1eac0a23d2984c95ac8af7bb9f35e1daa6e08c281f77ac",
+          "size": 4802,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "isolated child go test where signals/threads are involved; benchmark",
+          "verification": "TestRtSigaction and BenchmarkRtSigaction"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/go.mod",
+          "purpose": "Standalone module for the test package (no external dependencies).",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/isolated/standalone/go.mod",
+          "sha256": "24ddde25774926a966a3c22eb50e02be419c93f77e11d9d721e79d074c1c2dbe",
+          "size": 89,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.24",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_golang_go/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64, arm64 in isolated/standalone.",
+          "target": "amd64_arm64/rt_sigaction/linux_golang_go/run_test.go",
+          "sha256": "251100958f6e0eb89022e4cf43770246f99135bff574b6816e30655cc75b7312",
+          "size": 9128,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/rt_sigaction/linux_golang_go/interface.go",
+          "sha256": "4f1bfe33599d986469e0749913b99da59465ce59cc7f46126f021cb7f5b1c1fe",
+          "size": 311
+        },
+        {
+          "path": "amd64_arm64/rt_sigaction/linux_golang_go/rt_sigaction_amd64.s",
+          "sha256": "8d8140b3820721727372812dc8fa2e0ca6b4e2c703528e7f5376f588fd71a372",
+          "size": 557
+        },
+        {
+          "path": "amd64_arm64/rt_sigaction/linux_golang_go/rt_sigaction_arm64.s",
+          "sha256": "a07efdd3c68e58babb84b79983e1ed7a22abafe23e5e095feb7f720a79763224",
+          "size": 117
+        },
+        {
+          "path": "amd64_arm64/rt_sigaction/linux_golang_go/include/3d9fd4ba01e38625_go_tls.h",
+          "sha256": "3d9fd4ba01e38625f13f17d0c0755a8e20043871af3d860197861974f0d48d39",
+          "size": 1467
+        },
+        {
+          "path": "amd64_arm64/rt_sigaction/linux_golang_go/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453
+        },
+        {
+          "path": "amd64_arm64/rt_sigaction/linux_golang_go/include/7832f3b0a3d91852_abi_amd64.h",
+          "sha256": "7832f3b0a3d91852a53705f3df6d16d69e1e785cfd1d733ee33229411cd26717",
+          "size": 2795
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "implementation_id": "v_95564e9defbd4b70",
+      "arch": "amd64_arm64",
+      "arches_tested": [
+        "amd64",
+        "arm64"
+      ],
+      "version_path": "amd64_arm64/rt_sigaction/linux_biscuit",
+      "symbol": "rt_sigaction",
+      "signature": "func(uintptr,*sigactiont,*sigactiont,uintptr)(int32)",
+      "source": {
+        "project": "mit-pdos/biscuit",
+        "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+        "upstream_files": [
+          "src/runtime/sys_linux_amd64.s",
+          "src/runtime/sys_linux_arm64.s"
+        ],
+        "projects": [
+          {
+            "project": "mit-pdos/biscuit",
+            "commit": "70d8496d1d31ec332f09200184229b743d433d45"
+          }
+        ]
+      },
+      "test": "TestRtSigaction",
+      "benchmark": "BenchmarkRtSigaction",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/_body_amd64.s",
+          "purpose": "Byte-identical copy of the original amd64 body amd64_arm64/rt_sigaction/linux_biscuit/rt_sigaction_amd64.s inside the test package.",
+          "target": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/_body_amd64.s",
+          "sha256": "2f962a70016efe2d120e8a0438745939a98d02445fb548cb433969e4600141ec",
+          "size": 602,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_amd64.s",
+          "execution_path": "module plan9.local/amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone",
+          "verification": "sha256 equals original rt_sigaction_amd64.s"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/_body_arm64.s",
+          "purpose": "Byte-identical copy of the original arm64 body amd64_arm64/rt_sigaction/linux_biscuit/rt_sigaction_arm64.s inside the test package.",
+          "target": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/_body_arm64.s",
+          "sha256": "7e50a9bf92bc578873c43559efc85c697084095e2f379914f220d4d90f0a34dd",
+          "size": 513,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_arm64.s",
+          "execution_path": "module plan9.local/amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone",
+          "verification": "sha256 equals original rt_sigaction_arm64.s"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/entry_amd64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·rt_sigaction ·rt_sigaction, runtime·hackmode ·hackmode + include local body.",
+          "target": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/entry_amd64.s",
+          "sha256": "bbc5389f07ae6bc6b6027c63771b6e835a8336e8029660dc19ef8b9a6ffe3e02",
+          "size": 364,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles=[entry_amd64.s]",
+          "verification": "nm/objdump standalone.rt_sigaction.abi0; required amd64 test"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/entry_arm64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·rt_sigaction ·rt_sigaction + include local body.",
+          "target": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/entry_arm64.s",
+          "sha256": "bd3be5eceea8a7a3e92cc6f0623d223c7f64e52fc020fdb47894cbaffd26fef6",
+          "size": 327,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled .s; SFiles=[entry_arm64.s]",
+          "verification": "nm/objdump standalone.rt_sigaction.abi0; required arm64 test"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/include/4b3c812cf116780f_go_tls.h",
+          "purpose": "Byte-identical copy of the version include header 4b3c812cf116780f_go_tls.h.",
+          "target": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/interface.go",
+          "purpose": "Test-package declaration: func(uintptr,*sigactiont,*sigactiont,uintptr)(int32).",
+          "target": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/interface.go",
+          "sha256": "20a35743384cb69dc29501be959131b899983f9812b84951cebaeb7889fecddf",
+          "size": 103,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "linked call used by test/bench"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/support.go",
+          "purpose": "Kernel type definitions and hackmode/hack_* placeholders required by the body; hackmode stays zero so the real syscall path runs.",
+          "target": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/support.go",
+          "sha256": "8c51d22c5349fac821cef0dfe6e872ef8507363515ddea88755386fa6dbd95ee",
+          "size": 369,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "unsafe.Sizeof/Offsetof assertions; test asserts hackmode==0"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/rt_sigaction_test.go",
+          "purpose": "Functional test and benchmark: independent kernel-side observations, error paths and state restoration; benchmark uses a safe query/error/idempotent path.",
+          "target": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/rt_sigaction_test.go",
+          "sha256": "763f64900fac556e1b1eac0a23d2984c95ac8af7bb9f35e1daa6e08c281f77ac",
+          "size": 4802,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "isolated child go test where signals/threads are involved; benchmark",
+          "verification": "TestRtSigaction and BenchmarkRtSigaction"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/go.mod",
+          "purpose": "Standalone module for the test package (no external dependencies).",
+          "target": "amd64_arm64/rt_sigaction/linux_biscuit/isolated/standalone/go.mod",
+          "sha256": "b0628c1fb91d6fa1f1aa5ed185bcb3c6781934a339bbd136a2191dd07fcd4376",
+          "size": 87,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.24",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "amd64_arm64/rt_sigaction/linux_biscuit/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64, arm64 in isolated/standalone.",
+          "target": "amd64_arm64/rt_sigaction/linux_biscuit/run_test.go",
+          "sha256": "b959c76bff7968f2f3c0e80009ff229a2e044f1713dc0a6627e194b2d2c53476",
+          "size": 9128,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/rt_sigaction/linux_biscuit/interface.go",
+          "sha256": "9c58ea6338b598e03a5670d4099da5dce316137acb896bff1e4f381ca705f7a9",
+          "size": 308
+        },
+        {
+          "path": "amd64_arm64/rt_sigaction/linux_biscuit/rt_sigaction_amd64.s",
+          "sha256": "2f962a70016efe2d120e8a0438745939a98d02445fb548cb433969e4600141ec",
+          "size": 602
+        },
+        {
+          "path": "amd64_arm64/rt_sigaction/linux_biscuit/rt_sigaction_arm64.s",
+          "sha256": "7e50a9bf92bc578873c43559efc85c697084095e2f379914f220d4d90f0a34dd",
+          "size": 513
+        },
+        {
+          "path": "amd64_arm64/rt_sigaction/linux_biscuit/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "notes": "Batch 1 (Step 2.1 runtime syscall wrappers) scope only covers the listed implementations."
+}

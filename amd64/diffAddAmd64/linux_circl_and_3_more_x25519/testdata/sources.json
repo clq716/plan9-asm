@@ -1,0 +1,166 @@
+{
+  "directory": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519",
+  "implementations": [
+    {
+      "implementation_id": "v_acc6603763ecd497",
+      "arch": "amd64",
+      "arches_tested": [
+        "amd64"
+      ],
+      "version_path": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519",
+      "symbol": "diffAddAmd64",
+      "signature": "func(*[5]fp.Elt,uint)() fp=github.com/cloudflare/circl/math/fp25519",
+      "source": {
+        "project": "cloudflare/circl",
+        "commit": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+        "upstream_files": [
+          "dh/x25519/curve_amd64.s",
+          "src/tlsClient/circl/dh/x25519/curve_amd64.s",
+          "src/vendor/github.com/cloudflare/circl/dh/x25519/curve_amd64.s",
+          "vendor/github.com/cloudflare/circl/dh/x25519/curve_amd64.s"
+        ],
+        "projects": [
+          "cloudflare/circl",
+          "cloudflare/go",
+          "moby/buildkit",
+          "podman-container-tools/buildah",
+          "qtgolang/SunnyNet",
+          "u-root/u-root"
+        ]
+      },
+      "test": "TestDiffAddAmd64x25519",
+      "benchmark": "BenchmarkDiffAddAmd64x25519",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/_body_amd64.s",
+          "purpose": "Byte-identical copy of the shared amd64 body body/diffAddAmd64_amd64.s inside the test package.",
+          "target": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/_body_amd64.s",
+          "sha256": "16bb2ea16c5b756e3e38dfede829566a51e39a3e92633229ee6528bff9623a49",
+          "size": 3492,
+          "license": "BSD-3-Clause (cloudflare/circl LICENSE)",
+          "build_conditions": "underscore-prefixed; included by wrap.s",
+          "execution_path": "module plan9.local/amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated, package x25519",
+          "verification": "sha256 equals original body/diffAddAmd64_amd64.s"
+        },
+        {
+          "artifact": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/include/7c6f87a9147b1583_fp_amd64.h",
+          "purpose": "Byte-identical copy of the version include header 7c6f87a9147b1583_fp_amd64.h.",
+          "target": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/include/7c6f87a9147b1583_fp_amd64.h",
+          "sha256": "7c6f87a9147b158375e6abefc1ce1a511c3e17512f23a295b01c58aa7b171ee8",
+          "size": 12990,
+          "license": "BSD-3-Clause (cloudflare/circl LICENSE)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_amd64.s",
+          "verification": "sha256 equals original include/7c6f87a9147b1583_fp_amd64.h"
+        },
+        {
+          "artifact": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/include/feaae996edc40864_curve_amd64.h",
+          "purpose": "Byte-identical copy of the version include header feaae996edc40864_curve_amd64.h.",
+          "target": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/include/feaae996edc40864_curve_amd64.h",
+          "sha256": "feaae996edc408648aefd17c5c0d8020b34b4b846fbc62426ef3164f558aba92",
+          "size": 3602,
+          "license": "BSD-3-Clause (cloudflare/circl LICENSE)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_amd64.s",
+          "verification": "sha256 equals original include/feaae996edc40864_curve_amd64.h"
+        },
+        {
+          "artifact": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/wrap.s",
+          "purpose": "Compile wrapper: #include \"_body_amd64.s\" (no symbol renaming; matches isolated/interface.go).",
+          "target": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/wrap.s",
+          "sha256": "9f6d0231e940b1e986082af56f5fec15b5bb0b7749e57b9d4cb20399a018a7b9",
+          "size": 54,
+          "license": "BSD-3-Clause (cloudflare/circl LICENSE)",
+          "build_conditions": "amd64 && !purego",
+          "execution_path": "compiled .s; SFiles=[wrap.s]",
+          "verification": "go list SFiles; nm/objdump isolated.diffAddAmd64; required amd64 test"
+        },
+        {
+          "artifact": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/interface.go",
+          "purpose": "Test-package declaration copy: func(*[5]Elt, uint) diffAddAmd64.",
+          "target": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/interface.go",
+          "sha256": "a9e807d15eeb6e4790b97ee2527e9ca6b22fd8453bc4aed7ceee806bbc23ead0",
+          "size": 120,
+          "license": "BSD-3-Clause (cloudflare/circl LICENSE)",
+          "build_conditions": "amd64 && !purego",
+          "execution_path": "package x25519 in isolated module",
+          "verification": "linked call used by test/bench"
+        },
+        {
+          "artifact": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/support.go",
+          "purpose": "hasBmi2Adx CPU feature flag for the fp25519/fp448 CHECK_BMI2ADX branch; set true on the BMI2+ADX test host.",
+          "target": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/support.go",
+          "sha256": "9366b4c467a36a194f15d154a7e76fe35e59da0123299948f236dbdf6abf1f61",
+          "size": 249,
+          "license": "BSD-3-Clause (cloudflare/circl LICENSE)",
+          "build_conditions": "none",
+          "execution_path": "package x25519 in isolated module",
+          "verification": "selects the BMI2/ADX path; tests exercise the assembly body"
+        },
+        {
+          "artifact": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/diffAddAmd64_test.go",
+          "purpose": "Functional test and benchmark against independent math/big references (edges and random inputs).",
+          "target": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/diffAddAmd64_test.go",
+          "sha256": "ff217b1d1574c23e09a41def27f703a2e9a9d7fc38f5b2fa69350f415a6a437c",
+          "size": 4016,
+          "license": "BSD-3-Clause (cloudflare/circl LICENSE)",
+          "build_conditions": "test file",
+          "execution_path": "go test in isolated",
+          "verification": "TestDiffAddAmd64x25519 and BenchmarkDiffAddAmd64x25519 pass on shanghai"
+        },
+        {
+          "artifact": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/go.mod",
+          "purpose": "Standalone module plan9.local/amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated (no external dependencies).",
+          "target": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/isolated/go.mod",
+          "sha256": "50352c31a984adfa4a78cb20687c94173529dd26515f36089bb7e0d0da02a46b",
+          "size": 86,
+          "license": "BSD-3-Clause (cloudflare/circl LICENSE)",
+          "build_conditions": "go 1.24",
+          "execution_path": "go test in isolated",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64 in isolated/.",
+          "target": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/run_test.go",
+          "sha256": "e50ba0fa2a29f6d872f45315d86f70b8ac03718be81aa0c7f86045685d15a197",
+          "size": 8823,
+          "license": "BSD-3-Clause (cloudflare/circl LICENSE)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy on shanghai"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/body/diffAddAmd64_amd64.s",
+          "sha256": "16bb2ea16c5b756e3e38dfede829566a51e39a3e92633229ee6528bff9623a49",
+          "size": 3492
+        },
+        {
+          "path": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/diffAddAmd64_amd64.s",
+          "sha256": "5c3041a85c0f87b1f38181ede75dba5580615a3dad8ef98e90b8570a1d8d7aae",
+          "size": 159
+        },
+        {
+          "path": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/interface.go",
+          "sha256": "5c09041a95e4980ca2208ae86224ca9eaf4711b947b7bfa339ac08ed6bdcba89",
+          "size": 177
+        },
+        {
+          "path": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/include/7c6f87a9147b1583_fp_amd64.h",
+          "sha256": "7c6f87a9147b158375e6abefc1ce1a511c3e17512f23a295b01c58aa7b171ee8",
+          "size": 12990
+        },
+        {
+          "path": "amd64/diffAddAmd64/linux_circl_and_3_more_x25519/include/feaae996edc40864_curve_amd64.h",
+          "sha256": "feaae996edc408648aefd17c5c0d8020b34b4b846fbc62426ef3164f558aba92",
+          "size": 3602
+        }
+      ],
+      "notes": "Batch B repair: localized body and include headers into isolated/, rewrote wrap.s to include _body_amd64.s, added hasBmi2Adx support and clean math/big differential tests; originals are byte-frozen."
+    }
+  ],
+  "notes": "Batch B scope covers the listed implementation."
+}

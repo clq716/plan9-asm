@@ -1,0 +1,66 @@
+#include "textflag.h"
+
+// func scoresAVX2(q, kt *float32, np int, out *float32)
+// scoresT, 32 keys a block where it can, 16 where not.
+TEXT ·scoresAVX2(SB), NOSPLIT, $0-32
+	MOVQ q+0(FP), SI
+	MOVQ kt+8(FP), BX
+	MOVQ np+16(FP), DX
+	MOVQ out+24(FP), DI
+	MOVQ DX, R8
+	SHLQ $2, R8 // a row of kt in bytes
+sblock:
+	CMPQ DX, $32
+	JLT  shalf
+	VXORPS Y0, Y0, Y0
+	VXORPS Y1, Y1, Y1
+	VXORPS Y2, Y2, Y2
+	VXORPS Y3, Y3, Y3
+	MOVQ SI, R9
+	MOVQ BX, R10
+	MOVQ $32, CX
+srow:
+	VBROADCASTSS (R9), Y4
+	VMULPS (R10), Y4, Y5
+	VMULPS 32(R10), Y4, Y6
+	VMULPS 64(R10), Y4, Y7
+	VMULPS 96(R10), Y4, Y8
+	VADDPS Y5, Y0, Y0
+	VADDPS Y6, Y1, Y1
+	VADDPS Y7, Y2, Y2
+	VADDPS Y8, Y3, Y3
+	ADDQ $4, R9
+	ADDQ R8, R10
+	DECQ CX
+	JNE  srow
+	VMOVUPS Y0, (DI)
+	VMOVUPS Y1, 32(DI)
+	VMOVUPS Y2, 64(DI)
+	VMOVUPS Y3, 96(DI)
+	ADDQ $128, DI
+	ADDQ $128, BX
+	SUBQ $32, DX
+	JMP  sblock
+shalf:
+	TESTQ DX, DX
+	JEQ  sdone
+	VXORPS Y0, Y0, Y0
+	VXORPS Y1, Y1, Y1
+	MOVQ SI, R9
+	MOVQ BX, R10
+	MOVQ $32, CX
+shrow:
+	VBROADCASTSS (R9), Y4
+	VMULPS (R10), Y4, Y5
+	VMULPS 32(R10), Y4, Y6
+	VADDPS Y5, Y0, Y0
+	VADDPS Y6, Y1, Y1
+	ADDQ $4, R9
+	ADDQ R8, R10
+	DECQ CX
+	JNE  shrow
+	VMOVUPS Y0, (DI)
+	VMOVUPS Y1, 32(DI)
+sdone:
+	VZEROUPPER
+	RET

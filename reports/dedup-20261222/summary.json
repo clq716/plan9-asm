@@ -1,0 +1,75 @@
+{
+  "scope": "reports/dedup-20261222",
+  "entries": 472,
+  "linux_applicable": 472,
+  "passed": 472,
+  "build_failed": 0,
+  "test_failed": 0,
+  "not_applicable": 0,
+  "bench_rows": 680,
+  "excluded_bench_rows": 0,
+  "merged_bench_rows": 165,
+  "by_arch": {
+    "amd64": {
+      "applicable": 472,
+      "test_passed": 472,
+      "bench_completed": 472,
+      "bench_rows": 496
+    },
+    "arm64": {
+      "applicable": 180,
+      "test_passed": 180,
+      "bench_completed": 180,
+      "bench_rows": 184
+    }
+  },
+  "source_report": "reports/retained-20261222-1527",
+  "historical": true,
+  "by_category": {
+    "amd64": {
+      "两项均通过": 292
+    },
+    "amd64_arm64": {
+      "两项均通过": 180
+    }
+  },
+  "deduplication": {
+    "input_variants": 1849,
+    "exact_merges": 79,
+    "additional_normalized_merges": 211,
+    "single_into_dual": 31,
+    "merged_variants": 321,
+    "before_files": {
+      "amd64": 1849,
+      "arm64": 729
+    },
+    "exact_files_saved": {
+      "amd64": 126,
+      "arm64": 53
+    },
+    "additional_normalized_files_saved": {
+      "amd64": 271,
+      "arm64": 86
+    },
+    "files_saved": {
+      "amd64": 397,
+      "arm64": 139
+    },
+    "body_index": "assemblies.csv",
+    "mapping": "reports/dedup-20261222/merged.csv",
+    "original_sources": "reports/dedup-20261222/sources.json"
+  },
+  "current_actions": {
+    "tests_run": false,
+    "benchmark_run": false,
+    "implementations_retested": 0,
+    "merged": 321,
+    "report": "reports/dedup-20261222/README.md",
+    "linux_test_compilations": {
+      "amd64": 179,
+      "arm64": 65
+    },
+    "compiler": "go1.26.10",
+    "targeted_compilation_failures": 0
+  }
+}

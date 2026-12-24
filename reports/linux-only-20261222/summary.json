@@ -1,0 +1,122 @@
+{
+  "target": {
+    "goos": "linux",
+    "architectures": [
+      "amd64",
+      "arm64"
+    ]
+  },
+  "current_actions": {
+    "tests_run": false,
+    "benchmark_run": false,
+    "implementations_retested": 0,
+    "removed": 49,
+    "by_reason": {
+      "darwin_abi": 1,
+      "darwin_probe": 2,
+      "plan9_only": 14,
+      "darwin_only": 32
+    },
+    "removed_test_entries": 4,
+    "removed_assembly_files": {
+      "amd64": 49,
+      "arm64": 30
+    },
+    "removed_groups": 35,
+    "retained_mixed_groups": 12,
+    "report": "reports/linux-only-20261222/README.md",
+    "linux_test_compilations": {
+      "amd64": 9,
+      "arm64": 9
+    },
+    "compiler": "go1.26.10",
+    "targeted_compilation_failures": 0
+  },
+  "retained": {
+    "variants": 1299,
+    "functions": 1045,
+    "groups": 961,
+    "directories": 984,
+    "direct": 381,
+    "amd64": 782,
+    "amd64_arm64": 517
+  },
+  "by_directory": {
+    "amd64": {
+      "variants": 782,
+      "functions": 698,
+      "groups": 619,
+      "directories": 619,
+      "direct": 229,
+      "amd64": 782,
+      "amd64_arm64": 0
+    },
+    "amd64_arm64": {
+      "variants": 517,
+      "functions": 376,
+      "groups": 365,
+      "directories": 365,
+      "direct": 152,
+      "amd64": 0,
+      "amd64_arm64": 517
+    }
+  },
+  "assembly_files": {
+    "amd64": 1268,
+    "arm64": 456
+  },
+  "test_entries": {
+    "with_both": 494,
+    "direct_with_both": 377,
+    "missing": 805,
+    "by_directory": {
+      "all": 364,
+      "partial": 1,
+      "none": 619
+    },
+    "by_function": {
+      "all": 397,
+      "partial": 0,
+      "none": 648
+    },
+    "by_category": {
+      "amd64": 291,
+      "amd64_arm64": 203
+    }
+  },
+  "verification": {
+    "scope": "reports/linux-only-20261222",
+    "entries": 494,
+    "linux_applicable": 494,
+    "passed": 492,
+    "build_failed": 0,
+    "test_failed": 2,
+    "not_applicable": 0,
+    "cross_compile_only": 0,
+    "bench_rows": 736,
+    "excluded_bench_rows": 0,
+    "merged_bench_rows": 35,
+    "by_arch": {
+      "amd64": {
+        "applicable": 494,
+        "test_passed": 494,
+        "test_failed": 0,
+        "cross_compile_only": 0,
+        "bench_completed": 494,
+        "bench_rows": 531
+      },
+      "arm64": {
+        "applicable": 203,
+        "test_passed": 201,
+        "test_failed": 2,
+        "cross_compile_only": 0,
+        "bench_completed": 201,
+        "bench_rows": 205
+      }
+    },
+    "source_report": "reports/partial-coverage-20261222",
+    "historical": true,
+    "history_entries": 494,
+    "native_new": 0
+  }
+}

@@ -1,0 +1,18 @@
+﻿实现 ID,函数,用例目录,处理方式,功能入口,基准入口,amd64 功能,amd64 ns/op,amd64 日志编号,arm64 功能,arm64 ns/op,arm64 日志编号
+v_37f4f91f03f2c87c,__sparseNeighbors32_AVX,amd64/SparseNeighbors32,构建标签移至入口,TestImpl_sparseNeighbors32_AVX,BenchmarkImpl_sparseNeighbors32_AVX,通过,1417,0114,无此架构,,
+v_3f5d61cca36c3c46,__sparseNeighbors32_AVX512,amd64/SparseNeighbors32,构建标签移至入口,TestImpl_sparseNeighbors32_AVX512,BenchmarkImpl_sparseNeighbors32_AVX512,通过,1227,0114,无此架构,,
+v_c9b7041c72a222ac,__sparseNeighbors32_AVX512VL,amd64/SparseNeighbors32,构建标签移至入口,TestImpl_sparseNeighbors32_AVX512VL,BenchmarkImpl_sparseNeighbors32_AVX512VL,通过,1349,0114,无此架构,,
+v_e07fd130259263b0,__sparseDot32Scalar_AVX,amd64/__sparseDot32Scalar_AVX,构建标签移至入口,TestImplementation,BenchmarkImplementation,通过,50.93,0130,无此架构,,
+v_19946de6003f2afd,_popcntAndSliceAVX2,amd64/popcntAndSlice,构建标签移至入口,TestImpl_popcntAndSliceAVX2,BenchmarkImpl_popcntAndSliceAVX2,通过,207.1,0267,无此架构,,
+v_5c3e7ab82b02917c,popcntAndSliceAVX512,amd64/popcntAndSlice,同包 AVX2 修复后恢复构建,TestImpl_popcntAndSliceAVX512,BenchmarkImpl_popcntAndSliceAVX512,通过,79.09,0267,无此架构,,
+v_95b1a2e852ab3852,_popcntMaskSliceAVX2,amd64/popcntMaskSlice,构建标签移至入口,TestImpl_popcntMaskSliceAVX2,BenchmarkImpl_popcntMaskSliceAVX2,通过,207.2,0268,无此架构,,
+v_fb2e78cd80505ba8,popcntMaskSliceAVX512,amd64/popcntMaskSlice,同包 AVX2 修复后恢复构建,TestImpl_popcntMaskSliceAVX512,BenchmarkImpl_popcntMaskSliceAVX512,通过,78.96,0268,无此架构,,
+v_6073bb86bf360822,_popcntOrSliceAVX2,amd64/popcntOrSlice,构建标签移至入口,TestImpl_popcntOrSliceAVX2,BenchmarkImpl_popcntOrSliceAVX2,通过,206.9,0269,无此架构,,
+v_05f19075e6a00d81,popcntOrSliceAVX512,amd64/popcntOrSlice,同包 AVX2 修复后恢复构建,TestImpl_popcntOrSliceAVX512,BenchmarkImpl_popcntOrSliceAVX512,通过,79.26,0269,无此架构,,
+v_7ba3991c6970f9d7,_popcntSliceAVX2,amd64/popcntSlice,构建标签移至入口,TestImpl_popcntSliceAVX2,BenchmarkImpl_popcntSliceAVX2,通过,177.2,0270,无此架构,,
+v_a4563eb612dcdddb,popcntSliceAVX512,amd64/popcntSlice,同包 AVX2 修复后恢复构建,TestImpl_popcntSliceAVX512,BenchmarkImpl_popcntSliceAVX512,通过,47.60,0270,无此架构,,
+v_976b1849597ce2ad,_popcntXorSliceAVX2,amd64/popcntXorSlice,构建标签移至入口,TestImpl_popcntXorSliceAVX2,BenchmarkImpl_popcntXorSliceAVX2,通过,207.3,0271,无此架构,,
+v_60863fc39bfdde76,popcntXorSliceAVX512,amd64/popcntXorSlice,同包 AVX2 修复后恢复构建,TestImpl_popcntXorSliceAVX512,BenchmarkImpl_popcntXorSliceAVX512,通过,79.22,0271,无此架构,,
+v_a32d0e7777f5e7c2,amd64TrampolineBase,amd64/amd64TrampolineBase,构建标签移至入口,TestAmd64TrampolineBase,BenchmarkAmd64TrampolineBase,通过,0.8567,0142,无此架构,,
+v_cc3f9296c9b26e27,PtrStaticText,amd64_arm64/PtrStaticText/linux_golang_go/isolated,构建标签移至入口,TestPtrStaticText,BenchmarkPtrStaticText,通过,0.9284,0345,通过,2.453,0034
+v_fb9544c69c403eff,PtrStaticText,amd64_arm64/PtrStaticText/linux_tango/isolated,构建标签移至入口,TestPtrStaticText,BenchmarkPtrStaticText,通过,0.9278,0346,通过,2.454,0035

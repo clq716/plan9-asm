@@ -1,0 +1,82 @@
+{
+  "directory": "amd64_arm64/decodeBlocks",
+  "implementations": [
+    {
+      "implementation_id": "v_55f6eb7d45a6e100",
+      "arch": "amd64_arm64",
+      "version_path": "amd64_arm64/decodeBlocks",
+      "symbol": "decodeBlocks",
+      "signature": "func(*byte,*byte,int)(int)",
+      "source": {
+        "projects": "erigontech/erigon",
+        "commits": {
+          "erigontech/erigon": "cec3cf6a85b4bbf2ae2ecb45577d9d8ee9acf901"
+        },
+        "upstream_files": [
+          "common/hexutil/hex_amd64.s",
+          "common/hexutil/hex_arm64.s"
+        ]
+      },
+      "test": "TestDecodeBlocks",
+      "benchmark": "BenchmarkDecodeBlocks",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "amd64_arm64/decodeBlocks/decodeBlocks_test.go",
+          "target": "amd64_arm64/decodeBlocks/decodeBlocks_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "2d6651076881aef7a9d9a78e564c269729bb87a334a7f7b05c936b1549ac4c80",
+          "size": 3568,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64_arm64/decodeBlocks",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64_arm64/decodeBlocks/go.mod",
+          "target": "amd64_arm64/decodeBlocks/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "29fdcf0e3bd61384e8db48633923f67abfd587823f07905832c4a237780ea53e",
+          "size": 53,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64_arm64/decodeBlocks",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64_arm64/decodeBlocks/run_test.go",
+          "target": "amd64_arm64/decodeBlocks/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "dffab3f3f4944274e2ae9814d0a6e2fbe0b14c393549182ce37c61cc648f29ee",
+          "size": 9018,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in amd64_arm64/decodeBlocks",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/decodeBlocks/decodeBlocks_amd64.s",
+          "sha256": "7be20d5d35ee1a73e52ea05d3976ae19748ed2b3eee63ab81ec3ca255e1fac73",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/decodeBlocks/decodeBlocks_arm64.s",
+          "sha256": "d8d21282b506f02c153cac38ee5501e904ac959c5753f53d006f0daa0c5364df",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64_arm64/decodeBlocks/decodeBlocks_test.go",
+          "sha256": "2d6651076881aef7a9d9a78e564c269729bb87a334a7f7b05c936b1549ac4c80",
+          "role": "test entry (current)"
+        },
+        {
+          "path": "amd64_arm64/decodeBlocks/interface.go",
+          "sha256": "f35a76810f4c38bd5939785d108d424a86c595ce4ba17ee16a5725ca5b7439ee",
+          "role": "frozen original (unchanged)"
+        }
+      ]
+    }
+  ]
+}

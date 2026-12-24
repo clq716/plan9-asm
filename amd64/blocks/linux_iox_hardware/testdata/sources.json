@@ -1,0 +1,106 @@
+{
+  "directory": "amd64/blocks/linux_iox_hardware",
+  "implementations": [
+    {
+      "implementation_id": "v_e1503fd384ec3c2d",
+      "arch": "amd64",
+      "version_path": "amd64/blocks/linux_iox_hardware",
+      "symbol": "blocksAVX2",
+      "signature": "func(*[api.StateSize]uint32, in, out []byte)",
+      "source": {
+        "project": "EddieIvan01/iox",
+        "commit": "64235afced91be39c5436aee76271b0fdb725112",
+        "upstream_file": "crypto/chacha20/internal/hardware/impl_amd64.s",
+        "caller": "crypto/chacha20/internal/hardware/impl_amd64.go blockWrapper + chacha20.go Cipher.doBlocks"
+      },
+      "test": "TestBlocksAVX2",
+      "benchmark": "BenchmarkBlocksAVX2",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64/blocks/linux_iox_hardware/internal/api/api.go",
+          "purpose": "Byte-identical copy of upstream internal/api/api.go supplying api.StateSize (=16) and constants required by the original interface import iox/crypto/chacha20/internal/api; module path iox/crypto/chacha20 preserves Go internal visibility.",
+          "target": "amd64/blocks/linux_iox_hardware/internal/api/api.go",
+          "sha256": "d12652c3945f086e738b1d12fa88df2b897e2cb8536a4328e748a70ce65288aa",
+          "size": 2022,
+          "license": "AGPL-3.0 (iox/crypto/chacha20 file headers and crypto/chacha20/LICENSE)",
+          "build_conditions": "none",
+          "execution_path": "module iox/crypto/chacha20, import iox/crypto/chacha20/internal/api",
+          "verification": "sha256 == d12652c3945f086e738b1d12fa88df2b897e2cb8536a4328e748a70ce65288aa (same as upstream)"
+        },
+        {
+          "artifact": "amd64/blocks/linux_iox_hardware/blocks_test.go",
+          "purpose": "Functional tests for both kernels against independent ChaCha20 RFC 8439 reference (in-place and out-of-place, keystream via zero src, guard bytes, counter state advance/wrap, lengths 64..4096) and benchmarks; each target test calls only its own kernel.",
+          "target": "amd64/blocks/linux_iox_hardware/blocks_test.go",
+          "sha256": "1e9cfc1dba713ce5681a750aa83f4a5a60ce13b431fb94fb29ceab48bce49f0d",
+          "size": 5716,
+          "license": "AGPL-3.0 (iox/crypto/chacha20 file headers and crypto/chacha20/LICENSE)",
+          "build_conditions": "test file",
+          "execution_path": "go test in linux_iox_hardware",
+          "verification": "TestAVX2 and BenchmarkBlocksAVX2"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64/blocks/linux_iox_hardware/blocksAVX2_amd64.s",
+          "sha256": "772b267c0da6e549575b4c28bc652fd1d9ea8ecec9adc9b7076e8b58cc3e8e6e"
+        },
+        {
+          "path": "amd64/blocks/linux_iox_hardware/interface_blocksAVX2.go",
+          "sha256": "26796ada77feb9391aa3de055368ec98e0684d983d5bd9701434f2ebf1f848f0"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_55e552ff4b7f2a64",
+      "arch": "amd64",
+      "version_path": "amd64/blocks/linux_iox_hardware",
+      "symbol": "blocksSSSE3",
+      "signature": "func(*[api.StateSize]uint32, in, out []byte)",
+      "source": {
+        "project": "EddieIvan01/iox",
+        "commit": "64235afced91be39c5436aee76271b0fdb725112",
+        "upstream_file": "crypto/chacha20/internal/hardware/impl_amd64.s",
+        "caller": "crypto/chacha20/internal/hardware/impl_amd64.go blockWrapper + chacha20.go Cipher.doBlocks"
+      },
+      "test": "TestBlocksSSSE3",
+      "benchmark": "BenchmarkBlocksSSSE3",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64/blocks/linux_iox_hardware/internal/api/api.go",
+          "purpose": "Byte-identical copy of upstream internal/api/api.go supplying api.StateSize (=16) and constants required by the original interface import iox/crypto/chacha20/internal/api; module path iox/crypto/chacha20 preserves Go internal visibility.",
+          "target": "amd64/blocks/linux_iox_hardware/internal/api/api.go",
+          "sha256": "d12652c3945f086e738b1d12fa88df2b897e2cb8536a4328e748a70ce65288aa",
+          "size": 2022,
+          "license": "AGPL-3.0 (iox/crypto/chacha20 file headers and crypto/chacha20/LICENSE)",
+          "build_conditions": "none",
+          "execution_path": "module iox/crypto/chacha20, import iox/crypto/chacha20/internal/api",
+          "verification": "sha256 == d12652c3945f086e738b1d12fa88df2b897e2cb8536a4328e748a70ce65288aa (same as upstream)"
+        },
+        {
+          "artifact": "amd64/blocks/linux_iox_hardware/blocks_test.go",
+          "purpose": "Functional tests for both kernels against independent ChaCha20 RFC 8439 reference (in-place and out-of-place, keystream via zero src, guard bytes, counter state advance/wrap, lengths 64..4096) and benchmarks; each target test calls only its own kernel.",
+          "target": "amd64/blocks/linux_iox_hardware/blocks_test.go",
+          "sha256": "1e9cfc1dba713ce5681a750aa83f4a5a60ce13b431fb94fb29ceab48bce49f0d",
+          "size": 5716,
+          "license": "AGPL-3.0 (iox/crypto/chacha20 file headers and crypto/chacha20/LICENSE)",
+          "build_conditions": "test file",
+          "execution_path": "go test in linux_iox_hardware",
+          "verification": "TestSSSE3 and BenchmarkBlocksSSSE3"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64/blocks/linux_iox_hardware/blocksSSSE3_amd64.s",
+          "sha256": "143aa88e6771ff09e1dce515f5b6d84e08744a3a5a28de40cd30c0a8c37ebe2c"
+        },
+        {
+          "path": "amd64/blocks/linux_iox_hardware/interface_blocksSSSE3.go",
+          "sha256": "6d61e852defb4f689eb8e1369c66778082918cf2fa9ee34d65e10a5c30637239"
+        }
+      ]
+    }
+  ],
+  "notes": "Module path must be iox/crypto/chacha20 for the original import iox/crypto/chacha20/internal/api to resolve inside the version module; go.mod uses that module path and the copied internal/api/api.go is byte-identical to upstream."
+}

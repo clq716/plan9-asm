@@ -1,0 +1,76 @@
+{
+  "directory": "amd64/BSF",
+  "implementations": [
+    {
+      "implementation_id": "v_f0bbb501357eba9b",
+      "arch": "amd64",
+      "version_path": "amd64/BSF",
+      "symbol": "BSF",
+      "signature": "func(int64)(int)",
+      "source": {
+        "projects": "chai2010/advanced-go-programming-book",
+        "commits": {
+          "chai2010/advanced-go-programming-book": "4447d098a22be363b6d3f1c202b6f887982962dd"
+        },
+        "upstream_files": [
+          "examples/ch3.x/instr/instr_amd64.s"
+        ]
+      },
+      "test": "TestBSF",
+      "benchmark": "BenchmarkBSF",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "amd64/BSF/function_test.go",
+          "target": "amd64/BSF/function_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "c64cfb1e27fc8b44f36cf9189a6a9a81575c8d4f73c1bb03c61cbf6bf7d7e29f",
+          "size": 1077,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64/BSF",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64/BSF/go.mod",
+          "target": "amd64/BSF/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "ab28209b15684c14cb76d8e34382c500f94d34d35c9f988b908a74314dc300b4",
+          "size": 29,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64/BSF",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64/BSF/run_test.go",
+          "target": "amd64/BSF/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "c30081c5ae793abccd95aacf64181580546609e8ddbf735ecd3cdf3737dd7ecc",
+          "size": 8762,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in amd64/BSF",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64/BSF/BSF_amd64.s",
+          "sha256": "3e393e57b2bda0056886f1eaa4ffa2bb0e6a40855bd2dd5de074cd509773a04e",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64/BSF/function_test.go",
+          "sha256": "c64cfb1e27fc8b44f36cf9189a6a9a81575c8d4f73c1bb03c61cbf6bf7d7e29f",
+          "role": "test entry (current)"
+        },
+        {
+          "path": "amd64/BSF/interface.go",
+          "sha256": "da803265b441af3da418db077af9968accdf8e1cd45302bd2dfb6bf59f9dc169",
+          "role": "frozen original (unchanged)"
+        }
+      ]
+    }
+  ]
+}

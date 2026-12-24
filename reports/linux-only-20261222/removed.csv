@@ -1,0 +1,50 @@
+﻿实现 ID,原函数名,原目录,架构分类,归档 GOOS,实际系统,排除依据,原测试状态,来源
+v_b38ce517d15f4bc0,SyscallWrite_Darwin,amd64/SyscallWrite_Darwin,amd64,linux,darwin,使用 Darwin write 系统调用号，Go 上游仅在 Darwin 调用,无测试入口,chai2010/advanced-go-programming-book
+v_476f6a7a9a1df66d,asmDarwinHasAVX512,amd64/asmDarwinHasAVX512/linux_huatuo_and_psiphon_tunnel_core,amd64,linux,darwin,Darwin 专用 AVX-512 探测，Linux 路径固定返回 false,无测试入口,Psiphon-Labs/psiphon-tunnel-core | ccfos/huatuo | klauspost/cpuid
+v_728672847e99601a,brk_,amd64/brk_/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_244d2296027b3f59,darwinSupportsAVX512,amd64/darwinSupportsAVX512/darwin,amd64,darwin,darwin,Darwin 专用版本,无测试入口,moby/buildkit
+v_35bf2efb1e1c86b8,darwinSupportsAVX512,amd64/darwinSupportsAVX512/linux,amd64,linux,darwin,Darwin 专用 AVX-512 探测，Linux 路径固定返回 false,无测试入口,seccome/Ehoney
+v_634a75b017ba56c8,dupfd,amd64/dupfd/plan9_golang_go,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,bytedance/tango | golang/go
+v_6cd9da70b949ca93,noted,amd64/noted/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_d5590cee39554d32,notify,amd64/notify/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_fc5f86a7acfd9360,nsec,amd64/nsec/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_1ef1e0184f39e879,plan9_semacquire,amd64/plan9_semacquire/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_b52ed24f03cf9df8,plan9_semrelease,amd64/plan9_semrelease/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_12b7fb7aaac34c28,plan9_tsemacquire,amd64/plan9_tsemacquire/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_344db324a2cf4b51,pread,amd64/pread/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_28beba0935d703d4,pwrite,amd64/pwrite/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_310c7797c5d7037b,rfork,amd64/rfork/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_653dfee634c743dd,setfpmasks,amd64/setfpmasks/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_28f2964699150bf7,sleep,amd64/sleep/plan9_biscuit_and_golang_runtime_reading,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_7608065a502834dc,timesplit,amd64/timesplit/plan9_golang_go,amd64,plan9,plan9,Plan 9 操作系统专用版本,无测试入口,bytedance/tango | golang/go
+v_2c6febbfe2153bb9,Mach_task_self,amd64_arm64/Mach_task_self,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,bytedance/tango | cloudflare/go | golang/go
+v_b15608ac7698ed48,RawSyscall,amd64_arm64/RawSyscall/darwin_biscuit_and_golang_runtime_reading,amd64_arm64,darwin,darwin,Darwin 专用版本,仅交叉编译,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_8726ed75b1efa687,RawSyscall,amd64_arm64/RawSyscall/darwin_golang_go_and_2_more,amd64_arm64,darwin,darwin,Darwin 专用版本,仅交叉编译,bytedance/tango | cloudflare/go | golang/go | seccome/Ehoney
+v_da7a49be2567b210,RawSyscall6,amd64_arm64/RawSyscall6/darwin_golang_go_and_2_more,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,bytedance/tango | cloudflare/go | golang/go | mit-pdos/biscuit | seccome/Ehoney | zboya/golang_runtime_reading
+v_d9442ca5b69ee778,closefd,amd64_arm64/closefd/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_26a9edb968f4bc94,closeonexec,amd64_arm64/closeonexec/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_91eb88bbf644d181,exit,amd64_arm64/exit/darwin_biscuit,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_e26356fb4eec75c0,exitThread,amd64_arm64/exitThread/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_cb5c1fe95c589099,kevent,amd64_arm64/kevent/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_88e0fc9074abbaf6,kqueue,amd64_arm64/kqueue/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_c80714b5acf12fae,mach_msg_trap,amd64_arm64/mach_msg_trap,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_5850c4f976a8ae3e,mach_reply_port,amd64_arm64/mach_reply_port,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_d8c847dafa9e46e0,mach_semaphore_signal,amd64_arm64/mach_semaphore_signal,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_062c7722fd9de6ee,mach_semaphore_signal_all,amd64_arm64/mach_semaphore_signal_all,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_d5368c2251fcb466,mach_semaphore_timedwait,amd64_arm64/mach_semaphore_timedwait,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_acf018acca09f5d6,mach_semaphore_wait,amd64_arm64/mach_semaphore_wait,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_9617e03fba6fdb11,mach_task_self,amd64_arm64/mach_task_self,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_c5fcfcacc53fd8ab,mach_thread_self,amd64_arm64/mach_thread_self,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_da965a7fc11ab577,mmap,amd64_arm64/mmap/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_094e818fb375c5ef,nanotime,amd64_arm64/nanotime,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_f22f463bbd3bef68,open,amd64_arm64/open/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_a06a92ffc1e954e5,raiseproc,amd64_arm64/raiseproc/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_56df66b727cf0d1f,read,amd64_arm64/read/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,仅交叉编译,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_ce0aafbfb38f4574,runDelegateAscent,amd64_arm64/runDelegateAscent,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,21stware/bowel | egoist/mygo
+v_c07a9c20fe88bc0b,runDelegateDescent,amd64_arm64/runDelegateDescent,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,21stware/bowel | egoist/mygo
+v_705e14ac9bcd74ab,runDelegateFuncs,amd64_arm64/runDelegateFuncs,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,21stware/bowel | egoist/mygo
+v_96ac0c0fc019eb86,runDelegateWidth,amd64_arm64/runDelegateWidth,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,21stware/bowel | egoist/mygo
+v_1c2cc2a549520d93,setitimer,amd64_arm64/setitimer/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_86c5bb5eb3ed492f,sysctl,amd64_arm64/sysctl/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_a3fbd43fd2dd8ea1,usleep,amd64_arm64/usleep/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,仅交叉编译,mit-pdos/biscuit | zboya/golang_runtime_reading
+v_9959a4f1ddea603c,write,amd64_arm64/write/darwin,amd64_arm64,darwin,darwin,Darwin 专用版本,无测试入口,mit-pdos/biscuit | zboya/golang_runtime_reading

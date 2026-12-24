@@ -1,0 +1,133 @@
+{
+  "directory": "amd64/decompress4x_8b_main_loop_amd64",
+  "implementations": [
+    {
+      "implementation_id": "v_c65339d1eef6033b",
+      "arch": "amd64",
+      "version_path": "amd64/decompress4x_8b_main_loop_amd64",
+      "symbol": "decompress4x_8b_main_loop_amd64",
+      "signature": "func(*decompress4xContext)",
+      "source": {
+        "project": "ccfos/huatuo",
+        "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+        "upstream_file": "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s (function decompress4x_8b_main_loop_amd64)",
+        "caller": "vendor/github.com/klauspost/compress/huff0/decompress_amd64.go Decompress4X (older context: 7 fields, limit=out[dstEvery-4], no ip/ilowest/inner; bitReaderShifted without prepareForAsm/restoreFromAsm)"
+      },
+      "test": "TestDecompress4x8bAmd64",
+      "benchmark": "BenchmarkDecompress4x8bAmd64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64/decompress4x_8b_main_loop_amd64/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "amd64/decompress4x_8b_main_loop_amd64/go.mod",
+          "sha256": "09b0adcbc45e65d7e5b8116aa3b6f60f609e08f98758eee4540f8c5befaa9e59",
+          "size": 66,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in amd64/decompress4x_8b_main_loop_amd64",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "amd64/decompress4x_8b_main_loop_amd64/kernel_4x_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "amd64/decompress4x_8b_main_loop_amd64/kernel_4x_test.go",
+          "sha256": "f39d57da6c67401ee8074d78e1124903756d684f1c2515fa51a115973054cefb",
+          "size": 6354,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in amd64/decompress4x_8b_main_loop_amd64",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "amd64/decompress4x_8b_main_loop_amd64/loops_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "amd64/decompress4x_8b_main_loop_amd64/loops_amd64_test.go",
+          "sha256": "2fa0b261d12b65a192d5f2b25f2f1fc5a7b9203c997145233b0c84221a8e9698",
+          "size": 411,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in amd64/decompress4x_8b_main_loop_amd64",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "amd64/decompress4x_8b_main_loop_amd64/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "amd64/decompress4x_8b_main_loop_amd64/run_test.go",
+          "sha256": "9d7c7bb98bcce9fd12e4ace3e7a10d3ce7740d197b80873bae624b226d45cfad",
+          "size": 8836,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "amd64/decompress4x_8b_main_loop_amd64/support_huff0.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "amd64/decompress4x_8b_main_loop_amd64/support_huff0.go",
+          "sha256": "5b17260da12198417a51514337a439d91429a44934c5695f824ecc6fdacab50e",
+          "size": 5191,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package huff0",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "amd64/decompress4x_8b_main_loop_amd64/testdata/u128_8192.bin",
+          "purpose": "Valid huff0 compressed sample (raw weight table) generated offline with upstream huff0 Compress1X/Compress4X; static read-only sample used by functional test and benchmark.",
+          "target": "amd64/decompress4x_8b_main_loop_amd64/testdata/u128_8192.bin",
+          "sha256": "b40ab1181bafbe2c954bbfadfa75334a78d77dee62b53785e65efca0e7e1358f",
+          "size": 7243,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 b40ab1181bafbe2c954bbfadfa75334a78d77dee62b53785e65efca0e7e1358f"
+        },
+        {
+          "artifact": "amd64/decompress4x_8b_main_loop_amd64/testdata/u128_8192.plain",
+          "purpose": "Original plaintext matching the compressed sample.",
+          "target": "amd64/decompress4x_8b_main_loop_amd64/testdata/u128_8192.plain",
+          "sha256": "9d4d87948ae4d2e686c8af740ea131dcc609bb78e9921868e04a7dfa9b217470",
+          "size": 8192,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9d4d87948ae4d2e686c8af740ea131dcc609bb78e9921868e04a7dfa9b217470"
+        },
+        {
+          "artifact": "amd64/decompress4x_8b_main_loop_amd64/testdata/u64_4096.bin",
+          "purpose": "Valid huff0 compressed sample (raw weight table) generated offline with upstream huff0 Compress1X/Compress4X; static read-only sample used by functional test and benchmark.",
+          "target": "amd64/decompress4x_8b_main_loop_amd64/testdata/u64_4096.bin",
+          "sha256": "7bc9ed3b3653f4b8f5c733f1a81203cdee133a302f581fae2a6341c36a084db6",
+          "size": 3115,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 7bc9ed3b3653f4b8f5c733f1a81203cdee133a302f581fae2a6341c36a084db6"
+        },
+        {
+          "artifact": "amd64/decompress4x_8b_main_loop_amd64/testdata/u64_4096.plain",
+          "purpose": "Original plaintext matching the compressed sample.",
+          "target": "amd64/decompress4x_8b_main_loop_amd64/testdata/u64_4096.plain",
+          "sha256": "59360346f11a1b4ae2f00533d98ca61e67459557d5ff2b31ce679a8252072bf6",
+          "size": 4096,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 59360346f11a1b4ae2f00533d98ca61e67459557d5ff2b31ce679a8252072bf6"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64/decompress4x_8b_main_loop_amd64/decompress4x_8b_main_loop_amd64.s",
+          "sha256": "69742aa83108a74e076c07ae3f10c11912620cc5d9f514ec787aa71c7bc4dd25"
+        },
+        {
+          "path": "amd64/decompress4x_8b_main_loop_amd64/interface.go",
+          "sha256": "3609d56162a160f504cf5ad11a14128cf8a66129b6002dcc4ee930f47e72e393"
+        }
+      ]
+    }
+  ],
+  "notes": "Huff0 samples were generated offline with an upstream huff0 compressor copy. The tableLog-4 samples (x16_4096, u16_4096, u16_2048) and the tableLog-9 raw-header sample (x100_4096) required generator-only overrides (allow TableLog 4; force the raw-weight header) because the stock huff0 compressor clamps minimum tableLog to 5 and FSE-compresses weights; every generated sample round-trips with upstream ReadTable+Decompress1X/4X. Old huatuo context detected: 7 fields, sizeof 56, limit=out[dstEvery-4], no ip/ilowest/inner; reader state returned directly and finished with the Go tail exactly as huatuo Decompress4X."
+}

@@ -1,0 +1,147 @@
+{
+  "directory": "amd64_arm64/write/linux_biscuit",
+  "implementations": [
+    {
+      "implementation_id": "v_09a1fb9f575fd4f9",
+      "arch": "amd64_arm64",
+      "arches_tested": [
+        "amd64",
+        "arm64"
+      ],
+      "version_path": "amd64_arm64/write/linux_biscuit",
+      "symbol": "write",
+      "signature": "func(uintptr,unsafe.Pointer,int32)(int32) unsafe=unsafe",
+      "source": {
+        "project": "mit-pdos/biscuit",
+        "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+        "upstream_files": [
+          "src/runtime/sys_linux_amd64.s",
+          "src/runtime/sys_linux_arm64.s"
+        ],
+        "projects": [
+          {
+            "project": "mit-pdos/biscuit",
+            "commit": "70d8496d1d31ec332f09200184229b743d433d45"
+          }
+        ]
+      },
+      "test": "TestWrite",
+      "benchmark": "BenchmarkWrite",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/write/linux_biscuit/isolated/biwrite_wrap_amd64.s",
+          "purpose": "Isolated wrapper (amd64): #define runtime·write biwrite·write and runtime·hackmode biwrite·hackmode, include ../write_amd64.s, plus unreachable TEXT ·hack_write(SB), NOSPLIT, $0 stub required by the biscuit amd64 body branch.",
+          "target": "amd64_arm64/write/linux_biscuit/isolated/biwrite_wrap_amd64.s",
+          "sha256": "7c32c46b337b96848ab57c1511468bde3acc5e0007b250a93d052bf7610e0598",
+          "size": 418,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "amd64",
+          "execution_path": "compiled .s; SFiles=[biwrite_wrap_amd64.s]",
+          "verification": "go list SFiles; nm/objdump biwrite.write; TestWrite and BenchmarkWrite on amd64"
+        },
+        {
+          "artifact": "amd64_arm64/write/linux_biscuit/isolated/biwrite_wrap_arm64.s",
+          "purpose": "Isolated wrapper (arm64): #define runtime·write biwrite·write + include ../write_arm64.s.",
+          "target": "amd64_arm64/write/linux_biscuit/isolated/biwrite_wrap_arm64.s",
+          "sha256": "0e665d209a02c174463cbfbd6703cd7a4ff47cbd31a8f8ded93ce9c1ec3e1918",
+          "size": 254,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "arm64",
+          "execution_path": "compiled .s; SFiles=[biwrite_wrap_arm64.s]",
+          "verification": "go list SFiles; nm/objdump biwrite.write; TestWrite and BenchmarkWrite on arm64"
+        },
+        {
+          "artifact": "amd64_arm64/write/linux_biscuit/isolated/include/4b3c812cf116780f_go_tls.h",
+          "purpose": "Byte-identical copy of the version include header 4b3c812cf116780f_go_tls.h.",
+          "target": "amd64_arm64/write/linux_biscuit/isolated/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by write_amd64.s / write_arm64.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "amd64_arm64/write/linux_biscuit/isolated/interface.go",
+          "purpose": "Test-package declaration: func write(fd uintptr, p unsafe.Pointer, n int32) int32.",
+          "target": "amd64_arm64/write/linux_biscuit/isolated/interface.go",
+          "sha256": "52b29477efd3b51c9f3d0c887874ff814e7ad2b2656fdcf6a7e1068d237b761b",
+          "size": 336,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "legacy +build tags (original)",
+          "execution_path": "package biwrite in module biwrite",
+          "verification": "linked call used by test/bench"
+        },
+        {
+          "artifact": "amd64_arm64/write/linux_biscuit/isolated/support.go",
+          "purpose": "Zero-valued hackmode placeholder (var hackmode uintptr) for the biscuit amd64 body branch; TestWrite asserts hackmode==0 so the real SYS_write path runs.",
+          "target": "amd64_arm64/write/linux_biscuit/isolated/support.go",
+          "sha256": "378a104ebb02d2bfd136037ee45eb3ad3c62772b1eb820ad814140b5d730cf21",
+          "size": 165,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package biwrite in module biwrite",
+          "verification": "TestWrite asserts hackmode == 0"
+        },
+        {
+          "artifact": "amd64_arm64/write/linux_biscuit/isolated/write_test.go",
+          "purpose": "Functional test and benchmark: TestWrite asserts hackmode==0 and performs a pipe round trip; BenchmarkWrite writes 64 bytes to /dev/null with SetBytes.",
+          "target": "amd64_arm64/write/linux_biscuit/isolated/write_test.go",
+          "sha256": "babc6c3848593f735f624e2a4c0440ef2d09e2420b26524f1dd6b36ddaad5ecf",
+          "size": 1077,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "go test in isolated",
+          "verification": "TestWrite and BenchmarkWrite pass on shanghai and 920B"
+        },
+        {
+          "artifact": "amd64_arm64/write/linux_biscuit/isolated/go.mod",
+          "purpose": "Standalone module biwrite (no external dependencies).",
+          "target": "amd64_arm64/write/linux_biscuit/isolated/go.mod",
+          "sha256": "fef9e77ea5c7e398d09f2543a1c376b32a2105de8e6db9ec69ddceba066183cb",
+          "size": 24,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.21",
+          "execution_path": "go test in isolated",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "amd64_arm64/write/linux_biscuit/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64 and arm64 in isolated/.",
+          "target": "amd64_arm64/write/linux_biscuit/run_test.go",
+          "sha256": "67d7bf39bdfd31baf0bc7984f7040c25dd1700789ff0eae2b3caa32b4f2a44c2",
+          "size": 9076,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy on shanghai and 920B"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/write/linux_biscuit/write_amd64.s",
+          "sha256": "46c1986b18ba846aa5841a3a5d6480af68f18604217796701e018f20f331d5bb",
+          "size": 610
+        },
+        {
+          "path": "amd64_arm64/write/linux_biscuit/write_arm64.s",
+          "sha256": "a3500ec3f34c62647c02cda96ec86e7b879895b3fcbfdd5b6279c0bc42fe833f",
+          "size": 510
+        },
+        {
+          "path": "amd64_arm64/write/linux_biscuit/interface.go",
+          "sha256": "93c856c294ae66d815b69302901a0660204e24167e0eb76d30a460b783ae7686",
+          "size": 336
+        },
+        {
+          "path": "amd64_arm64/write/linux_biscuit/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453
+        }
+      ],
+      "notes": "Batch B repair: added hackmode placeholder and hack_write stub in isolated/ so the biscuit amd64 body links standalone; TestWrite asserts hackmode==0. Originals are byte-frozen."
+    }
+  ],
+  "notes": "Batch B scope covers the listed implementation."
+}

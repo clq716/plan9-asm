@@ -1,0 +1,28 @@
+#include "textflag.h"
+DATA bswap128+0(SB)/8, $0x8080a0b0c0d0e0f
+DATA bswap128+8(SB)/8, $0x1020304050607
+DATA bswap128+16(SB)/8, $0x8080a0b0c0d0e0f
+DATA bswap128+24(SB)/8, $0x1020304050607
+DATA bswap128+32(SB)/8, $0x8080a0b0c0d0e0f
+DATA bswap128+40(SB)/8, $0x1020304050607
+DATA bswap128+48(SB)/8, $0x8080a0b0c0d0e0f
+DATA bswap128+56(SB)/8, $0x1020304050607
+GLOBL bswap128(SB), RODATA|NOPTR|DUPOK, $64
+DATA indexes128+0(SB)/8, $0x0
+DATA indexes128+8(SB)/8, $0x0
+DATA indexes128+16(SB)/8, $0x1
+DATA indexes128+24(SB)/8, $0x1
+DATA indexes128+32(SB)/8, $0x2
+DATA indexes128+40(SB)/8, $0x2
+DATA indexes128+48(SB)/8, $0x3
+DATA indexes128+56(SB)/8, $0x3
+GLOBL indexes128(SB), RODATA|NOPTR|DUPOK, $64
+DATA swap64+0(SB)/8, $0x4
+DATA swap64+8(SB)/8, $0x5
+DATA swap64+16(SB)/8, $0x6
+DATA swap64+24(SB)/8, $0x7
+DATA swap64+32(SB)/8, $0x2
+DATA swap64+40(SB)/8, $0x3
+DATA swap64+48(SB)/8, $0x0
+DATA swap64+56(SB)/8, $0x1
+GLOBL swap64(SB), RODATA|NOPTR|DUPOK, $64

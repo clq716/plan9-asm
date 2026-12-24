@@ -1,0 +1,100 @@
+{
+  "directory": "amd64/asmFunTwiceClosureBody",
+  "implementations": [
+    {
+      "implementation_id": "v_b5a156b9dba0376b",
+      "arch": "amd64",
+      "version_path": "amd64/asmFunTwiceClosureBody",
+      "symbol": "asmFunTwiceClosureBody",
+      "signature": "func() int",
+      "source": {
+        "project": "chai2010/advanced-go-programming-book",
+        "commit": "corpus snapshot",
+        "upstream_file": "examples/ch3.6/closure-02/main_amd64.s",
+        "caller": "examples/ch3.6/closure-02/main.go: FunTwiceClosure{F uintptr; X int}, NewTwiceFunClosure, ptrToFunc, asmFunTwiceClosureAddr; closure body reads/writes 8(DX) context slot"
+      },
+      "test": "TestAsmFunTwiceClosureBody",
+      "benchmark": "BenchmarkAsmFunTwiceClosureBodyViaCaller",
+      "measurement": "via upstream closure construction and caller (function value from NewTwiceFunClosure)",
+      "records": [
+        {
+          "artifact": "amd64/asmFunTwiceClosureBody/support_closure_amd64.s",
+          "purpose": "Same-version upstream main_amd64.s with ONLY the asmFunTwiceClosureBody TEXT block removed; keeps ptrToFunc and asmFunTwiceClosureAddr verbatim upstream bytes.",
+          "target": "amd64/asmFunTwiceClosureBody/support_closure_amd64.s",
+          "sha256": "d8c5bdfc39b642e7d7dd04aa2b9efe45083dfe89dcfa4dac5b271218b7ccbbdc",
+          "size": 439,
+          "license": "CC BY-NC-SA 4.0 (upstream header)",
+          "build_conditions": "amd64",
+          "execution_path": "root module plan9.local/amd64/asmFunTwiceClosureBody, package main",
+          "verification": "sha256 matches recorded artifact; go list; tests exercise target"
+        },
+        {
+          "artifact": "amd64/asmFunTwiceClosureBody/support_closure.go",
+          "purpose": "Same-version upstream closure type FunTwiceClosure and NewTwiceFunClosure/ptrToFunc/asmFunTwiceClosureAddr declarations from examples/ch3.6/closure-02/main.go.",
+          "target": "amd64/asmFunTwiceClosureBody/support_closure.go",
+          "sha256": "08c179db2d7c5fe45ed300cc7017f7e8a09262f2d52f43219802bd164ce6a800",
+          "size": 573,
+          "license": "CC BY-NC-SA 4.0 (upstream header)",
+          "build_conditions": "amd64",
+          "execution_path": "root module plan9.local/amd64/asmFunTwiceClosureBody, package main",
+          "verification": "sha256 matches recorded artifact; go list; tests exercise target"
+        },
+        {
+          "artifact": "amd64/asmFunTwiceClosureBody/closure_test.go",
+          "purpose": "Functional tests + benchmark: upstream doubling sequence, different capture values (zero/negative/large), repeated calls, ctx.X state, independent closures, function value target address binding.",
+          "target": "amd64/asmFunTwiceClosureBody/closure_test.go",
+          "sha256": "57d9aac0a3b5703209e084b1db8e3f006d0c0ca8090b6ac8872aea87091c386f",
+          "size": 2851,
+          "license": "CC BY-NC-SA 4.0 (upstream header)",
+          "build_conditions": "test file",
+          "execution_path": "root module plan9.local/amd64/asmFunTwiceClosureBody, package main",
+          "verification": "sha256 matches recorded artifact; go list; tests exercise target"
+        },
+        {
+          "artifact": "amd64/asmFunTwiceClosureBody/run_test.go",
+          "purpose": "Unified template launcher (explicit file-list mode).",
+          "target": "amd64/asmFunTwiceClosureBody/run_test.go",
+          "sha256": "e9aafb922c53ef2fc06a42b0700dc9fc2619833740cb43d07f4f8f27a5c66200",
+          "size": 8877,
+          "license": "template",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "root module plan9.local/amd64/asmFunTwiceClosureBody, package main",
+          "verification": "sha256 matches recorded artifact; go list; tests exercise target"
+        },
+        {
+          "artifact": "amd64/asmFunTwiceClosureBody/README.md",
+          "purpose": "Added test-related file (README.md) for the target directory.",
+          "target": "amd64/asmFunTwiceClosureBody/README.md",
+          "sha256": "f9cce1ddb3012e919096d15463d0d1f8c25ac9f18f9ef254cbf9843f175dbd05",
+          "size": 943,
+          "license": "see upstream header / test support",
+          "build_conditions": "test-related",
+          "execution_path": "amd64/asmFunTwiceClosureBody",
+          "verification": "sha256 matches recorded artifact; listed for metadata audit"
+        },
+        {
+          "artifact": "amd64/asmFunTwiceClosureBody/go.mod",
+          "purpose": "Module definition for the standalone test package (offline, no external dependencies).",
+          "target": "amd64/asmFunTwiceClosureBody/go.mod",
+          "sha256": "9efec00f223bef7f133e25e801c0efe97211f2077f03d601d6bfcca272db3326",
+          "size": 57,
+          "license": "see upstream header / test support",
+          "build_conditions": "test-related",
+          "execution_path": "amd64/asmFunTwiceClosureBody",
+          "verification": "sha256 matches recorded artifact; listed for metadata audit"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64/asmFunTwiceClosureBody/asmFunTwiceClosureBody_amd64.s",
+          "sha256": "7758f77e9ebe2c7f490ac6f1c66199992ca671a55034dd4407d1c9c6ac54c2b4"
+        },
+        {
+          "path": "amd64/asmFunTwiceClosureBody/interface.go",
+          "sha256": "ff025a0c366477368828b72db1e708b00e31b33e074db8050126ae02872212ca"
+        }
+      ]
+    }
+  ],
+  "notes": "The target TEXT is byte-identical original (unchanged). Upstream closure construction (same file/commit) provides the DX context register and the function-value call path; the test verifies the closure code pointer equals asmFunTwiceClosureAddr() and calls through the constructed closure."
+}

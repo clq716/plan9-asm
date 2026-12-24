@@ -1,0 +1,97 @@
+#include "textflag.h"
+
+// The kernels here use SSE2 only, which every amd64 has.
+
+// func dot4sse(a, b *int8, k int, out *[4]int32)
+// out[j] = Σ a[i]*b[j*k+i] for i < k, k a multiple of 16.
+TEXT ·dot4sse(SB), NOSPLIT, $0-32
+	MOVQ a+0(FP), BX
+	MOVQ b+8(FP), SI
+	MOVQ k+16(FP), DX
+	MOVQ out+24(FP), DI
+	LEAQ (SI)(DX*1), R8
+	LEAQ (R8)(DX*1), R9
+	LEAQ (R9)(DX*1), R10
+	PXOR X8, X8
+	PXOR X9, X9
+	PXOR X10, X10
+	PXOR X11, X11
+	XORQ CX, CX
+	TESTQ DX, DX
+	JEQ  ddone
+dloop:
+	MOVOU (BX)(CX*1), X1
+	MOVO  X1, X2
+	PUNPCKLBW X1, X1
+	PUNPCKHBW X2, X2
+	PSRAW $8, X1
+	PSRAW $8, X2
+	MOVOU (SI)(CX*1), X3
+	MOVO  X3, X4
+	PUNPCKLBW X3, X3
+	PUNPCKHBW X4, X4
+	PSRAW $8, X3
+	PSRAW $8, X4
+	PMADDWL X1, X3
+	PMADDWL X2, X4
+	PADDL X3, X8
+	PADDL X4, X8
+	MOVOU (R8)(CX*1), X3
+	MOVO  X3, X4
+	PUNPCKLBW X3, X3
+	PUNPCKHBW X4, X4
+	PSRAW $8, X3
+	PSRAW $8, X4
+	PMADDWL X1, X3
+	PMADDWL X2, X4
+	PADDL X3, X9
+	PADDL X4, X9
+	MOVOU (R9)(CX*1), X3
+	MOVO  X3, X4
+	PUNPCKLBW X3, X3
+	PUNPCKHBW X4, X4
+	PSRAW $8, X3
+	PSRAW $8, X4
+	PMADDWL X1, X3
+	PMADDWL X2, X4
+	PADDL X3, X10
+	PADDL X4, X10
+	MOVOU (R10)(CX*1), X3
+	MOVO  X3, X4
+	PUNPCKLBW X3, X3
+	PUNPCKHBW X4, X4
+	PSRAW $8, X3
+	PSRAW $8, X4
+	PMADDWL X1, X3
+	PMADDWL X2, X4
+	PADDL X3, X11
+	PADDL X4, X11
+	ADDQ $16, CX
+	CMPQ CX, DX
+	JLT  dloop
+ddone:
+	PSHUFD $0x4e, X8, X0
+	PADDL  X0, X8
+	PSHUFD $0xb1, X8, X0
+	PADDL  X0, X8
+	MOVQ   X8, AX
+	MOVL   AX, 0(DI)
+	PSHUFD $0x4e, X9, X0
+	PADDL  X0, X9
+	PSHUFD $0xb1, X9, X0
+	PADDL  X0, X9
+	MOVQ   X9, AX
+	MOVL   AX, 4(DI)
+	PSHUFD $0x4e, X10, X0
+	PADDL  X0, X10
+	PSHUFD $0xb1, X10, X0
+	PADDL  X0, X10
+	MOVQ   X10, AX
+	MOVL   AX, 8(DI)
+	PSHUFD $0x4e, X11, X0
+	PADDL  X0, X11
+	PSHUFD $0xb1, X11, X0
+	PADDL  X0, X11
+	MOVQ   X11, AX
+	MOVL   AX, 12(DI)
+	RET

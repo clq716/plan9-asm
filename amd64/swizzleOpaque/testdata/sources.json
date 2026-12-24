@@ -1,0 +1,96 @@
+{
+  "directory": "amd64/swizzleOpaque",
+  "implementations": [
+    {
+      "implementation_id": "v_c7f825c0284a4ea1",
+      "arch": "amd64",
+      "version_path": "amd64/swizzleOpaque",
+      "symbol": "swizzleOpaqueAVX2NT",
+      "signature": "func([]byte,[]byte)()",
+      "source": {
+        "projects": "TCNOco/TcNo-Acc-Switcher",
+        "commits": {
+          "TCNOco/TcNo-Acc-Switcher": "348f339bce67ff27b674ffa08e6d54340209baff"
+        },
+        "upstream_files": [
+          "internal/pixelconv/pixelconv_amd64.s"
+        ]
+      },
+      "test": "TestSwizzleOpaqueKernels",
+      "benchmark": "BenchmarkSwizzleOpaqueAVX2NT",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "amd64/swizzleOpaque/go.mod",
+          "target": "amd64/swizzleOpaque/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "2af760df68671a830f02b699d40158fa9d340d2c8cc083e4d96b660bc6c2c2e2",
+          "size": 48,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64/swizzleOpaque",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64/swizzleOpaque/run_test.go",
+          "target": "amd64/swizzleOpaque/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "e97400a5613e04252c7c82c9af2035b728b3f92d1c4cfe284f29a2d086d42599",
+          "size": 8959,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in amd64/swizzleOpaque",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64/swizzleOpaque/swizzleOpaque_test.go",
+          "target": "amd64/swizzleOpaque/swizzleOpaque_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "2ed732e908328f25836ca6480e261175aed648a2b275de0649b54539698570a7",
+          "size": 5063,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64/swizzleOpaque",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64/swizzleOpaque/interface_swizzleOpaqueAVX2.go",
+          "sha256": "af7a33fa2444999160475b9801797d01cf822c64fd549fe5bcf5dd2c6b4af2f6",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64/swizzleOpaque/interface_swizzleOpaqueAVX2NT.go",
+          "sha256": "89f6aca1f703caeaf1a899a8bf3a65761bbe4f0644a7daae6f987f2d9ea4d0ac",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64/swizzleOpaque/interface_swizzleOpaqueSSSE3.go",
+          "sha256": "624a0e6cf8eb90770b936ad4751675bd0af2c24aba6ecf5c17aa765e91808828",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64/swizzleOpaque/swizzleOpaqueAVX2NT_amd64.s",
+          "sha256": "78b4cddf95750cd7bf526514b112598677dfe43e718779fbdf0e7b458d2470cb",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64/swizzleOpaque/swizzleOpaqueAVX2_amd64.s",
+          "sha256": "54817a75b0f17c13dc5aa95dd6446fc65b9fa541e2825ec349b87f2193f9c69d",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64/swizzleOpaque/swizzleOpaqueSSSE3_amd64.s",
+          "sha256": "90fd9c6382c2b344e7783d2071fbb469789d35baf9418c6924f7f1e127da7b7e",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64/swizzleOpaque/swizzleOpaque_test.go",
+          "sha256": "2ed732e908328f25836ca6480e261175aed648a2b275de0649b54539698570a7",
+          "role": "test entry (current)"
+        }
+      ]
+    }
+  ]
+}

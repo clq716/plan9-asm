@@ -1,0 +1,8 @@
+//go:build linux && amd64 && !tinygo
+
+// Rebind the static symbol info, which the corpus slice of addrOfInfo references but
+// does not carry, to the package symbol of the same name provided by the test,
+// so the function links and its result can be compared against a known
+// address. No instruction is added, removed or changed.
+#define info ·info
+#include "../addrOfInfo_amd64.s"

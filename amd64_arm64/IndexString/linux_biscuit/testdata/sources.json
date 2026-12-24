@@ -1,0 +1,151 @@
+{
+  "directory": "amd64_arm64/IndexString/linux_biscuit",
+  "implementations": [
+    {
+      "implementation_id": "v_02aa43b869624e31",
+      "arch": "amd64+arm64",
+      "version_path": "amd64_arm64/IndexString/linux_biscuit",
+      "symbol": "IndexString",
+      "signature": "func(string,string)(int)",
+      "source": {
+        "project": "mit-pdos/biscuit",
+        "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+        "upstream_files": [
+          "src/internal/bytealg/index_amd64.s",
+          "src/internal/bytealg/index_arm64.s",
+          "src/internal/bytealg/index_amd64.go",
+          "src/internal/bytealg/index_arm64.go"
+        ]
+      },
+      "test": "TestIndexString",
+      "benchmark": "BenchmarkIndexString",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/IndexString/run_test.go",
+          "purpose": "Unified explicit-file-list entry point (//go:build ignore): TestMain dispatches standard go test subprocesses, checks go list SFiles/GoFiles, target test pass and benchmark ns/op+B/op+allocs/op; exits non-zero on missing target, SKIP, failure or empty selection.",
+          "target": "amd64_arm64/IndexString/run_test.go",
+          "sha256": "9306180ec2e1df184b72638389b88ce73cc947918c3a23555dc0f3e8c1835622",
+          "size": 9624,
+          "license": "BSD-3-Clause (Go Authors / mit-pdos/biscuit file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "go test -count=1 -v run_test.go and go test -count=1 -run '^$' -bench=. -benchmem run_test.go from function root; targets listed in manifest"
+        },
+        {
+          "artifact": "amd64_arm64/IndexString/linux_biscuit/run_test.go",
+          "purpose": "Unified explicit-file-list entry point (//go:build ignore): TestMain dispatches standard go test subprocesses, checks go list SFiles/GoFiles, target test pass and benchmark ns/op+B/op+allocs/op; exits non-zero on missing target, SKIP, failure or empty selection.",
+          "target": "amd64_arm64/IndexString/linux_biscuit/run_test.go",
+          "sha256": "a8955b1ba9ab1ffcb59127eaad3c3a0dcd7184b238a034a6c638c722923a9dd9",
+          "size": 9065,
+          "license": "BSD-3-Clause (Go Authors / mit-pdos/biscuit file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "go test -count=1 -v run_test.go and go test -count=1 -run '^$' -bench=. -benchmem run_test.go from function root; targets listed in manifest"
+        },
+        {
+          "artifact": "amd64_arm64/IndexString/linux_biscuit/isolated/IndexString_amd64.s",
+          "purpose": "Combined test copy: original corpus entry bytes preserved as prefix, then #include 'go_asm.h' and the verbatim upstream static helper body (indexbody<> or indexbytebody<>) appended so the file-local static symbol resolves. Entry instructions unchanged.",
+          "target": "amd64_arm64/IndexString/linux_biscuit/isolated/IndexString_amd64.s",
+          "sha256": "573b1e65fa2cb60e937f3367b86192346453b64e9685f3dea31725d9435721de",
+          "size": 4612,
+          "license": "BSD-3-Clause (Go Authors / mit-pdos/biscuit file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "prefix bytes == original corpus entry (or effective included entry for the linux_biscuit arm64 include wrapper); go list SFiles includes it; tests vs bytes/strings Index/IndexByte"
+        },
+        {
+          "artifact": "amd64_arm64/IndexString/linux_biscuit/isolated/IndexString_arm64.s",
+          "purpose": "Combined test copy: original corpus entry bytes preserved as prefix, then #include 'go_asm.h' and the verbatim upstream static helper body (indexbody<> or indexbytebody<>) appended so the file-local static symbol resolves. Entry instructions unchanged.",
+          "target": "amd64_arm64/IndexString/linux_biscuit/isolated/IndexString_arm64.s",
+          "sha256": "ec09afa577042cada613e4fd94b6bc804f3a413ee356ecfe969dd1810f24fe12",
+          "size": 2247,
+          "license": "BSD-3-Clause (Go Authors / mit-pdos/biscuit file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "prefix bytes == original corpus entry (or effective included entry for the linux_biscuit arm64 include wrapper); go list SFiles includes it; tests vs bytes/strings Index/IndexByte"
+        },
+        {
+          "artifact": "amd64_arm64/IndexString/linux_biscuit/isolated/cpuflag_amd64.s",
+          "purpose": "Test-only asm helper exposing the Go runtime internal/cpu.X86 byte at the declared offset.",
+          "target": "amd64_arm64/IndexString/linux_biscuit/isolated/cpuflag_amd64.s",
+          "sha256": "147f573110adce44ea629a12510a303d0dcaba16420c83e8aa96e6ac83d933a7",
+          "size": 353,
+          "license": "BSD-3-Clause (Go Authors / mit-pdos/biscuit file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "TestCPUFlagOffset"
+        },
+        {
+          "artifact": "amd64_arm64/IndexString/linux_biscuit/isolated/cpuflag_amd64_test.go",
+          "purpose": "Functional tests and benchmark for IndexString: independent oracle, legal/boundary inputs, branch/CPU-offset assertions where applicable; TestIndexString / BenchmarkIndexString.",
+          "target": "amd64_arm64/IndexString/linux_biscuit/isolated/cpuflag_amd64_test.go",
+          "sha256": "e253f0dbcc17f499d6ef3bbb126cab035164c0087f2f0dec46b7f677f2412743",
+          "size": 630,
+          "license": "BSD-3-Clause (Go Authors / mit-pdos/biscuit file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "TestIndexString and BenchmarkIndexString run in package bytealg (module plan9.local/amd64_arm64/IndexString/linux_biscuit/isolated)"
+        },
+        {
+          "artifact": "amd64_arm64/IndexString/linux_biscuit/isolated/go.mod",
+          "purpose": "Module definition for the self-contained test package; no external dependencies or replace directives.",
+          "target": "amd64_arm64/IndexString/linux_biscuit/isolated/go.mod",
+          "sha256": "3bcdf29c088c8241548328b3d2d4c5057a9b2640716f2fd95d9e5529def93030",
+          "size": 75,
+          "license": "BSD-3-Clause (Go Authors / mit-pdos/biscuit file headers)",
+          "build_conditions": "n/a",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "go test runs offline with GOPROXY=off and empty GOMODCACHE"
+        },
+        {
+          "artifact": "amd64_arm64/IndexString/linux_biscuit/isolated/interface.go",
+          "purpose": "Byte-identical copy of the original interface declaration for the isolated test package.",
+          "target": "amd64_arm64/IndexString/linux_biscuit/isolated/interface.go",
+          "sha256": "8bc9857404855a2366d9aa97b13f2c6df9097ad88c62187d4045a5e0d9543ab0",
+          "size": 373,
+          "license": "BSD-3-Clause (Go Authors / mit-pdos/biscuit file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "sha256 equals original interface.go (8bc9857404855a2366d9aa97b13f2c6df9097ad88c62187d4045a5e0d9543ab0)"
+        },
+        {
+          "artifact": "amd64_arm64/IndexString/linux_biscuit/isolated/support_amd64.go",
+          "purpose": "Declares the Go constant that go_asm.h exposes to the combined asm copy for the internal/cpu.X86 field offset used by the original bytealg helper (HasSSE42/HasAVX2). Go 1.26.10 layout: CacheLinePad[64] + 35 bool fields.",
+          "target": "amd64_arm64/IndexString/linux_biscuit/isolated/support_amd64.go",
+          "sha256": "748c1833354f798a1656079726971e05c8844c75c7487a6b41cfd447aad4b03f",
+          "size": 595,
+          "license": "BSD-3-Clause (Go Authors / mit-pdos/biscuit file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "TestCPUFlagOffset compares internal/cpu.X86+offset byte against Linux /proc/cpuinfo flag; verified on Go 1.26.10 amd64 remote"
+        },
+        {
+          "artifact": "amd64_arm64/IndexString/linux_biscuit/isolated/testindexstring_test.go",
+          "purpose": "Functional tests and benchmark for IndexString: independent oracle, legal/boundary inputs, branch/CPU-offset assertions where applicable; TestIndexString / BenchmarkIndexString.",
+          "target": "amd64_arm64/IndexString/linux_biscuit/isolated/testindexstring_test.go",
+          "sha256": "047c84f56a2a279eae519876679264267de6aebf6ee687646ea933e0c42cd494",
+          "size": 2483,
+          "license": "BSD-3-Clause (Go Authors / mit-pdos/biscuit file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "TestIndexString and BenchmarkIndexString run in package bytealg (module plan9.local/amd64_arm64/IndexString/linux_biscuit/isolated)"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/IndexString/linux_biscuit/IndexString_amd64.s",
+          "sha256": "f80224b0b4edebbac55ca986d9d292c1268e50cf007df98eef7fc2547b635040"
+        },
+        {
+          "path": "amd64_arm64/IndexString/linux_biscuit/IndexString_arm64.s",
+          "sha256": "c46a65d960539e4f54235c13abd1d20b3aefd1915fd773bc4310be898acf6fdf"
+        },
+        {
+          "path": "amd64_arm64/IndexString/linux_biscuit/interface.go",
+          "sha256": "8bc9857404855a2366d9aa97b13f2c6df9097ad88c62187d4045a5e0d9543ab0"
+        }
+      ]
+    }
+  ]
+}

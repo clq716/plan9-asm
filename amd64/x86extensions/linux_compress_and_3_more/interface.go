@@ -1,0 +1,6 @@
+//go:build amd64 && !noasm && gc
+
+package cpuinfo
+
+// go:noescape
+func x86extensions() (bmi1, bmi2 bool)

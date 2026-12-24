@@ -1,0 +1,410 @@
+{
+  "directory": "amd64_arm64/decompress4x_8b_main_loop",
+  "implementations": [
+    {
+      "implementation_id": "v_f1f8f4b08c6e44a6",
+      "arch": "amd64",
+      "version_path": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more",
+      "symbol": "decompress4x_8b_main_loop_amd64",
+      "signature": "func(*decompress4xContext)",
+      "source": {
+        "project": "moby/buildkit (merged origins neuvector, u-root)",
+        "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+        "upstream_file": "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s",
+        "caller": "decompress_asm.go Decompress4X; context setup requires inner field at offset 96 and sizeof(decompress4xContext)=104"
+      },
+      "test": "TestDecompress4x8bAmd64",
+      "benchmark": "BenchmarkDecompress4x8bAmd64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_common_test.go",
+          "purpose": "Shared huff0 type/context mirrors, bitReaderShifted helpers, table/stream builders, layout assertions, kernel suite and benchmark helper for both architectures.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_common_test.go",
+          "sha256": "0f6124d75f669296d96edce768d4f2005427a61d912a4fb41a07edfa9e479ef9",
+          "size": 13307,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (amd64 || arm64)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more, package huff0",
+          "verification": "Shared huff0 type/context mirrors, bitReaderShifted helpers, table/stream builders, layout assertions, kernel suite and benchmark helper for both architectures."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_amd64_test.go",
+          "purpose": "AMD64 functional tests and benchmarks calling the exact target symbols decompress4x_8b_main_loop_amd64 and decompress4x_8b_main_loop_bmi2.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_amd64_test.go",
+          "sha256": "0b495fa159deb582fbb626899358feec11c1f9d3ad0314d31774c581465654b0",
+          "size": 546,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (amd64 && !appengine && !noasm && gc)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more, package huff0",
+          "verification": "AMD64 functional tests and benchmarks calling the exact target symbols decompress4x_8b_main_loop_amd64 and decompress4x_8b_main_loop_bmi2."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_arm64_test.go",
+          "purpose": "ARM64 functional test and benchmark calling decompress4x_8b_main_loop_arm64 (TestD4x8bArm64, BenchmarkD4x8bArm64).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_arm64_test.go",
+          "sha256": "97cd19afcb745e632c98098b08fed2258e0e481676b1cad44833b21e0e14d0f6",
+          "size": 479,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (arm64 && !appengine && !noasm && gc)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more, package huff0",
+          "verification": "ARM64 functional test and benchmark calling decompress4x_8b_main_loop_arm64 (TestD4x8bArm64, BenchmarkD4x8bArm64)."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u64_4096.bin",
+          "purpose": "Valid 4X compressed sample: 4096 plaintext bytes, uniform 64-symbol alphabet, tableLog 6, raw weight table (header 190); generated offline with buildkit vendored huff0 Compress4X; runtime only reads static file.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u64_4096.bin",
+          "sha256": "7bc9ed3b3653f4b8f5c733f1a81203cdee133a302f581fae2a6341c36a084db6",
+          "size": 3115,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 7bc9ed3b3653f4b8f5c733f1a81203cdee133a302f581fae2a6341c36a084db6; upstream ReadTable+Decompress4X roundtrip verified during generation; test decodes to u64_4096.plain"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u64_4096.plain",
+          "purpose": "Original plaintext for u64_4096.bin (deterministic LCG uniform 64 symbols, seed 2).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u64_4096.plain",
+          "sha256": "59360346f11a1b4ae2f00533d98ca61e67459557d5ff2b31ce679a8252072bf6",
+          "size": 4096,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 59360346f11a1b4ae2f00533d98ca61e67459557d5ff2b31ce679a8252072bf6"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u128_8192.bin",
+          "purpose": "Valid 4X compressed sample: 8192 plaintext bytes, uniform 128-symbol alphabet, tableLog 7, raw weight table (header 254); generated offline with upstream Compress4X.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u128_8192.bin",
+          "sha256": "b40ab1181bafbe2c954bbfadfa75334a78d77dee62b53785e65efca0e7e1358f",
+          "size": 7243,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 b40ab1181bafbe2c954bbfadfa75334a78d77dee62b53785e65efca0e7e1358f; upstream roundtrip verified; test decodes to u128_8192.plain"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u128_8192.plain",
+          "purpose": "Original plaintext for u128_8192.bin (deterministic LCG uniform 128 symbols, seed 4).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u128_8192.plain",
+          "sha256": "9d4d87948ae4d2e686c8af740ea131dcc609bb78e9921868e04a7dfa9b217470",
+          "size": 8192,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9d4d87948ae4d2e686c8af740ea131dcc609bb78e9921868e04a7dfa9b217470"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_8b_main_loop_amd64.s",
+          "sha256": "61493185de88420d3d73b58ce65d2533f148d428124e384c417273d091ba5860"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_64ef54438f319510",
+      "arch": "amd64",
+      "version_path": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more",
+      "symbol": "decompress4x_8b_main_loop_bmi2",
+      "signature": "func(*decompress4xContext)",
+      "source": {
+        "project": "moby/buildkit (merged origins neuvector, u-root)",
+        "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+        "upstream_file": "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s",
+        "caller": "decompress_asm.go Decompress4X; context setup requires inner field at offset 96 and sizeof(decompress4xContext)=104"
+      },
+      "test": "TestDecompress4x8bBmi2",
+      "benchmark": "BenchmarkDecompress4x8bBmi2",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_common_test.go",
+          "purpose": "Shared huff0 type/context mirrors, bitReaderShifted helpers, table/stream builders, layout assertions, kernel suite and benchmark helper for both architectures.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_common_test.go",
+          "sha256": "0f6124d75f669296d96edce768d4f2005427a61d912a4fb41a07edfa9e479ef9",
+          "size": 13307,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (amd64 || arm64)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more, package huff0",
+          "verification": "Shared huff0 type/context mirrors, bitReaderShifted helpers, table/stream builders, layout assertions, kernel suite and benchmark helper for both architectures."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_amd64_test.go",
+          "purpose": "AMD64 functional tests and benchmarks calling the exact target symbols decompress4x_8b_main_loop_amd64 and decompress4x_8b_main_loop_bmi2.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_amd64_test.go",
+          "sha256": "0b495fa159deb582fbb626899358feec11c1f9d3ad0314d31774c581465654b0",
+          "size": 546,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (amd64 && !appengine && !noasm && gc)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more, package huff0",
+          "verification": "AMD64 functional tests and benchmarks calling the exact target symbols decompress4x_8b_main_loop_amd64 and decompress4x_8b_main_loop_bmi2."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_arm64_test.go",
+          "purpose": "ARM64 functional test and benchmark calling decompress4x_8b_main_loop_arm64 (TestD4x8bArm64, BenchmarkD4x8bArm64).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_arm64_test.go",
+          "sha256": "97cd19afcb745e632c98098b08fed2258e0e481676b1cad44833b21e0e14d0f6",
+          "size": 479,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (arm64 && !appengine && !noasm && gc)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more, package huff0",
+          "verification": "ARM64 functional test and benchmark calling decompress4x_8b_main_loop_arm64 (TestD4x8bArm64, BenchmarkD4x8bArm64)."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u64_4096.bin",
+          "purpose": "Valid 4X compressed sample: 4096 plaintext bytes, uniform 64-symbol alphabet, tableLog 6, raw weight table (header 190); generated offline with buildkit vendored huff0 Compress4X; runtime only reads static file.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u64_4096.bin",
+          "sha256": "7bc9ed3b3653f4b8f5c733f1a81203cdee133a302f581fae2a6341c36a084db6",
+          "size": 3115,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 7bc9ed3b3653f4b8f5c733f1a81203cdee133a302f581fae2a6341c36a084db6; upstream ReadTable+Decompress4X roundtrip verified during generation; test decodes to u64_4096.plain"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u64_4096.plain",
+          "purpose": "Original plaintext for u64_4096.bin (deterministic LCG uniform 64 symbols, seed 2).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u64_4096.plain",
+          "sha256": "59360346f11a1b4ae2f00533d98ca61e67459557d5ff2b31ce679a8252072bf6",
+          "size": 4096,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 59360346f11a1b4ae2f00533d98ca61e67459557d5ff2b31ce679a8252072bf6"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u128_8192.bin",
+          "purpose": "Valid 4X compressed sample: 8192 plaintext bytes, uniform 128-symbol alphabet, tableLog 7, raw weight table (header 254); generated offline with upstream Compress4X.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u128_8192.bin",
+          "sha256": "b40ab1181bafbe2c954bbfadfa75334a78d77dee62b53785e65efca0e7e1358f",
+          "size": 7243,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 b40ab1181bafbe2c954bbfadfa75334a78d77dee62b53785e65efca0e7e1358f; upstream roundtrip verified; test decodes to u128_8192.plain"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u128_8192.plain",
+          "purpose": "Original plaintext for u128_8192.bin (deterministic LCG uniform 128 symbols, seed 4).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/testdata/u128_8192.plain",
+          "sha256": "9d4d87948ae4d2e686c8af740ea131dcc609bb78e9921868e04a7dfa9b217470",
+          "size": 8192,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9d4d87948ae4d2e686c8af740ea131dcc609bb78e9921868e04a7dfa9b217470"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more/decompress4x_8b_main_loop_bmi2_amd64.s",
+          "sha256": "a7dc67878950c6986626d15ec2cd2921e9e4f3a5e9055206ea953beb9efd31b7"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_84d396ca8fb288c9",
+      "arch": "amd64",
+      "version_path": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core",
+      "symbol": "decompress4x_8b_main_loop_amd64",
+      "signature": "func(*decompress4xContext)",
+      "source": {
+        "project": "Psiphon-Labs/psiphon-tunnel-core",
+        "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+        "upstream_file": "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s",
+        "caller": "decompress_asm.go Decompress4X; context setup requires inner field at offset 96 and sizeof(decompress4xContext)=104"
+      },
+      "test": "TestDecompress4x8bPAmd64",
+      "benchmark": "BenchmarkDecompress4x8bPAmd64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_common_test.go",
+          "purpose": "Shared huff0 type/context mirrors, bitReaderShifted helpers, table/stream builders, layout assertions, kernel suite and benchmark helper for both architectures.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_common_test.go",
+          "sha256": "0f6124d75f669296d96edce768d4f2005427a61d912a4fb41a07edfa9e479ef9",
+          "size": 13307,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (amd64 || arm64)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core, package huff0",
+          "verification": "Shared huff0 type/context mirrors, bitReaderShifted helpers, table/stream builders, layout assertions, kernel suite and benchmark helper for both architectures."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_amd64_test.go",
+          "purpose": "AMD64 functional tests and benchmarks calling the exact target symbols decompress4x_8b_main_loop_amd64 and decompress4x_8b_main_loop_bmi2.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_amd64_test.go",
+          "sha256": "bf2b31bcfe09de703705099eb9c37d76d81066d71234081341cf0d5620aab493",
+          "size": 550,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (amd64 && !appengine && !noasm && gc)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core, package huff0",
+          "verification": "AMD64 functional tests and benchmarks calling the exact target symbols decompress4x_8b_main_loop_amd64 and decompress4x_8b_main_loop_bmi2."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_arm64_test.go",
+          "purpose": "ARM64 functional test and benchmark calling decompress4x_8b_main_loop_arm64 (TestD4x8bArm64, BenchmarkD4x8bArm64).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_arm64_test.go",
+          "sha256": "97cd19afcb745e632c98098b08fed2258e0e481676b1cad44833b21e0e14d0f6",
+          "size": 479,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (arm64 && !appengine && !noasm && gc)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core, package huff0",
+          "verification": "ARM64 functional test and benchmark calling decompress4x_8b_main_loop_arm64 (TestD4x8bArm64, BenchmarkD4x8bArm64)."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u64_4096.bin",
+          "purpose": "Valid 4X compressed sample: 4096 plaintext bytes, uniform 64-symbol alphabet, tableLog 6, raw weight table (header 190); generated offline with buildkit vendored huff0 Compress4X; runtime only reads static file.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u64_4096.bin",
+          "sha256": "7bc9ed3b3653f4b8f5c733f1a81203cdee133a302f581fae2a6341c36a084db6",
+          "size": 3115,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 7bc9ed3b3653f4b8f5c733f1a81203cdee133a302f581fae2a6341c36a084db6; upstream ReadTable+Decompress4X roundtrip verified during generation; test decodes to u64_4096.plain"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u64_4096.plain",
+          "purpose": "Original plaintext for u64_4096.bin (deterministic LCG uniform 64 symbols, seed 2).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u64_4096.plain",
+          "sha256": "59360346f11a1b4ae2f00533d98ca61e67459557d5ff2b31ce679a8252072bf6",
+          "size": 4096,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 59360346f11a1b4ae2f00533d98ca61e67459557d5ff2b31ce679a8252072bf6"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u128_8192.bin",
+          "purpose": "Valid 4X compressed sample: 8192 plaintext bytes, uniform 128-symbol alphabet, tableLog 7, raw weight table (header 254); generated offline with upstream Compress4X.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u128_8192.bin",
+          "sha256": "b40ab1181bafbe2c954bbfadfa75334a78d77dee62b53785e65efca0e7e1358f",
+          "size": 7243,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 b40ab1181bafbe2c954bbfadfa75334a78d77dee62b53785e65efca0e7e1358f; upstream roundtrip verified; test decodes to u128_8192.plain"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u128_8192.plain",
+          "purpose": "Original plaintext for u128_8192.bin (deterministic LCG uniform 128 symbols, seed 4).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u128_8192.plain",
+          "sha256": "9d4d87948ae4d2e686c8af740ea131dcc609bb78e9921868e04a7dfa9b217470",
+          "size": 8192,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9d4d87948ae4d2e686c8af740ea131dcc609bb78e9921868e04a7dfa9b217470"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_8b_main_loop_amd64.s",
+          "sha256": "07ec937a5732465c0a286d756b706a584fcf6de2263956b32baf086e7e5a7922"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_51ab250e086b66cf",
+      "arch": "amd64",
+      "version_path": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core",
+      "symbol": "decompress4x_8b_main_loop_bmi2",
+      "signature": "func(*decompress4xContext)",
+      "source": {
+        "project": "Psiphon-Labs/psiphon-tunnel-core",
+        "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+        "upstream_file": "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s",
+        "caller": "decompress_asm.go Decompress4X; context setup requires inner field at offset 96 and sizeof(decompress4xContext)=104"
+      },
+      "test": "TestDecompress4x8bPBmi2",
+      "benchmark": "BenchmarkDecompress4x8bPBmi2",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_common_test.go",
+          "purpose": "Shared huff0 type/context mirrors, bitReaderShifted helpers, table/stream builders, layout assertions, kernel suite and benchmark helper for both architectures.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_common_test.go",
+          "sha256": "0f6124d75f669296d96edce768d4f2005427a61d912a4fb41a07edfa9e479ef9",
+          "size": 13307,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (amd64 || arm64)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core, package huff0",
+          "verification": "Shared huff0 type/context mirrors, bitReaderShifted helpers, table/stream builders, layout assertions, kernel suite and benchmark helper for both architectures."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_amd64_test.go",
+          "purpose": "AMD64 functional tests and benchmarks calling the exact target symbols decompress4x_8b_main_loop_amd64 and decompress4x_8b_main_loop_bmi2.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_amd64_test.go",
+          "sha256": "bf2b31bcfe09de703705099eb9c37d76d81066d71234081341cf0d5620aab493",
+          "size": 550,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (amd64 && !appengine && !noasm && gc)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core, package huff0",
+          "verification": "AMD64 functional tests and benchmarks calling the exact target symbols decompress4x_8b_main_loop_amd64 and decompress4x_8b_main_loop_bmi2."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_arm64_test.go",
+          "purpose": "ARM64 functional test and benchmark calling decompress4x_8b_main_loop_arm64 (TestD4x8bArm64, BenchmarkD4x8bArm64).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_arm64_test.go",
+          "sha256": "97cd19afcb745e632c98098b08fed2258e0e481676b1cad44833b21e0e14d0f6",
+          "size": 479,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "test file (arm64 && !appengine && !noasm && gc)",
+          "execution_path": "version module plan9.local/amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core, package huff0",
+          "verification": "ARM64 functional test and benchmark calling decompress4x_8b_main_loop_arm64 (TestD4x8bArm64, BenchmarkD4x8bArm64)."
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u64_4096.bin",
+          "purpose": "Valid 4X compressed sample: 4096 plaintext bytes, uniform 64-symbol alphabet, tableLog 6, raw weight table (header 190); generated offline with buildkit vendored huff0 Compress4X; runtime only reads static file.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u64_4096.bin",
+          "sha256": "7bc9ed3b3653f4b8f5c733f1a81203cdee133a302f581fae2a6341c36a084db6",
+          "size": 3115,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 7bc9ed3b3653f4b8f5c733f1a81203cdee133a302f581fae2a6341c36a084db6; upstream ReadTable+Decompress4X roundtrip verified during generation; test decodes to u64_4096.plain"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u64_4096.plain",
+          "purpose": "Original plaintext for u64_4096.bin (deterministic LCG uniform 64 symbols, seed 2).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u64_4096.plain",
+          "sha256": "59360346f11a1b4ae2f00533d98ca61e67459557d5ff2b31ce679a8252072bf6",
+          "size": 4096,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 59360346f11a1b4ae2f00533d98ca61e67459557d5ff2b31ce679a8252072bf6"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u128_8192.bin",
+          "purpose": "Valid 4X compressed sample: 8192 plaintext bytes, uniform 128-symbol alphabet, tableLog 7, raw weight table (header 254); generated offline with upstream Compress4X.",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u128_8192.bin",
+          "sha256": "b40ab1181bafbe2c954bbfadfa75334a78d77dee62b53785e65efca0e7e1358f",
+          "size": 7243,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 b40ab1181bafbe2c954bbfadfa75334a78d77dee62b53785e65efca0e7e1358f; upstream roundtrip verified; test decodes to u128_8192.plain"
+        },
+        {
+          "artifact": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u128_8192.plain",
+          "purpose": "Original plaintext for u128_8192.bin (deterministic LCG uniform 128 symbols, seed 4).",
+          "target": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/testdata/u128_8192.plain",
+          "sha256": "9d4d87948ae4d2e686c8af740ea131dcc609bb78e9921868e04a7dfa9b217470",
+          "size": 8192,
+          "license": "BSD-3-Clause (klauspost/compress huff0 file headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9d4d87948ae4d2e686c8af740ea131dcc609bb78e9921868e04a7dfa9b217470"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core/decompress4x_8b_main_loop_bmi2_amd64.s",
+          "sha256": "27a7d13339fa519ea414bed11766d063913d7c08aa2ac87e0107663ea69703ae"
+        }
+      ]
+    }
+  ],
+  "notes": "All three versions (linux_buildkit_and_2_more, linux_compress_and_2_more, linux_psiphon_tunnel_core) are dispatched by the root run_test.go on both amd64 and arm64; ARM64 targets are TestD4x8bArm64/BenchmarkD4x8bArm64."
+}

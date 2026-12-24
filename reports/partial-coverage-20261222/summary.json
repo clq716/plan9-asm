@@ -1,0 +1,100 @@
+{
+  "current_actions": {
+    "report": "reports/partial-coverage-20261222/README.md",
+    "added_implementations": 49,
+    "original_functions": 32,
+    "new_test_functions": 51,
+    "new_bench_functions": 62,
+    "tests_run": true,
+    "benchmark_run": true,
+    "implementations_tested": 45,
+    "implementations_retested": 0,
+    "compiler": "go1.26.10",
+    "linux_test_compilations": {
+      "amd64": 45,
+      "arm64": 35
+    },
+    "darwin_cross_compilations": {
+      "amd64": 4,
+      "arm64": 4
+    },
+    "group_test_compilations": 56,
+    "targeted_compilation_failures": 0,
+    "passed": 43,
+    "test_failed": 2,
+    "cross_compile_only": 4,
+    "bench_rows": 91,
+    "by_arch": {
+      "amd64": {
+        "applicable": 45,
+        "test_passed": 45,
+        "test_failed": 0,
+        "cross_compile_only": 4,
+        "bench_completed": 45,
+        "bench_rows": 58
+      },
+      "arm64": {
+        "applicable": 35,
+        "test_passed": 33,
+        "test_failed": 2,
+        "cross_compile_only": 4,
+        "bench_completed": 33,
+        "bench_rows": 33
+      }
+    }
+  },
+  "verification": {
+    "scope": "reports/partial-coverage-20261222",
+    "entries": 498,
+    "linux_applicable": 494,
+    "passed": 492,
+    "build_failed": 0,
+    "test_failed": 2,
+    "not_applicable": 4,
+    "bench_rows": 736,
+    "excluded_bench_rows": 0,
+    "merged_bench_rows": 35,
+    "by_arch": {
+      "amd64": {
+        "applicable": 494,
+        "test_passed": 494,
+        "test_failed": 0,
+        "cross_compile_only": 4,
+        "bench_completed": 494,
+        "bench_rows": 531
+      },
+      "arm64": {
+        "applicable": 203,
+        "test_passed": 201,
+        "test_failed": 2,
+        "cross_compile_only": 4,
+        "bench_completed": 201,
+        "bench_rows": 205
+      }
+    },
+    "source_report": "reports/cross-project-20261222",
+    "historical": false,
+    "cross_compile_only": 4,
+    "history_entries": 449,
+    "native_new": 45
+  },
+  "test_entries": {
+    "with_both": 498,
+    "direct_with_both": 377,
+    "missing": 850,
+    "by_directory": {
+      "none": 654,
+      "all": 364,
+      "partial": 1
+    },
+    "by_function": {
+      "none": 683,
+      "all": 397,
+      "partial": 0
+    },
+    "by_category": {
+      "amd64": 291,
+      "amd64_arm64": 207
+    }
+  }
+}

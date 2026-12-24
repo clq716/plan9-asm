@@ -1,0 +1,52 @@
+{
+  "directory": "amd64_arm64/updateAsm",
+  "implementations": [
+    {
+      "implementation_id": "v_003122f303fd775c",
+      "arch": "amd64+arm64",
+      "version_path": "amd64_arm64/updateAsm",
+      "symbol": "updateAsm",
+      "signature": "func(crc uint64, p []byte) (checksum uint64)",
+      "source": {
+        "project": "Psiphon-Labs/psiphon-tunnel-core",
+        "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+        "upstream_files": [
+          "vendor/github.com/minio/crc64nvme/crc64_amd64.s",
+          "vendor/github.com/minio/crc64nvme/crc64_arm64.s",
+          "vendor/github.com/minio/crc64nvme/crc64.go"
+        ],
+        "caller": "crc64.go update(): 16-byte alignment head, whole 128-byte runs via updateAsm, remainder via table path; pre/post inversion ^crc."
+      },
+      "test": "TestUpdateAsm",
+      "benchmark": "BenchmarkUpdateAsm",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/updateAsm/update_test.go",
+          "purpose": "Rewritten functional tests + benchmark: independent table CRC-64/NVMe reference, upstream caller splitting (aligned 16-byte head + 128-byte asm chunks + tail), direct asm contract on 128-multiple aligned buffers, known vector zeros128 init0 = 0x467220a9131c8b52 and 123456789 = 0xae8b14860a799888, short-input upper-level cases, state/immutability checks, 16-byte aligned benchmark buffer.",
+          "target": "amd64_arm64/updateAsm/update_test.go",
+          "sha256": "b093fd84b73fae6417283dfadb15624c51a380edcad392ca593e9b8a320aa864",
+          "size": 4748,
+          "license": "Apache-2.0 (vendored minio/crc64nvme LICENSE)",
+          "build_conditions": "test file",
+          "execution_path": "package crc64nvme, module plan9.local/amd64_arm64/updateAsm",
+          "verification": "TestUpdateAsm and BenchmarkUpdateAsm; independent table reference and known answers"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/updateAsm/updateAsm_amd64.s",
+          "sha256": "40fe77cd7ba2b069249dab5d61ff4f2a1313fe10e783f7e69a654e5cfa7405bf"
+        },
+        {
+          "path": "amd64_arm64/updateAsm/updateAsm_arm64.s",
+          "sha256": "ba0f1dcb25305e7f71214615be9b021974869d8a351a83e709a33ca6196641a6"
+        },
+        {
+          "path": "amd64_arm64/updateAsm/interface.go",
+          "sha256": "4be66e853a84c3d3d55a3e765ca58863de1fa672326ad36662271c523efc86de"
+        }
+      ]
+    }
+  ]
+}

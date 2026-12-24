@@ -1,0 +1,12 @@
+//go:build amd64
+// +build amd64
+
+#define NOP8 BYTE $0x90; BYTE $0x90; BYTE $0x90; BYTE $0x90; BYTE $0x90; BYTE $0x90; BYTE $0x90; BYTE $0x90;
+#define NOP64 NOP8; NOP8; NOP8; NOP8; NOP8; NOP8; NOP8; NOP8;
+#define NOP512 NOP64; NOP64; NOP64; NOP64; NOP64; NOP64; NOP64; NOP64;
+#define NOP4096 NOP512; NOP512; NOP512; NOP512; NOP512; NOP512; NOP512; NOP512;
+
+#include "original/amd64TrampolineBase_amd64.s"
+TEXT amd64TrampolineSpace<>(SB),NOSPLIT|NOFRAME,$0-0
+	NOP4096
+	RET

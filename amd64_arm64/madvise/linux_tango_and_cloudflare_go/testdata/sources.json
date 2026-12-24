@@ -1,0 +1,215 @@
+{
+  "directory": "amd64_arm64/madvise/linux_tango_and_cloudflare_go",
+  "implementations": [
+    {
+      "implementation_id": "v_7c3ea4b9f6832579",
+      "arch": "amd64_arm64",
+      "arches_tested": [
+        "amd64",
+        "arm64"
+      ],
+      "version_path": "amd64_arm64/madvise/linux_tango_and_cloudflare_go",
+      "symbol": "madvise",
+      "signature": "func(unsafe.Pointer,uintptr,int32)(int32)",
+      "source": {
+        "project": "bytedance/tango",
+        "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+        "upstream_files": [
+          "src/runtime/sys_linux_amd64.s",
+          "src/runtime/sys_linux_arm64.s",
+          "tool/go/src/runtime/sys_linux_amd64.s",
+          "tool/go/src/runtime/sys_linux_arm64.s"
+        ],
+        "projects": [
+          {
+            "project": "bytedance/tango",
+            "commit": "0651925c427ca1066c6777eb9a484015f027d697"
+          },
+          {
+            "project": "cloudflare/go",
+            "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e"
+          },
+          {
+            "project": "golang/go",
+            "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a"
+          },
+          {
+            "project": "seccome/Ehoney",
+            "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7"
+          }
+        ]
+      },
+      "test": "TestMadvise",
+      "benchmark": "BenchmarkMadvise",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/_body_amd64.s",
+          "purpose": "Byte-identical copy of the original amd64 body amd64_arm64/madvise/linux_tango_and_cloudflare_go/madvise_amd64.s inside the test package.",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/_body_amd64.s",
+          "sha256": "4489a16222c23be67d0ceadae4175d56abb2a4d0d4017c4199b81046864eca9e",
+          "size": 518,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_amd64.s",
+          "execution_path": "module plan9.local/amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone",
+          "verification": "sha256 equals original madvise_amd64.s"
+        },
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/_body_arm64.s",
+          "purpose": "Byte-identical copy of the original arm64 body amd64_arm64/madvise/linux_tango_and_cloudflare_go/madvise_arm64.s inside the test package.",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/_body_arm64.s",
+          "sha256": "f4349cf0b541ca745f02d4645f5f8a2216c5c2490aac011fd25f8891bc18821b",
+          "size": 523,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_arm64.s",
+          "execution_path": "module plan9.local/amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone",
+          "verification": "sha256 equals original madvise_arm64.s"
+        },
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/entry_amd64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·madvise ·madvise + include local body.",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/entry_amd64.s",
+          "sha256": "158d7f660cbd12759fd83302cd86bcb6d8ee5d1704ebc09e9a33cb2bb53ca580",
+          "size": 312,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles=[entry_amd64.s]",
+          "verification": "nm/objdump standalone.madvise.abi0; required amd64 test"
+        },
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/entry_arm64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·madvise ·madvise + include local body.",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/entry_arm64.s",
+          "sha256": "83dbc2217bdb2a77a05c4f2bbb2cd3052a7750cfd367cd6cebb1dacd933f6bb2",
+          "size": 312,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled .s; SFiles=[entry_arm64.s]",
+          "verification": "nm/objdump standalone.madvise.abi0; required arm64 test"
+        },
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/include/253985b0412d66fd_go_tls.h",
+          "purpose": "Byte-identical copy of the version include header 253985b0412d66fd_go_tls.h.",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/include/253985b0412d66fd_go_tls.h",
+          "sha256": "253985b0412d66fd6657b0fcfa54eef45d036c66a7cd00b0ac37a3da2166a4e1",
+          "size": 366,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/include/7832f3b0a3d91852_abi_amd64.h",
+          "purpose": "Byte-identical copy of the version include header 7832f3b0a3d91852_abi_amd64.h.",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/include/7832f3b0a3d91852_abi_amd64.h",
+          "sha256": "7832f3b0a3d91852a53705f3df6d16d69e1e785cfd1d733ee33229411cd26717",
+          "size": 2795,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/include/ea02dbdbe31f4467_abi_arm64.h",
+          "purpose": "Byte-identical copy of the version include header ea02dbdbe31f4467_abi_arm64.h.",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/include/ea02dbdbe31f4467_abi_arm64.h",
+          "sha256": "ea02dbdbe31f446716c290bbeb5b98f940ab71c1756c5a7da68711ef73e2b3ec",
+          "size": 1531,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/interface.go",
+          "purpose": "Test-package declaration: func(unsafe.Pointer,uintptr,int32)(int32).",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/interface.go",
+          "sha256": "2ae4ad42e35b16fbb96dfa4d8684c37f999bd1aaaa93a0e64ab034ce866d8f9d",
+          "size": 111,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "linked call used by test/bench"
+        },
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/support.go",
+          "purpose": "Kernel type definitions and hackmode/hack_* placeholders required by the body; hackmode stays zero so the real syscall path runs.",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/support.go",
+          "sha256": "babb482858dcb33a7bf444c847a1266d37617217b4db04f38fceed0b074dde6a",
+          "size": 162,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "unsafe.Sizeof/Offsetof assertions; test asserts hackmode==0"
+        },
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/madvise_test.go",
+          "purpose": "Functional test and benchmark: independent kernel-side observations, error paths and state restoration; benchmark uses a safe query/error/idempotent path.",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/madvise_test.go",
+          "sha256": "a836f6763275785cc40794237bb558d1bd1707dc2f555c1e19a03507764680a6",
+          "size": 1658,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "isolated child go test where signals/threads are involved; benchmark",
+          "verification": "TestMadvise and BenchmarkMadvise"
+        },
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/go.mod",
+          "purpose": "Standalone module for the test package (no external dependencies).",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/isolated/standalone/go.mod",
+          "sha256": "510aaa94531f13c5c59bff792dc544cf456e1d04e06a2541debc49e825795f3d",
+          "size": 98,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.24",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64, arm64 in isolated/standalone.",
+          "target": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/run_test.go",
+          "sha256": "7d67f5aee6956651f5c4b873e7c34330eb4b174d73d638abad85039275f9ac72",
+          "size": 9112,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/interface.go",
+          "sha256": "5cd309b5e0f8857cbc0d1c7a6c14ead6c1ca93187f02d607b34e2f41b6c697ac",
+          "size": 411
+        },
+        {
+          "path": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/madvise_amd64.s",
+          "sha256": "4489a16222c23be67d0ceadae4175d56abb2a4d0d4017c4199b81046864eca9e",
+          "size": 518
+        },
+        {
+          "path": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/madvise_arm64.s",
+          "sha256": "f4349cf0b541ca745f02d4645f5f8a2216c5c2490aac011fd25f8891bc18821b",
+          "size": 523
+        },
+        {
+          "path": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/include/253985b0412d66fd_go_tls.h",
+          "sha256": "253985b0412d66fd6657b0fcfa54eef45d036c66a7cd00b0ac37a3da2166a4e1",
+          "size": 366
+        },
+        {
+          "path": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/include/7832f3b0a3d91852_abi_amd64.h",
+          "sha256": "7832f3b0a3d91852a53705f3df6d16d69e1e785cfd1d733ee33229411cd26717",
+          "size": 2795
+        },
+        {
+          "path": "amd64_arm64/madvise/linux_tango_and_cloudflare_go/include/ea02dbdbe31f4467_abi_arm64.h",
+          "sha256": "ea02dbdbe31f446716c290bbeb5b98f940ab71c1756c5a7da68711ef73e2b3ec",
+          "size": 1531
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "notes": "Other versions in this function directory are outside batch 1 scope."
+}

@@ -1,0 +1,3 @@
+module plan9.local/amd64_arm64/gfpNeg/linux_quorum_and_go_wallet_sdk_bn256
+
+go 1.24

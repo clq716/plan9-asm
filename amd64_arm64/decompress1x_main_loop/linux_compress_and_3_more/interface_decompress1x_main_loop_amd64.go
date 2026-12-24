@@ -1,0 +1,11 @@
+//go:build amd64 && !noasm && gc
+
+// amd64 stubs and dispatch for the asm loops used by decompress_asm.go.
+package huff0
+
+// decompress1x_main_loop_amd64 is an x86 assembler implementation
+// of Decompress1X when tablelog > 8, decoding fastSymbols symbols
+// between bit container reloads.
+//
+//go:noescape
+func decompress1x_main_loop_amd64(ctx *decompress1xContext)

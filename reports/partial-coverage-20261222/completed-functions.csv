@@ -1,0 +1,33 @@
+﻿原函数名,补齐前已有,本轮补齐,补齐后已有,总实现数,新增用例所在目录,本轮验证结论
+add,2,2,4,4,amd64/add/linux_scion_hub | amd64_arm64/add,两项均通过
+addVV,2,1,3,3,amd64_arm64/addVV/linux_golang_go_and_tango,两项均通过
+block,7,2,9,9,amd64/block/linux_cfssl_sha256 | amd64/block/linux_cfssl_sha512,两项均通过
+compareAndSwapUint32,1,1,2,2,amd64_arm64/compareAndSwapUint32/linux_gvisor_and_clash_legacy_safecopy,两项均通过
+gfpMul,5,1,6,6,amd64_arm64/gfpMul/linux_kyber_bn254,两项均通过
+Hash,1,1,2,2,amd64/Hash/linux_psiphon_tunnel_core,两项均通过
+Hash128,2,1,3,3,amd64/Hash128/linux_psiphon_tunnel_core_siphash,两项均通过
+Hash64,1,1,2,2,amd64/Hash64/linux_psiphon_tunnel_core_metro,两项均通过
+matchLen,1,1,2,2,amd64/matchLen/linux_buildah_and_2_more,两项均通过
+memclr,1,1,2,2,amd64_arm64/memclr/linux_clash_legacy,两项均通过
+mulAddVWW,1,2,3,3,amd64_arm64/mulAddVWW/linux_biscuit_and_golang_runtime_reading | amd64_arm64/mulAddVWW/linux_golang_go_and_tango,两项均通过
+p256BigToLittle,1,2,3,3,amd64_arm64/p256BigToLittle/linux_cloudflare_go_nistec | amd64_arm64/p256BigToLittle/linux_ehoney_elliptic,两项均通过
+p256FromMont,1,3,4,4,amd64_arm64/p256FromMont/linux_cloudflare_go_nistec | amd64_arm64/p256FromMont/linux_ehoney_elliptic | amd64_arm64/p256FromMont/linux_tango_nistec,两项均通过
+p256NegCond,1,3,4,4,amd64_arm64/p256NegCond/linux_cloudflare_go_nistec | amd64_arm64/p256NegCond/linux_ehoney_elliptic | amd64_arm64/p256NegCond/linux_tango_nistec,两项均通过
+p256OrdMul,1,3,4,4,amd64_arm64/p256OrdMul/linux_cloudflare_go_nistec | amd64_arm64/p256OrdMul/linux_ehoney_elliptic | amd64_arm64/p256OrdMul/linux_tango_nistec,两项均通过
+p256OrdSqr,1,3,4,4,amd64_arm64/p256OrdSqr/linux_cloudflare_go_nistec | amd64_arm64/p256OrdSqr/linux_ehoney_elliptic | amd64_arm64/p256OrdSqr/linux_tango_nistec,两项均通过
+p256Select,2,2,4,4,amd64_arm64/p256Select/linux_cloudflare_go_nistec | amd64_arm64/p256Select/linux_ehoney_elliptic,两项均通过
+p256SelectAffine,2,1,3,3,amd64_arm64/p256SelectAffine/linux_cloudflare_go_nistec,两项均通过
+RaceUncheckedAtomicCompareAndSwapUintptr,1,1,2,2,amd64_arm64/RaceUncheckedAtomicCompareAndSwapUintptr/linux_yaklang,功能未通过
+RawSyscall,2,2,4,4,amd64_arm64/RawSyscall/darwin_biscuit_and_golang_runtime_reading | amd64_arm64/RawSyscall/darwin_golang_go_and_2_more,仅交叉编译
+read,1,2,3,3,amd64_arm64/read/darwin/isolated | amd64_arm64/read/linux_biscuit/isolated,两项均通过 | 仅交叉编译
+shlVU,1,1,2,2,amd64_arm64/shlVU/linux_biscuit,两项均通过
+shrVU,1,1,2,2,amd64_arm64/shrVU/linux_biscuit,两项均通过
+stmxcsr,1,1,2,2,amd64/stmxcsr/linux_gvisor_ring0,两项均通过
+Store64,1,1,2,2,amd64/Store64,两项均通过
+sub,2,1,3,3,amd64_arm64/sub,功能未通过
+subVV,1,2,3,3,amd64_arm64/subVV/linux_golang_go_and_tango | amd64_arm64/subVV/linux_golang_runtime_reading,两项均通过
+subVW,2,1,3,3,amd64_arm64/subVW/linux_golang_runtime_reading,两项均通过
+update,1,1,2,2,amd64/update/linux_crypto_and_7_more,两项均通过
+usleep,1,2,3,3,amd64_arm64/usleep/darwin/isolated | amd64_arm64/usleep/linux_golang_runtime_reading/isolated,两项均通过 | 仅交叉编译
+Xadd,1,1,2,2,amd64_arm64/Xadd/linux_biscuit_and_golang_runtime_reading,两项均通过
+Xchg,1,1,2,2,amd64_arm64/Xchg/linux_biscuit_and_golang_runtime_reading,两项均通过

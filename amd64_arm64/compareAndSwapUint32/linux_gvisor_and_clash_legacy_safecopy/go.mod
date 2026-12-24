@@ -1,0 +1,3 @@
+module plan9.local/amd64_arm64/compareAndSwapUint32/linux_gvisor_and_clash_legacy_safecopy
+
+go 1.24

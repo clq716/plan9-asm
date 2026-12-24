@@ -1,0 +1,96 @@
+{
+  "scope": "reports/build-tags-20261222-1429",
+  "entries": 614,
+  "linux_applicable": 594,
+  "passed": 592,
+  "build_failed": 0,
+  "test_failed": 2,
+  "not_applicable": 20,
+  "bench_rows": 873,
+  "excluded_bench_rows": 2,
+  "by_arch": {
+    "amd64": {
+      "applicable": 594,
+      "test_passed": 592,
+      "bench_completed": 594,
+      "bench_rows": 621,
+      "retested": 17
+    },
+    "arm64": {
+      "applicable": 245,
+      "test_passed": 245,
+      "bench_completed": 245,
+      "bench_rows": 252,
+      "retested": 2
+    }
+  },
+  "retest": {
+    "implementations": 17,
+    "directly_patched": 12,
+    "same_package": 5,
+    "pairs": 14,
+    "passed": 17,
+    "tests": 19,
+    "benchmark_rows": 19,
+    "skipped": 0
+  },
+  "hosts": {
+    "amd64": {
+      "server": "shanghai",
+      "start": "2026-12-22T06:28:57.505863+00:00",
+      "host": "4c-16g-shanghai",
+      "arch": "x86_64",
+      "go": "go version go1.26.10 linux/amd64",
+      "uid": 65534,
+      "device_and_disk_before": [
+        1,
+        3,
+        703,
+        21167
+      ],
+      "finish": "2026-12-22T06:29:18.966890+00:00",
+      "device_and_disk_after": [
+        1,
+        3,
+        703,
+        21107
+      ],
+      "temp_removed": true,
+      "checked_files": 87
+    },
+    "arm64": {
+      "server": "920B",
+      "start": "2026-12-22T06:28:59.801466+00:00",
+      "host": "DG-S920X20-17238268",
+      "arch": "aarch64",
+      "go": "go version go1.26.10 linux/arm64",
+      "uid": 65534,
+      "device_and_disk_before": [
+        1,
+        3,
+        715,
+        49099
+      ],
+      "finish": "2026-12-22T06:29:13.506758+00:00",
+      "device_and_disk_after": [
+        1,
+        3,
+        715,
+        49041
+      ],
+      "temp_removed": true,
+      "checked_files": 16
+    }
+  },
+  "previous": "reports/recheck-20261222-1416",
+  "by_category": {
+    "amd64": {
+      "两项均通过": 347,
+      "功能未通过": 2
+    },
+    "amd64_arm64": {
+      "两项均通过": 245,
+      "平台不适用": 20
+    }
+  }
+}

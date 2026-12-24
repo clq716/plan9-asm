@@ -1,0 +1,19 @@
+{
+  "sizeof_inflate": 28168,
+  "written_before": 0,
+  "written_after": 4896,
+  "errno": 1,
+  "output_full_len": 65536,
+  "input_len_before": 1303,
+  "input_len_after": 6,
+  "bits_before": 24789760360,
+  "bits_len_before": 34,
+  "bits_after": 15550575977157265803,
+  "bits_len_after": 61,
+  "phase_after": 3,
+  "bfinal": 0,
+  "overflow_lits": 0,
+  "overflow_len": 0,
+  "copy_overflow_len": 0,
+  "copy_overflow_dist": 0
+}

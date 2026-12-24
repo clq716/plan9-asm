@@ -1,0 +1,86 @@
+{
+  "directory": "amd64_arm64/buildDtable_asm",
+  "implementations": [
+    {
+      "implementation_id": "v_82893dbc2b805b41",
+      "arch": "amd64 record + arm64 regression",
+      "version_path": "amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more",
+      "symbol": "buildDtable_asm",
+      "signature": "func(*fseDecoder,*buildDtableAsmContext)(int)",
+      "source": {
+        "project": "moby/buildkit (merged origins neuvector/neuvector, u-root/u-root, ccfos/huatuo)",
+        "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+        "upstream_files": [
+          "vendor/github.com/klauspost/compress/zstd/fse_decoder_amd64.s",
+          "vendor/github.com/klauspost/compress/zstd/fse_decoder_arm64.s",
+          "vendor/github.com/klauspost/compress/zstd/fse_decoder_asm.go",
+          "vendor/github.com/klauspost/compress/zstd/fse_decoder.go",
+          "vendor/github.com/klauspost/compress/zstd/fse_decoder_generic.go"
+        ]
+      },
+      "test": "TestBuildDtableAsm",
+      "benchmark": "BenchmarkBuildDtableAsm",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/buildDtable_asm/run_test.go",
+          "purpose": "Unified explicit-file-list entry point (//go:build ignore): TestMain dispatches standard go test subprocesses, checks go list SFiles/GoFiles, target test pass and benchmark ns/op+B/op+allocs/op; exits non-zero on missing target, SKIP, failure or empty selection.",
+          "target": "amd64_arm64/buildDtable_asm/run_test.go",
+          "sha256": "59307505b1f5930b5e1f76d8743fd540e7fad9b8d478a9842c23e2cfd507fbcd",
+          "size": 10160,
+          "license": "BSD-3-Clause (klauspost/compress zstd file headers / moby/buildkit vendor)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package zstd, workdir .",
+          "verification": "go test -count=1 -v run_test.go and go test -count=1 -run '^$' -bench=. -benchmem run_test.go from function root; targets listed in manifest"
+        },
+        {
+          "artifact": "amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more/buildDtable_test.go",
+          "purpose": "Functional tests and benchmark for buildDtable_asm: independent oracle, legal/boundary inputs, branch/CPU-offset assertions where applicable; TestbuildDtable_asm / BenchmarkbuildDtable_asm.",
+          "target": "amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more/buildDtable_test.go",
+          "sha256": "eedda6d6340bc037dab66f741771f2b78241b62959899d3d72598d9f7dec3811",
+          "size": 11008,
+          "license": "BSD-3-Clause (klauspost/compress zstd file headers / moby/buildkit vendor)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package zstd, workdir .",
+          "verification": "TestBuildDtableAsm and BenchmarkBuildDtableAsm run in package zstd (module plan9.local/amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more/isolated)"
+        },
+        {
+          "artifact": "amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more/go.mod",
+          "purpose": "Module definition for the self-contained test package; no external dependencies or replace directives.",
+          "target": "amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more/go.mod",
+          "sha256": "c204a8bf40612a3bc2e9a047ec9d547ebe421f101ca6ea0c06ac72937e09db9c",
+          "size": 82,
+          "license": "BSD-3-Clause (klauspost/compress zstd file headers / moby/buildkit vendor)",
+          "build_conditions": "n/a",
+          "execution_path": "package zstd, workdir .",
+          "verification": "go test runs offline with GOPROXY=off and empty GOMODCACHE"
+        },
+        {
+          "artifact": "amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more/run_test.go",
+          "purpose": "Unified explicit-file-list entry point (//go:build ignore): TestMain dispatches standard go test subprocesses, checks go list SFiles/GoFiles, target test pass and benchmark ns/op+B/op+allocs/op; exits non-zero on missing target, SKIP, failure or empty selection.",
+          "target": "amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more/run_test.go",
+          "sha256": "1cdc38c86fe114972c701f5649e578532f291443c9ceae6642d49479931372b3",
+          "size": 9032,
+          "license": "BSD-3-Clause (klauspost/compress zstd file headers / moby/buildkit vendor)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package zstd, workdir .",
+          "verification": "go test -count=1 -v run_test.go and go test -count=1 -run '^$' -bench=. -benchmem run_test.go from function root; targets listed in manifest"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more/buildDtable_asm_amd64.s",
+          "sha256": "d25ab2895d0e28f4fa5dc1312e496b050b401ec1bb270ec450fc8ca217806dea"
+        },
+        {
+          "path": "amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more/buildDtable_asm_arm64.s",
+          "sha256": "403d041bd6ff6407e75cabb276afcc5c5fec64373b7bf39a483940a9553ba4ab"
+        },
+        {
+          "path": "amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more/interface.go",
+          "sha256": "72d78b7c7865ab127c9697734b82858eccb25e850bbbbaef1010e9e394d27b0f"
+        }
+      ]
+    }
+  ]
+}

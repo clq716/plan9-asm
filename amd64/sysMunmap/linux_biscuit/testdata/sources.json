@@ -1,0 +1,140 @@
+{
+  "directory": "amd64/sysMunmap/linux_biscuit",
+  "implementations": [
+    {
+      "implementation_id": "v_6ab226d876157bd3",
+      "arch": "amd64",
+      "arches_tested": [
+        "amd64"
+      ],
+      "version_path": "amd64/sysMunmap/linux_biscuit",
+      "symbol": "sysMunmap",
+      "signature": "func(unsafe.Pointer,uintptr)()",
+      "source": {
+        "project": "mit-pdos/biscuit",
+        "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+        "upstream_files": [
+          "src/runtime/sys_linux_amd64.s"
+        ],
+        "projects": [
+          {
+            "project": "mit-pdos/biscuit",
+            "commit": "70d8496d1d31ec332f09200184229b743d433d45"
+          }
+        ]
+      },
+      "test": "TestSysMunmap",
+      "benchmark": "BenchmarkSysMunmap",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64/sysMunmap/linux_biscuit/isolated/standalone/_body_amd64.s",
+          "purpose": "Byte-identical copy of the original amd64 body amd64/sysMunmap/linux_biscuit/sysMunmap_amd64.s inside the test package.",
+          "target": "amd64/sysMunmap/linux_biscuit/isolated/standalone/_body_amd64.s",
+          "sha256": "cbbf06613e25e2d49086365ee8f359b8eff913bb7b2803e31448682c60e6a0c1",
+          "size": 593,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_amd64.s",
+          "execution_path": "module plan9.local/amd64/sysMunmap/linux_biscuit/isolated/standalone",
+          "verification": "sha256 equals original sysMunmap_amd64.s"
+        },
+        {
+          "artifact": "amd64/sysMunmap/linux_biscuit/isolated/standalone/entry_amd64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·sysMunmap ·sysMunmap, runtime·hackmode ·hackmode + include local body.",
+          "target": "amd64/sysMunmap/linux_biscuit/isolated/standalone/entry_amd64.s",
+          "sha256": "06a93265c4a4a4db248f89ea200e1d8d59eb19d4029e781aa154afa0c94d01a8",
+          "size": 355,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles=[entry_amd64.s]",
+          "verification": "nm/objdump standalone.sysMunmap.abi0; required amd64 test"
+        },
+        {
+          "artifact": "amd64/sysMunmap/linux_biscuit/isolated/standalone/include/4b3c812cf116780f_go_tls.h",
+          "purpose": "Byte-identical copy of the version include header 4b3c812cf116780f_go_tls.h.",
+          "target": "amd64/sysMunmap/linux_biscuit/isolated/standalone/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "amd64/sysMunmap/linux_biscuit/isolated/standalone/interface.go",
+          "purpose": "Test-package declaration: func(unsafe.Pointer,uintptr)().",
+          "target": "amd64/sysMunmap/linux_biscuit/isolated/standalone/interface.go",
+          "sha256": "d6bfc61a63ed91100d8c14e4e35d9ff22ad530d0b12d64e159eea7f096eaeb1f",
+          "size": 121,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "linked call used by test/bench"
+        },
+        {
+          "artifact": "amd64/sysMunmap/linux_biscuit/isolated/standalone/support.go",
+          "purpose": "Kernel type definitions and hackmode/hack_* placeholders required by the body; hackmode stays zero so the real syscall path runs.",
+          "target": "amd64/sysMunmap/linux_biscuit/isolated/standalone/support.go",
+          "sha256": "7ee5b28008b0bef9cd0e03b5f988b9fa20804e20ec48cf1cf5fb1843e08af37f",
+          "size": 292,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "unsafe.Sizeof/Offsetof assertions; test asserts hackmode==0"
+        },
+        {
+          "artifact": "amd64/sysMunmap/linux_biscuit/isolated/standalone/sysMunmap_test.go",
+          "purpose": "Functional test and benchmark: independent kernel-side observations, error paths and state restoration; benchmark uses a safe query/error/idempotent path.",
+          "target": "amd64/sysMunmap/linux_biscuit/isolated/standalone/sysMunmap_test.go",
+          "sha256": "5a6fc12a79726fef93f8b6ebe7188a3e27883bd36aa73e865a3d832ae5e9e6c9",
+          "size": 2410,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "isolated child go test where signals/threads are involved; benchmark",
+          "verification": "TestSysMunmap and BenchmarkSysMunmap"
+        },
+        {
+          "artifact": "amd64/sysMunmap/linux_biscuit/isolated/standalone/go.mod",
+          "purpose": "Standalone module for the test package (no external dependencies).",
+          "target": "amd64/sysMunmap/linux_biscuit/isolated/standalone/go.mod",
+          "sha256": "fccdffd0c38d052b6eb3f84fb7e7ebe135d6fe0376c4a770439821d9c6484313",
+          "size": 78,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.24",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "amd64/sysMunmap/linux_biscuit/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64 in isolated/standalone.",
+          "target": "amd64/sysMunmap/linux_biscuit/run_test.go",
+          "sha256": "d521c6db91b580f530db02835cc7c17fa3dd4829fbb22ef6d7056e01a7f5e4e1",
+          "size": 8840,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64/sysMunmap/linux_biscuit/interface.go",
+          "sha256": "70e066727b1a450a79e346085d19909feb970a0f20da7a0b871f7685b470ff24",
+          "size": 397
+        },
+        {
+          "path": "amd64/sysMunmap/linux_biscuit/sysMunmap_amd64.s",
+          "sha256": "cbbf06613e25e2d49086365ee8f359b8eff913bb7b2803e31448682c60e6a0c1",
+          "size": 593
+        },
+        {
+          "path": "amd64/sysMunmap/linux_biscuit/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "notes": "Other versions in this function directory are outside batch 1 scope."
+}

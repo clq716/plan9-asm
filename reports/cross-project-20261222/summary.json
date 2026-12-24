@@ -1,0 +1,103 @@
+{
+  "scope": "reports/cross-project-20261222",
+  "entries": 449,
+  "linux_applicable": 449,
+  "passed": 449,
+  "build_failed": 0,
+  "test_failed": 0,
+  "not_applicable": 0,
+  "bench_rows": 645,
+  "excluded_bench_rows": 0,
+  "merged_bench_rows": 35,
+  "by_arch": {
+    "amd64": {
+      "applicable": 449,
+      "test_passed": 449,
+      "bench_completed": 449,
+      "bench_rows": 473
+    },
+    "arm64": {
+      "applicable": 168,
+      "test_passed": 168,
+      "bench_completed": 168,
+      "bench_rows": 172
+    }
+  },
+  "source_report": "reports/dedup-20261222",
+  "historical": true,
+  "by_category": {
+    "amd64": {
+      "两项均通过": 281
+    },
+    "amd64_arm64": {
+      "两项均通过": 168
+    }
+  },
+  "deduplication": {
+    "input_variants": 1849,
+    "exact_merges": 79,
+    "additional_normalized_merges": 211,
+    "single_into_dual": 31,
+    "merged_variants": 501,
+    "before_files": {
+      "amd64": 1849,
+      "arm64": 729
+    },
+    "exact_files_saved": {
+      "amd64": 126,
+      "arm64": 53
+    },
+    "additional_normalized_files_saved": {
+      "amd64": 271,
+      "arm64": 86
+    },
+    "files_saved": {
+      "amd64": 532,
+      "arm64": 243
+    },
+    "body_index": "assemblies.csv",
+    "mapping": "reports/cross-project-20261222/merged.csv",
+    "original_sources": "reports/cross-project-20261222/sources.json",
+    "cross_project": {
+      "input_variants": 1528,
+      "merged_variants": 180,
+      "matched_by_output": 155,
+      "already_shared": 19,
+      "single_into_dual": 6,
+      "files_saved": {
+        "amd64": 135,
+        "arm64": 104
+      },
+      "additional_test_contexts": 15,
+      "redundant_test_contexts": 8,
+      "previous_report": "reports/dedup-20261222"
+    }
+  },
+  "current_actions": {
+    "tests_run": false,
+    "benchmark_run": false,
+    "implementations_retested": 0,
+    "merged": 180,
+    "report": "reports/cross-project-20261222/README.md",
+    "linux_test_compilations": {
+      "amd64": 73,
+      "arm64": 30
+    },
+    "compiler": "go1.26.10",
+    "targeted_compilation_failures": 0,
+    "verification": {
+      "total": 2610,
+      "evidence": {
+        "原文件一致": 1140,
+        "汇编输出一致": 1470
+      },
+      "reassembled": {
+        "default": 924,
+        "shared": 155,
+        "GOOS_android": 1,
+        "GOOS_nacl": 2,
+        "GOOS_windows": 13
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "directory": "amd64_arm64/signalHandler",
+  "implementations": [
+    {
+      "implementation_id": "v_b2781192372da505",
+      "arch": "amd64+arm64",
+      "arches_tested": [
+        "amd64",
+        "arm64"
+      ],
+      "version_path": "amd64_arm64/signalHandler",
+      "symbol": "signalHandler",
+      "signature": "func()()",
+      "source": {
+        "project": "ProjectClash/Clash-Legacy + gvisor/gvisor",
+        "upstream_files": [
+          "pkg/safecopy/sighandler_amd64.s",
+          "pkg/safecopy/sighandler_arm64.s",
+          "third_party/gvisor/pkg/safecopy/sighandler_amd64.s",
+          "third_party/gvisor/pkg/safecopy/sighandler_arm64.s"
+        ],
+        "projects": [
+          {
+            "project": "ProjectClash/Clash-Legacy"
+          },
+          {
+            "project": "gvisor/gvisor"
+          }
+        ]
+      },
+      "test": "TestSignalHandler",
+      "benchmark": "BenchmarkSignalHandler",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64_arm64/signalHandler/support.go",
+          "purpose": "Test-support Go declarations: 7 interval boundary variable pairs (·memcpyBegin/End ... ·checkXstateBegin/End), savedSigSegVHandler/savedSigBusHandler, dispatchResult, fault stub addresses, and declarations for callSignalHandler/initSupport.",
+          "target": "amd64_arm64/signalHandler/support.go",
+          "sha256": "ae0bc21adcae1d541d3564c1f62c40fd7711bb4a1f464b8e90003216e5619285",
+          "size": 1392,
+          "license": "Apache-2.0 (gVisor Authors; upstream safecopy file headers)",
+          "build_conditions": "none",
+          "execution_path": "package safecopy (root module)",
+          "verification": "TestSignalHandler"
+        },
+        {
+          "artifact": "amd64_arm64/signalHandler/support_amd64.s",
+          "purpose": "Test-support assembly: callSignalHandler(sig,info,uctx) loads DI/SI/DX then CALLs ·signalHandler; initSupport installs saved-handler and fault-stub addresses; 7 global handle*Fault stubs; testSavedSegv/testSavedBus stubs record dispatchResult.",
+          "target": "amd64_arm64/signalHandler/support_amd64.s",
+          "sha256": "98c4064ea147f5a7987d4a2447847cffca23afff110ede8935ec4b9e7fa373c7",
+          "size": 1565,
+          "license": "Apache-2.0 (gVisor Authors; upstream safecopy file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles include support_amd64.s",
+          "verification": "TestSignalHandler; nm/objdump support symbols"
+        },
+        {
+          "artifact": "amd64_arm64/signalHandler/support_arm64.s",
+          "purpose": "Test-support assembly: callSignalHandler(sig,info,uctx) loads R0/R1/R2 then CALLs ·signalHandler; initSupport installs saved-handler and fault-stub addresses; 7 global handle*Fault stubs; testSavedSegv/testSavedBus stubs record dispatchResult.",
+          "target": "amd64_arm64/signalHandler/support_arm64.s",
+          "sha256": "38ba3452b641386063439a832df440731eb8b0d9f4894ed754341106edbb7948",
+          "size": 1616,
+          "license": "Apache-2.0 (gVisor Authors; upstream safecopy file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled .s; SFiles include support_arm64.s",
+          "verification": "TestSignalHandler; nm/objdump support symbols"
+        },
+        {
+          "artifact": "amd64_arm64/signalHandler/signalhandler_test.go",
+          "purpose": "Functional test and benchmark: builds synthetic siginfo_t (SI_CODE positive/zero/negative, SI_ADDR) and ucontext_t (REG_IP/PC in each of 7 intervals plus outside and Begin/End boundaries), asserts exact REG_IP/RAX-R0/RDI-R1 rewrite and saved-handler dispatch; benchmark loops the hit branch.",
+          "target": "amd64_arm64/signalHandler/signalhandler_test.go",
+          "sha256": "59e753d2bcec451306fc0d3c092f5508f444f255f0104013c0d6ee0de5319358",
+          "size": 8155,
+          "license": "Apache-2.0 (gVisor Authors; upstream safecopy file headers)",
+          "build_conditions": "test file",
+          "execution_path": "go test in root package; BenchmarkSignalHandler",
+          "verification": "TestSignalHandler and BenchmarkSignalHandler"
+        },
+        {
+          "artifact": "amd64_arm64/signalHandler/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64 and arm64 in the root package.",
+          "target": "amd64_arm64/signalHandler/run_test.go",
+          "sha256": "d762bdf18c57b79059e5eaf67ed002ca03a8d84891b3aad5a489b91642b9e3af",
+          "size": 9176,
+          "license": "Apache-2.0 (gVisor Authors; upstream safecopy file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/signalHandler/signalHandler_amd64.s",
+          "sha256": "1fec92bfd68e3b8205add80642015057f4b0fc4cc33b23e996d5870a24f78441",
+          "size": 3868
+        },
+        {
+          "path": "amd64_arm64/signalHandler/signalHandler_arm64.s",
+          "sha256": "b23b7dae672a0771ec79a08e6af13153fc0f228e12e9f796a7d214a8cb51531b",
+          "size": 3851
+        },
+        {
+          "path": "amd64_arm64/signalHandler/interface.go",
+          "sha256": "5c74d4b626fc4f5a0efff494c6e68a4e53ef5b2bc1e624a1823a0022e393031d",
+          "size": 636
+        },
+        {
+          "path": "amd64_arm64/signalHandler/go.mod",
+          "sha256": "c5bc775ec81832f897aef59a6ba54b91fc1a278db1b1c462815d0e6e78e8e749",
+          "size": 25
+        }
+      ],
+      "notes": "Original signalHandler_{amd64,arm64}.s and interface.go are untouched. The amd64 body checks 7 interval pairs; the arm64 body checks the first 6 (no checkXstate), so the test expects checkXstate PCs on arm64 to take the original-handler path. The placeholder sh_test.go was removed."
+    }
+  ]
+}

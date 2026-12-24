@@ -1,0 +1,1081 @@
+﻿原函数名,覆盖情况,已覆盖实现,缺失实现,实现总数,已覆盖版本路径,缺失版本路径,功能和性能用例文件
+__euclideanDistance32_AVX,全部覆盖,1,0,1,amd64/EuclideanDistance32,,amd64/EuclideanDistance32/function_test.go
+__euclideanDistance32_AVX512,全部覆盖,1,0,1,amd64/EuclideanDistance32,,amd64/EuclideanDistance32/function_test.go
+__euclideanDistance32_AVX512_FMA,全部覆盖,1,0,1,amd64/EuclideanDistance32,,amd64/EuclideanDistance32/function_test.go
+__euclideanDistance32_AVX_FMA,全部覆盖,1,0,1,amd64/EuclideanDistance32,,amd64/EuclideanDistance32/function_test.go
+__euclideanDistance64_AVX,全部覆盖,1,0,1,amd64/EuclideanDistance64,,amd64/EuclideanDistance64/function_test.go
+__euclideanDistance64_AVX512,全部覆盖,1,0,1,amd64/EuclideanDistance64,,amd64/EuclideanDistance64/function_test.go
+__euclideanDistance64_AVX512_FMA,全部覆盖,1,0,1,amd64/EuclideanDistance64,,amd64/EuclideanDistance64/function_test.go
+__euclideanDistance64_AVX_FMA,全部覆盖,1,0,1,amd64/EuclideanDistance64,,amd64/EuclideanDistance64/function_test.go
+__fastFourierTransform_AVX,全部覆盖,1,0,1,amd64/FastFourierTransform,,amd64/FastFourierTransform/function_test.go
+__fastFourierTransform_AVX512,全部覆盖,1,0,1,amd64/FastFourierTransform,,amd64/FastFourierTransform/function_test.go
+__fastFourierTransform_AVX_FMA,全部覆盖,1,0,1,amd64/FastFourierTransform,,amd64/FastFourierTransform/function_test.go
+__finalize_structurals,全部缺失,0,1,1,,amd64/__finalize_structurals,
+__finalize_structurals_avx512,全部缺失,0,1,1,,amd64/__finalize_structurals,
+__find_newline_delimiters,全部缺失,0,1,1,,amd64/__find_newline_delimiters,
+__find_newline_delimiters_avx512,全部缺失,0,1,1,,amd64/__find_newline_delimiters,
+__find_quote_mask_and_bits,全部缺失,0,1,1,,amd64/__find_quote_mask_and_bits,
+__find_quote_mask_and_bits_avx512,全部缺失,0,1,1,,amd64/__find_quote_mask_and_bits,
+__find_whitespace_and_structurals,全部缺失,0,1,1,,amd64/__find_whitespace_and_structurals,
+__find_whitespace_and_structurals_avx512,全部缺失,0,1,1,,amd64/__find_whitespace_and_structurals,
+__flatten_bits_incremental,全部缺失,0,1,1,,amd64/__flatten_bits_incremental,
+__init_newline_delimiters_avx512,全部缺失,0,1,1,,amd64/__init_newline_delimiters_avx512,
+__init_odd_backslash_sequences_avx512,全部缺失,0,1,1,,amd64/__init_odd_backslash_sequences_avx512,
+__init_quote_mask_and_bits_avx512,全部缺失,0,1,1,,amd64/__init_quote_mask_and_bits_avx512,
+__init_whitespace_and_structurals_avx512,全部缺失,0,1,1,,amd64/__init_whitespace_and_structurals_avx512,
+__inverseFastFourierTransform_AVX,全部覆盖,1,0,1,amd64/InverseFastFourierTransform,,amd64/InverseFastFourierTransform/function_test.go
+__inverseFastFourierTransform_AVX512,全部覆盖,1,0,1,amd64/InverseFastFourierTransform,,amd64/InverseFastFourierTransform/function_test.go
+__inverseFastFourierTransform_AVX_FMA,全部覆盖,1,0,1,amd64/InverseFastFourierTransform,,amd64/InverseFastFourierTransform/function_test.go
+__sparseDot32Scalar_AVX,全部覆盖,1,0,1,amd64/__sparseDot32Scalar_AVX,,amd64/__sparseDot32Scalar_AVX/function_test.go
+__sparseNeighbors32_AVX,全部覆盖,1,0,1,amd64/SparseNeighbors32,,amd64/SparseNeighbors32/function_test.go
+__sparseNeighbors32_AVX512,全部覆盖,1,0,1,amd64/SparseNeighbors32,,amd64/SparseNeighbors32/function_test.go
+__sparseNeighbors32_AVX512VL,全部覆盖,1,0,1,amd64/SparseNeighbors32,,amd64/SparseNeighbors32/function_test.go
+_Gscpu,全部缺失,0,1,1,,amd64/_Gscpu,
+_hasAVX2,全部缺失,0,1,1,,amd64/_hasAVX2,
+_neg,全部缺失,0,2,2,,amd64/_neg/linux_celo_blockchain_bls12377 | amd64/_neg/linux_quorum_and_go_wallet_sdk_bls12381,
+_popcntAndSliceAVX2,全部覆盖,1,0,1,amd64/popcntAndSlice,,amd64/popcntAndSlice/function_test.go
+_popcntMaskSliceAVX2,全部覆盖,1,0,1,amd64/popcntMaskSlice,,amd64/popcntMaskSlice/function_test.go
+_popcntOrSliceAVX2,全部覆盖,1,0,1,amd64/popcntOrSlice,,amd64/popcntOrSlice/function_test.go
+_popcntSliceAVX2,全部覆盖,1,0,1,amd64/popcntSlice,,amd64/popcntSlice/function_test.go
+_popcntXorSliceAVX2,全部覆盖,1,0,1,amd64/popcntXorSlice,,amd64/popcntXorSlice/function_test.go
+_sysentry,全部缺失,0,1,1,,amd64/_sysentry,
+_userint,全部缺失,0,1,1,,amd64/_userint,
+access,全部缺失,0,1,1,,amd64_arm64/access/linux_golang_go,
+accumAVX2,全部缺失,0,2,2,,amd64/accum/xxh3 | amd64/accum/xxhash3,
+accumAVX512,全部缺失,0,1,1,,amd64/accum/xxh3,
+accumBlockAVX2,全部缺失,0,1,1,,amd64/accumBlock,
+accumBlockAVX512,全部缺失,0,1,1,,amd64/accumBlock,
+accumBlocksAVX2,全部缺失,0,1,1,,amd64/accumBlocks,
+accumBlocksAVX512,全部缺失,0,1,1,,amd64/accumBlocks,
+accumBlockSSE,全部缺失,0,1,1,,amd64/accumBlock,
+accumBlocksSSE,全部缺失,0,1,1,,amd64/accumBlocks,
+accumSSE,全部缺失,0,1,1,,amd64/accum/xxh3,
+accumSSE2,全部缺失,0,1,1,,amd64/accum/xxhash3,
+accumulateSIMD,全部覆盖,1,0,1,amd64/accumulateSIMD,,amd64/accumulateSIMD/function_test.go
+ActivePDT,全部缺失,0,1,1,,amd64/ActivePDT,
+Add,全部覆盖,1,0,1,amd64/Add/linux_gonum_f64,,amd64/Add/linux_gonum_f64/function_test.go
+add,全部覆盖,4,0,4,amd64/add/linux_celo_blockchain_bls12377 | amd64/add/linux_quorum_and_go_wallet_sdk_bls12381 | amd64/add/linux_scion_hub | amd64_arm64/add,,amd64/add/linux_celo_blockchain_bls12377/function_test.go | amd64/add/linux_quorum_and_go_wallet_sdk_bls12381/function_test.go | amd64/add/linux_scion_hub/function_test.go | amd64_arm64/add/function_test.go
+Add2,全部缺失,0,1,1,,amd64/Add2,
+addAmd64,全部缺失,0,2,2,,amd64/addAmd64/linux_circl_and_3_more_fp25519 | amd64/addAmd64/linux_circl_and_3_more_fp448,
+addAssign,全部覆盖,2,0,2,amd64/addAssign/linux_celo_blockchain_bls12377 | amd64/addAssign/linux_quorum_and_go_wallet_sdk_bls12381,,amd64/addAssign/linux_celo_blockchain_bls12377/function_test.go | amd64/addAssign/linux_quorum_and_go_wallet_sdk_bls12381/function_test.go
+addAVX2,全部缺失,0,2,2,,amd64/addAVX2/linux_circl_and_2_more_common | amd64/addAVX2/linux_circl_and_buildah_dilithium,
+AddAVX32,全部覆盖,1,0,1,amd64/Add32,,amd64/Add32/function_test.go
+AddAVX64,全部覆盖,1,0,1,amd64/Add64,,amd64/Add64/function_test.go
+AddConst,全部覆盖,1,0,1,amd64/AddConst/linux_gonum_f64,,amd64/AddConst/linux_gonum_f64/function_test.go
+AddConstAVX32,全部覆盖,1,0,1,amd64/AddConst32,,amd64/AddConst32/function_test.go
+AddConstAVX64,全部覆盖,1,0,1,amd64/AddConst64,,amd64/AddConst64/function_test.go
+AddConstSSE32,全部覆盖,1,0,1,amd64/AddConst32,,amd64/AddConst32/function_test.go
+AddConstSSE64,全部覆盖,1,0,1,amd64/AddConst64,,amd64/AddConst64/function_test.go
+addMulVVW,全部覆盖,1,0,1,amd64_arm64/addMulVVW/linux_cloudflare_go,,amd64_arm64/addMulVVW/linux_cloudflare_go/function_test.go
+addMulVVW1024,全部缺失,0,3,3,,amd64_arm64/addMulVVW1024/linux_gmsm | amd64_arm64/addMulVVW1024/linux_golang_go_and_tango | amd64_arm64/addMulVVW1024/linux_supermicro_product_key,
+addMulVVW1536,全部缺失,0,3,3,,amd64_arm64/addMulVVW1536/linux_gmsm | amd64_arm64/addMulVVW1536/linux_golang_go_and_tango | amd64_arm64/addMulVVW1536/linux_supermicro_product_key,
+addMulVVW2048,全部缺失,0,3,3,,amd64_arm64/addMulVVW2048/linux_gmsm | amd64_arm64/addMulVVW2048/linux_golang_go_and_tango | amd64_arm64/addMulVVW2048/linux_supermicro_product_key,
+addMulVVW256,全部缺失,0,1,1,,amd64_arm64/addMulVVW256,
+addMulVVWW,全部缺失,0,1,1,,amd64_arm64/addMulVVWW,
+addP434,全部覆盖,1,0,1,amd64/addP434/linux_circl,,amd64/addP434/linux_circl/function_test.go
+addP503,全部覆盖,1,0,1,amd64_arm64/addP503/linux_circl,,amd64_arm64/addP503/linux_circl/function_test.go
+addP751,全部覆盖,1,0,1,amd64_arm64/addP751/linux_circl,,amd64_arm64/addP751/linux_circl/function_test.go
+addrOfBluepillUserHandler,全部缺失,0,1,1,,amd64/addrOfBluepillUserHandler,
+addrOfCheckXstate,全部缺失,0,1,1,,amd64/addrOfCheckXstate,
+addrOfCompareAndSwapUint32,全部缺失,0,1,1,,amd64_arm64/addrOfCompareAndSwapUint32,
+addrOfDieTrampoline,全部缺失,0,1,1,,amd64_arm64/addrOfDieTrampoline,
+addrOfEnd,全部缺失,0,1,1,,amd64/addrOfEnd,
+addrOfEntry,全部缺失,0,1,1,,amd64/addrOfEntry,
+AddrOfGetpid,全部覆盖,1,0,1,amd64_arm64/AddrOfGetpid,,amd64_arm64/AddrOfGetpid/function_test.go
+addrOfHobAddr,全部缺失,0,1,1,,amd64_arm64/addrOfHobAddr,
+addrOfInfo,全部缺失,0,1,1,,amd64/addrOfInfo,
+addrOfInitStubProcess,全部缺失,0,1,1,,amd64_arm64/addrOfInitStubProcess,
+AddrOfLoadSSInt3,全部覆盖,1,0,1,amd64/AddrOfLoadSSInt3,,amd64/AddrOfLoadSSInt3/function_test.go
+AddrOfLoadSSSyscall,全部覆盖,1,0,1,amd64/AddrOfLoadSSSyscall,,amd64/AddrOfLoadSSSyscall/function_test.go
+addrOfLoadUint32,全部缺失,0,1,1,,amd64_arm64/addrOfLoadUint32,
+addrOfMagic,全部缺失,0,1,1,,amd64/addrOfMagic,
+addrOfMemclr,全部缺失,0,1,1,,amd64_arm64/addrOfMemclr,
+addrOfMemcpy,全部缺失,0,1,1,,amd64_arm64/addrOfMemcpy,
+addrOfSighandler,全部缺失,0,1,1,,amd64/addrOfSighandler,
+addrOfSignalHandler,全部缺失,0,1,1,,amd64_arm64/addrOfSignalHandler,
+addrOfSigsysHandler,全部缺失,0,1,1,,amd64_arm64/addrOfSigsysHandler,
+AddrOfSpinLoop,全部覆盖,1,0,1,amd64_arm64/AddrOfSpinLoop,,amd64_arm64/AddrOfSpinLoop/function_test.go
+addrOfSpinning,全部缺失,0,2,2,,amd64/addrOfSpinning/linux_clash_legacy | amd64/addrOfSpinning/linux_yaklang,
+addrOfStackTop,全部缺失,0,1,1,,amd64_arm64/addrOfStackTop,
+addrOfStart,全部缺失,0,2,2,,amd64/addrOfStart | amd64_arm64/addrOfStart,
+addrOfStub,全部缺失,0,1,1,,amd64_arm64/addrOfStub,
+addrOfSwapUint32,全部缺失,0,1,1,,amd64_arm64/addrOfSwapUint32,
+addrOfSwapUint64,全部缺失,0,1,1,,amd64_arm64/addrOfSwapUint64,
+AddrOfSyscallLoop,全部覆盖,1,0,1,amd64_arm64/AddrOfSyscallLoop,,amd64_arm64/AddrOfSyscallLoop/function_test.go
+AddrOfTouch,全部覆盖,1,0,1,amd64_arm64/AddrOfTouch,,amd64_arm64/AddrOfTouch/function_test.go
+AddrOfTwiddleRegsFault,全部覆盖,1,0,1,amd64_arm64/AddrOfTwiddleRegsFault,,amd64_arm64/AddrOfTwiddleRegsFault/function_test.go
+AddrOfTwiddleRegsSyscall,全部覆盖,1,0,1,amd64_arm64/AddrOfTwiddleRegsSyscall,,amd64_arm64/AddrOfTwiddleRegsSyscall/function_test.go
+AddrOfTwiddleSegments,全部覆盖,1,0,1,amd64/AddrOfTwiddleSegments,,amd64/AddrOfTwiddleSegments/function_test.go
+Addrs,全部缺失,0,1,1,,amd64/Addrs,
+AddSSE32,全部覆盖,1,0,1,amd64/Add32,,amd64/Add32/function_test.go
+AddSSE64,全部覆盖,1,0,1,amd64/Add64,,amd64/Add64/function_test.go
+addsubAmd64,全部缺失,0,2,2,,amd64/addsubAmd64/linux_circl_and_3_more_fp25519 | amd64/addsubAmd64/linux_circl_and_3_more_fp448,
+AddUint32,全部覆盖,1,0,1,amd64_arm64/AddUint32,,amd64_arm64/AddUint32/function_test.go
+AddUint64,全部覆盖,1,0,1,amd64_arm64/AddUint64,,amd64_arm64/AddUint64/function_test.go
+addVV,全部覆盖,3,0,3,amd64_arm64/addVV/linux_cloudflare_go | amd64_arm64/addVV/linux_golang_go_and_tango | amd64_arm64/addVV/linux_golang_runtime_reading,,amd64_arm64/addVV/linux_cloudflare_go/function_test.go | amd64_arm64/addVV/linux_golang_go_and_tango/function_test.go | amd64_arm64/addVV/linux_golang_runtime_reading/function_test.go
+addVW,全部覆盖,3,0,3,amd64_arm64/addVW/linux_biscuit | amd64_arm64/addVW/linux_cloudflare_go | amd64_arm64/addVW/linux_golang_runtime_reading,,amd64_arm64/addVW/linux_biscuit/function_test.go | amd64_arm64/addVW/linux_cloudflare_go/function_test.go | amd64_arm64/addVW/linux_golang_runtime_reading/function_test.go
+adlP434,全部覆盖,1,0,1,amd64/adlP434/linux_circl,,amd64/adlP434/linux_circl/function_test.go
+adlP503,全部覆盖,1,0,1,amd64_arm64/adlP503/linux_circl,,amd64_arm64/adlP503/linux_circl/function_test.go
+adlP751,全部覆盖,1,0,1,amd64_arm64/adlP751/linux_circl,,amd64_arm64/adlP751/linux_circl/function_test.go
+aesBytesBatchGenHashStates,全部缺失,0,1,1,,amd64_arm64/aesBytesBatchGenHashStates,
+aesEncBlock,全部缺失,0,1,1,,amd64/aesEncBlock,
+aesInt192BatchGenHashStates,全部缺失,0,1,1,,amd64_arm64/aesInt192BatchGenHashStates,
+aesInt256BatchGenHashStates,全部缺失,0,1,1,,amd64_arm64/aesInt256BatchGenHashStates,
+aesInt320BatchGenHashStates,全部缺失,0,1,1,,amd64_arm64/aesInt320BatchGenHashStates,
+afterGoFunctionCallEntrypoint,全部缺失,0,1,1,,amd64/afterGoFunctionCallEntrypoint,
+amd64TrampolineBase,全部覆盖,1,0,1,amd64/amd64TrampolineBase,,amd64/amd64TrampolineBase/function_test.go
+And,全部覆盖,1,0,1,amd64_arm64/And,,amd64_arm64/And/function_test.go
+And64,全部缺失,0,1,1,,amd64/And64,
+And8,全部覆盖,1,0,1,amd64_arm64/And8/linux_ehoney,,amd64_arm64/And8/linux_ehoney/function_test.go
+andCardSliceAVX512,全部缺失,0,1,1,,amd64/andCardSliceAVX512,
+andNotSliceAVX512,全部缺失,0,1,1,,amd64/andNotSliceAVX512,
+andSliceAVX512,全部缺失,0,1,1,,amd64/andSliceAVX512,
+andUint32,全部覆盖,1,0,1,amd64_arm64/andUint32,,amd64_arm64/andUint32/function_test.go
+andUint64,全部覆盖,1,0,1,amd64_arm64/andUint64,,amd64_arm64/andUint64/function_test.go
+archCeil,全部覆盖,1,0,1,amd64_arm64/archCeil/linux_tango,,amd64_arm64/archCeil/linux_tango/function_test.go
+archExp,全部覆盖,1,0,1,amd64_arm64/archExp/linux_tango,,amd64_arm64/archExp/linux_tango/function_test.go
+archFloor,全部覆盖,1,0,1,amd64_arm64/archFloor/linux_tango,,amd64_arm64/archFloor/linux_tango/function_test.go
+archHypot,全部覆盖,1,0,1,amd64/archHypot/linux_golang_go,,amd64/archHypot/linux_golang_go/function_test.go
+archLog,全部覆盖,1,0,1,amd64/archLog/linux_golang_go,,amd64/archLog/linux_golang_go/function_test.go
+archMax,全部覆盖,1,0,1,amd64_arm64/archMax/linux_golang_go_and_tango,,amd64_arm64/archMax/linux_golang_go_and_tango/function_test.go
+archMin,全部覆盖,1,0,1,amd64_arm64/archMin/linux_golang_go_and_tango,,amd64_arm64/archMin/linux_golang_go_and_tango/function_test.go
+archTrunc,全部覆盖,1,0,1,amd64_arm64/archTrunc/linux_tango,,amd64_arm64/archTrunc/linux_tango/function_test.go
+asanpoison,全部缺失,0,1,1,,amd64_arm64/asanpoison/linux_tango_and_cloudflare_go,
+asanregisterglobals,全部缺失,0,1,1,,amd64_arm64/asanregisterglobals/linux_tango_and_cloudflare_go,
+asanunpoison,全部缺失,0,1,1,,amd64_arm64/asanunpoison/linux_tango_and_cloudflare_go,
+AsmAdd,全部覆盖,1,0,1,amd64/AsmAdd,,amd64/AsmAdd/function_test.go
+AsmAddSlice__todo,全部缺失,0,1,1,,amd64/AsmAddSlice__todo,
+asmCpuid,全部缺失,0,1,1,,amd64/asmCpuid/linux_huatuo_and_psiphon_tunnel_core_cpuid,
+asmCpuidex,全部缺失,0,1,1,,amd64/asmCpuidex/linux_huatuo_and_psiphon_tunnel_core,
+asmDarwinHasAVX512,全部缺失,0,1,1,,amd64/asmDarwinHasAVX512/linux_huatuo_and_psiphon_tunnel_core,
+asmFunc,全部缺失,0,3,3,,amd64/asmFunc/linux_delve_nodisasm | amd64/asmFunc/linux_delve_setymmreg | amd64_arm64/asmFunc,
+asmFunTwiceClosureAddr,全部缺失,0,1,1,,amd64/asmFunTwiceClosureAddr,
+asmFunTwiceClosureBody,全部缺失,0,1,1,,amd64/asmFunTwiceClosureBody,
+AsmIf,全部覆盖,1,0,1,amd64/AsmIf,,amd64/AsmIf/function_test.go
+AsmLoopAdd,全部覆盖,1,0,1,amd64/AsmLoopAdd,,amd64/AsmLoopAdd/function_test.go
+AsmMax,全部覆盖,1,0,1,amd64/AsmMax,,amd64/AsmMax/function_test.go
+AsmMin,全部覆盖,1,0,1,amd64/AsmMin,,amd64/AsmMin/function_test.go
+AsmSumInt16Slice,全部缺失,0,1,1,,amd64/AsmSumInt16Slice,
+AsmSumIntSlice,全部覆盖,1,0,1,amd64/AsmSumIntSlice,,amd64/AsmSumIntSlice/function_test.go
+AsmSumIntSliceV2,全部覆盖,1,0,1,amd64/AsmSumIntSliceV2,,amd64/AsmSumIntSliceV2/function_test.go
+atomicTestAndSetFirstBit,全部缺失,0,1,1,,amd64_arm64/atomicTestAndSetFirstBit,
+atomicTestAndSetSecondBit,全部缺失,0,1,1,,amd64_arm64/atomicTestAndSetSecondBit,
+avxInit,全部缺失,0,1,1,,amd64/avxInit,
+AxpyInc,全部覆盖,2,0,2,amd64/AxpyInc/linux_gonum_f32 | amd64/AxpyInc/linux_gonum_f64,,amd64/AxpyInc/linux_gonum_f32/function_test.go | amd64/AxpyInc/linux_gonum_f64/function_test.go
+AxpyIncTo,全部覆盖,2,0,2,amd64/AxpyIncTo/linux_gonum_f32 | amd64/AxpyIncTo/linux_gonum_f64,,amd64/AxpyIncTo/linux_gonum_f32/function_test.go | amd64/AxpyIncTo/linux_gonum_f64/function_test.go
+AxpyUnitary,全部覆盖,2,0,2,amd64/AxpyUnitary/linux_gonum_f32 | amd64/AxpyUnitary/linux_gonum_f64,,amd64/AxpyUnitary/linux_gonum_f32/function_test.go | amd64/AxpyUnitary/linux_gonum_f64/function_test.go
+AxpyUnitaryTo,全部覆盖,2,0,2,amd64/AxpyUnitaryTo/linux_gonum_f32 | amd64/AxpyUnitaryTo/linux_gonum_f64,,amd64/AxpyUnitaryTo/linux_gonum_f32/function_test.go | amd64/AxpyUnitaryTo/linux_gonum_f64/function_test.go
+barrettReduceAVX2,全部缺失,0,1,1,,amd64/barrettReduceAVX2/linux_circl_and_2_more,
+bgra16,全部缺失,0,1,1,,amd64/bgra16,
+bgra4,全部缺失,0,1,1,,amd64/bgra4,
+BinarySearch,全部缺失,0,1,1,,amd64/BinarySearch,
+bitPackSignedTwoPower17AVX2,全部覆盖,1,0,1,amd64/bitPackSignedTwoPower17AVX2,,amd64/bitPackSignedTwoPower17AVX2/function_test.go
+bitPackSignedTwoPower19AVX2,全部覆盖,1,0,1,amd64/bitPackSignedTwoPower19AVX2,,amd64/bitPackSignedTwoPower19AVX2/function_test.go
+bitUnpackSignedTwoPower17AVX2,全部覆盖,1,0,1,amd64/bitUnpackSignedTwoPower17AVX2,,amd64/bitUnpackSignedTwoPower17AVX2/function_test.go
+bitUnpackSignedTwoPower19AVX2,全部覆盖,1,0,1,amd64/bitUnpackSignedTwoPower19AVX2,,amd64/bitUnpackSignedTwoPower19AVX2/function_test.go
+blamkaSSE4,全部缺失,0,1,1,,amd64/blamkaSSE4/linux_crypto_and_5_more,
+Blend,全部缺失,0,1,1,,amd64/Blend,
+block,全部覆盖,9,0,9,amd64/block/linux_biscuit_and_2_more_sha256 | amd64/block/linux_biscuit_and_golang_runtime_reading_md5 | amd64/block/linux_cfssl_sha1 | amd64/block/linux_cfssl_sha256 | amd64/block/linux_cfssl_sha512 | amd64/block/linux_cloudflare_go_notsha256 | amd64/block/linux_cloudflare_go_sha256 | amd64_arm64/block/linux_cloudflare_go_md5 | amd64_arm64/block/linux_ehoney_md5,,amd64/block/linux_biscuit_and_2_more_sha256/function_test.go | amd64/block/linux_biscuit_and_golang_runtime_reading_md5/function_test.go | amd64/block/linux_cfssl_sha1/function_test.go | amd64/block/linux_cfssl_sha256/function_test.go | amd64/block/linux_cfssl_sha512/function_test.go | amd64/block/linux_cloudflare_go_notsha256/function_test.go | amd64/block/linux_cloudflare_go_sha256/function_test.go | amd64_arm64/block/linux_cloudflare_go_md5/function_test.go | amd64_arm64/block/linux_ehoney_md5/function_test.go
+blockAMD64,全部缺失,0,1,1,,amd64/block/linux_biscuit_and_2_more_sha512,
+blockAVX2,全部缺失,0,5,5,,amd64/block/linux_biscuit_and_2_more_sha512 | amd64/block/linux_golang_go_and_2_more_sha256 | amd64/block/linux_golang_go_and_tango_sha1 | amd64/blockAVX2/linux_gmsm_sm3 | amd64/blockAVX2/linux_golang_go_and_2_more_sha512,
+blockBitWidthsInt32AVX2,全部覆盖,1,0,1,amd64/blockBitWidthsInt32AVX2,,amd64/blockBitWidthsInt32AVX2/function_test.go
+blockBitWidthsInt64AVX2,全部覆盖,1,0,1,amd64/blockBitWidthsInt64AVX2,,amd64/blockBitWidthsInt64AVX2/function_test.go
+blockCheck,全部缺失,0,1,1,,amd64/blockCheck,
+blockDeltaInt32AVX2,全部缺失,0,1,1,,amd64/blockDeltaInt32AVX2,
+blockDeltaInt64AVX2,全部缺失,0,1,1,,amd64/blockDeltaInt64AVX2,
+blockInsert,全部缺失,0,1,1,,amd64/blockInsert,
+blockMinInt32AVX2,全部缺失,0,1,1,,amd64/blockMinInt32AVX2,
+blockMinInt64AVX2,全部缺失,0,1,1,,amd64/blockMinInt64AVX2,
+blockMultBy4,全部覆盖,1,0,1,amd64_arm64/blockMultBy4,,amd64_arm64/blockMultBy4/function_test.go
+blockMultBy8,全部覆盖,1,0,1,amd64/blockMultBy8,,amd64/blockMultBy8/function_test.go
+blocks,全部缺失,0,1,1,,amd64/blocks/linux_psiphon_tunnel_core_siphash,
+blocksAmd64SSE2,全部缺失,0,2,2,,amd64/blocksAmd64SSE2/linux_codeclass | amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core,
+blocksAVX,全部缺失,0,1,1,,amd64/blocks/linux_dcrd_compress,
+blocksAVX2,全部缺失,0,1,1,,amd64/blocks/linux_iox_hardware,
+blockSHANI,全部缺失,0,2,2,,amd64/block/linux_golang_go_and_2_more_sha256 | amd64/block/linux_golang_go_and_tango_sha1,
+blockSIMD,全部缺失,0,1,1,,amd64/blockSIMD,
+blocksSSE2,全部缺失,0,1,1,,amd64/blocks/linux_dcrd_compress,
+blocksSSE41,全部缺失,0,1,1,,amd64/blocks/linux_dcrd_compress,
+blocksSSSE3,全部缺失,0,1,1,,amd64/blocks/linux_iox_hardware,
+blockSubInt32AVX2,全部缺失,0,1,1,,amd64/blockSubInt32AVX2,
+blockSubInt64AVX2,全部缺失,0,1,1,,amd64/blockSubInt64AVX2,
+brk_,全部缺失,0,1,1,,amd64/brk_/plan9_biscuit_and_golang_runtime_reading,
+broadcastAVX2,全部缺失,0,1,1,,amd64/broadcastAVX2,
+broadcastRangeInt32AVX2,全部缺失,0,1,1,,amd64/broadcastRangeInt32AVX2,
+BSF,全部缺失,0,1,1,,amd64/BSF,
+BSF32,全部缺失,0,1,1,,amd64/BSF32,
+buildDtable_asm,全部缺失,0,3,3,,amd64_arm64/buildDtable_asm/linux_buildah_and_2_more | amd64_arm64/buildDtable_asm/linux_buildkit_and_2_more | amd64_arm64/buildDtable_asm/linux_compress,
+bytesAVX2mini,全部缺失,0,1,1,,amd64/xorBytesMini,
+bytesAVX2small,全部缺失,0,1,1,,amd64/xorBytesSmall,
+bytesSSE2mini,全部缺失,0,1,1,,amd64/xorBytesMini,
+bytesSSE2small,全部缺失,0,1,1,,amd64/xorBytesSmall,
+bytesToLower,全部缺失,0,1,1,,amd64/bytesToLower,
+BytesToLowerASCII,全部覆盖,1,0,1,amd64/BytesToLowerASCII,,amd64/BytesToLowerASCII/function_test.go
+calcBlockSize,全部缺失,0,1,1,,amd64_arm64/calcBlockSize,
+calcBlockSizeSmall,全部缺失,0,1,1,,amd64_arm64/calcBlockSizeSmall,
+Cas,全部覆盖,1,0,1,amd64_arm64/Cas/linux_ehoney,,amd64_arm64/Cas/linux_ehoney/function_test.go
+Cas64,全部覆盖,1,0,1,amd64_arm64/Cas64/linux_biscuit_and_golang_runtime_reading,,amd64_arm64/Cas64/linux_biscuit_and_golang_runtime_reading/function_test.go
+Casp1,全部缺失,0,2,2,,amd64_arm64/Casp1/linux_biscuit_and_golang_runtime_reading | amd64_arm64/Casp1/linux_golang_go,
+Ceil,全部覆盖,1,0,1,amd64_arm64/Ceil,,amd64_arm64/Ceil/function_test.go
+checkAVX,全部缺失,0,1,1,,amd64/checkAVX,
+checksumAMD64,全部缺失,0,1,1,,amd64/Checksum,
+checksumAVX2,全部缺失,0,2,2,,amd64/Checksum | amd64/checksumAVX2,
+checksumSSE2,全部缺失,0,1,1,,amd64/Checksum,
+ChecksumZero,全部覆盖,1,0,1,amd64_arm64/ChecksumZero,,amd64_arm64/ChecksumZero/function_test.go
+cipherBlocksAVX2,全部缺失,0,1,1,,amd64/cipherBlocks,
+cipherBlocksSSE2,全部缺失,0,1,1,,amd64/cipherBlocks,
+Cli,全部缺失,0,1,1,,amd64/Cli,
+closefd,全部缺失,0,2,2,,amd64_arm64/closefd/darwin | amd64_arm64/closefd/linux_tango_and_cloudflare_go,
+closeonexec,全部缺失,0,2,2,,amd64_arm64/closeonexec/darwin | amd64_arm64/closeonexec/linux_ehoney,
+cmovAmd64,全部缺失,0,2,2,,amd64/cmovAmd64/linux_circl_and_3_more_fp25519 | amd64/cmovAmd64/linux_circl_and_3_more_fp448,
+cmovP434,全部覆盖,1,0,1,amd64/cmovP434/linux_circl,,amd64/cmovP434/linux_circl/function_test.go
+cmovP503,全部覆盖,1,0,1,amd64_arm64/cmovP503/linux_circl,,amd64_arm64/cmovP503/linux_circl/function_test.go
+cmovP751,全部覆盖,1,0,1,amd64_arm64/cmovP751/linux_circl,,amd64_arm64/cmovP751/linux_circl/function_test.go
+CnRoundsAsm,全部缺失,0,1,1,,amd64/CnRoundsAsm,
+CnSingleRoundAsm,全部缺失,0,1,1,,amd64/CnSingleRoundAsm,
+combinedBoundsFloat32,全部缺失,0,1,1,,amd64/combinedBoundsFloat32,
+combinedBoundsFloat64,全部缺失,0,1,1,,amd64/combinedBoundsFloat64,
+combinedBoundsInt32,全部缺失,0,1,1,,amd64/combinedBoundsInt32,
+combinedBoundsInt64,全部缺失,0,1,1,,amd64/combinedBoundsInt64,
+combinedBoundsInt64AVX512,全部缺失,0,1,1,,amd64/combinedBoundsInt64,
+combinedBoundsUint32,全部缺失,0,1,1,,amd64/combinedBoundsUint32,
+combinedBoundsUint64,全部缺失,0,1,1,,amd64/combinedBoundsUint64,
+Compare,全部缺失,0,1,1,,amd64_arm64/Compare,
+compareAndSwapUint128,全部缺失,0,1,1,,amd64_arm64/compareAndSwapUint128,
+CompareAndSwapUint32,全部覆盖,1,0,1,amd64_arm64/CompareAndSwapUint32,,amd64_arm64/CompareAndSwapUint32/function_test.go
+compareAndSwapUint32,全部覆盖,2,0,2,amd64_arm64/compareAndSwapUint32/linux_gvisor_and_2_more_atomicbitops | amd64_arm64/compareAndSwapUint32/linux_gvisor_and_clash_legacy_safecopy,,amd64_arm64/compareAndSwapUint32/linux_gvisor_and_2_more_atomicbitops/function_test.go | amd64_arm64/compareAndSwapUint32/linux_gvisor_and_clash_legacy_safecopy/function_test.go
+CompareAndSwapUint64,全部覆盖,1,0,1,amd64_arm64/CompareAndSwapUint64,,amd64_arm64/CompareAndSwapUint64/function_test.go
+compareAndSwapUint64,全部覆盖,1,0,1,amd64_arm64/compareAndSwapUint64,,amd64_arm64/compareAndSwapUint64/function_test.go
+Compress,全部缺失,0,1,1,,amd64/Compress,
+connect,全部缺失,0,1,1,,amd64_arm64/connect/linux_golang_go,
+ContainsByte,全部覆盖,1,0,1,amd64/ContainsByte,,amd64/ContainsByte/function_test.go
+convertGray,全部缺失,0,1,1,,amd64_arm64/convertGray,
+Copy,全部缺失,0,1,1,,amd64/Copy,
+copyOut4AVX2,全部缺失,0,1,1,,amd64/copyOut4AVX2,
+copyResultsBy4,全部覆盖,1,0,1,amd64_arm64/copyResultsBy4,,amd64_arm64/copyResultsBy4/function_test.go
+copyResultsBy8,全部缺失,0,1,1,,amd64/copyResultsBy8,
+CopySlice_AVX2,全部缺失,0,1,1,,amd64/CopySlice_AVX2,
+Count,全部覆盖,1,0,1,amd64/Count,,amd64/Count/function_test.go
+countNewlines,全部缺失,0,1,1,,amd64/countNewlines,
+countPair1,全部缺失,0,1,1,,amd64/countPair1,
+countPair16,全部缺失,0,1,1,,amd64/countPair16,
+countPair2,全部缺失,0,1,1,,amd64/countPair2,
+countPair32,全部缺失,0,1,1,,amd64/countPair32,
+countPair4,全部缺失,0,1,1,,amd64/countPair4,
+countPair8,全部缺失,0,1,1,,amd64/countPair8,
+cpu_halt,全部缺失,0,1,1,,amd64/cpu_halt,
+cpuArchLevel,全部缺失,0,1,1,,amd64/cpuArchLevel,
+cpuHasAVX2,全部缺失,0,1,1,,amd64/cpuHasAVX2,
+cpuHasPrefetchW,全部缺失,0,1,1,,amd64/cpuHasPrefetchW,
+Cpuid,全部缺失,0,2,2,,amd64/Cpuid/linux_biscuit_runtime | amd64/Cpuid/linux_huatuo_cpuutil,
+cpuid,全部覆盖,1,0,1,amd64/cpuid/linux_dcrd_cpufeat,,amd64/cpuid/linux_dcrd_cpufeat/function_test.go
+cpuid_low,全部缺失,0,1,1,,amd64/cpuid_low/linux_u_root,
+cpuidAmd64,全部缺失,0,1,1,,amd64/cpuidAmd64/linux_codeclass,
+cpuidAsm,全部缺失,0,2,2,,amd64/cpuidAsm/linux_3z9wopt_main | amd64/cpuidAsm/linux_node_feature_discovery_cpuid,
+Cr2,全部缺失,0,1,1,,amd64/Cr2,
+crc32Int64BatchHash,全部缺失,0,1,1,,amd64_arm64/crc32Int64BatchHash,
+CS,全部缺失,0,1,1,,amd64/CS,
+cswap,全部缺失,0,1,1,,amd64/cswap/linux_bytom_and_4_more,
+cswap512Amd64,全部缺失,0,1,1,,amd64/cswap512Amd64/linux_circl,
+cswapAmd64,全部缺失,0,2,2,,amd64/cswapAmd64/linux_circl_and_3_more_fp25519 | amd64/cswapAmd64/linux_circl_and_3_more_fp448,
+cswapP434,全部覆盖,1,0,1,amd64/cswapP434/linux_circl,,amd64/cswapP434/linux_circl/function_test.go
+cswapP503,全部覆盖,1,0,1,amd64_arm64/cswapP503/linux_circl,,amd64_arm64/cswapP503/linux_circl/function_test.go
+cswapP751,全部覆盖,1,0,1,amd64_arm64/cswapP751/linux_circl,,amd64_arm64/cswapP751/linux_circl/function_test.go
+ctrBlocks1Asm,全部缺失,0,1,1,,amd64_arm64/ctrBlocks1Asm/linux_tango_and_psiphon_tunnel_core,
+ctrBlocks2Asm,全部缺失,0,1,1,,amd64_arm64/ctrBlocks2Asm/linux_tango_and_psiphon_tunnel_core,
+ctrBlocks4Asm,全部缺失,0,1,1,,amd64_arm64/ctrBlocks4Asm/linux_tango_and_psiphon_tunnel_core,
+ctrBlocks8Asm,全部缺失,0,1,1,,amd64_arm64/ctrBlocks8Asm/linux_tango_and_psiphon_tunnel_core,
+CumProd,全部覆盖,1,0,1,amd64/CumProd/linux_gonum_f64,,amd64/CumProd/linux_gonum_f64/function_test.go
+CumSum,全部覆盖,1,0,1,amd64/CumSum/linux_gonum_f64,,amd64/CumSum/linux_gonum_f64/function_test.go
+Current,全部缺失,0,1,1,,amd64_arm64/Current,
+currentCPU,全部缺失,0,1,1,,amd64/currentCPU,
+curvePointMovCond,全部覆盖,1,0,1,amd64_arm64/curvePointMovCond,,amd64_arm64/curvePointMovCond/function_test.go
+cvtLZ4BlockAsm,全部缺失,0,1,1,,amd64_arm64/cvtLZ4BlockAsm,
+cvtLZ4BlockSnappyAsm,全部缺失,0,1,1,,amd64_arm64/cvtLZ4BlockSnappyAsm,
+cvtLZ4sBlockAsm,全部缺失,0,1,1,,amd64_arm64/cvtLZ4sBlockAsm,
+cvtLZ4sBlockSnappyAsm,全部缺失,0,1,1,,amd64_arm64/cvtLZ4sBlockSnappyAsm,
+darwinSupportsAVX512,全部缺失,0,2,2,,amd64/darwinSupportsAVX512/darwin | amd64/darwinSupportsAVX512/linux,
+DdotInc,全部覆盖,1,0,1,amd64/DdotInc/linux_gonum_f32,,amd64/DdotInc/linux_gonum_f32/function_test.go
+decode32AVX2,全部缺失,0,1,1,,amd64/decode32AVX2,
+decode64AVX2,全部缺失,0,1,1,,amd64/decode64AVX2,
+decodeAndDecompressU10AVX2,全部覆盖,1,0,1,amd64/decodeAndDecompressU10AVX2,,amd64/decodeAndDecompressU10AVX2/function_test.go
+decodeAndDecompressU11AVX2,全部覆盖,1,0,1,amd64/decodeAndDecompressU11AVX2,,amd64/decodeAndDecompressU11AVX2/function_test.go
+decodeAVX2,全部缺失,0,1,1,,amd64/decodeAVX2/linux_asm,
+decodeAVX2URI,全部缺失,0,1,1,,amd64/decodeAVX2URI/linux_asm,
+decodeBlockInt32AVX2,全部覆盖,1,0,1,amd64/decodeBlockInt32,,amd64/decodeBlockInt32/function_test.go
+decodeBlockInt32Default,全部覆盖,1,0,1,amd64/decodeBlockInt32,,amd64/decodeBlockInt32/function_test.go
+decodeBlockInt64Default,全部缺失,0,1,1,,amd64/decodeBlockInt64Default,
+decodeBlocks,全部缺失,0,1,1,,amd64_arm64/decodeBlocks,
+decodeByteArrayAVX2,全部缺失,0,1,1,,amd64/decodeByteArrayAVX2,
+decodeByteArrayAVX2x128bits,全部缺失,0,1,1,,amd64/decodeByteArrayAVX2x128bits,
+decodeByteArrayLengths,全部覆盖,1,0,1,amd64/decodeByteArrayLengths,,amd64/decodeByteArrayLengths/function_test.go
+decodeByteArrayOffsets,全部缺失,0,1,1,,amd64/decodeByteArrayOffsets,
+decodeBytesBitpackBMI2,全部缺失,0,1,1,,amd64/decodeBytesBitpackBMI2,
+decodeDouble,全部缺失,0,1,1,,amd64/decodeDouble,
+decodeFloat,全部缺失,0,1,1,,amd64/decodeFloat,
+decodeHuffmanAsmArchV3,全部缺失,0,1,1,,amd64/decodeHuffmanAsmArchV3,
+decodeMatMul32,全部缺失,0,1,1,,amd64_arm64/decodeMatMul32,
+decomposeSubToR0Gamma32AVX2,全部覆盖,1,0,1,amd64/decomposeSubToR0Gamma32AVX2,,amd64/decomposeSubToR0Gamma32AVX2/function_test.go
+decomposeSubToR0Gamma88AVX2,全部覆盖,1,0,1,amd64/decomposeSubToR0Gamma88AVX2,,amd64/decomposeSubToR0Gamma88AVX2/function_test.go
+decompress1x_4b_main_loop_amd64,全部缺失,0,2,2,,amd64_arm64/decompress1x_4b_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress1x_4b_main_loop/linux_compress_and_3_more,
+decompress1x_4b_main_loop_bmi2,全部缺失,0,2,2,,amd64_arm64/decompress1x_4b_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress1x_4b_main_loop/linux_compress_and_3_more,
+decompress1x_8b_main_loop_amd64,全部缺失,0,2,2,,amd64_arm64/decompress1x_8b_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress1x_8b_main_loop/linux_compress_and_3_more,
+decompress1x_8b_main_loop_bmi2,全部缺失,0,2,2,,amd64_arm64/decompress1x_8b_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress1x_8b_main_loop/linux_compress_and_3_more,
+decompress1x_main_loop_amd64,全部缺失,0,3,3,,amd64/decompress1x_main_loop | amd64_arm64/decompress1x_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress1x_main_loop/linux_compress_and_3_more,
+decompress1x_main_loop_bmi2,全部缺失,0,3,3,,amd64/decompress1x_main_loop | amd64_arm64/decompress1x_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress1x_main_loop/linux_compress_and_3_more,
+decompress4x_4b_main_loop_amd64,全部缺失,0,3,3,,amd64_arm64/decompress4x_4b_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress4x_4b_main_loop/linux_compress_and_2_more | amd64_arm64/decompress4x_4b_main_loop/linux_psiphon_tunnel_core,
+decompress4x_4b_main_loop_bmi2,全部缺失,0,3,3,,amd64_arm64/decompress4x_4b_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress4x_4b_main_loop/linux_compress_and_2_more | amd64_arm64/decompress4x_4b_main_loop/linux_psiphon_tunnel_core,
+decompress4x_8b_main_loop_amd64,全部缺失,0,4,4,,amd64/decompress4x_8b_main_loop_amd64 | amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress4x_8b_main_loop/linux_compress_and_2_more | amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core,
+decompress4x_8b_main_loop_bmi2,全部缺失,0,3,3,,amd64_arm64/decompress4x_8b_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress4x_8b_main_loop/linux_compress_and_2_more | amd64_arm64/decompress4x_8b_main_loop/linux_psiphon_tunnel_core,
+decompress4x_main_loop_amd64,全部缺失,0,4,4,,amd64/decompress4x_main_loop_amd64 | amd64_arm64/decompress4x_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress4x_main_loop/linux_compress_and_2_more | amd64_arm64/decompress4x_main_loop/linux_psiphon_tunnel_core,
+decompress4x_main_loop_bmi2,全部缺失,0,3,3,,amd64_arm64/decompress4x_main_loop/linux_buildkit_and_2_more | amd64_arm64/decompress4x_main_loop/linux_compress_and_2_more | amd64_arm64/decompress4x_main_loop/linux_psiphon_tunnel_core,
+decryptBlockAsm,全部缺失,0,2,2,,amd64_arm64/decryptBlockAsm/linux_ehoney | amd64_arm64/decryptBlockAsm/linux_tango_and_psiphon_tunnel_core,
+decryptBlocksChain,全部缺失,0,1,1,,amd64_arm64/decryptBlocksChain,
+decryptSm4Xts,全部缺失,0,1,1,,amd64_arm64/decryptSm4Xts,
+dedupe1,全部缺失,0,1,1,,amd64/dedupe1,
+dedupe16,全部缺失,0,1,1,,amd64/dedupe16,
+dedupe2,全部缺失,0,1,1,,amd64/dedupe2,
+dedupe32,全部缺失,0,1,1,,amd64/dedupe32,
+dedupe4,全部缺失,0,1,1,,amd64/dedupe4,
+dedupe8,全部缺失,0,1,1,,amd64/dedupe8,
+detangleAVX2,全部缺失,0,1,1,,amd64/detangleAVX2/linux_circl_and_2_more,
+dictionaryBoundsBE128,全部缺失,0,1,1,,amd64/dictionaryBoundsBE128,
+dictionaryBoundsFloat32,全部缺失,0,1,1,,amd64/dictionaryBoundsFloat32,
+dictionaryBoundsFloat64,全部缺失,0,1,1,,amd64/dictionaryBoundsFloat64,
+dictionaryBoundsInt32,全部缺失,0,1,1,,amd64/dictionaryBoundsInt32,
+dictionaryBoundsInt64,全部缺失,0,1,1,,amd64/dictionaryBoundsInt64,
+dictionaryBoundsUint32,全部缺失,0,1,1,,amd64/dictionaryBoundsUint32,
+dictionaryBoundsUint64,全部缺失,0,1,1,,amd64/dictionaryBoundsUint64,
+dieTrampoline,全部缺失,0,1,1,,amd64_arm64/dieTrampoline,
+diffAddAmd64,全部缺失,0,2,2,,amd64/diffAddAmd64/linux_circl_and_3_more_x25519 | amd64/diffAddAmd64/linux_circl_and_3_more_x448,
+DisableInterrupts,全部缺失,0,1,1,,amd64/DisableInterrupts,
+distributeBackward128,全部缺失,0,1,1,,amd64/distributeBackward128,
+distributeBackward256,全部缺失,0,1,1,,amd64/distributeBackward256,
+distributeBackward64,全部缺失,0,1,1,,amd64/distributeBackward64,
+distributeForward128,全部缺失,0,1,1,,amd64/distributeForward128,
+distributeForward256,全部缺失,0,1,1,,amd64/distributeForward256,
+distributeForward64,全部缺失,0,1,1,,amd64/distributeForward64,
+Div,全部覆盖,1,0,1,amd64/Div/linux_gonum_f64,,amd64/Div/linux_gonum_f64/function_test.go
+DivAVX32,全部覆盖,1,0,1,amd64/Div32,,amd64/Div32/function_test.go
+DivAVX64,全部覆盖,1,0,1,amd64/Div64,,amd64/Div64/function_test.go
+divmod,全部覆盖,1,0,1,amd64/divmod,,amd64/divmod/function_test.go
+DivSSE32,全部覆盖,1,0,1,amd64/Div32,,amd64/Div32/function_test.go
+DivSSE64,全部覆盖,1,0,1,amd64/Div64,,amd64/Div64/function_test.go
+DivTo,全部覆盖,1,0,1,amd64/DivTo/linux_gonum_f64,,amd64/DivTo/linux_gonum_f64/function_test.go
+doasanread,全部缺失,0,1,1,,amd64_arm64/doasanread/linux_tango_and_cloudflare_go,
+doasanwrite,全部缺失,0,1,1,,amd64_arm64/doasanwrite/linux_tango_and_cloudflare_go,
+domsanread,全部缺失,0,1,1,,amd64_arm64/domsanread/linux_tango_and_cloudflare_go,
+Dot,全部覆盖,1,0,1,amd64/Dot,,amd64/Dot/function_test.go
+dot4avx2,全部覆盖,1,0,1,amd64/dot4,,amd64/dot4/function_test.go
+dot4sse,全部覆盖,1,0,1,amd64/dot4,,amd64/dot4/function_test.go
+dot64AVX2,全部缺失,0,1,1,,amd64/dot64AVX2,
+dotAVX2,全部缺失,0,2,2,,amd64/dotAVX2/linux_semantic_router_vecmath | amd64/dotAVX2/linux_sourcegraph_public_snapshot_embeddings,
+dotByteNibbleAVX2Asm,全部覆盖,1,0,1,amd64/DotByteNibble,,amd64/DotByteNibble/function_test.go
+dotByteNibbleVNNI512Asm,全部覆盖,1,0,1,amd64/DotByteNibble,,amd64/DotByteNibble/function_test.go
+dotByteVNNI512Asm,全部覆盖,1,0,1,amd64/dotByteVNNI512Asm,,amd64/dotByteVNNI512Asm/function_test.go
+DotInc,全部覆盖,2,0,2,amd64/DotInc/linux_gonum_f32 | amd64/DotInc/linux_gonum_f64,,amd64/DotInc/linux_gonum_f32/function_test.go | amd64/DotInc/linux_gonum_f64/function_test.go
+dotNibbleNibbleAVX2Asm,全部覆盖,1,0,1,amd64/DotNibbleNibble,,amd64/DotNibbleNibble/function_test.go
+dotNibbleNibbleVNNI512Asm,全部覆盖,1,0,1,amd64/DotNibbleNibble,,amd64/DotNibbleNibble/function_test.go
+DotProdAVX32,全部覆盖,1,0,1,amd64/DotProd32,,amd64/DotProd32/function_test.go
+DotProdAVX64,全部覆盖,1,0,1,amd64/DotProd64,,amd64/DotProd64/function_test.go
+DotProdSSE32,全部覆盖,1,0,1,amd64/DotProd32,,amd64/DotProd32/function_test.go
+DotProdSSE64,全部覆盖,1,0,1,amd64/DotProd64,,amd64/DotProd64/function_test.go
+DotUnitary,全部覆盖,1,0,1,amd64/DotUnitary/linux_gonum_f64,,amd64/DotUnitary/linux_gonum_f64/function_test.go
+dotVNNI,全部缺失,0,1,1,,amd64/dotVNNI,
+double,全部覆盖,2,0,2,amd64/double/linux_celo_blockchain_bls12377 | amd64/double/linux_quorum_and_go_wallet_sdk_bls12381,,amd64/double/linux_celo_blockchain_bls12377/function_test.go | amd64/double/linux_quorum_and_go_wallet_sdk_bls12381/function_test.go
+doubleAmd64,全部缺失,0,2,2,,amd64/doubleAmd64/linux_circl_and_3_more_x25519 | amd64/doubleAmd64/linux_circl_and_3_more_x448,
+doubleAssign,全部覆盖,2,0,2,amd64/doubleAssign/linux_celo_blockchain_bls12377 | amd64/doubleAssign/linux_quorum_and_go_wallet_sdk_bls12381,,amd64/doubleAssign/linux_celo_blockchain_bls12377/function_test.go | amd64/doubleAssign/linux_quorum_and_go_wallet_sdk_bls12381/function_test.go
+doubleTweaks,全部覆盖,1,0,1,amd64_arm64/doubleTweaks,,amd64_arm64/doubleTweaks/function_test.go
+dupfd,全部缺失,0,1,1,,amd64/dupfd/plan9_golang_go,
+eia256RoundTag16,全部缺失,0,1,1,,amd64_arm64/eia256RoundTag16,
+eia256RoundTag8,全部缺失,0,1,1,,amd64_arm64/eia256RoundTag8,
+eiaRoundTag4,全部缺失,0,1,1,,amd64_arm64/eiaRoundTag4,
+emitCopy,全部覆盖,2,0,2,amd64_arm64/emitCopy/linux_compress_s2 | amd64_arm64/emitCopy/linux_snappy_and_huatuo,,amd64_arm64/emitCopy/linux_compress_s2/function_test.go | amd64_arm64/emitCopy/linux_snappy_and_huatuo/function_test.go
+emitCopyNoRepeat,全部缺失,0,1,1,,amd64_arm64/emitCopyNoRepeat,
+emitLiteral,全部覆盖,1,0,1,amd64_arm64/emitLiteral,,amd64_arm64/emitLiteral/function_test.go
+emitRepeat,全部缺失,0,1,1,,amd64_arm64/emitRepeat,
+EnableInterrupts,全部缺失,0,1,1,,amd64/EnableInterrupts,
+encode32AVX2,全部缺失,0,1,1,,amd64/encode32AVX2,
+encode64AVX2,全部缺失,0,1,1,,amd64/encode64AVX2,
+encodeAVX2,全部缺失,0,1,1,,amd64/encodeAVX2/linux_asm,
+encodeBetterBlockAsm,全部缺失,0,1,1,,amd64_arm64/encodeBetterBlockAsm,
+encodeBetterBlockAsm10B,全部缺失,0,1,1,,amd64_arm64/encodeBetterBlockAsm10B,
+encodeBetterBlockAsm12B,全部缺失,0,1,1,,amd64_arm64/encodeBetterBlockAsm12B,
+encodeBetterBlockAsm4MB,全部缺失,0,1,1,,amd64_arm64/encodeBetterBlockAsm4MB,
+encodeBetterBlockAsm8B,全部缺失,0,1,1,,amd64_arm64/encodeBetterBlockAsm8B,
+encodeBlockAsm,全部缺失,0,1,1,,amd64_arm64/encodeBlockAsm,
+encodeBlockAsm10B,全部缺失,0,1,1,,amd64_arm64/encodeBlockAsm10B,
+encodeBlockAsm12B,全部缺失,0,1,1,,amd64_arm64/encodeBlockAsm12B,
+encodeBlockAsm4MB,全部缺失,0,1,1,,amd64_arm64/encodeBlockAsm4MB,
+encodeBlockAsm8B,全部缺失,0,1,1,,amd64_arm64/encodeBlockAsm8B,
+encodeBlocks,全部缺失,0,1,1,,amd64_arm64/encodeBlocks,
+encodeByteArrayLengths,全部覆盖,1,0,1,amd64/encodeByteArrayLengths,,amd64/encodeByteArrayLengths/function_test.go
+encodeByteArraySuffixesAVX2,全部缺失,0,1,1,,amd64/encodeByteArraySuffixesAVX2,
+encodeBytesBitpackBMI2,全部缺失,0,1,1,,amd64/encodeBytesBitpackBMI2,
+encodeDouble,全部缺失,0,1,1,,amd64/encodeDouble,
+encodeFloat,全部缺失,0,1,1,,amd64/encodeFloat,
+encodeHuffmansArchV4,全部缺失,0,1,1,,amd64/encodeHuffmansArchV4,
+encodeInt32Bitpack1to16bitsAVX2,全部缺失,0,1,1,,amd64/encodeInt32Bitpack1to16bitsAVX2,
+encodeInt32IndexEqual8ContiguousAVX2,全部缺失,0,1,1,,amd64/encodeInt32IndexEqual8Contiguous,
+encodeInt32IndexEqual8ContiguousSSE,全部缺失,0,1,1,,amd64/encodeInt32IndexEqual8Contiguous,
+encodeMatMul32,全部缺失,0,1,1,,amd64_arm64/encodeMatMul32,
+encodeMiniBlockInt32Default,全部缺失,0,1,1,,amd64/encodeMiniBlockInt32Default,
+encodeMiniBlockInt32x1bitAVX2,全部缺失,0,1,1,,amd64/encodeMiniBlockInt32x1bitAVX2,
+encodeMiniBlockInt32x2bitsAVX2,全部缺失,0,1,1,,amd64/encodeMiniBlockInt32x2bitsAVX2,
+encodeMiniBlockInt32x32bitsAVX2,全部缺失,0,1,1,,amd64/encodeMiniBlockInt32x32bitsAVX2,
+encodeMiniBlockInt32x3to16bitsAVX2,全部缺失,0,1,1,,amd64/encodeMiniBlockInt32x3to16bitsAVX2,
+encodeMiniBlockInt64Default,全部缺失,0,1,1,,amd64/encodeMiniBlockInt64Default,
+encodeMiniBlockInt64x1bitAVX2,全部缺失,0,1,1,,amd64/encodeMiniBlockInt64x1bitAVX2,
+encodeMiniBlockInt64x2bitsAVX2,全部缺失,0,1,1,,amd64/encodeMiniBlockInt64x2bitsAVX2,
+encodeMiniBlockInt64x64bitsAVX2,全部缺失,0,1,1,,amd64/encodeMiniBlockInt64x64bitsAVX2,
+encodeSnappyBetterBlockAsm,全部缺失,0,1,1,,amd64_arm64/encodeSnappyBetterBlockAsm,
+encodeSnappyBetterBlockAsm10B,全部缺失,0,1,1,,amd64_arm64/encodeSnappyBetterBlockAsm10B,
+encodeSnappyBetterBlockAsm12B,全部缺失,0,1,1,,amd64_arm64/encodeSnappyBetterBlockAsm12B,
+encodeSnappyBetterBlockAsm64K,全部缺失,0,1,1,,amd64_arm64/encodeSnappyBetterBlockAsm64K,
+encodeSnappyBetterBlockAsm8B,全部缺失,0,1,1,,amd64_arm64/encodeSnappyBetterBlockAsm8B,
+encodeSnappyBlockAsm,全部缺失,0,1,1,,amd64_arm64/encodeSnappyBlockAsm,
+encodeSnappyBlockAsm10B,全部缺失,0,1,1,,amd64_arm64/encodeSnappyBlockAsm10B,
+encodeSnappyBlockAsm12B,全部缺失,0,1,1,,amd64_arm64/encodeSnappyBlockAsm12B,
+encodeSnappyBlockAsm64K,全部缺失,0,1,1,,amd64_arm64/encodeSnappyBlockAsm64K,
+encodeSnappyBlockAsm8B,全部缺失,0,1,1,,amd64_arm64/encodeSnappyBlockAsm8B,
+encodeTokensArchV3,全部缺失,0,1,1,,amd64/encodeTokensArchV3,
+encodeTokensArchV4,全部缺失,0,1,1,,amd64/encodeTokensArchV4,
+encryptBlockAsm,全部缺失,0,2,2,,amd64_arm64/encryptBlockAsm/linux_ehoney | amd64_arm64/encryptBlockAsm/linux_tango_and_psiphon_tunnel_core,
+encryptSm4Ecb,全部缺失,0,1,1,,amd64_arm64/encryptSm4Ecb,
+encryptSm4Xts,全部缺失,0,1,1,,amd64_arm64/encryptSm4Xts,
+entrypoint,全部缺失,0,1,1,,amd64/entrypoint,
+epollcreate,全部缺失,0,1,1,,amd64_arm64/epollcreate/linux_ehoney,
+epollcreate1,全部缺失,0,1,1,,amd64_arm64/epollcreate1/linux_ehoney,
+epollctl,全部覆盖,1,0,1,amd64_arm64/epollctl/linux_ehoney,,amd64_arm64/epollctl/linux_ehoney/isolated/function_test.go
+epollwait,全部缺失,0,1,1,,amd64_arm64/epollwait/linux_ehoney,
+EqualFoldString,全部覆盖,1,0,1,amd64/EqualFoldString/linux_asm,,amd64/EqualFoldString/linux_asm/function_test.go
+escapeStringAVX2,全部缺失,0,1,1,,amd64/escapeStringAVX2,
+escapeUTF8AVX2,全部缺失,0,1,1,,amd64/escapeUTF8AVX2,
+exceedsAVX2,全部缺失,0,1,1,,amd64/exceedsAVX2/linux_circl_and_buildah_dilithium,
+exit,全部缺失,0,3,3,,amd64_arm64/exit/darwin_biscuit | amd64_arm64/exit/linux_biscuit | amd64_arm64/exit/linux_tango_and_cloudflare_go,
+exitThread,全部缺失,0,2,2,,amd64_arm64/exitThread/darwin | amd64_arm64/exitThread/linux_golang_go,
+Exp,全部覆盖,1,0,1,amd64_arm64/Exp,,amd64_arm64/Exp/function_test.go
+ExpAVX32,全部覆盖,1,0,1,amd64/Exp32,,amd64/Exp32/function_test.go
+ExpSSE32,全部覆盖,1,0,1,amd64/Exp32,,amd64/Exp32/function_test.go
+expSubAVX2,全部缺失,0,1,1,,amd64/expSubAVX2,
+extendMatch,全部覆盖,1,0,1,amd64_arm64/extendMatch,,amd64_arm64/extendMatch/function_test.go
+f1600x4AVX2,全部缺失,0,1,1,,amd64/f1600x4AVX2/linux_circl_and_2_more,
+fakesig,全部缺失,0,1,1,,amd64/fakesig,
+feMul,全部覆盖,2,0,2,amd64/feMul/linux_cloudflare_go_and_cfssl | amd64/feMul/linux_golang_go_and_2_more,,amd64/feMul/linux_cloudflare_go_and_cfssl/function_test.go | amd64/feMul/linux_golang_go_and_2_more/function_test.go
+feSquare,全部覆盖,2,0,2,amd64/feSquare/linux_cloudflare_go_and_cfssl | amd64/feSquare/linux_tango_and_psiphon_tunnel_core,,amd64/feSquare/linux_cloudflare_go_and_cfssl/function_test.go | amd64/feSquare/linux_tango_and_psiphon_tunnel_core/function_test.go
+fillArrayANDNOTVector,全部缺失,0,1,1,,amd64/fillArrayANDNOTVector,
+fillArrayANDVector,全部缺失,0,1,1,,amd64/fillArrayANDVector,
+fillArraySkipVector,全部缺失,0,1,1,,amd64/fillArraySkipVector,
+fillArrayVector,全部缺失,0,1,1,,amd64/fillArrayVector,
+fillArrayXORVector,全部缺失,0,1,1,,amd64/fillArrayXORVector,
+fillLeastSignificant16bitsVector,全部缺失,0,1,1,,amd64/fillLeastSignificant16bitsVector,
+fillLeastSignificant16bitsVectorUnchecked,全部缺失,0,1,1,,amd64/fillLeastSignificant16bitsVectorUnchecked,
+filterCheck,全部缺失,0,1,1,,amd64/filterCheck,
+filterInsert,全部缺失,0,1,1,,amd64/filterInsert,
+filterInsertBulk,全部缺失,0,1,1,,amd64/filterInsertBulk,
+FilterNilAVX512,全部缺失,0,2,2,,amd64/FilterNilAVX512/linux_golang_go | amd64/FilterNilAVX512/linux_tango,
+finalize,全部缺失,0,1,1,,amd64/finalize/linux_psiphon_tunnel_core,
+finalizeSSE4,全部缺失,0,1,1,,amd64/finalizeSSE4/linux_highwayhash,
+Fingerprint32,全部缺失,0,1,1,,amd64/Fingerprint32,
+Fingerprint64,全部缺失,0,1,1,,amd64/Fingerprint64,
+finit,全部缺失,0,1,1,,amd64/finit,
+fixedAccumulateMaskSIMD,全部覆盖,1,0,1,amd64/fixedAccumulateMaskSIMD,,amd64/fixedAccumulateMaskSIMD/function_test.go
+fixedAccumulateOpOverSIMD,全部覆盖,1,0,1,amd64/fixedAccumulateOpOverSIMD,,amd64/fixedAccumulateOpOverSIMD/function_test.go
+fixedAccumulateOpSrcSIMD,全部覆盖,1,0,1,amd64/fixedAccumulateOpSrcSIMD,,amd64/fixedAccumulateOpSrcSIMD/function_test.go
+Flags,全部缺失,0,1,1,,amd64/Flags,
+floatingAccumulateMaskSIMD,全部覆盖,1,0,1,amd64/floatingAccumulateMaskSIMD,,amd64/floatingAccumulateMaskSIMD/function_test.go
+floatingAccumulateOpOverSIMD,全部覆盖,1,0,1,amd64/floatingAccumulateOpOverSIMD,,amd64/floatingAccumulateOpOverSIMD/function_test.go
+floatingAccumulateOpSrcSIMD,全部覆盖,1,0,1,amd64/floatingAccumulateOpSrcSIMD,,amd64/floatingAccumulateOpSrcSIMD/function_test.go
+FloatingPointWorks,全部覆盖,1,0,1,amd64_arm64/FloatingPointWorks,,amd64_arm64/FloatingPointWorks/function_test.go
+Floor,全部覆盖,1,0,1,amd64_arm64/Floor,,amd64_arm64/Floor/function_test.go
+FlushTLBEntry,全部缺失,0,1,1,,amd64/FlushTLBEntry,
+fp384Add,全部覆盖,1,0,1,amd64_arm64/fp384Add/linux_circl_and_cloudflare_go,,amd64_arm64/fp384Add/linux_circl_and_cloudflare_go/function_test.go
+fp384Cmov,全部覆盖,1,0,1,amd64_arm64/fp384Cmov/linux_circl_and_cloudflare_go,,amd64_arm64/fp384Cmov/linux_circl_and_cloudflare_go/function_test.go
+fp384Mul,全部覆盖,1,0,1,amd64_arm64/fp384Mul/linux_circl_and_cloudflare_go,,amd64_arm64/fp384Mul/linux_circl_and_cloudflare_go/function_test.go
+fp384Neg,全部覆盖,1,0,1,amd64_arm64/fp384Neg/linux_circl_and_cloudflare_go,,amd64_arm64/fp384Neg/linux_circl_and_cloudflare_go/function_test.go
+fp384Sub,全部覆盖,1,0,1,amd64_arm64/fp384Sub/linux_circl_and_cloudflare_go,,amd64_arm64/fp384Sub/linux_circl_and_cloudflare_go/function_test.go
+fpAdd,全部覆盖,1,0,1,amd64/fpAdd,,amd64/fpAdd/function_test.go
+fpHlf,全部缺失,0,1,1,,amd64/fpHlf,
+fpMod,全部覆盖,1,0,1,amd64/fpMod,,amd64/fpMod/function_test.go
+fpMul,全部覆盖,1,0,1,amd64/fpMul,,amd64/fpMul/function_test.go
+fpSqr,全部覆盖,1,0,1,amd64/fpSqr,,amd64/fpSqr/function_test.go
+fpSub,全部覆盖,1,0,1,amd64/fpSub,,amd64/fpSub/function_test.go
+fqAdd,全部覆盖,1,0,1,amd64/fqAdd/linux_circl,,amd64/fqAdd/linux_circl/function_test.go
+fqCmov,全部缺失,0,1,1,,amd64/fqCmov/linux_circl,
+fqMul,全部覆盖,2,0,2,amd64/fqMul/linux_circl | amd64/fqMul/linux_sunnynet,,amd64/fqMul/linux_circl/function_test.go | amd64/fqMul/linux_sunnynet/function_test.go
+fqSqr,全部覆盖,2,0,2,amd64/fqSqr/linux_circl | amd64/fqSqr/linux_sunnynet,,amd64/fqSqr/linux_circl/function_test.go | amd64/fqSqr/linux_sunnynet/function_test.go
+fqSub,全部覆盖,1,0,1,amd64/fqSub/linux_circl,,amd64/fqSub/linux_circl/function_test.go
+freeze,全部缺失,0,1,1,,amd64/freeze/linux_codeclass_and_2_more,
+fs_null,全部缺失,0,1,1,,amd64/fs_null,
+fSSE4,全部覆盖,1,0,1,amd64/fSSE4/linux_bor_and_4_more,,amd64/fSSE4/linux_bor_and_4_more/function_test.go
+Full,全部缺失,0,1,1,,amd64_arm64/Full,
+futex,全部缺失,0,2,2,,amd64_arm64/futex/linux_biscuit | amd64_arm64/futex/linux_golang_go,
+fwht256AVX,全部缺失,0,1,1,,amd64/fwht256AVX,
+fwht64AVX,全部缺失,0,1,1,,amd64/fwht64AVX,
+Fxsave,全部缺失,0,1,1,,amd64/Fxsave,
+g0LayoutOK,全部覆盖,1,0,1,amd64_arm64/g0LayoutOK,,amd64_arm64/g0LayoutOK/function_test.go
+galMulAVX2,全部缺失,0,1,1,,amd64/galMulSlice,
+galMulAVX2Xor,全部缺失,0,1,1,,amd64/galMulSliceXor,
+galMulSSSE3,全部缺失,0,1,1,,amd64/galMulSlice,
+galMulSSSE3Xor,全部缺失,0,1,1,,amd64/galMulSliceXor,
+gather128,全部覆盖,1,0,1,amd64/gather128,,amd64/gather128/function_test.go
+gather32AVX2,全部覆盖,1,0,1,amd64/gather32AVX2,,amd64/gather32AVX2/function_test.go
+gather64AVX2,全部覆盖,1,0,1,amd64/gather64AVX2,,amd64/gather64AVX2/function_test.go
+gatherBitsAVX2,全部覆盖,1,0,1,amd64/gatherBits,,amd64/gatherBits/function_test.go
+gatherBitsDefault,全部覆盖,1,0,1,amd64/gatherBits,,amd64/gatherBits/function_test.go
+gcmAesData,全部缺失,0,2,2,,amd64_arm64/gcmAesData/linux_ehoney_aes | amd64_arm64/gcmAesData/linux_tango_and_psiphon_tunnel_core_gcm,
+gcmAesDec,全部缺失,0,2,2,,amd64_arm64/gcmAesDec/linux_ehoney_aes | amd64_arm64/gcmAesDec/linux_golang_go_gcm,
+gcmAesEnc,全部缺失,0,2,2,,amd64_arm64/gcmAesEnc/linux_ehoney_aes | amd64_arm64/gcmAesEnc/linux_golang_go_gcm,
+gcmAesFinish,全部缺失,0,2,2,,amd64_arm64/gcmAesFinish/linux_ehoney_aes | amd64_arm64/gcmAesFinish/linux_tango_and_psiphon_tunnel_core_gcm,
+gcmAesInit,全部缺失,0,2,2,,amd64_arm64/gcmAesInit/linux_ehoney_aes | amd64_arm64/gcmAesInit/linux_tango_and_psiphon_tunnel_core_gcm,
+gcmSm4Data,全部覆盖,1,0,1,amd64_arm64/gcmSm4Data,,amd64_arm64/gcmSm4Data/function_test.go
+gcmSm4Dec,全部缺失,0,1,1,,amd64_arm64/gcmSm4Dec,
+gcmSm4Enc,全部缺失,0,1,1,,amd64_arm64/gcmSm4Enc,
+gcmSm4Finish,全部覆盖,1,0,1,amd64_arm64/gcmSm4Finish,,amd64_arm64/gcmSm4Finish/function_test.go
+geluAVX2,全部缺失,0,1,1,,amd64/geluAVX2,
+GemvN,全部覆盖,1,0,1,amd64/GemvN/linux_gonum_f64,,amd64/GemvN/linux_gonum_f64/function_test.go
+GemvT,全部覆盖,1,0,1,amd64/GemvT/linux_gonum_f64,,amd64/GemvT/linux_gonum_f64/function_test.go
+Ger,全部覆盖,2,0,2,amd64/Ger/linux_gonum_f32 | amd64/Ger/linux_gonum_f64,,amd64/Ger/linux_gonum_f32/function_test.go | amd64/Ger/linux_gonum_f64/function_test.go
+GetCaller,全部覆盖,1,0,1,amd64_arm64/GetCaller,,amd64_arm64/GetCaller/function_test.go
+GetCallerSkip1,全部缺失,0,1,1,,amd64_arm64/GetCallerSkip1,
+getCPUID70,全部缺失,0,1,1,,amd64/getCPUID70,
+getcs,全部覆盖,1,0,1,amd64/getcs,,amd64/getcs/function_test.go
+getFP,全部缺失,0,1,1,,amd64_arm64/getFP,
+GetG,全部缺失,0,1,1,,amd64_arm64/GetG,
+getG,全部缺失,0,1,1,,amd64_arm64/getG,
+getg,全部缺失,0,4,4,,amd64/getg/linux_advanced_go_programming_book_main | amd64/getg/linux_eggos_kernel | amd64_arm64/getg/linux_defenseclaw_hookpaths | amd64_arm64/getg/linux_glojure_goid,
+Getpid,全部覆盖,1,0,1,amd64_arm64/Getpid,,amd64_arm64/Getpid/function_test.go
+getpid,全部缺失,0,1,1,,amd64_arm64/getpid/linux_golang_go,
+GetPkgInfo,全部缺失,0,1,1,,amd64/GetPkgInfo,
+GetPkgValue,全部缺失,0,1,1,,amd64/GetPkgValue,
+getrlimit,全部缺失,0,1,1,,amd64_arm64/getrlimit,
+gettid,全部缺失,0,1,1,,amd64_arm64/gettid/linux_biscuit_and_golang_runtime_reading,
+GetTSCStart,全部缺失,0,1,1,,amd64/GetTSCStart/linux_svr_info,
+gfp12Copy,全部覆盖,1,0,1,amd64_arm64/gfp12Copy,,amd64_arm64/gfp12Copy/function_test.go
+gfP12MovCond,全部覆盖,1,0,1,amd64_arm64/gfP12MovCond,,amd64_arm64/gfP12MovCond/function_test.go
+gfp2Copy,全部覆盖,1,0,1,amd64_arm64/gfp2Copy,,amd64_arm64/gfp2Copy/function_test.go
+gfp4Copy,全部覆盖,1,0,1,amd64_arm64/gfp4Copy,,amd64_arm64/gfp4Copy/function_test.go
+gfp6Copy,全部覆盖,1,0,1,amd64_arm64/gfp6Copy,,amd64_arm64/gfp6Copy/function_test.go
+gfpAdd,全部覆盖,3,0,3,amd64_arm64/gfpAdd/linux_bor_and_go_ethereum_bn256 | amd64_arm64/gfpAdd/linux_gmsm_bn256 | amd64_arm64/gfpAdd/linux_quorum_and_go_wallet_sdk_bn256,,amd64_arm64/gfpAdd/linux_bor_and_go_ethereum_bn256/function_test.go | amd64_arm64/gfpAdd/linux_gmsm_bn256/function_test.go | amd64_arm64/gfpAdd/linux_quorum_and_go_wallet_sdk_bn256/function_test.go
+gfpCopy,全部覆盖,1,0,1,amd64_arm64/gfpCopy,,amd64_arm64/gfpCopy/function_test.go
+gfpDouble,全部覆盖,1,0,1,amd64_arm64/gfpDouble,,amd64_arm64/gfpDouble/function_test.go
+gfpFromMont,全部覆盖,1,0,1,amd64_arm64/gfpFromMont,,amd64_arm64/gfpFromMont/function_test.go
+gfpMarshal,全部覆盖,1,0,1,amd64_arm64/gfpMarshal,,amd64_arm64/gfpMarshal/function_test.go
+gfpMul,全部覆盖,6,0,6,amd64_arm64/gfpMul/linux_bn256 | amd64_arm64/gfpMul/linux_bor_and_go_ethereum_bn256 | amd64_arm64/gfpMul/linux_gmsm_bn256 | amd64_arm64/gfpMul/linux_kyber_bn254 | amd64_arm64/gfpMul/linux_kyber_bn256 | amd64_arm64/gfpMul/linux_quorum_and_go_wallet_sdk_bn256,,amd64_arm64/gfpMul/linux_bn256/function_test.go | amd64_arm64/gfpMul/linux_bor_and_go_ethereum_bn256/function_test.go | amd64_arm64/gfpMul/linux_gmsm_bn256/function_test.go | amd64_arm64/gfpMul/linux_kyber_bn254/function_test.go | amd64_arm64/gfpMul/linux_kyber_bn256/function_test.go | amd64_arm64/gfpMul/linux_quorum_and_go_wallet_sdk_bn256/function_test.go
+gfpNeg,全部覆盖,3,0,3,amd64_arm64/gfpNeg/linux_bor_and_go_ethereum_bn256 | amd64_arm64/gfpNeg/linux_gmsm_bn256 | amd64_arm64/gfpNeg/linux_quorum_and_go_wallet_sdk_bn256,,amd64_arm64/gfpNeg/linux_bor_and_go_ethereum_bn256/function_test.go | amd64_arm64/gfpNeg/linux_gmsm_bn256/function_test.go | amd64_arm64/gfpNeg/linux_quorum_and_go_wallet_sdk_bn256/function_test.go
+gfpSqr,全部覆盖,1,0,1,amd64_arm64/gfpSqr,,amd64_arm64/gfpSqr/function_test.go
+gfpSub,全部覆盖,3,0,3,amd64_arm64/gfpSub/linux_bor_and_go_ethereum_bn256 | amd64_arm64/gfpSub/linux_gmsm_bn256 | amd64_arm64/gfpSub/linux_quorum_and_go_wallet_sdk_bn256,,amd64_arm64/gfpSub/linux_bor_and_go_ethereum_bn256/function_test.go | amd64_arm64/gfpSub/linux_gmsm_bn256/function_test.go | amd64_arm64/gfpSub/linux_quorum_and_go_wallet_sdk_bn256/function_test.go
+gfpTriple,全部覆盖,1,0,1,amd64_arm64/gfpTriple,,amd64_arm64/gfpTriple/function_test.go
+goid,全部缺失,0,2,2,,amd64_arm64/goid/linux_clash_legacy | amd64_arm64/goid/linux_yaklang,
+goidAt,全部覆盖,1,0,1,amd64_arm64/goidAt,,amd64_arm64/goidAt/function_test.go
+gptr,全部缺失,0,1,1,,amd64_arm64/gptr,
+gs_null,全部缺失,0,1,1,,amd64/gs_null,
+Halt,全部缺失,0,2,2,,amd64/Halt | amd64_arm64/Halt,
+hasAESNI,全部缺失,0,1,1,,amd64/hasAESNI,
+hasGCMAsm,全部缺失,0,1,1,,amd64/hasGCMAsm,
+Hash,全部覆盖,2,0,2,amd64/Hash/linux_gocoin | amd64/Hash/linux_psiphon_tunnel_core,,amd64/Hash/linux_gocoin/function_test.go | amd64/Hash/linux_psiphon_tunnel_core/function_test.go
+Hash128,全部覆盖,3,0,3,amd64/Hash128/linux_gocoin_siphash | amd64/Hash128/linux_parquet_go_aeshash | amd64/Hash128/linux_psiphon_tunnel_core_siphash,,amd64/Hash128/linux_gocoin_siphash/function_test.go | amd64/Hash128/linux_parquet_go_aeshash/function_test.go | amd64/Hash128/linux_psiphon_tunnel_core_siphash/function_test.go
+Hash32,全部覆盖,1,0,1,amd64/Hash32,,amd64/Hash32/function_test.go
+Hash64,全部覆盖,2,0,2,amd64/Hash64/linux_parquet_go_aeshash | amd64/Hash64/linux_psiphon_tunnel_core_metro,,amd64/Hash64/linux_parquet_go_aeshash/function_test.go | amd64/Hash64/linux_psiphon_tunnel_core_metro/function_test.go
+Hash64Str,全部缺失,0,1,1,,amd64/Hash64Str,
+hashBlocksSSE2,全部缺失,0,3,3,,amd64/hashBlocks/linux_bytom_and_2_more | amd64/hashBlocks/linux_cloudflare_go | amd64/hashBlocks/linux_crypto_and_2_more,
+hashBlocksSSE4,全部缺失,0,6,6,,amd64/hashBlocks/linux_bytom_and_2_more | amd64/hashBlocks/linux_cloudflare_go | amd64/hashBlocks/linux_crypto_and_2_more | amd64/hashBlocksSSE4/linux_bytom_and_2_more | amd64/hashBlocksSSE4/linux_cloudflare_go | amd64/hashBlocksSSE4/linux_crypto_and_4_more,
+hashBlocksSSSE3,全部缺失,0,3,3,,amd64/hashBlocks/linux_bytom_and_2_more | amd64/hashBlocks/linux_cloudflare_go | amd64/hashBlocks/linux_crypto_and_2_more,
+HashF,全部缺失,0,1,1,,amd64/HashF,
+HashP,全部缺失,0,1,1,,amd64/HashP,
+hasSSE2,全部缺失,0,1,1,,amd64/hasSSE2,
+havePOPCNT,全部缺失,0,1,1,,amd64/havePOPCNT,
+haveSSE4_1,全部缺失,0,1,1,,amd64/haveSSE4_1,
+haveSSSE3,全部缺失,0,1,1,,amd64/haveSSSE3,
+hChaChaAVX2,全部缺失,0,1,1,,amd64/hChaCha,
+hChaChaSSSE3,全部缺失,0,1,1,,amd64/hChaCha,
+Htpause,全部缺失,0,1,1,,amd64/Htpause,
+In16,全部缺失,0,1,1,,amd64/In16,
+In32,全部缺失,0,1,1,,amd64/In32,
+In8,全部缺失,0,1,1,,amd64/In8,
+Inb,全部缺失,0,1,1,,amd64/Inb,
+Index,全部缺失,0,2,2,,amd64_arm64/Index/linux_biscuit | amd64_arm64/Index/linux_ehoney,
+IndexByte,全部缺失,0,1,1,,amd64_arm64/IndexByte/linux_cloudflare_go,
+IndexByteString,全部缺失,0,1,1,,amd64_arm64/IndexByteString/linux_cloudflare_go,
+IndexByteTwo,全部覆盖,1,0,1,amd64_arm64/IndexByteTwo,,amd64_arm64/IndexByteTwo/function_test.go
+indexPair1,全部缺失,0,1,1,,amd64/indexPair1,
+indexPair16,全部缺失,0,1,1,,amd64/indexPair16,
+indexPair2,全部缺失,0,1,1,,amd64/indexPair2,
+indexPair32,全部缺失,0,1,1,,amd64/indexPair32,
+indexPair4,全部缺失,0,1,1,,amd64/indexPair4,
+indexPair8,全部缺失,0,1,1,,amd64/indexPair8,
+IndexString,全部缺失,0,2,2,,amd64_arm64/IndexString/linux_biscuit | amd64_arm64/IndexString/linux_ehoney,
+indexStringSpecialAVX2,全部覆盖,1,0,1,amd64/indexStringSpecialAVX2,,amd64/indexStringSpecialAVX2/function_test.go
+initializeAVX2,全部缺失,0,1,1,,amd64/initialize/linux_highwayhash,
+initializeSSE4,全部缺失,0,1,1,,amd64/initialize/linux_highwayhash,
+initStubProcess,全部缺失,0,1,1,,amd64_arm64/initStubProcess,
+Inl,全部缺失,0,1,1,,amd64/Inl,
+insertionsort128NoSwap,全部缺失,0,1,1,,amd64/insertionsort128NoSwap,
+insertionsort256NoSwap,全部缺失,0,1,1,,amd64/insertionsort256NoSwap,
+installIDT,全部缺失,0,1,1,,amd64/installIDT,
+internalInverseNTTAVX2,全部覆盖,2,0,2,amd64/internalInverseNTTAVX2/linux_gmsm_mldsa | amd64/internalInverseNTTAVX2/linux_gmsm_mlkem,,amd64/internalInverseNTTAVX2/linux_gmsm_mldsa/function_test.go | amd64/internalInverseNTTAVX2/linux_gmsm_mlkem/function_test.go
+internalNTTAVX2,全部覆盖,2,0,2,amd64/internalNTTAVX2/linux_gmsm_mldsa | amd64/internalNTTAVX2/linux_gmsm_mlkem,,amd64/internalNTTAVX2/linux_gmsm_mldsa/function_test.go | amd64/internalNTTAVX2/linux_gmsm_mlkem/function_test.go
+internalNTTMulAccAVX2,全部覆盖,1,0,1,amd64/internalNTTMulAccAVX2,,amd64/internalNTTMulAccAVX2/function_test.go
+internalNTTMulAccKeyGenAVX2,全部缺失,0,1,1,,amd64/internalNTTMulAccKeyGenAVX2,
+internalNTTMulAVX2,全部缺失,0,1,1,,amd64/internalNTTMulAVX2,
+intersect16,全部缺失,0,1,1,,amd64/intersect16,
+Invlpg,全部缺失,0,1,1,,amd64/Invlpg,
+invlpg,全部缺失,0,1,1,,amd64/invlpg,
+invNttAVX2,全部缺失,0,2,2,,amd64/invNttAVX2/linux_circl_and_2_more_common | amd64/invNttAVX2/linux_circl_and_buildah_dilithium,
+IP,全部覆盖,1,0,1,amd64/IP,,amd64/IP/function_test.go
+jitcall,全部缺失,0,1,1,,amd64/jitcall,
+jumpdestBitmapSSE4,全部缺失,0,1,1,,amd64/jumpdestBitmapSSE4,
+jumpToKernel,全部缺失,0,1,1,,amd64/jumpToKernel,
+jumpToUser,全部缺失,0,1,1,,amd64/jumpToUser,
+keccakF1600,全部覆盖,1,0,1,amd64/keccakF1600/linux_bytom_and_3_more_sha3,,amd64/keccakF1600/linux_bytom_and_3_more_sha3/function_test.go
+keccakF1600x4AVX2,全部缺失,0,1,1,,amd64/keccakF1600x4AVX2,
+kevent,全部缺失,0,1,1,,amd64_arm64/kevent/darwin,
+kqueue,全部缺失,0,1,1,,amd64_arm64/kqueue/darwin,
+L1Dist,全部覆盖,1,0,1,amd64/L1Dist/linux_gonum_f64,,amd64/L1Dist/linux_gonum_f64/function_test.go
+L1Norm,全部覆盖,1,0,1,amd64/L1Norm/linux_gonum_f64,,amd64/L1Norm/linux_gonum_f64/function_test.go
+L1NormInc,全部覆盖,1,0,1,amd64/L1NormInc/linux_gonum_f64,,amd64/L1NormInc/linux_gonum_f64/function_test.go
+L2,全部覆盖,1,0,1,amd64/L2,,amd64/L2/function_test.go
+l2ByteVNNI512Asm,全部覆盖,1,0,1,amd64/l2ByteVNNI512Asm,,amd64/l2ByteVNNI512Asm/function_test.go
+L2DistanceUnitary,全部覆盖,1,0,1,amd64/L2DistanceUnitary,,amd64/L2DistanceUnitary/function_test.go
+L2NormInc,全部覆盖,1,0,1,amd64/L2NormInc,,amd64/L2NormInc/function_test.go
+L2NormUnitary,全部覆盖,1,0,1,amd64/L2NormUnitary,,amd64/L2NormUnitary/function_test.go
+ladd,全部覆盖,1,0,1,amd64/ladd,,amd64/ladd/function_test.go
+laddAssign,全部覆盖,1,0,1,amd64/laddAssign/linux_quorum_and_go_wallet_sdk_bls12381,,amd64/laddAssign/linux_quorum_and_go_wallet_sdk_bls12381/function_test.go
+ladderstep,全部缺失,0,2,2,,amd64/ladderstep/linux_codeclass_and_2_more | amd64/ladderstep/linux_goku_lite_and_ehoney,
+ladderStepAmd64,全部缺失,0,2,2,,amd64/ladderStepAmd64/linux_circl_and_3_more_x25519 | amd64/ladderStepAmd64/linux_circl_and_3_more_x448,
+lastIndexByteTwo,全部覆盖,1,0,1,amd64_arm64/lastIndexByteTwo,,amd64_arm64/lastIndexByteTwo/function_test.go
+Lcr0,全部缺失,0,1,1,,amd64/Lcr0,
+Lcr3,全部缺失,0,1,1,,amd64/Lcr3,
+Lcr4,全部缺失,0,1,1,,amd64/Lcr4,
+ldmxcsr,全部缺失,0,1,1,,amd64/ldmxcsr,
+ldouble,全部覆盖,1,0,1,amd64/ldouble,,amd64/ldouble/function_test.go
+le2qModQAVX2,全部缺失,0,1,1,,amd64/le2qModQAVX2/linux_circl_and_buildah_dilithium,
+Lfence,全部缺失,0,1,1,,amd64/Lfence,
+lfence,全部缺失,0,1,1,,amd64/lfence,
+LinfDist,全部覆盖,1,0,1,amd64/LinfDist/linux_gonum_f64,,amd64/LinfDist/linux_gonum_f64/function_test.go
+LoadPointer,全部覆盖,1,0,1,amd64_arm64/LoadPointer,,amd64_arm64/LoadPointer/function_test.go
+loadSSInt3,全部缺失,0,1,1,,amd64/loadSSInt3,
+loadSSSyscall,全部缺失,0,1,1,,amd64/loadSSSyscall,
+loadUint128,全部缺失,0,1,1,,amd64_arm64/loadUint128,
+loadUint128_,全部缺失,0,1,1,,amd64_arm64/loadUint128_,
+LoadUint16,全部缺失,0,1,1,,amd64_arm64/LoadUint16,
+LoadUint32,全部覆盖,1,0,1,amd64_arm64/LoadUint32,,amd64_arm64/LoadUint32/function_test.go
+loadUint32,全部缺失,0,1,1,,amd64_arm64/loadUint32,
+LoadUint64,全部覆盖,1,0,1,amd64_arm64/LoadUint64,,amd64_arm64/LoadUint64/function_test.go
+LogAVX32,全部覆盖,1,0,1,amd64/Log32,,amd64/Log32/function_test.go
+LogSSE32,全部覆盖,1,0,1,amd64/Log32,,amd64/Log32/function_test.go
+Lookup,全部覆盖,1,0,1,amd64_arm64/Lookup/linux_asm,,amd64_arm64/Lookup/linux_asm/function_test.go
+LoopAdd,全部缺失,0,1,1,,amd64/LoopAdd,
+lsandoleakcheck,全部缺失,0,1,1,,amd64_arm64/lsandoleakcheck/linux_tango,
+lsanregisterrootregion,全部缺失,0,1,1,,amd64_arm64/lsanregisterrootregion/linux_tango,
+lsanunregisterrootregion,全部缺失,0,1,1,,amd64_arm64/lsanunregisterrootregion/linux_tango,
+lshVU,全部缺失,0,1,1,,amd64_arm64/lshVU,
+lsubAssign,全部覆盖,1,0,1,amd64/lsubAssign/linux_quorum_and_go_wallet_sdk_bls12381,,amd64/lsubAssign/linux_quorum_and_go_wallet_sdk_bls12381/function_test.go
+lz77Asm32kL12V1,全部缺失,0,1,1,,amd64/lz77Asm32kL12V1,
+lz77Asm32kL12V3,全部缺失,0,1,1,,amd64/lz77Asm32kL12V3,
+lz77Asm32kL12V4,全部缺失,0,1,1,,amd64/lz77Asm32kL12V4,
+lz77Asm32kL15V1,全部缺失,0,1,1,,amd64/lz77Asm32kL15V1,
+lz77Asm32kL15V3,全部缺失,0,1,1,,amd64/lz77Asm32kL15V3,
+lz77Asm32kL15V4,全部缺失,0,1,1,,amd64/lz77Asm32kL15V4,
+lz77Asm4kL12V1,全部缺失,0,1,1,,amd64/lz77Asm4kL12V1,
+lz77Asm4kL12V3,全部缺失,0,1,1,,amd64/lz77Asm4kL12V3,
+lz77Asm4kL12V4,全部缺失,0,1,1,,amd64/lz77Asm4kL12V4,
+lz77Asm4kL15V1,全部缺失,0,1,1,,amd64/lz77Asm4kL15V1,
+lz77Asm4kL15V3,全部缺失,0,1,1,,amd64/lz77Asm4kL15V3,
+lz77Asm4kL15V4,全部缺失,0,1,1,,amd64/lz77Asm4kL15V4,
+lzcnt,全部覆盖,1,0,1,amd64/lzcnt,,amd64/lzcnt/function_test.go
+mach_msg_trap,全部缺失,0,1,1,,amd64_arm64/mach_msg_trap,
+mach_reply_port,全部缺失,0,1,1,,amd64_arm64/mach_reply_port,
+mach_semaphore_signal,全部缺失,0,1,1,,amd64_arm64/mach_semaphore_signal,
+mach_semaphore_signal_all,全部缺失,0,1,1,,amd64_arm64/mach_semaphore_signal_all,
+mach_semaphore_timedwait,全部缺失,0,1,1,,amd64_arm64/mach_semaphore_timedwait,
+mach_semaphore_wait,全部缺失,0,1,1,,amd64_arm64/mach_semaphore_wait,
+Mach_task_self,全部缺失,0,1,1,,amd64_arm64/Mach_task_self,
+mach_task_self,全部缺失,0,1,1,,amd64_arm64/mach_task_self,
+mach_thread_self,全部缺失,0,1,1,,amd64_arm64/mach_thread_self,
+madvise,全部缺失,0,3,3,,amd64_arm64/madvise/linux_biscuit | amd64_arm64/madvise/linux_golang_runtime_reading | amd64_arm64/madvise/linux_tango_and_cloudflare_go,
+makeHintPolyGamma32AVX2,全部覆盖,1,0,1,amd64/makeHintPolyGamma32AVX2,,amd64/makeHintPolyGamma32AVX2/function_test.go
+makeHintPolyGamma88AVX2,全部覆盖,1,0,1,amd64/makeHintPolyGamma88AVX2,,amd64/makeHintPolyGamma88AVX2/function_test.go
+Mask,全部缺失,0,1,1,,amd64/Mask,
+maskAsm,全部缺失,0,1,1,,amd64_arm64/maskAsm,
+matchLen,全部覆盖,2,0,2,amd64/matchLen/linux_buildah_and_2_more | amd64_arm64/matchLen,,amd64/matchLen/linux_buildah_and_2_more/function_test.go | amd64_arm64/matchLen/function_test.go
+MatchMetadata,全部缺失,0,1,1,,amd64/MatchMetadata,
+Matrix4_Mult,全部缺失,0,1,1,,amd64/Matrix4_Mult,
+matrixAVX2small,全部缺失,0,1,1,,amd64/xorMatrixSmall,
+matrixSSE2small,全部缺失,0,1,1,,amd64/xorMatrixSmall,
+Max,全部覆盖,1,0,1,amd64_arm64/Max,,amd64_arm64/Max/function_test.go
+maxBE128,全部覆盖,1,0,1,amd64/maxBE128,,amd64/maxBE128/function_test.go
+maxFloat32,全部覆盖,1,0,1,amd64/maxFloat32,,amd64/maxFloat32/function_test.go
+maxFloat64,全部覆盖,1,0,1,amd64/maxFloat64,,amd64/maxFloat64/function_test.go
+maxInt32,全部覆盖,1,0,1,amd64/maxInt32,,amd64/maxInt32/function_test.go
+maxInt64,全部覆盖,1,0,1,amd64/maxInt64,,amd64/maxInt64/function_test.go
+maxUint32,全部覆盖,1,0,1,amd64/maxUint32,,amd64/maxUint32/function_test.go
+maxUint64,全部覆盖,1,0,1,amd64/maxUint64,,amd64/maxUint64/function_test.go
+memclr,全部覆盖,2,0,2,amd64_arm64/memclr/linux_clash_legacy | amd64_arm64/memclr/linux_gvisor,,amd64_arm64/memclr/linux_clash_legacy/function_test.go | amd64_arm64/memclr/linux_gvisor/function_test.go
+memclrNoHeapPointers,全部覆盖,1,0,1,amd64_arm64/memclrNoHeapPointers,,amd64_arm64/memclrNoHeapPointers/function_test.go
+memcpy,全部缺失,0,2,2,,amd64_arm64/memcpy/linux_clash_legacy | amd64_arm64/memcpy/linux_gvisor,
+memmove,全部缺失,0,2,2,,amd64_arm64/memmove/linux_biscuit | amd64_arm64/memmove/linux_golang_runtime_reading,
+MemoryFenceReads,全部缺失,0,1,1,,amd64_arm64/MemoryFenceReads,
+Mfence,全部缺失,0,1,1,,amd64/Mfence,
+Min,全部覆盖,1,0,1,amd64_arm64/Min,,amd64_arm64/Min/function_test.go
+minBE128,全部覆盖,1,0,1,amd64/minBE128,,amd64/minBE128/function_test.go
+mincore,全部缺失,0,1,1,,amd64_arm64/mincore/linux_golang_go,
+minFloat32,全部覆盖,1,0,1,amd64/minFloat32,,amd64/minFloat32/function_test.go
+minFloat64,全部覆盖,1,0,1,amd64/minFloat64,,amd64/minFloat64/function_test.go
+minInt32,全部覆盖,1,0,1,amd64/minInt32,,amd64/minInt32/function_test.go
+minInt64,全部覆盖,1,0,1,amd64/minInt64,,amd64/minInt64/function_test.go
+minUint32,全部覆盖,1,0,1,amd64/minUint32,,amd64/minUint32/function_test.go
+minUint64,全部覆盖,1,0,1,amd64/minUint64,,amd64/minUint64/function_test.go
+mix32,全部覆盖,1,0,1,amd64_arm64/mix32,,amd64_arm64/mix32/function_test.go
+mixBlocksSSE2,全部缺失,0,2,2,,amd64/mixBlocksSSE2/linux_crypto_and_5_more | amd64/mixBlocksSSE2/linux_goku_lite,
+mmap,全部缺失,0,1,1,,amd64_arm64/mmap/darwin,
+modP434,全部覆盖,1,0,1,amd64/modP434/linux_circl,,amd64/modP434/linux_circl/function_test.go
+modP503,全部覆盖,1,0,1,amd64_arm64/modP503/linux_circl,,amd64_arm64/modP503/linux_circl/function_test.go
+modP751,全部覆盖,1,0,1,amd64_arm64/modP751/linux_circl,,amd64_arm64/modP751/linux_circl/function_test.go
+modpAmd64,全部缺失,0,1,1,,amd64/modpAmd64/linux_circl_and_3_more,
+montgomeryLoop,全部缺失,0,1,1,,amd64/montgomeryLoop,
+MostSignificantOne64,全部覆盖,1,0,1,amd64_arm64/MostSignificantOne64,,amd64_arm64/MostSignificantOne64/function_test.go
+Move,全部缺失,0,1,1,,amd64_arm64/Move,
+msanfree,全部缺失,0,1,1,,amd64_arm64/msanfree/linux_tango,
+msanmalloc,全部缺失,0,1,1,,amd64_arm64/msanmalloc/linux_tango,
+msanmove,全部缺失,0,2,2,,amd64_arm64/msanmove/linux_ehoney | amd64_arm64/msanmove/linux_tango,
+msanwrite,全部缺失,0,1,1,,amd64_arm64/msanwrite/linux_tango,
+mul,全部缺失,0,1,1,,amd64/mul/linux_codeclass_and_2_more_curve25519,
+mul128,全部缺失,0,1,1,,amd64/mul128,
+mul2,全部覆盖,1,0,1,amd64_arm64/mul2,,amd64_arm64/mul2/function_test.go
+mul512Amd64,全部缺失,0,1,1,,amd64/mul512Amd64/linux_circl,
+mulA24Amd64,全部缺失,0,2,2,,amd64/mulA24Amd64/linux_circl_and_3_more_x25519 | amd64/mulA24Amd64/linux_circl_and_3_more_x448,
+mulAddVWW,全部覆盖,3,0,3,amd64_arm64/mulAddVWW/linux_biscuit_and_golang_runtime_reading | amd64_arm64/mulAddVWW/linux_cloudflare_go | amd64_arm64/mulAddVWW/linux_golang_go_and_tango,,amd64_arm64/mulAddVWW/linux_biscuit_and_golang_runtime_reading/function_test.go | amd64_arm64/mulAddVWW/linux_cloudflare_go/function_test.go | amd64_arm64/mulAddVWW/linux_golang_go_and_tango/function_test.go
+mulADX,全部缺失,0,1,1,,amd64/mul/linux_quorum_and_go_wallet_sdk_bls12381,
+mulAmd64,全部缺失,0,2,2,,amd64/mulAmd64/linux_circl_and_3_more_fp25519 | amd64/mulAmd64/linux_circl_and_3_more_fp448,
+mulBmiAsm,全部缺失,0,1,1,,amd64/mulBmiAsm/linux_circl,
+mulBy2toDAVX2,全部缺失,0,1,1,,amd64/mulBy2toDAVX2/linux_circl_and_buildah_dilithium,
+MulConstAVX32,全部覆盖,1,0,1,amd64/MulConst32,,amd64/MulConst32/function_test.go
+MulConstAVX64,全部覆盖,1,0,1,amd64/MulConst64,,amd64/MulConst64/function_test.go
+MulConstSSE32,全部覆盖,1,0,1,amd64/MulConst32,,amd64/MulConst32/function_test.go
+MulConstSSE64,全部覆盖,1,0,1,amd64/MulConst64,,amd64/MulConst64/function_test.go
+mulHatAVX2,全部缺失,0,2,2,,amd64/mulHatAVX2/linux_circl_and_2_more_common | amd64/mulHatAVX2/linux_circl_and_buildah_dilithium,
+mulNoADX,全部缺失,0,1,1,,amd64/mul/linux_quorum_and_go_wallet_sdk_bls12381,
+mulP434,全部覆盖,1,0,1,amd64/mulP434/linux_circl,,amd64/mulP434/linux_circl/function_test.go
+mulP503,全部覆盖,1,0,1,amd64_arm64/mulP503/linux_circl,,amd64_arm64/mulP503/linux_circl/function_test.go
+mulP751,全部覆盖,1,0,1,amd64_arm64/mulP751/linux_circl,,amd64_arm64/mulP751/linux_circl/function_test.go
+mulReduceADX,全部缺失,0,1,1,,amd64/mulReduceADX,
+MultiSum64Uint128,全部覆盖,1,0,1,amd64/MultiSum64Uint128,,amd64/MultiSum64Uint128/function_test.go
+MultiSum64Uint16,全部覆盖,1,0,1,amd64/MultiSum64Uint16,,amd64/MultiSum64Uint16/function_test.go
+MultiSum64Uint32,全部覆盖,1,0,1,amd64/MultiSum64Uint32,,amd64/MultiSum64Uint32/function_test.go
+MultiSum64Uint64,全部覆盖,1,0,1,amd64/MultiSum64Uint64,,amd64/MultiSum64Uint64/function_test.go
+MultiSum64Uint8,全部覆盖,1,0,1,amd64/MultiSum64Uint8,,amd64/MultiSum64Uint8/function_test.go
+mulWW,全部缺失,0,1,1,,amd64_arm64/mulWW/linux_biscuit_and_2_more,
+nanotime,全部缺失,0,1,1,,amd64_arm64/nanotime,
+native,全部缺失,0,1,1,,amd64/native,
+nativecall,全部缺失,0,1,1,,amd64_arm64/nativecall,
+needEscapeBlocks,全部覆盖,1,0,1,amd64_arm64/needEscapeBlocks,,amd64_arm64/needEscapeBlocks/function_test.go
+normalizeAVX2,全部缺失,0,1,1,,amd64/normalizeAVX2/linux_circl_and_2_more,
+noted,全部缺失,0,1,1,,amd64/noted/plan9_biscuit_and_golang_runtime_reading,
+notify,全部缺失,0,1,1,,amd64/notify/plan9_biscuit_and_golang_runtime_reading,
+nsec,全部缺失,0,1,1,,amd64/nsec/plan9_biscuit_and_golang_runtime_reading,
+nttAVX2,全部缺失,0,2,2,,amd64/nttAVX2/linux_circl_and_2_more_common | amd64/nttAVX2/linux_circl_and_buildah_dilithium,
+nttMatRowVecMulAVX2,全部覆盖,1,0,1,amd64/nttMatRowVecMulAVX2,,amd64/nttMatRowVecMulAVX2/function_test.go
+nttMulAccAVX2,全部缺失,0,1,1,,amd64/nttMulAccAVX2,
+nttMulAVX2,全部覆盖,1,0,1,amd64/nttMulAVX2,,amd64/nttMulAVX2/function_test.go
+Objscmp,全部缺失,0,1,1,,amd64/Objscmp,
+once,全部缺失,0,1,1,,amd64/once/linux_psiphon_tunnel_core,
+open,全部缺失,0,2,2,,amd64_arm64/open/darwin | amd64_arm64/open/linux_tango_and_cloudflare_go,
+Or,全部覆盖,1,0,1,amd64_arm64/Or,,amd64_arm64/Or/function_test.go
+Or64,全部缺失,0,1,1,,amd64/Or64,
+Or8,全部覆盖,1,0,1,amd64_arm64/Or8/linux_ehoney,,amd64_arm64/Or8/linux_ehoney/function_test.go
+orCardSliceAVX512,全部缺失,0,1,1,,amd64/orCardSliceAVX512,
+orderOfFloat32,全部覆盖,1,0,1,amd64/orderOfFloat32,,amd64/orderOfFloat32/function_test.go
+orderOfFloat64,全部覆盖,1,0,1,amd64/orderOfFloat64,,amd64/orderOfFloat64/function_test.go
+orderOfInt32,全部覆盖,1,0,1,amd64/orderOfInt32,,amd64/orderOfInt32/function_test.go
+orderOfInt64,全部覆盖,1,0,1,amd64/orderOfInt64,,amd64/orderOfInt64/function_test.go
+orderOfUint32,全部覆盖,1,0,1,amd64/orderOfUint32,,amd64/orderOfUint32/function_test.go
+orderOfUint64,全部覆盖,1,0,1,amd64/orderOfUint64,,amd64/orderOfUint64/function_test.go
+orSliceAVX512,全部缺失,0,1,1,,amd64/orSliceAVX512,
+orUint32,全部覆盖,1,0,1,amd64_arm64/orUint32,,amd64_arm64/orUint32/function_test.go
+orUint64,全部覆盖,1,0,1,amd64_arm64/orUint64,,amd64_arm64/orUint64/function_test.go
+osyield,全部缺失,0,1,1,,amd64_arm64/osyield/linux_golang_go,
+Out16,全部缺失,0,1,1,,amd64/Out16,
+Out32,全部缺失,0,1,1,,amd64/Out32,
+Out8,全部缺失,0,1,1,,amd64/Out8,
+Outb,全部缺失,0,1,1,,amd64/Outb,
+Outl,全部缺失,0,1,1,,amd64/Outl,
+p256BigToLittle,全部覆盖,3,0,3,amd64_arm64/p256BigToLittle/linux_cloudflare_go_nistec | amd64_arm64/p256BigToLittle/linux_ehoney_elliptic | amd64_arm64/p256BigToLittle/linux_gmsm_sm2ec,,amd64_arm64/p256BigToLittle/linux_cloudflare_go_nistec/function_test.go | amd64_arm64/p256BigToLittle/linux_ehoney_elliptic/function_test.go | amd64_arm64/p256BigToLittle/linux_gmsm_sm2ec/function_test.go
+p256FromMont,全部覆盖,4,0,4,amd64_arm64/p256FromMont/linux_cloudflare_go_nistec | amd64_arm64/p256FromMont/linux_ehoney_elliptic | amd64_arm64/p256FromMont/linux_gmsm_sm2ec | amd64_arm64/p256FromMont/linux_tango_nistec,,amd64_arm64/p256FromMont/linux_cloudflare_go_nistec/function_test.go | amd64_arm64/p256FromMont/linux_ehoney_elliptic/function_test.go | amd64_arm64/p256FromMont/linux_gmsm_sm2ec/function_test.go | amd64_arm64/p256FromMont/linux_tango_nistec/function_test.go
+p256MovCond,全部缺失,0,4,4,,amd64_arm64/p256MovCond/linux_cloudflare_go_nistec | amd64_arm64/p256MovCond/linux_ehoney_elliptic | amd64_arm64/p256MovCond/linux_gmsm_sm2ec | amd64_arm64/p256MovCond/linux_tango_nistec,
+p256Mul,全部缺失,0,1,1,,amd64/p256Mul,
+p256NegCond,全部覆盖,4,0,4,amd64_arm64/p256NegCond/linux_cloudflare_go_nistec | amd64_arm64/p256NegCond/linux_ehoney_elliptic | amd64_arm64/p256NegCond/linux_gmsm_sm2ec | amd64_arm64/p256NegCond/linux_tango_nistec,,amd64_arm64/p256NegCond/linux_cloudflare_go_nistec/function_test.go | amd64_arm64/p256NegCond/linux_ehoney_elliptic/function_test.go | amd64_arm64/p256NegCond/linux_gmsm_sm2ec/function_test.go | amd64_arm64/p256NegCond/linux_tango_nistec/function_test.go
+p256OrdMul,全部覆盖,4,0,4,amd64_arm64/p256OrdMul/linux_cloudflare_go_nistec | amd64_arm64/p256OrdMul/linux_ehoney_elliptic | amd64_arm64/p256OrdMul/linux_gmsm_sm2ec | amd64_arm64/p256OrdMul/linux_tango_nistec,,amd64_arm64/p256OrdMul/linux_cloudflare_go_nistec/function_test.go | amd64_arm64/p256OrdMul/linux_ehoney_elliptic/function_test.go | amd64_arm64/p256OrdMul/linux_gmsm_sm2ec/function_test.go | amd64_arm64/p256OrdMul/linux_tango_nistec/function_test.go
+p256OrdReduce,全部缺失,0,1,1,,amd64_arm64/p256OrdReduce,
+p256OrdSqr,全部覆盖,4,0,4,amd64_arm64/p256OrdSqr/linux_cloudflare_go_nistec | amd64_arm64/p256OrdSqr/linux_ehoney_elliptic | amd64_arm64/p256OrdSqr/linux_gmsm_sm2ec | amd64_arm64/p256OrdSqr/linux_tango_nistec,,amd64_arm64/p256OrdSqr/linux_cloudflare_go_nistec/function_test.go | amd64_arm64/p256OrdSqr/linux_ehoney_elliptic/function_test.go | amd64_arm64/p256OrdSqr/linux_gmsm_sm2ec/function_test.go | amd64_arm64/p256OrdSqr/linux_tango_nistec/function_test.go
+p256Select,全部覆盖,4,0,4,amd64_arm64/p256Select/linux_cloudflare_go_nistec | amd64_arm64/p256Select/linux_ehoney_elliptic | amd64_arm64/p256Select/linux_gmsm_sm2ec | amd64_arm64/p256Select/linux_tango_nistec,,amd64_arm64/p256Select/linux_cloudflare_go_nistec/function_test.go | amd64_arm64/p256Select/linux_ehoney_elliptic/function_test.go | amd64_arm64/p256Select/linux_gmsm_sm2ec/function_test.go | amd64_arm64/p256Select/linux_tango_nistec/function_test.go
+p256SelectAffine,全部覆盖,3,0,3,amd64_arm64/p256SelectAffine/linux_cloudflare_go_nistec | amd64_arm64/p256SelectAffine/linux_gmsm_sm2ec | amd64_arm64/p256SelectAffine/linux_tango_nistec,,amd64_arm64/p256SelectAffine/linux_cloudflare_go_nistec/function_test.go | amd64_arm64/p256SelectAffine/linux_gmsm_sm2ec/function_test.go | amd64_arm64/p256SelectAffine/linux_tango_nistec/function_test.go
+p256SelectBase,全部缺失,0,2,2,,amd64/p256SelectBase | amd64_arm64/p256SelectBase/linux_ehoney,
+p256Sqr,全部缺失,0,1,1,,amd64/p256Sqr,
+packLe16AVX2,全部缺失,0,1,1,,amd64/packLe16AVX2/linux_circl_and_buildah_dilithium,
+pdepBMI2,全部覆盖,1,0,1,amd64/pdepBMI2,,amd64/pdepBMI2/function_test.go
+permute4AVX2,全部缺失,0,1,1,,amd64/permute4AVX2,
+pextBMI2,全部覆盖,1,0,1,amd64/pextBMI2,,amd64/pextBMI2/function_test.go
+pipe,全部覆盖,1,0,1,amd64_arm64/pipe/linux,,amd64_arm64/pipe/linux/isolated/function_test.go
+pipe2,全部覆盖,1,0,1,amd64_arm64/pipe2/linux_golang_go,,amd64_arm64/pipe2/linux_golang_go/isolated/function_test.go
+plan9_semacquire,全部缺失,0,1,1,,amd64/plan9_semacquire/plan9_biscuit_and_golang_runtime_reading,
+plan9_semrelease,全部缺失,0,1,1,,amd64/plan9_semrelease/plan9_biscuit_and_golang_runtime_reading,
+plan9_tsemacquire,全部缺失,0,1,1,,amd64/plan9_tsemacquire/plan9_biscuit_and_golang_runtime_reading,
+poly1305,全部缺失,0,1,1,,amd64/poly1305/linux_bytom_and_3_more,
+polyAddAssignAVX2,全部覆盖,2,0,2,amd64/polyAddAssignAVX2/linux_gmsm_mldsa | amd64/polyAddAssignAVX2/linux_gmsm_mlkem,,amd64/polyAddAssignAVX2/linux_gmsm_mldsa/function_test.go | amd64/polyAddAssignAVX2/linux_gmsm_mlkem/function_test.go
+polyInfinityNormAVX2,全部覆盖,1,0,1,amd64/polyInfinityNormAVX2,,amd64/polyInfinityNormAVX2/function_test.go
+polyInfinityNormSignedAVX2,全部覆盖,1,0,1,amd64/polyInfinityNormSignedAVX2,,amd64/polyInfinityNormSignedAVX2/function_test.go
+polySubAssignAVX2,全部覆盖,2,0,2,amd64/polySubAssignAVX2/linux_gmsm_mldsa | amd64/polySubAssignAVX2/linux_gmsm_mlkem,,amd64/polySubAssignAVX2/linux_gmsm_mldsa/function_test.go | amd64/polySubAssignAVX2/linux_gmsm_mlkem/function_test.go
+polyvalBlocksUpdateAsm,全部覆盖,1,0,1,amd64_arm64/polyvalBlocksUpdateAsm,,amd64_arm64/polyvalBlocksUpdateAsm/function_test.go
+polyvalTableInitAsm,全部覆盖,1,0,1,amd64_arm64/polyvalTableInitAsm,,amd64_arm64/polyvalTableInitAsm/function_test.go
+Popcli,全部缺失,0,1,1,,amd64/Popcli,
+popcntAndSliceAVX512,全部覆盖,1,0,1,amd64/popcntAndSlice,,amd64/popcntAndSlice/function_test.go
+popcntMaskSliceAVX512,全部覆盖,1,0,1,amd64/popcntMaskSlice,,amd64/popcntMaskSlice/function_test.go
+popcntOrSliceAVX512,全部覆盖,1,0,1,amd64/popcntOrSlice,,amd64/popcntOrSlice/function_test.go
+popcntSliceAVX512,全部覆盖,1,0,1,amd64/popcntSlice,,amd64/popcntSlice/function_test.go
+popcntXorSliceAVX512,全部覆盖,1,0,1,amd64/popcntXorSlice,,amd64/popcntXorSlice/function_test.go
+pread,全部缺失,0,1,1,,amd64/pread/plan9_biscuit_and_golang_runtime_reading,
+Prefetch,全部缺失,0,1,1,,amd64_arm64/Prefetch,
+PrefetchN,全部缺失,0,1,1,,amd64_arm64/PrefetchN,
+PtrStaticData,全部覆盖,1,0,1,amd64_arm64/PtrStaticData/linux_tango,,amd64_arm64/PtrStaticData/linux_tango/function_test.go
+PtrStaticText,全部覆盖,1,0,1,amd64_arm64/PtrStaticText/linux_tango,,amd64_arm64/PtrStaticText/linux_tango/isolated/function_test.go
+ptrToFunc,全部缺失,0,1,1,,amd64/ptrToFunc,
+publicationBarrier,全部缺失,0,1,1,,amd64_arm64/publicationBarrier/linux_biscuit,
+Pushcli,全部缺失,0,1,1,,amd64/Pushcli,
+pwrite,全部缺失,0,1,1,,amd64/pwrite/plan9_biscuit_and_golang_runtime_reading,
+racefuncenter,全部缺失,0,1,1,,amd64/racefuncenter,
+racereadpc,全部缺失,0,1,1,,amd64/racereadpc,
+racereadrangepc1,全部缺失,0,1,1,,amd64/racereadrangepc1,
+RaceUncheckedAtomicCompareAndSwapUintptr,全部覆盖,2,0,2,amd64_arm64/RaceUncheckedAtomicCompareAndSwapUintptr/linux_gvisor_and_clash_legacy | amd64_arm64/RaceUncheckedAtomicCompareAndSwapUintptr/linux_yaklang,,amd64_arm64/RaceUncheckedAtomicCompareAndSwapUintptr/linux_gvisor_and_clash_legacy/function_test.go | amd64_arm64/RaceUncheckedAtomicCompareAndSwapUintptr/linux_yaklang/function_test.go
+racewritepc,全部缺失,0,1,1,,amd64/racewritepc,
+racewriterangepc1,全部缺失,0,1,1,,amd64/racewriterangepc1,
+raise,全部缺失,0,2,2,,amd64_arm64/raise/linux_biscuit | amd64_arm64/raise/linux_golang_go,
+raiseproc,全部缺失,0,2,2,,amd64_arm64/raiseproc/darwin | amd64_arm64/raiseproc/linux_golang_go,
+RawSyscall,全部覆盖,4,0,4,amd64_arm64/RawSyscall/darwin_biscuit_and_golang_runtime_reading | amd64_arm64/RawSyscall/darwin_golang_go_and_2_more | amd64_arm64/RawSyscall/linux_biscuit_and_golang_runtime_reading | amd64_arm64/RawSyscall/linux_ehoney,,amd64_arm64/RawSyscall/darwin_biscuit_and_golang_runtime_reading/function_test.go | amd64_arm64/RawSyscall/darwin_golang_go_and_2_more/function_test.go | amd64_arm64/RawSyscall/linux_biscuit_and_golang_runtime_reading/function_test.go | amd64_arm64/RawSyscall/linux_ehoney/function_test.go
+RawSyscall6,全部缺失,0,2,2,,amd64_arm64/RawSyscall6/darwin_golang_go_and_2_more | amd64_arm64/RawSyscall6/linux_biscuit_and_golang_runtime_reading,
+RawSyscallNoError,全部缺失,0,1,1,,amd64_arm64/RawSyscallNoError/linux_sys_and_14_more,
+rawSyscallNoError,全部缺失,0,1,1,,amd64_arm64/rawSyscallNoError/linux_biscuit,
+rawVforkSyscall,全部缺失,0,2,2,,amd64_arm64/rawVforkSyscall/linux_ehoney | amd64_arm64/rawVforkSyscall/linux_golang_go_and_2_more,
+Rcr0,全部缺失,0,1,1,,amd64/Rcr0,
+Rcr2,全部缺失,0,1,1,,amd64/Rcr2,
+Rcr3,全部缺失,0,1,1,,amd64/Rcr3,
+Rcr4,全部缺失,0,1,1,,amd64/Rcr4,
+rdcP434,全部覆盖,1,0,1,amd64/rdcP434/linux_circl,,amd64/rdcP434/linux_circl/function_test.go
+rdcP503,全部覆盖,1,0,1,amd64_arm64/rdcP503/linux_circl,,amd64_arm64/rdcP503/linux_circl/function_test.go
+rdcP751,全部覆盖,1,0,1,amd64_arm64/rdcP751/linux_circl,,amd64_arm64/rdcP751/linux_circl/function_test.go
+rdDR6,全部缺失,0,1,1,,amd64/rdDR6,
+Rdmsr,全部缺失,0,1,1,,amd64/Rdmsr,
+rdmsr,全部缺失,0,1,1,,amd64/rdmsr,
+rdtsc,全部缺失,0,1,1,,amd64_arm64/rdtsc,
+Read,全部缺失,0,1,1,,amd64_arm64/Read,
+read,全部覆盖,3,0,3,amd64_arm64/read/darwin | amd64_arm64/read/linux_biscuit | amd64_arm64/read/linux_tango_and_cloudflare_go,,amd64_arm64/read/darwin/isolated/function_test.go | amd64_arm64/read/linux_biscuit/isolated/function_test.go | amd64_arm64/read/linux_tango_and_cloudflare_go/isolated/function_test.go
+Read8,全部缺失,0,1,1,,amd64_arm64/Read8,
+ReadCR2,全部缺失,0,1,1,,amd64/ReadCR2,
+ReadMSR,全部缺失,0,1,1,,amd64/ReadMSR,
+ReadX15,全部缺失,0,1,1,,amd64/ReadX15,
+reduceLe2QAVX2,全部缺失,0,1,1,,amd64/reduceLe2QAVX2/linux_circl_and_buildah_dilithium,
+resetNode,全部缺失,0,1,1,,amd64_arm64/resetNode,
+retjmp,全部缺失,0,1,1,,amd64/retjmp,
+RewindAndSetgid,全部缺失,0,1,1,,amd64_arm64/RewindAndSetgid/linux_golang_go_and_2_more,
+rflags,全部缺失,0,1,1,,amd64/rflags,
+rfork,全部缺失,0,1,1,,amd64/rfork/plan9_biscuit_and_golang_runtime_reading,
+rgbFromRGBA,全部缺失,0,1,1,,amd64_arm64/rgbFromRGBA,
+ringCompressAndEncode10AVX2,全部覆盖,1,0,1,amd64/ringCompressAndEncode10AVX2,,amd64/ringCompressAndEncode10AVX2/function_test.go
+ringCompressAndEncode11AVX2,全部覆盖,1,0,1,amd64/ringCompressAndEncode11AVX2,,amd64/ringCompressAndEncode11AVX2/function_test.go
+ringCompressAndEncode1AVX2,全部覆盖,1,0,1,amd64/ringCompressAndEncode1AVX2,,amd64/ringCompressAndEncode1AVX2/function_test.go
+ringCompressAndEncode4AVX2,全部覆盖,1,0,1,amd64/ringCompressAndEncode4AVX2,,amd64/ringCompressAndEncode4AVX2/function_test.go
+ringCompressAndEncode5AVX2,全部覆盖,1,0,1,amd64/ringCompressAndEncode5AVX2,,amd64/ringCompressAndEncode5AVX2/function_test.go
+ringDecodeAndDecompress4AVX2,全部覆盖,1,0,1,amd64/ringDecodeAndDecompress4AVX2,,amd64/ringDecodeAndDecompress4AVX2/function_test.go
+ringDecodeAndDecompress5AVX2,全部覆盖,1,0,1,amd64/ringDecodeAndDecompress5AVX2,,amd64/ringDecodeAndDecompress5AVX2/function_test.go
+rshVU,全部缺失,0,1,1,,amd64_arm64/rshVU,
+rt_sigaction,全部缺失,0,2,2,,amd64_arm64/rt_sigaction/linux_biscuit | amd64_arm64/rt_sigaction/linux_golang_go,
+rtsigprocmask,全部缺失,0,2,2,,amd64_arm64/rtsigprocmask/linux_biscuit | amd64_arm64/rtsigprocmask/linux_golang_go,
+runDelegateAscent,全部缺失,0,1,1,,amd64_arm64/runDelegateAscent,
+runDelegateDescent,全部缺失,0,1,1,,amd64_arm64/runDelegateDescent,
+runDelegateFuncs,全部缺失,0,1,1,,amd64_arm64/runDelegateFuncs,
+runDelegateWidth,全部缺失,0,1,1,,amd64_arm64/runDelegateWidth,
+runtimeEnableWriteBarrier,全部缺失,0,1,1,,amd64_arm64/runtimeEnableWriteBarrier,
+salsa2020XORKeyStream,全部缺失,0,3,3,,amd64/salsa2020XORKeyStream/linux_bytom_and_codeclass | amd64/salsa2020XORKeyStream/linux_crypto_and_4_more | amd64/salsa2020XORKeyStream/linux_goku_lite,
+samplePolyCBD2AVX2,全部覆盖,1,0,1,amd64/samplePolyCBD2AVX2,,amd64/samplePolyCBD2AVX2/function_test.go
+samplePolyCBD3AVX2,全部覆盖,1,0,1,amd64/samplePolyCBD3AVX2,,amd64/samplePolyCBD3AVX2/function_test.go
+sbrk0,全部缺失,0,1,1,,amd64_arm64/sbrk0/linux_biscuit_and_golang_runtime_reading,
+ScalInc,全部覆盖,1,0,1,amd64/ScalInc/linux_gonum_f64,,amd64/ScalInc/linux_gonum_f64/function_test.go
+ScalIncTo,全部覆盖,1,0,1,amd64/ScalIncTo/linux_gonum_f64,,amd64/ScalIncTo/linux_gonum_f64/function_test.go
+scanBlockAVX2,全部缺失,0,1,1,,amd64/scanBlockAVX2,
+scanStringAVX2,全部覆盖,1,0,1,amd64/scanStringAVX2,,amd64/scanStringAVX2/function_test.go
+sched_getaffinity,全部缺失,0,1,1,,amd64_arm64/sched_getaffinity/linux_golang_go,
+scoresAVX2,全部覆盖,1,0,1,amd64/scoresT,,amd64/scoresT/function_test.go
+scoresT,全部覆盖,1,0,1,amd64_arm64/scoresT,,amd64_arm64/scoresT/function_test.go
+Search,全部覆盖,1,0,1,amd64/Search,,amd64/Search/function_test.go
+secretEraseRegisters,全部缺失,0,1,1,,amd64_arm64/secretEraseRegisters/linux_tango,
+sequenceDecs_decode_56_amd64,全部缺失,0,5,5,,amd64/sequenceDecs_decode_56 | amd64_arm64/sequenceDecs_decode_56/linux_buildah_and_skycoin | amd64_arm64/sequenceDecs_decode_56/linux_buildkit_and_2_more | amd64_arm64/sequenceDecs_decode_56/linux_compress | amd64_arm64/sequenceDecs_decode_56/linux_psiphon_tunnel_core,
+sequenceDecs_decode_56_bmi2,全部缺失,0,5,5,,amd64/sequenceDecs_decode_56 | amd64_arm64/sequenceDecs_decode_56/linux_buildah_and_skycoin | amd64_arm64/sequenceDecs_decode_56/linux_buildkit_and_2_more | amd64_arm64/sequenceDecs_decode_56/linux_compress | amd64_arm64/sequenceDecs_decode_56/linux_psiphon_tunnel_core,
+sequenceDecs_decode_amd64,全部缺失,0,5,5,,amd64/sequenceDecs_decode | amd64_arm64/sequenceDecs_decode/linux_buildah_and_skycoin | amd64_arm64/sequenceDecs_decode/linux_buildkit_and_2_more | amd64_arm64/sequenceDecs_decode/linux_compress | amd64_arm64/sequenceDecs_decode/linux_psiphon_tunnel_core,
+sequenceDecs_decode_bmi2,全部缺失,0,5,5,,amd64/sequenceDecs_decode | amd64_arm64/sequenceDecs_decode/linux_buildah_and_skycoin | amd64_arm64/sequenceDecs_decode/linux_buildkit_and_2_more | amd64_arm64/sequenceDecs_decode/linux_compress | amd64_arm64/sequenceDecs_decode/linux_psiphon_tunnel_core,
+sequenceDecs_decodeSync_56_amd64,全部缺失,0,1,1,,amd64_arm64/sequenceDecs_decodeSync_56,
+sequenceDecs_decodeSync_56_bmi2,全部缺失,0,1,1,,amd64_arm64/sequenceDecs_decodeSync_56,
+sequenceDecs_decodeSync_amd64,全部缺失,0,5,5,,amd64/sequenceDecs_decodeSync | amd64_arm64/sequenceDecs_decodeSync/linux_buildah_and_skycoin | amd64_arm64/sequenceDecs_decodeSync/linux_buildkit_and_2_more | amd64_arm64/sequenceDecs_decodeSync/linux_compress | amd64_arm64/sequenceDecs_decodeSync/linux_psiphon_tunnel_core,
+sequenceDecs_decodeSync_bmi2,全部缺失,0,5,5,,amd64/sequenceDecs_decodeSync | amd64_arm64/sequenceDecs_decodeSync/linux_buildah_and_skycoin | amd64_arm64/sequenceDecs_decodeSync/linux_buildkit_and_2_more | amd64_arm64/sequenceDecs_decodeSync/linux_compress | amd64_arm64/sequenceDecs_decodeSync/linux_psiphon_tunnel_core,
+sequenceDecs_decodeSync_safe_amd64,全部缺失,0,5,5,,amd64/sequenceDecs_decodeSync_safe | amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildah_and_skycoin | amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more | amd64_arm64/sequenceDecs_decodeSync_safe/linux_compress | amd64_arm64/sequenceDecs_decodeSync_safe/linux_psiphon_tunnel_core,
+sequenceDecs_decodeSync_safe_bmi2,全部缺失,0,5,5,,amd64/sequenceDecs_decodeSync_safe | amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildah_and_skycoin | amd64_arm64/sequenceDecs_decodeSync_safe/linux_buildkit_and_2_more | amd64_arm64/sequenceDecs_decodeSync_safe/linux_compress | amd64_arm64/sequenceDecs_decodeSync_safe/linux_psiphon_tunnel_core,
+sequenceDecs_executeSimple_amd64,全部缺失,0,4,4,,amd64/sequenceDecs_executeSimple_amd64 | amd64_arm64/sequenceDecs_executeSimple_amd64/linux_buildkit_and_2_more | amd64_arm64/sequenceDecs_executeSimple_amd64/linux_compress_and_2_more | amd64_arm64/sequenceDecs_executeSimple_amd64/linux_psiphon_tunnel_core,
+sequenceDecs_executeSimple_safe_amd64,全部缺失,0,4,4,,amd64/sequenceDecs_executeSimple_safe_amd64 | amd64_arm64/sequenceDecs_executeSimple_safe_amd64/linux_buildkit_and_2_more | amd64_arm64/sequenceDecs_executeSimple_safe_amd64/linux_compress_and_2_more | amd64_arm64/sequenceDecs_executeSimple_safe_amd64/linux_psiphon_tunnel_core,
+set_crosscall2,全部缺失,0,1,1,,amd64_arm64/set_crosscall2,
+SetAX,全部缺失,0,1,1,,amd64/SetAX,
+setfpmasks,全部缺失,0,1,1,,amd64/setfpmasks/plan9_biscuit_and_golang_runtime_reading,
+setitimer,全部缺失,0,3,3,,amd64_arm64/setitimer/darwin | amd64_arm64/setitimer/linux_biscuit | amd64_arm64/setitimer/linux_golang_go,
+setNonblock,全部缺失,0,1,1,,amd64_arm64/setNonblock/linux,
+settls,全部缺失,0,1,1,,amd64/settls/linux_golang_go,
+Sfence,全部缺失,0,1,1,,amd64/Sfence,
+sha256Blocks,全部缺失,0,1,1,,amd64_arm64/sha256Blocks,
+shlVU,全部覆盖,2,0,2,amd64_arm64/shlVU/linux_biscuit | amd64_arm64/shlVU/linux_cloudflare_go,,amd64_arm64/shlVU/linux_biscuit/function_test.go | amd64_arm64/shlVU/linux_cloudflare_go/function_test.go
+shrVU,全部覆盖,2,0,2,amd64_arm64/shrVU/linux_biscuit | amd64_arm64/shrVU/linux_cloudflare_go,,amd64_arm64/shrVU/linux_biscuit/function_test.go | amd64_arm64/shrVU/linux_cloudflare_go/function_test.go
+sigaltstack,全部缺失,0,3,3,,amd64_arm64/sigaltstack/linux_biscuit | amd64_arm64/sigaltstack/linux_ehoney | amd64_arm64/sigaltstack/linux_tango_and_cloudflare_go,
+signalHandler,全部缺失,0,1,1,,amd64_arm64/signalHandler,
+Sigreturn,全部缺失,0,1,1,,amd64/Sigreturn,
+sigreturn__sigaction,全部缺失,0,1,1,,amd64/sigreturn__sigaction,
+simpleBitPack4BitsAVX2,全部覆盖,1,0,1,amd64/simpleBitPack4BitsAVX2,,amd64/simpleBitPack4BitsAVX2/function_test.go
+simpleBitPack4BitsHighBitsGamma32AVX2,全部覆盖,1,0,1,amd64/simpleBitPack4BitsHighBitsGamma32AVX2,,amd64/simpleBitPack4BitsHighBitsGamma32AVX2/function_test.go
+simpleBitPack6BitsAVX2,全部覆盖,1,0,1,amd64/simpleBitPack6BitsAVX2,,amd64/simpleBitPack6BitsAVX2/function_test.go
+simpleBitPack6BitsHighBitsGamma88AVX2,全部覆盖,1,0,1,amd64/simpleBitPack6BitsHighBitsGamma88AVX2,,amd64/simpleBitPack6BitsHighBitsGamma88AVX2/function_test.go
+sleep,全部缺失,0,1,1,,amd64/sleep/plan9_biscuit_and_golang_runtime_reading,
+socket,全部缺失,0,1,1,,amd64_arm64/socket/linux_golang_go,
+spinHint,全部缺失,0,1,1,,amd64_arm64/spinHint,
+spinloop,全部缺失,0,1,1,,amd64_arm64/spinloop,
+sqrAmd64,全部缺失,0,2,2,,amd64/sqrAmd64/linux_circl_and_3_more_fp25519 | amd64/sqrAmd64/linux_circl_and_3_more_fp448,
+Sqrt,全部覆盖,2,0,2,amd64_arm64/Sqrt/linux_biscuit_and_2_more_math | amd64_arm64/Sqrt/linux_gonum_math32,,amd64_arm64/Sqrt/linux_biscuit_and_2_more_math/function_test.go | amd64_arm64/Sqrt/linux_gonum_math32/function_test.go
+square,全部缺失,0,1,1,,amd64/square/linux_codeclass_and_2_more,
+squaredDistance64AVX2,全部缺失,0,1,1,,amd64/squaredDistance64AVX2,
+squareReduceADX,全部缺失,0,1,1,,amd64/squareReduceADX,
+sSE2XorSlice,全部缺失,0,1,1,,amd64/sSE2XorSlice,
+sseInit,全部缺失,0,1,1,,amd64/sseInit,
+Sti,全部缺失,0,1,1,,amd64/Sti,
+stmxcsr,全部覆盖,2,0,2,amd64/stmxcsr/linux_gvisor_kvm | amd64/stmxcsr/linux_gvisor_ring0,,amd64/stmxcsr/linux_gvisor_kvm/function_test.go | amd64/stmxcsr/linux_gvisor_ring0/function_test.go
+Store,全部覆盖,1,0,1,amd64_arm64/Store/linux_ehoney,,amd64_arm64/Store/linux_ehoney/function_test.go
+Store64,全部覆盖,2,0,2,amd64/Store64 | amd64_arm64/Store64/linux_biscuit_and_golang_runtime_reading,,amd64/Store64/function_test.go | amd64_arm64/Store64/linux_biscuit_and_golang_runtime_reading/function_test.go
+Store8,全部缺失,0,1,1,,amd64_arm64/Store8/linux_ehoney,
+StorepNoWB,全部覆盖,1,0,1,amd64_arm64/StorepNoWB/linux_ehoney,,amd64_arm64/StorepNoWB/linux_ehoney/function_test.go
+storeRelease,全部缺失,0,1,1,,amd64/storeRelease,
+StoreUint32,全部覆盖,1,0,1,amd64_arm64/StoreUint32,,amd64_arm64/StoreUint32/function_test.go
+StoreUint64,全部覆盖,1,0,1,amd64_arm64/StoreUint64,,amd64_arm64/StoreUint64/function_test.go
+stub,全部缺失,0,1,1,,amd64_arm64/stub,
+stubCall,全部缺失,0,1,1,,amd64_arm64/stubCall/linux_gvisor_ptrace,
+sub,全部覆盖,3,0,3,amd64/sub/linux_celo_blockchain_bls12377 | amd64/sub/linux_quorum_and_go_wallet_sdk_bls12381 | amd64_arm64/sub,,amd64/sub/linux_celo_blockchain_bls12377/function_test.go | amd64/sub/linux_quorum_and_go_wallet_sdk_bls12381/function_test.go | amd64_arm64/sub/function_test.go
+subAmd64,全部缺失,0,2,2,,amd64/subAmd64/linux_circl_and_3_more_fp25519 | amd64/subAmd64/linux_circl_and_3_more_fp448,
+subAssign,全部覆盖,2,0,2,amd64/subAssign/linux_celo_blockchain_bls12377 | amd64/subAssign/linux_quorum_and_go_wallet_sdk_bls12381,,amd64/subAssign/linux_celo_blockchain_bls12377/function_test.go | amd64/subAssign/linux_quorum_and_go_wallet_sdk_bls12381/function_test.go
+subAVX2,全部缺失,0,2,2,,amd64/subAVX2/linux_circl_and_2_more_common | amd64/subAVX2/linux_circl_and_buildah_dilithium,
+SubAVX32,全部覆盖,1,0,1,amd64/Sub32,,amd64/Sub32/function_test.go
+SubAVX64,全部覆盖,1,0,1,amd64/Sub64,,amd64/Sub64/function_test.go
+subP434,全部覆盖,1,0,1,amd64/subP434/linux_circl,,amd64/subP434/linux_circl/function_test.go
+subP503,全部覆盖,1,0,1,amd64_arm64/subP503/linux_circl,,amd64_arm64/subP503/linux_circl/function_test.go
+subP751,全部覆盖,1,0,1,amd64_arm64/subP751/linux_circl,,amd64_arm64/subP751/linux_circl/function_test.go
+SubSSE32,全部覆盖,1,0,1,amd64/Sub32,,amd64/Sub32/function_test.go
+SubSSE64,全部覆盖,1,0,1,amd64/Sub64,,amd64/Sub64/function_test.go
+subVV,全部覆盖,3,0,3,amd64_arm64/subVV/linux_cloudflare_go | amd64_arm64/subVV/linux_golang_go_and_tango | amd64_arm64/subVV/linux_golang_runtime_reading,,amd64_arm64/subVV/linux_cloudflare_go/function_test.go | amd64_arm64/subVV/linux_golang_go_and_tango/function_test.go | amd64_arm64/subVV/linux_golang_runtime_reading/function_test.go
+subVW,全部覆盖,3,0,3,amd64_arm64/subVW/linux_biscuit | amd64_arm64/subVW/linux_cloudflare_go | amd64_arm64/subVW/linux_golang_runtime_reading,,amd64_arm64/subVW/linux_biscuit/function_test.go | amd64_arm64/subVW/linux_cloudflare_go/function_test.go | amd64_arm64/subVW/linux_golang_runtime_reading/function_test.go
+sulP434,全部覆盖,1,0,1,amd64/sulP434/linux_circl,,amd64/sulP434/linux_circl/function_test.go
+sulP503,全部覆盖,1,0,1,amd64_arm64/sulP503/linux_circl,,amd64_arm64/sulP503/linux_circl/function_test.go
+sulP751,全部覆盖,1,0,1,amd64_arm64/sulP751/linux_circl,,amd64_arm64/sulP751/linux_circl/function_test.go
+Sum,全部覆盖,3,0,3,amd64/Sum/linux_advanced_go_programming_book_sum | amd64/Sum/linux_gonum_f32 | amd64/Sum/linux_gonum_f64,,amd64/Sum/linux_advanced_go_programming_book_sum/function_test.go | amd64/Sum/linux_gonum_f32/function_test.go | amd64/Sum/linux_gonum_f64/function_test.go
+Sum2,全部覆盖,1,0,1,amd64/Sum2,,amd64/Sum2/function_test.go
+Sum64,全部覆盖,3,0,3,amd64/Sum64/linux_goku_lite_and_2_more | amd64/Sum64/linux_parquet_go | amd64_arm64/Sum64/linux_xxhash_and_5_more,,amd64/Sum64/linux_goku_lite_and_2_more/function_test.go | amd64/Sum64/linux_parquet_go/function_test.go | amd64_arm64/Sum64/linux_xxhash_and_5_more/function_test.go
+SumAVX32,全部覆盖,1,0,1,amd64/Sum32,,amd64/Sum32/function_test.go
+SumAVX64,全部覆盖,1,0,1,amd64/Sum64,,amd64/Sum64/function_test.go
+SumSSE32,全部覆盖,1,0,1,amd64/Sum32,,amd64/Sum32/function_test.go
+SumSSE64,全部覆盖,1,0,1,amd64/Sum64,,amd64/Sum64/function_test.go
+sumUint16,全部覆盖,1,0,1,amd64/sumUint16,,amd64/sumUint16/function_test.go
+sumUint32,全部覆盖,1,0,1,amd64/sumUint32,,amd64/sumUint32/function_test.go
+sumUint64,全部覆盖,1,0,1,amd64/sumUint64,,amd64/sumUint64/function_test.go
+sumUint8,全部覆盖,1,0,1,amd64/sumUint8,,amd64/sumUint8/function_test.go
+sumVec,全部缺失,0,1,1,,amd64/sumVec,
+sumVec16_AVX512,全部缺失,0,1,1,,amd64/sumVec16_AVX512/linux_gnark_crypto_babybear,
+sumVec24_AVX512,全部缺失,0,1,1,,amd64/sumVec24_AVX512/linux_gnark_crypto_babybear,
+supportsAVX,全部缺失,0,1,1,,amd64/supportsAVX,
+supportsAVX2,全部缺失,0,1,1,,amd64/supportsAVX2,
+supportsCPUID,全部覆盖,1,0,1,amd64/supportsCPUID,,amd64/supportsCPUID/function_test.go
+supportSSE4,全部缺失,0,1,1,,amd64/supportSSE4,
+supportSSSE3,全部缺失,0,1,1,,amd64/supportSSSE3,
+supportsSSE4,全部缺失,0,1,1,,amd64/supportsSSE4,
+swap64,全部缺失,0,1,1,,amd64/swap64,
+SwapUint32,全部覆盖,1,0,1,amd64_arm64/SwapUint32,,amd64_arm64/SwapUint32/function_test.go
+swapUint32,全部缺失,0,1,1,,amd64_arm64/swapUint32,
+SwapUint64,全部覆盖,1,0,1,amd64_arm64/SwapUint64,,amd64_arm64/SwapUint64/function_test.go
+swapUint64,全部缺失,0,1,1,,amd64_arm64/swapUint64,
+SwitchPDT,全部缺失,0,1,1,,amd64/SwitchPDT,
+swizzleKeepAlphaAVX2,全部缺失,0,1,1,,amd64/swizzleKeepAlpha,
+swizzleKeepAlphaSSSE3,全部缺失,0,1,1,,amd64/swizzleKeepAlpha,
+swizzleOpaqueAVX2,全部缺失,0,1,1,,amd64/swizzleOpaque,
+swizzleOpaqueAVX2NT,全部缺失,0,1,1,,amd64/swizzleOpaque,
+swizzleOpaqueSSSE3,全部缺失,0,1,1,,amd64/swizzleOpaque,
+sys_clock_gettime,全部缺失,0,1,1,,amd64_arm64/sys_clock_gettime,
+sys_exit,全部缺失,0,1,1,,amd64_arm64/sys_exit,
+sys_getrandom,全部缺失,0,1,1,,amd64_arm64/sys_getrandom,
+sys_write,全部缺失,0,1,1,,amd64_arm64/sys_write,
+syscallLoop,全部缺失,0,1,1,,amd64_arm64/syscallLoop,
+SyscallWrite_Darwin,全部缺失,0,1,1,,amd64/SyscallWrite_Darwin,
+SyscallWrite_Linux,全部缺失,0,1,1,,amd64/SyscallWrite_Linux,
+sysctl,全部缺失,0,1,1,,amd64_arm64/sysctl/darwin,
+sysMmap,全部缺失,0,2,2,,amd64/sysMmap/linux_biscuit | amd64_arm64/sysMmap/linux_tango_and_cloudflare_go,
+sysMunmap,全部缺失,0,2,2,,amd64/sysMunmap/linux_biscuit | amd64_arm64/sysMunmap/linux_tango_and_cloudflare_go,
+sysSigaction,全部缺失,0,1,1,,amd64/sysSigaction,
+tangleAVX2,全部缺失,0,1,1,,amd64/tangleAVX2/linux_circl_and_2_more,
+testSPWrite,全部覆盖,1,0,1,amd64/testSPWrite,,amd64/testSPWrite/function_test.go
+tgkill,全部缺失,0,1,1,,amd64_arm64/tgkill/linux_golang_go,
+timer_create,全部缺失,0,1,1,,amd64_arm64/timer_create/linux_golang_go,
+timer_delete,全部缺失,0,1,1,,amd64_arm64/timer_delete/linux_golang_go,
+timer_settime,全部缺失,0,1,1,,amd64_arm64/timer_settime/linux_golang_go,
+timesplit,全部缺失,0,1,1,,amd64/timesplit/plan9_golang_go,
+touch,全部缺失,0,1,1,,amd64_arm64/touch,
+TrailingZeros64,全部覆盖,1,0,1,amd64_arm64/TrailingZeros64,,amd64_arm64/TrailingZeros64/function_test.go
+transposeMatrix8x8,全部覆盖,1,0,1,amd64/transposeMatrix8x8,,amd64/transposeMatrix8x8/function_test.go
+trapret,全部缺失,0,1,1,,amd64/trapret,
+Trunc,全部覆盖,1,0,1,amd64_arm64/Trunc,,amd64_arm64/Trunc/function_test.go
+twiddleRegsFault,全部缺失,0,1,1,,amd64_arm64/twiddleRegsFault,
+twiddleRegsSyscall,全部缺失,0,1,1,,amd64_arm64/twiddleRegsSyscall,
+twistPointMovCond,全部覆盖,1,0,1,amd64_arm64/twistPointMovCond,,amd64_arm64/twistPointMovCond/function_test.go
+union16,全部缺失,0,1,1,,amd64/union16,
+update,全部覆盖,2,0,2,amd64/update/linux_crypto_and_7_more | amd64_arm64/update,,amd64/update/linux_crypto_and_7_more/function_test.go | amd64_arm64/update/function_test.go
+updateAsm,全部缺失,0,1,1,,amd64_arm64/updateAsm,
+updateAsm512,全部缺失,0,1,1,,amd64/updateAsm512,
+updateSSE4,全部缺失,0,1,1,,amd64/updateSSE4/linux_highwayhash,
+useHintPolyGamma32AVX2,全部覆盖,1,0,1,amd64/useHintPolyGamma32AVX2,,amd64/useHintPolyGamma32AVX2/function_test.go
+useHintPolyGamma88AVX2,全部覆盖,1,0,1,amd64/useHintPolyGamma88AVX2,,amd64/useHintPolyGamma88AVX2/function_test.go
+usleep,全部覆盖,3,0,3,amd64_arm64/usleep/darwin | amd64_arm64/usleep/linux_golang_runtime_reading | amd64_arm64/usleep/linux_tango_and_cloudflare_go,,amd64_arm64/usleep/darwin/isolated/function_test.go | amd64_arm64/usleep/linux_golang_runtime_reading/isolated/function_test.go | amd64_arm64/usleep/linux_tango_and_cloudflare_go/isolated/function_test.go
+v2Sqrt,全部覆盖,1,0,1,amd64/v2Sqrt,,amd64/v2Sqrt/function_test.go
+valgrindClientRequest,全部缺失,0,1,1,,amd64_arm64/valgrindClientRequest,
+validateAvx,全部缺失,0,1,1,,amd64/validateAvx,
+validatePrefixAndSuffixLengthValuesAVX2,全部缺失,0,1,1,,amd64/validatePrefixAndSuffixLengthValuesAVX2,
+ValidPrintString,全部覆盖,1,0,1,amd64/ValidPrintString/linux_asm,,amd64/ValidPrintString/linux_asm/function_test.go
+ValidString,全部覆盖,1,0,1,amd64/ValidString/linux_asm,,amd64/ValidString/linux_asm/function_test.go
+vectorSum_avx512,全部缺失,0,1,1,,amd64/vectorSum_avx512,
+vectorSum_E6_avx512,全部缺失,0,1,1,,amd64/vectorSum_E6_avx512,
+wrDR0,全部缺失,0,1,1,,amd64/wrDR0,
+wrDR6,全部缺失,0,1,1,,amd64/wrDR6,
+wrDR7,全部缺失,0,1,1,,amd64/wrDR7,
+Write,全部缺失,0,2,2,,amd64_arm64/Write/linux_go_fuse_barrier | amd64_arm64/Write/linux_tamago_reg,
+write,全部缺失,0,3,3,,amd64_arm64/write/darwin | amd64_arm64/write/linux_biscuit | amd64_arm64/write/linux_golang_runtime_reading,
+write1,全部缺失,0,1,1,,amd64_arm64/write1/linux_tango_and_cloudflare_go,
+Write64,全部缺失,0,1,1,,amd64_arm64/Write64,
+Write8,全部缺失,0,1,1,,amd64_arm64/Write8,
+writeBlocks,全部缺失,0,4,4,,amd64/writeBlocks/linux_goku_lite_and_ehoney | amd64/writeBlocks/linux_psiphon_tunnel_core | amd64_arm64/writeBlocks/linux_compress_and_3_more | amd64_arm64/writeBlocks/linux_xxhash_and_5_more,
+WriteMSR,全部缺失,0,1,1,,amd64/WriteMSR,
+Wrmsr,全部缺失,0,1,1,,amd64/Wrmsr,
+wrmsr,全部缺失,0,1,1,,amd64/wrmsr,
+x86extensions,全部缺失,0,1,1,,amd64/x86extensions/linux_compress_and_3_more,
+Xadd,全部覆盖,2,0,2,amd64_arm64/Xadd/linux_biscuit_and_golang_runtime_reading | amd64_arm64/Xadd/linux_ehoney,,amd64_arm64/Xadd/linux_biscuit_and_golang_runtime_reading/function_test.go | amd64_arm64/Xadd/linux_ehoney/function_test.go
+Xadd64,全部覆盖,2,0,2,amd64_arm64/Xadd64/linux_biscuit_and_golang_runtime_reading | amd64_arm64/Xadd64/linux_ehoney,,amd64_arm64/Xadd64/linux_biscuit_and_golang_runtime_reading/function_test.go | amd64_arm64/Xadd64/linux_ehoney/function_test.go
+Xchg,全部覆盖,2,0,2,amd64_arm64/Xchg/linux_biscuit_and_golang_runtime_reading | amd64_arm64/Xchg/linux_ehoney,,amd64_arm64/Xchg/linux_biscuit_and_golang_runtime_reading/function_test.go | amd64_arm64/Xchg/linux_ehoney/function_test.go
+Xchg64,全部覆盖,2,0,2,amd64_arm64/Xchg64/linux_biscuit_and_golang_runtime_reading | amd64_arm64/Xchg64/linux_ehoney,,amd64_arm64/Xchg64/linux_biscuit_and_golang_runtime_reading/function_test.go | amd64_arm64/Xchg64/linux_ehoney/function_test.go
+xgetbv,全部缺失,0,3,3,,amd64/xgetbv/linux_biscuit_and_golang_runtime_reading_cpu | amd64/xgetbv/linux_dcrd_compress | amd64/xgetbv/linux_gmsm_and_11_more_cpu,
+xorbkd,全部缺失,0,1,1,,amd64/xorbkd/linux_v2fly_v2ray_core_and_v2ray_v2ray_core_kcp,
+xorBlocksSSE2,全部缺失,0,2,2,,amd64/xorBlocksSSE2/linux_crypto_and_5_more | amd64/xorBlocksSSE2/linux_goku_lite,
+xorBytes,全部缺失,0,1,1,,amd64_arm64/xorBytes/linux_tango_and_psiphon_tunnel_core,
+xorBytesSSE2,全部缺失,0,1,1,,amd64/xorBytesSSE2/linux_psiphon_tunnel_core_xor,
+xorfwd,全部缺失,0,1,1,,amd64/xorfwd/linux_v2fly_v2ray_core_and_v2ray_v2ray_core_kcp,
+xorIn4AVX2,全部缺失,0,1,1,,amd64/xorIn4AVX2,
+xorKeyStream,全部缺失,0,1,1,,amd64/xorKeyStream,
+xorSliceAVX512,全部缺失,0,1,1,,amd64/xorSliceAVX512,
+xorSrc0,全部覆盖,1,0,1,amd64/xorSrc0,,amd64/xorSrc0/function_test.go
+xorSrc1,全部缺失,0,1,1,,amd64/xorSrc1,
+xorUint32,全部覆盖,1,0,1,amd64_arm64/xorUint32,,amd64_arm64/xorUint32/function_test.go
+xorUint64,全部覆盖,1,0,1,amd64_arm64/xorUint64,,amd64_arm64/xorUint64/function_test.go

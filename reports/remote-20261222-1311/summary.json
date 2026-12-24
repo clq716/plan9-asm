@@ -1,0 +1,135 @@
+{
+  "results": {
+    "amd64": {
+      "适用实现": 594,
+      "独立测试包": 556,
+      "功能测试通过": 574,
+      "基准产出": 576,
+      "两项均通过": 574,
+      "构建失败": 18,
+      "功能断言失败": 2,
+      "有效测试函数": 598,
+      "基准明细行数": 603,
+      "隔离复测两项均通过": 0,
+      "分类": {
+        "pass/pass": 574,
+        "build_fail/build_fail": 18,
+        "fail/pass": 2
+      },
+      "隔离复测环境阻断": 17
+    },
+    "arm64": {
+      "适用实现": 245,
+      "独立测试包": 245,
+      "功能测试通过": 243,
+      "基准产出": 243,
+      "两项均通过": 243,
+      "构建失败": 2,
+      "功能断言失败": 0,
+      "有效测试函数": 244,
+      "基准明细行数": 250,
+      "隔离复测两项均通过": 2,
+      "分类": {
+        "pass/pass": 243,
+        "build_fail/build_fail": 2
+      }
+    },
+    "按实现去重": {
+      "两项均通过": 574,
+      "功能未通过": 2,
+      "构建失败": 18,
+      "平台不适用": 20
+    }
+  },
+  "machines": {
+    "amd64": {
+      "arch": "amd64",
+      "hostname": "4c-16g-shanghai",
+      "go": "go version go1.26.10 linux/amd64",
+      "started": "2026-12-22T05:11:51.590373+00:00",
+      "kernel": "6.6.0-112.0.0.104.oe2403.x86_64",
+      "cpu": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "topology": {
+        "0": "0-1",
+        "1": "0-1",
+        "2": "2-3",
+        "3": "2-3"
+      },
+      "benchmark_cpu": 3,
+      "compile_test_cpu": [
+        0,
+        1
+      ],
+      "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd arat avx512vbmi umip waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile amx_int8 arch_capabilities",
+      "room_before_mib": [
+        21416,
+        9599
+      ],
+      "jobs": 556,
+      "command": "go test -c, then run test and benchmark separately",
+      "benchtime": "300ms",
+      "GOMAXPROCS": 1,
+      "ended": "2026-12-22T05:17:00.306834+00:00",
+      "room_after_mib": [
+        21118,
+        9526
+      ]
+    },
+    "arm64": {
+      "arch": "arm64",
+      "hostname": "DG-S920X20-17238268",
+      "go": "go version go1.26.10 linux/arm64",
+      "started": "2026-12-22T05:11:52.862913+00:00",
+      "kernel": "6.6.0-72.0.0.76.oe2403sp1.aarch64",
+      "cpu": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "topology": {
+        "0": "0",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7"
+      },
+      "benchmark_cpu": 7,
+      "compile_test_cpu": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "flags": "fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm ssbs sb dcpodp flagm2 frint svei8mm svef32mm svef64mm svebf16 i8mm bf16 dgh rng ecv",
+      "room_before_mib": [
+        49089,
+        10436
+      ],
+      "jobs": 245,
+      "command": "go test -c, then run test and benchmark separately",
+      "benchtime": "300ms",
+      "GOMAXPROCS": 1,
+      "ended": "2026-12-22T05:14:06.010650+00:00",
+      "room_after_mib": [
+        48890,
+        10428
+      ]
+    }
+  }
+}

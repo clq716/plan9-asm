@@ -1,0 +1,100 @@
+{
+  "directory": "amd64/sequenceDecs_executeSimple_safe_amd64",
+  "implementations": [
+    {
+      "implementation_id": "v_ec7b03e0d6b72e8b",
+      "arch": "amd64",
+      "version_path": "amd64/sequenceDecs_executeSimple_safe_amd64",
+      "symbol": "sequenceDecs_executeSimple_safe_amd64",
+      "signature": "func(*executeAsmContext) bool",
+      "source": {
+        "project": "ccfos/huatuo",
+        "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+        "upstream_file": "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s (target function slices)",
+        "caller": "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.go (decode/decodeSyncSimple/executeSimple context structs and dispatch)"
+      },
+      "test": "TestSequenceDecsExecuteSimpleSafeAmd64",
+      "benchmark": "BenchmarkSequenceDecsExecuteSimpleSafeAmd64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "amd64/sequenceDecs_executeSimple_safe_amd64/execute_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "amd64/sequenceDecs_executeSimple_safe_amd64/execute_amd64_test.go",
+          "sha256": "62140aa3b51c943b0eb04bc7de9c4c68ff0c66380a8d4928d77b43741368fcca",
+          "size": 376,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in amd64/sequenceDecs_executeSimple_safe_amd64",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "amd64/sequenceDecs_executeSimple_safe_amd64/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "amd64/sequenceDecs_executeSimple_safe_amd64/go.mod",
+          "sha256": "8ac20ea8c2d07c62f8e1df5791bf540bd9959a4bf7040eaa9f800b4a933c504a",
+          "size": 72,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in amd64/sequenceDecs_executeSimple_safe_amd64",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "amd64/sequenceDecs_executeSimple_safe_amd64/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "amd64/sequenceDecs_executeSimple_safe_amd64/run_test.go",
+          "sha256": "8f1c94b6cc56118b396928ba5ddf662660eec854976ebb0b070d900bb4d46c9e",
+          "size": 8871,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "amd64/sequenceDecs_executeSimple_safe_amd64/support_zstd.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "amd64/sequenceDecs_executeSimple_safe_amd64/support_zstd.go",
+          "sha256": "f27a6be4a27d55bf25757531e76cb9bbe28150d336943903d03f281916f00004",
+          "size": 9518,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package zstd",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "amd64/sequenceDecs_executeSimple_safe_amd64/zstd_exec_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "amd64/sequenceDecs_executeSimple_safe_amd64/zstd_exec_test.go",
+          "sha256": "5968dd7e838a1627b0932524f2be2e4dbcb62024e7ffe8f8094be218558ab47e",
+          "size": 4966,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in amd64/sequenceDecs_executeSimple_safe_amd64",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "amd64/sequenceDecs_executeSimple_safe_amd64/zstd_layout_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "amd64/sequenceDecs_executeSimple_safe_amd64/zstd_layout_test.go",
+          "sha256": "f621168c37682cb0e3c3d8c815901e282db1c7e75aaae33c9ebba6b922e20712",
+          "size": 5155,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in amd64/sequenceDecs_executeSimple_safe_amd64",
+          "verification": "test and benchmark functions"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64/sequenceDecs_executeSimple_safe_amd64/interface.go",
+          "sha256": "1dee0376f0d22e33c936899039d3781a8dc400a9dc7caf99a48bd014c94be121"
+        },
+        {
+          "path": "amd64/sequenceDecs_executeSimple_safe_amd64/sequenceDecs_executeSimple_safe_amd64.s",
+          "sha256": "ebcf52fcb079a790f0f635708464331fde90d21c1f248d191ed98c9bd78e4162"
+        }
+      ]
+    }
+  ],
+  "notes": "Legal constructed sequences covering in-output overlap, long overlap, history-tail and history-only matches; compared to independent applySequences, caller tail literal copy, guarded backing (safe copies stay within capacity), and out-of-range offset returns false."
+}
