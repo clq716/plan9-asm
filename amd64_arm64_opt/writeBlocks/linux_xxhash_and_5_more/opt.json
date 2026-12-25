@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_bb74082a42763e94"
+ ],
+ "functions": [
+  "writeBlocks"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port (same loop as arm64/writeBlocks/linux_goku_lite_and_ehoney of this repository); the reference in the test is from cespare/xxhash (MIT)",
+ "how": "循环保存乘 prime1 之前的值，把这次乘法和下一个字的加法合成一条 MADD，每个累加器的依赖链只剩 MADD 和 ROR，每 32 字节约 4 周期，官方的 MADD+ROR+MUL 约 6.4 周期；四个字先各乘 prime2，不在依赖链上。质数写成立即数，不读包变量。",
+ "notes": "前提与官方相同：len(b) 不小于 32（调用方保证），更短时官方和这里都会越界。",
+ "gen": []
+}

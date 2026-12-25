@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_303b6ab5ee91e394"
+ ],
+ "functions": [
+  "stubCall"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "跳板代码：保存返回地址、装入参数后跳到生成的代码，没有计算。",
+ "source": "amd64_arm64/stubCall/linux_gvisor_ptrace"
+}

@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_55f6eb7d45a6e100"
+ ],
+ "functions": [
+  "decodeBlocks"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port from the description of the function (the original is LGPL-3.0)",
+ "how": "官方每 16 个字符用 8 条指令算出数值并校验，每块都要把结果搬到通用寄存器再分支。这里用 UABD、TBL、UABA 三条指令同时得到数值和合法性（已对全部 256 个字符验证），四块只做一次判断，短输入用 LD2 直接分开高低位字符。",
+ "notes": "保留 128 字节栈帧：官方用它保留栈检查作为抢占点。遇到非法字符时返回值和已写内存与官方相同，不写非法块；dst 与 src 可以相同。",
+ "gen": []
+}

@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_1e5cc3a498de66fd"
+ ],
+ "functions": [
+  "rdtsc"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "ecv"
+ ],
+ "source": "written for this port",
+ "how": "用 ECV 的 CNTVCTSS_EL0 读虚拟计数器，它自带同步，省去 ISB。",
+ "notes": "需要 ECV（ARMv8.6），在没有它的 CPU 上会触发非法指令。",
+ "gen": []
+}

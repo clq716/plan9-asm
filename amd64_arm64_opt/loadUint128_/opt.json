@@ -1,0 +1,20 @@
+{
+ "variants": [
+  "v_42fc77ebcfc8f039"
+ ],
+ "functions": [
+  "loadUint128_"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "uscat"
+ ],
+ "source": "written for this port",
+ "how": "利用 LSE2（uscat）：16 字节对齐的 LDP 本身就是一次完整的原子读取，不再用独占加载 LDAXP。LDAXP 每次都把缓存行抢成本核独占，多个读者互相拖慢；LDP 可以共享。前后的 LDAR 保证次序与 LDAXP 相同，比 DMB ISHLD 少 12 个周期。",
+ "notes": "需要 ARMv8.4 的 LSE2，在没有它的 CPU 上 LDP 不保证 16 字节一次读完。地址须 16 字节对齐，官方版本也有同样要求。store_arm64.s 只供测试使用。只有一个线程反复读同一地址时持平。",
+ "gen": [],
+ "cores": 4,
+ "cpu_extra": [
+  "uscat"
+ ]
+}

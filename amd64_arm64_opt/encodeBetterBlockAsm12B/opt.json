@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_240895cac2c8009a"
+ ],
+ "functions": [
+  "encodeBetterBlockAsm12B"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; search order, table updates and encoding from klauspost/compress s2 (BSD-3-Clause)",
+ "how": "两张哈希表的每一项除位置外还存一段哈希乘积的高位，这段位只取决于前 4 个字节，因此不读候选位置就能排除绝大多数不匹配。长、短两个候选并行读取，用 CCMP 和 CSEL 按官方的优先级选出，24 字节以内的匹配长度不用分支；匹配终点一算出就先取下一个位置的表项，再写入匹配内部的位置并输出编码，让关键依赖链排在前面。编码用 CSEL 选择；字面量用 SVE whilelo 精确复制，长匹配每次比较四个 SVE 向量。",
+ "notes": "工作表 tmp 的内容与官方不同（多了乘积的位）：调用方从 sync.Pool 取表，不读内容，每次调用先整表重置。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "encodeBetterBlockAsm12B"
+   ],
+   "out": "encodeBetterBlockAsm12B_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_dc5aa4da3755a3ab"
+ ],
+ "functions": [
+  "Floor"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "由一条浮点指令（FRINTP、FRINTM、FRINTZ 或 FSQRT）完成，结果与 math 包的定义逐位一致，没有更短的写法。",
+ "source": "amd64_arm64/Floor"
+}

@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_7aa1243742289c58"
+ ],
+ "functions": [
+  "decryptBlockAsm"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "官方代码每轮 AESD+AESIMC 相邻、可以融合，同包直接调用时 128/256 位密钥每块 13.6/17.2 个周期（4.7/5.9 ns），其中 AES 单元占 5/7 个周期，其余是调用开销。试了 19 种写法（参数成对载入、先单独载入第一把轮密钥、按密钥长度分开写等），最好的 128 位密钥只快到 13.0 个周期，256 位密钥没有提升，换一种密钥对齐还会变慢；只有前后两块相互依赖时能从 32.7 降到 30.3 个周期。达不到 5% 的替换标准。",
+ "source": "amd64_arm64/decryptBlockAsm/linux_tango_and_psiphon_tunnel_core"
+}

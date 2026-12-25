@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_df8fbe45f92281bf"
+ ],
+ "functions": [
+  "matchLen"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "how": "前 128 字节每步比较 16 字节（两次 8 字节异或），短匹配不付向量指令的延迟；更长的匹配改用 SVE，每次比较 4 个向量，用 cmpeq 级联和 nands 一次判断，最后一块与前一块重叠；差异位置用 brkb/brkpb/incp 求出，没有分支。",
+ "notes": "超过约 128 字节的匹配才明显变快；更短时与官方持平，个别长度分布慢 1%～3%。",
+ "gen": []
+}

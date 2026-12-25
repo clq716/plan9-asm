@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_dc5ae0c282fc5d84"
+ ],
+ "functions": [
+  "sha256Blocks"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sha1",
+  "sha2"
+ ],
+ "source": "Go 1.26 crypto/internal/fips140/sha256/sha256block_arm64.s (BSD-3-Clause), in the one-shot form of tonutils-go tvm/cell/cell_sha256_arm64.s; the multi-block schedule was written for this port",
+ "how": "多块消息：每组四轮所需的 abcd 副本改用 SHA1SU0（与零异或）在 SHA 单元内生成，不再经 NEON 的 VMOV 往返两个单元（每组 6.5 周期降到 5 周期）；SHA256SU0 改在 NEON 上算，不再与 SHA256H/H2 争 SHA 单元唯一的发射口和写回口；块间相加直接算出下一块的工作状态和副本。单块消息仍走官方代码。",
+ "notes": "单块（64 字节）走官方代码；按 tonutils-go 的用法（先拷贝、填充再哈希）单块慢 4%，同一份官方代码放在本包里也慢这么多，来自代码位置。2–3 块的消息在没有其他工作的紧密循环里连续独立调用时慢 8–22%（低延迟调度占满 SHA 单元，相邻调用难以重叠）；按 tonutils-go 的用法 2 块持平、3–5 块快 6–8%，链式调用 2–16 块快 7–14%，16 块独立调用快 11%。多块路径除 SHA2 外还用 SHA1 指令（SHA1SU0），官方只要求 SHA2；鲲鹏 920B 两者都有。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "sha256Blocks_arm64.s"
+  }
+ ]
+}

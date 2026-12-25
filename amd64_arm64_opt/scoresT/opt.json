@@ -1,0 +1,22 @@
+{
+ "variants": [
+  "v_1bdd76fb4e50ffb1"
+ ],
+ "functions": [
+  "scoresT"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port",
+ "how": "每个输出仍是与官方相同顺序、从 +0 开始的 32 次 FMLA，结果逐位相同。官方每次只算 16 列（4 条链），受 FMLA 延迟限制；这里每遍算 64 列（16 条链），q 常驻 V24–V31 按元素相乘，省掉广播读取，kt 用两个 q 寄存器的 LDP 读取（比四寄存器 LD1 少与 FMLA 争用）。",
+ "notes": "np=16 只有一遍 16 列，与官方同样受延迟限制，仍快约 24%；np 除以 64 余 16 或 48 时用 48 列和 32 列的遍处理余数。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "scoresT_arm64.s"
+  }
+ ]
+}

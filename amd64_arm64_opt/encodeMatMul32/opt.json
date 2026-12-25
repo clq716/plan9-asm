@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_cc9852a37da1ca8c"
+ ],
+ "functions": [
+  "encodeMatMul32"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port; the table encTable32 is the one of github.com/solana-foundation/solana-go base58 (Apache-2.0)",
+ "how": "32 位乘 32 位、64 位累加正好是 UMLAL 按元素乘的语义，每条指令算两列：20 条 UMULL/UMLAL 取代 36 条 MADD 和 36 次表读取；表按行用 q 寄存器 LDP 读入，第 4–7 列各分两条链求和再相加，缩短依赖链。",
+ "notes": "独立调用快一倍多；下一次输入取决于上一次结果时快约 9%（延迟主要是读入、REV32 和四级乘加链）。",
+ "gen": []
+}

@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_6f8eed0714224a02"
+ ],
+ "functions": [
+  "gfp2Copy"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port",
+ "how": "改用通用寄存器的 LDP/STP：数据通常刚由域运算用 STP 写出、随后又被 LDP 读走，同样宽度的存取转发最快；地址除以 16 余 8 时也比 4 寄存器的 VLD1/VST1 快。",
+ "notes": "",
+ "gen": []
+}

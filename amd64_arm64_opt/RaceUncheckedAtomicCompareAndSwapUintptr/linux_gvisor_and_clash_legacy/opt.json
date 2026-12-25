@@ -1,0 +1,17 @@
+{
+ "variants": [
+  "v_a3b06ef88e9b73c6"
+ ],
+ "functions": [
+  "RaceUncheckedAtomicCompareAndSwapUintptr"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "atomics"
+ ],
+ "source": "written for this port",
+ "how": "先用普通加载比较，值不同就返回，不抢其他核手里的缓存行；值相同时缓存行已在 L1，再用 LSE 的 CASAL 一条指令完成。失败时的值由 LDAR 读出，次序保证与官方的 LDAXR 相同。",
+ "notes": "需要 LSE（atomics），没有 LL/SC 回退。取舍：单线程对同一个字背靠背连续成功交换时慢约 10%（约 1.2 ns，CASAL 要等前面的参数写入完成），两次之间有别的计算时没有差别；失败的 CAS 快 1.3 倍以上，4 个线程用 CAS 循环更新同一个字、每次间隔约 150 ns 计算时快 1.4 到 2 倍。",
+ "gen": [],
+ "cores": 4
+}

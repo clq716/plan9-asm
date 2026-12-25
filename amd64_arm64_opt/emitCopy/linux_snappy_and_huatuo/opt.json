@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_b361f743d0e14bf6"
+ ],
+ "functions": [
+  "emitCopy"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port, encoding rules from golang/snappy (BSD-3-Clause)",
+ "how": "长度不超过 64 时，2 字节和 3 字节两种编码都算出来，用 CCMP/CSEL 选择，返回值和写入位置也不经过分支；长匹配的循环每个编码只写一次 4 字节。",
+ "notes": "长度和偏移固定不变（分支全部猜中）时慢约 0.4～0.8 ns；压缩真实数据时长度不可预测，快 1.5～1.8 倍。只写编码本身的字节，官方版本会多写 2 字节。",
+ "gen": []
+}

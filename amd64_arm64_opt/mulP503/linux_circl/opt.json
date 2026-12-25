@@ -1,0 +1,24 @@
+{
+ "variants": [
+  "v_fd50f4d3218be8ce"
+ ],
+ "functions": [
+  "mulP503"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py); semantics from cloudflare/circl (BSD-3-Clause)",
+ "how": "一层减法 Karatsuba：三个 4×4 字乘积各用 MUL/UMULH 行加两条进位链直接算（官方在 4×4 内再做一层 Karatsuba，乘法少但加法多得多）。先算中间项 |xl-xh|·|yl-yh|，它与低半积的加减和高半积的乘法重叠执行；由 csrc/gen.py 生成，经列表调度器排布。",
+ "notes": "与官方所有输入逐位一致；只写 z 的前 16 个字。z 与 x、y 不能重叠，官方同样把 z 当暂存。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "mulP503",
+    "--mfirst"
+   ],
+   "out": "mulP503_arm64.s"
+  }
+ ]
+}

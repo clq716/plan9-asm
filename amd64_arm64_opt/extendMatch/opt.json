@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_e4b21ce970881a36"
+ ],
+ "functions": [
+  "extendMatch"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "how": "前 128 字节每步比较 16 字节（两次 8 字节异或），更长的匹配用 SVE 每次比较 4 个向量；尾部按 8、4、2、1 字节比较，不再逐字节循环。",
+ "notes": "长度不可预测、平均约 25 字节时，时间主要是分支预测失败，与官方持平或慢约 5%。",
+ "gen": []
+}

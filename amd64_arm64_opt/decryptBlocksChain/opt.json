@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_90cdac14dfa06a0c"
+ ],
+ "functions": [
+  "decryptBlocksChain"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sm4"
+ ],
+ "source": "written for this port; interface of emmansun/gmsm (MIT)",
+ "how": "官方版本用 AESE 指令加查表模拟 SM4 的 S 盒，每块约 150 个周期。这里改用 920B 自带的 SM4E 指令，一条完成 4 轮；8 块交错执行，正好填满唯一的 SM4 单元，长数据每块 8.2 个周期（硬件下限 8 个）。",
+ "notes": "需要 sm4 特性，920B 始终具备。gmsm 只在 CPU 没有 SM4 指令或设置 DISABLE_SM4NI=1 时才调用这个函数；有 SM4 指令时走的 sm4CipherNI 没有 CBC 批量接口，把本函数接到那里才能用上提速。支持 dst 与 src 完全重合。长度为 0 时官方代码会越界读写（调用方已排除），本实现不访问 dst 和 src。",
+ "gen": []
+}

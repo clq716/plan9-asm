@@ -1,0 +1,29 @@
+{
+ "variants": [
+  "v_b0cdf35004c726d6"
+ ],
+ "functions": [
+  "gcmAesDec"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve",
+  "aes",
+  "pmull",
+  "sha3"
+ ],
+ "source": "为本移植编写（csrc/gen.py 生成）；乘积表布局和 GHASH 累加值的表示沿用 Go crypto/aes 的 gcm_arm64.s（The Go Authors，BSD 许可）",
+ "how": "每轮 8 个计数器块，AESE+AESMC 紧挨着以便融合；解密时对本组密文做 GHASH，与 AES 轮交错执行；GHASH 用 H^8..H^1 聚合，Karatsuba 每块 3 次 PMULL、8 块只归约一次，归约改成更短的依赖链；920B 上 AES 对、PMULL、EOR3 共用两条向量流水线，所以主循环不用 EOR3，只在受延迟限制的尾部和最后一次归约用；不足 8 块的尾部也只归约一次，末尾不足 16 字节用 SVE 谓词读写",
+ "notes": "乘积表须由 gcmAesInit 生成（用到 H^1..H^8 和两半异或值）；所有测量长度都不比官方慢",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "dec",
+    "golang"
+   ],
+   "out": "gcmAesDec_arm64.s"
+  }
+ ]
+}

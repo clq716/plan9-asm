@@ -1,0 +1,3 @@
+package barrier
+
+func Full()

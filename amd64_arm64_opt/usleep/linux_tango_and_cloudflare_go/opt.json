@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_48554afe661586f0"
+ ],
+ "functions": [
+  "usleep"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "为了睡眠而调用 pselect6 或 nanosleep，耗时就是睡眠时间。",
+ "source": "amd64_arm64/usleep/linux_tango_and_cloudflare_go/isolated"
+}

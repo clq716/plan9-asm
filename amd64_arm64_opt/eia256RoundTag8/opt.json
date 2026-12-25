@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_a4781803b7ae9322"
+ ],
+ "functions": [
+  "eia256RoundTag8"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "pmull"
+ ],
+ "source": "written for this port",
+ "how": "标签位是消息位与密钥流的按位相关，等于位反转后的无进位乘法：消息 RBIT 后与两个 64 位密钥流窗口做 4 次 PMULL，一次得到全部 64 个标签位（官方逐字多次 PMULL 和移位）；ks[0..3] 按 16 字节读写，ks[4..5] 按字读，正好从 genKeywords 的 32 位存储转发。",
+ "notes": "与官方一样读 keyStream 的 32 字节，并把 ks[4..7] 拷到 ks[0..3]。",
+ "gen": []
+}

@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_42ea96ff3b36f8af"
+ ],
+ "functions": [
+  "fp384Cmov"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "官方 2.88 ns，空调用约 2.4 ns，函数体只有 6 条 LDP、6 条 CSEL、3 条 STP，没有可优化的余地。",
+ "source": "amd64_arm64/fp384Cmov/linux_circl_and_cloudflare_go"
+}

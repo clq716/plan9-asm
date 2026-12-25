@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_baf7c7ff6f596051"
+ ],
+ "functions": [
+  "rgbFromRGBA"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port",
+ "how": "每 16 个像素用两条 q 寄存器 LDP 读入、三条双寄存器 TBL 重排、三次 16 字节存储，取代本核上拆成很多微操作的 LD4/ST3；n=8 仍用 8 字节的 LD4/ST3，不必读索引表。",
+ "notes": "与官方一样只写 3n 字节。n 除以 16 余 8 且大于 8 时，最后 16 个像素从后退 8 个像素处重做，重写相同的字节（dst 与 src 不重叠）。",
+ "gen": []
+}

@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_3cff6c0974c7827a"
+ ],
+ "functions": [
+  "cvtLZ4sBlockSnappyAsm"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port, checks and output rules from klauspost/compress s2 (BSD-3-Clause)",
+ "how": "主循环对字面量不超过 14 字节、匹配长度不带扩展字节的序列完全不按数据分支：用 256 项的表由标记字节一次查出标签、长度和写入量，字面量固定复制 16 字节，两种匹配编码用 CSEL 选择；离两端足够远时每个序列只做一次边界检查。长字面量用 SVE 谓词精确复制。",
+ "notes": "时间主要是从一个标记字节算出下一个标记位置的依赖链（约 8～9 周期）；整块都是一段字面量时与官方持平。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "cvtLZ4sBlockSnappyAsm"
+   ],
+   "out": "cvtLZ4sBlockSnappyAsm_arm64.s"
+  }
+ ]
+}

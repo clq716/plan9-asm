@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_1ee445757b250e9a"
+ ],
+ "functions": [
+  "FloatingPointWorks"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "测的是 getpid 系统调用前后浮点寄存器是否保持，语料基准 104.5 ns 几乎全是系统调用，没有可优化的计算。",
+ "source": "amd64_arm64/FloatingPointWorks"
+}

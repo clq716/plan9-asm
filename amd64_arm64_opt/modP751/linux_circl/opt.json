@@ -1,0 +1,23 @@
+{
+ "variants": [
+  "v_771bbb71e1aec747"
+ ],
+ "functions": [
+  "modP751"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py) from the semantics of cloudflare/circl (BSD-3-Clause); pattern of the P434 port in arm64/modP434/linux_circl of this repository",
+ "how": "减 p 的进位链之后直接用 CSEL 选 x 或 x-p，省去官方的掩码与加回链；p 的低位全 1 字用 ADDS $1/ADCS ZR 代替，紧接的一个字用一条 MOVZ，其余从本地常量表取址一次后 LDP 读取。",
+ "notes": "与官方所有输入逐位一致；只读写前 12 个字。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "modP751"
+   ],
+   "out": "modP751_arm64.s"
+  }
+ ]
+}

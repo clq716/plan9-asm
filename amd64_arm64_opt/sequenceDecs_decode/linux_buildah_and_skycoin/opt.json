@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_e2c58a88c193e307",
+  "v_576e4fa0d9a1b78f"
+ ],
+ "functions": [
+  "sequenceDecs_decode_arm64"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "按 klauspost/compress（BSD-3-Clause）zstd/seqdec_arm64.s 的算法、错误码和回写规则重新实现，代码由 csrc/gen.py 生成",
+ "how": "三个状态的查表首尾相接，每个序列约 14 拍，处理器的宽度大半空着。所以四个序列一组，三件互不依赖的事交错执行：标量算出位移并查三个状态表；NEON 一次取出四个序列的附加位，得到长度和偏移；标量用 CSEL 处理重复偏移，没有难预测的分支。出错的情况只累计标志，发现后从头按官方的顺序逐个序列重做，错误码和各字段与官方一致。",
+ "notes": "不足 16 个序列以及最后几个序列走标量循环，最后一个序列逐个字段处理。单个序列超过 56 位时也转入标量。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "decode",
+    "--zero-becomes-one"
+   ],
+   "out": "sequenceDecs_decode_arm64.s"
+  }
+ ]
+}

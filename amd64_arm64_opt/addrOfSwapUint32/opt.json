@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_c6e96855f46f285d"
+ ],
+ "functions": [
+  "addrOfSwapUint32"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "只把一个符号的地址写入返回值，已是最短序列。",
+ "source": "amd64_arm64/addrOfSwapUint32"
+}

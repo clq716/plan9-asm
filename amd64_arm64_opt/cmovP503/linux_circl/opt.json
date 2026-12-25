@@ -1,0 +1,23 @@
+{
+ "variants": [
+  "v_2f3270777f8dec9c"
+ ],
+ "functions": [
+  "cmovP503"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py) from the semantics of cloudflare/circl (BSD-3-Clause); pattern of the P434 port in arm64/cmovP434/linux_circl of this repository",
+ "how": "用 NEON q 寄存器和 BIT 指令按掩码选择，每 16 字节一条向量指令，官方每 16 字节两条 CSEL；掩码由 CSETM 生成。",
+ "notes": "任何非零 choice 都选 y，与官方一致；只读写前 8 个字；无数据相关分支和地址。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "cmovP503"
+   ],
+   "out": "cmovP503_arm64.s"
+  }
+ ]
+}

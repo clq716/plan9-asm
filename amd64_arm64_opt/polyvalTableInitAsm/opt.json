@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_51c4e6ac1788cae5"
+ ],
+ "functions": [
+  "polyvalTableInitAsm"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "pmull",
+  "sha3"
+ ],
+ "source": "为本移植编写（csrc/gen.py 生成，与 gcmAesInit 同一套三层树）；开头的 POLYVAL 转换照搬 emmansun/gmsm gcmsiv_arm64.s（MIT 许可），表布局沿用它（来自 Go gcm_arm64.s，BSD 许可）",
+ "how": "H^2..H^8 改成三层树代替 7 次串行乘法；每个乘积同时算出两半交换的形式供下一层用，平方只要 2 次 PMULL；归约依赖链更短；乘 2 改成纯向量运算",
+ "notes": "结果表与官方逐字节相同",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "polyvalTableInitAsm_arm64.s"
+  }
+ ]
+}

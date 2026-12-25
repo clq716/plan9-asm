@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_39c393e59e240393"
+ ],
+ "functions": [
+  "doubleTweaks"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "为本移植编写，按 emmansun/gmsm xts_arm64.s 的语义（gmsm 为 MIT 许可）",
+ "how": "每个 tweak 的加倍在通用寄存器里做，依赖链约三条指令，STP.P 直接写出；官方每步要在向量和通用寄存器之间搬两次数据",
+ "notes": "官方循环先执行后判断，len(tweaks) < 16 时会写出缓冲区之外；本实现此时不写 tweaks，只把 tweak 原样写回",
+ "gen": []
+}

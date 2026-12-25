@@ -1,0 +1,26 @@
+{
+ "variants": [
+  "v_d968b729a8fa9b75"
+ ],
+ "functions": [
+  "gcmAesInit"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "aes",
+  "pmull",
+  "sha3"
+ ],
+ "source": "为本移植编写（csrc/gen.py 生成）；表布局和 H 幂次的表示沿用 Go crypto/aes 的 gcm_arm64.s（The Go Authors，BSD 许可），H 的 AES 部分照搬",
+ "how": "H^2..H^8 改成三层树（H^2；H^3、H^4；H^5..H^8）代替 7 次串行乘法；每个乘积同时算出两半交换的形式供下一层直接用，平方只要 2 次 PMULL；归约用更短的依赖链；H·x 改成纯向量的 EXT/USHR/SLI/CMTST，不经通用寄存器",
+ "notes": "结果表与官方逐字节相同（含 16 字节对齐和偏 8 字节两种位置）",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "gcmAesInit_arm64.s"
+  }
+ ]
+}

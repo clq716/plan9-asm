@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_47bde3a2c7d7fec1"
+ ],
+ "functions": [
+  "memclr"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; entry sequence and frame from the official file (Go/gVisor, BSD-3-Clause)",
+ "how": "官方每轮只写 16 字节，写入受循环分支限制；这里每轮 4 次 stp xzr，每次都按 16 字节对齐，256 字节以上再对齐到 64 字节缓存行；不足 16 字节的头尾用一条带谓词的 SVE 写完成，没有逐字节循环。",
+ "notes": "保持缺页约定：地址只增不减，每次最多写 16 字节，在地址 p 处出错时 p-16 之前一定已清零；测试用不可访问页在每个位置触发缺页验证。不用 DC ZVA：这个版本的出错处理没有为它准备重新开始的步骤，设备内存上它会失败。所有写都自然对齐。栈帧与 handleMemclrFault 一致，整个函数只有一个 TEXT 符号。",
+ "gen": []
+}

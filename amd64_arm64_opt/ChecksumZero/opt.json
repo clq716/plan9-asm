@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_dc482fc5a4ae8260"
+ ],
+ "functions": [
+  "ChecksumZero"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port; the algorithm is xxHash32 as in the original (pierrec/lz4, BSD-3-Clause)",
+ "how": "每个通道每轮是“加、循环移位、乘”的依赖链。920B 上 32 位乘法延迟只有 2 周期，但 MADD 的累加输入还要将近 2 周期，官方用 MADD 反而拉长了关键路径。长输入改为单独的 MUL 和 ADD，并按两个通道一组排列指令，两个乘法器几乎满载：每 16 字节约 4.1 周期（官方约 5.6），理论下限 4。不足 128 字节仍用 MADD（指令更少），尾部按长度的低 4 位直接分支。",
+ "notes": "空输入慢约 3%（0.1 ns），长度在 0–15 字节间完全随机时慢约 4%（多一次分支预测失败）；LZ4 帧头常见的 10、14 字节快 5%–11%。输入地址没有按 8 字节对齐时，跨缓存行的读取使长输入的提升降到约 1.25 倍。",
+ "gen": []
+}

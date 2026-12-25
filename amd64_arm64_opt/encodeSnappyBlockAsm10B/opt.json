@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_20ee63730879b00d"
+ ],
+ "functions": [
+  "encodeSnappyBlockAsm10B"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; search order, table updates and encoding from klauspost/compress s2 (BSD-3-Clause)",
+ "how": "哈希表每项除位置外还存一段哈希乘积的高位，这段位只取决于前 4 个字节，因此不读候选位置就能排除绝大多数不匹配。一次并行查三个位置，用 CCMP 合并判断、CSEL 选出候选，并在分支之前算好匹配终点；匹配结束后先查下一个位置，再输出字面量和拷贝编码。编码用 CSEL 选择，不按长度和偏移跳转；字面量用 SVE whilelo 精确复制，长匹配每次比较四个 SVE 向量。",
+ "notes": "工作表 tmp 的内容与官方不同（多了乘积的位）：调用方从 sync.Pool 取表，不读内容，每次调用先整表重置。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "encodeSnappyBlockAsm10B"
+   ],
+   "out": "encodeSnappyBlockAsm10B_arm64.s"
+  }
+ ]
+}

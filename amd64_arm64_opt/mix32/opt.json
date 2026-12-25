@@ -1,0 +1,22 @@
+{
+ "variants": [
+  "v_f9d5af45c744aac9"
+ ],
+ "functions": [
+  "mix32"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port",
+ "how": "与官方相同的 FMLA 链和相同的累加顺序，结果逐位相同。p 每次读四个、按元素相乘，省掉每行一次的广播读取；v 用两个 q 寄存器的 LDP 读取；相邻两行的八条 FMLA 顺序相反，使累加器的 2 周期转发保持有效（同一顺序时八条链约 3.6 周期一行，交替时约 2.1）。",
+ "notes": "依赖链是 n 次顺序 FMLA，每行至少 2 周期；实测每行约 3.4 周期，官方约 4.7。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "mix32_arm64.s"
+  }
+ ]
+}

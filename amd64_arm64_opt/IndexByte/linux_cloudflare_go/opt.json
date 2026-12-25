@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_457926d66bc3c345"
+ ],
+ "functions": [
+  "IndexByte"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "how": "官方用 NEON 每轮比较 32 字节，再用多条指令合并成掩码；这里用 SVE，比较指令直接置标志位，每个 32 字节向量只需一条分支，命中后用 brkb 和 cntp 直接得到位置。首个向量用谓词处理任意长度，其后按 32 字节对齐，读取不跨缓存行。",
+ "notes": "与官方一样只读切片内的字节。空切片与官方耗时相同。",
+ "gen": []
+}

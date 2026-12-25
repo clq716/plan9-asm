@@ -1,0 +1,26 @@
+{
+ "variants": [
+  "v_76b5e7f0cd4e9d7e"
+ ],
+ "functions": [
+  "sequenceDecs_executeSimple_arm64"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "按 klauspost/compress（BSD-3-Clause）zstd/seqdec_arm64.s 的语义重新实现，代码由 csrc/gen.py 生成",
+ "how": "每个序列不看长度，直接用 NEON 拷 16 字节字面量和 32 字节匹配，多写的部分由后面的序列覆盖；所有少见情况合成一次判断，源在历史缓冲区还是在输出里用 CSEL 选，常见数据几乎没有错误预测。平均每个序列超过 40 字节时改为一次拷 64 字节。偏移小于 16 时查表生成重复花纹。最后至少 32（64）字节对应的几个序列用 SVE 谓词精确拷贝，所以不会写到末尾之后。",
+ "notes": "不多于 8 个序列时全部走精确拷贝。字面量末尾之后最多读 16 字节，与官方相同。上下文里的 prefetch 为真时，提前 64 到 128 个序列预取匹配源。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "executeSimple",
+    "--prefetch"
+   ],
+   "out": "sequenceDecs_executeSimple_arm64.s"
+  }
+ ]
+}

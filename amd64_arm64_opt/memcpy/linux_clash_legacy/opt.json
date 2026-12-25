@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_4318b774764ce033"
+ ],
+ "functions": [
+  "memcpy"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; entry sequence and frame from the official file (Go/gVisor, BSD-3-Clause)",
+ "how": "官方每次只搬 8 字节、末尾逐字节循环；这里每轮按 16 字节一读一写搬 64 字节，每周期多用一个存储口；1024 字节以上先把目标地址对齐到 16；末尾不足 16 字节用一条带谓词的 SVE 读和写完成，没有逐字节循环。",
+ "notes": "保持缺页约定：地址只增不减，每次最多读 16 字节并立即写出，所以在地址 p 处出错时 p-16 之前的内容一定已经写完；测试用不可访问页在每个位置触发缺页验证。因此不能用 32 字节向量或先读后写的多路展开，地址不对齐时比 memmove 慢一些。源和目标都是 8 的倍数时，与官方一样不产生跨 8 字节字的访问（设备内存需要）。栈帧与 handleMemcpyFault 一致，整个函数只有一个 TEXT 符号。",
+ "gen": []
+}

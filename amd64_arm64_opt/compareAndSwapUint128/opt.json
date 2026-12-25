@@ -1,0 +1,21 @@
+{
+ "variants": [
+  "v_b840d370f7544d1e"
+ ],
+ "functions": [
+  "compareAndSwapUint128"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "atomics",
+  "uscat"
+ ],
+ "source": "written for this port",
+ "how": "先用一次 16 字节的 LDP（LSE2 保证原子）比较，值不同就返回，不抢缓存行；相同时用 CASPAL 完成。",
+ "notes": "官方在有 LSE 的 CPU 上用 CASPD，即不带 acquire/release 的 CASP，比它自己的 LL/SC 回退和 amd64 的 LOCK CMPXCHG16B 弱，可能让别的线程先看到指针、后看到指针指向的内容。这里用 CASPAL 补上次序，因此单线程连续成功交换时比官方慢；与官方的 LL/SC 路径相比不慢。需要 LSE 和 LSE2，没有回退。",
+ "gen": [],
+ "cores": 4,
+ "cpu_extra": [
+  "uscat"
+ ]
+}

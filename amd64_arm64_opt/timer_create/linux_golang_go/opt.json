@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_3ee48e5b5d888bea"
+ ],
+ "functions": [
+  "timer_create"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "系统调用封装：用户态只有取参数、一条 SVC 和返回值处理，耗时在内核里，指令选择没有可优化的余地。",
+ "source": "amd64_arm64/timer_create/linux_golang_go/isolated"
+}

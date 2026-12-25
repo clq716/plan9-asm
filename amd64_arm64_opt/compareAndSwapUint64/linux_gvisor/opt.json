@@ -1,0 +1,17 @@
+{
+ "variants": [
+  "v_3d7f7b7a62cda153"
+ ],
+ "functions": [
+  "compareAndSwapUint64"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "atomics"
+ ],
+ "source": "written for this port",
+ "how": "先用普通加载比较，值不同就返回，不抢其他核手里的缓存行；值相同时缓存行已在 L1，再用 LSE 的 CASAL 一条指令完成。失败时的值由 LDAR 读出，次序保证与官方的 LDAXR 相同。",
+ "notes": "去掉了 LL/SC 回退和 CPU 开关变量，需要 LSE（atomics）。官方在有 LSE 的机器上直接执行 CASAL，值不同也要独占缓存行；这里先用普通加载判断，失败时快 2.7 倍，成功时慢 4%（0.5 ns）。",
+ "gen": [],
+ "cores": 4
+}

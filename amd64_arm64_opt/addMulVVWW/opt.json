@@ -1,0 +1,26 @@
+{
+ "variants": [
+  "v_b6dacff45f743286"
+ ],
+ "functions": [
+  "addMulVVWW"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port",
+ "how": "官方的进位字要依次穿过两条进位链才能进入下一组，不足 8 个字的部分逐字循环。这里先把乘积低半与 x 相加，这条链不依赖上一组；再用第二条链加上错开一个字的高半和上一组的进位字，组与组之间只隔一条链。不足 8 个字的部分按 1、2、4 个字成组处理。乘法、读取和写入由列表调度器插进进位链之间。",
+ "notes": "字数是 8 的倍数且较少时与官方接近，其余长度收益明显。z 可以等于 x。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "addMulVVWW",
+    "19",
+    "0",
+    "0"
+   ],
+   "out": "addMulVVWW_arm64.s"
+  }
+ ]
+}

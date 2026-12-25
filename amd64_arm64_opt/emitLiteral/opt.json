@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_3ab2396a4331a3fc"
+ ],
+ "functions": [
+  "emitLiteral"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port, encoding rules from klauspost/compress s2 (BSD-3-Clause)",
+ "how": "1～32 字节的字面量不分长度，用一条带谓词的 SVE 加载和存储完成，没有难预测的长度分支；更长时用重叠的 q 寄存器复制，2 KB 以上先把写地址对齐到 16 字节。",
+ "notes": "长度不可预测时约快一倍；长度固定时 200～1024 字节慢 1 个周期左右。",
+ "gen": []
+}

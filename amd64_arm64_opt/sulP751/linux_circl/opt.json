@@ -1,0 +1,23 @@
+{
+ "variants": [
+  "v_f7039f88a0a6a603"
+ ],
+ "functions": [
+  "sulP751"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py) from the semantics of cloudflare/circl (BSD-3-Clause); pattern of the P434 port in arm64/sulP434/linux_circl of this repository",
+ "how": "高半部分加 p 的进位链和减法链重叠执行，借位存进寄存器后用 CSEL 选结果，不用官方等借位做掩码再加的链；p 的低位全 1 字用 SUBS $1/SBCS ZR 代替，紧接的一个字用一条 MOVZ，其余从本地常量表读取。",
+ "notes": "与官方所有输入逐位一致；z 可与 x、y 重合；只读写前 24 个字。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "sulP751"
+   ],
+   "out": "sulP751_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_c8c8b62268fca29f"
+ ],
+ "functions": [
+  "crc32Int64BatchHash"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "pmull",
+  "crc32"
+ ],
+ "source": "written for this port; interface of matrixorigin/matrixone (Apache-2.0)",
+ "how": "官方版本先整块复制数据，再为每个结果单独写 4 字节；920B 上整数存储的数据和 CRC32CX 抢同样两条流水线，所以很慢。这里把 CRC 用 BFI 并入原值，两个字一次 STP 写出，存储条数减到四分之一；主循环每 32 个字中有 8 个改用 PMULL 做 Barrett 约减，走另一条流水线，与标量 CRC 同时进行。",
+ "notes": "需要 crc32 和 pmull 特性。少于 32 个字时只用标量代码。支持 data 与 hashes 完全重合。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "crc32Int64BatchHash_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_30876b68ed4109e1"
+ ],
+ "functions": [
+  "decodeMatMul32"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port; the path for values of 2^32 and above is the official code of github.com/solana-foundation/solana-go, base58/matmul_arm64.s (Apache-2.0)",
+ "how": "调用方传入的是 58^5 进制的数位（小于 2^30）。intermediate[0..7] 都小于 2^32 时，每个乘积都是 32 位乘 32 位，用 UMLAL 按元素乘每条指令算两列：20 条 UMULL/UMLAL 取代 34 条 MADD 和 34 次表读取；有不小于 2^32 的值时走官方代码，结果对任何输入都与官方相同。",
+ "notes": "独立调用快约六成；下一次输入取决于上一次结果时与官方持平，几次测量在慢 4% 到快 1% 之间（延迟主要是读入和四级乘加链，第 7 列的和分三条链，intermediate[8] 作为第三条链的初值）。判断是否走快速路径要多几条指令，分支可预测。",
+ "gen": []
+}

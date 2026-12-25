@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_afd9f1fd81f41e4b"
+ ],
+ "functions": [
+  "aesInt192BatchGenHashStates"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "aes"
+ ],
+ "source": "written for this port from the semantics of matrixone pkg/container/hashtable (Apache-2.0)",
+ "how": "官方代码一次只算一行，受 AES 延迟限制，而且每行用两条 UMOV 取结果，UMOV 与 AES 共用执行单元。这里对循环做软件流水：每轮完成 4 行，同时开始后面的行；两对 AESE+AESMC 后面固定跟 2～3 条其他向量指令，让四条向量流水线同时工作；两半哈希用 EXT 和 EOR 合并，再用重叠的 16 字节存储写出，不经过通用寄存器。",
+ "notes": "12 行以上走流水循环，更短的和剩下的行每次算 2 行或 1 行，8 行左右只快一成。所有行都算完才返回，写入范围与官方相同；长度必须至少为 1（官方代码对长度 0 不会结束）。允许 data 与 states 是同一块内存（官方代码也可以）。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "192"
+   ],
+   "out": "aesInt192BatchGenHashStates_arm64.s"
+  }
+ ]
+}

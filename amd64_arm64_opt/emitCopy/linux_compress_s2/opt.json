@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_cd17d297ba76460f"
+ ],
+ "functions": [
+  "emitCopy"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port, encoding rules from klauspost/compress s2 (BSD-3-Clause)",
+ "how": "长度不超过 64 时，2 字节和 3 字节两种编码都算出来，用 CCMP/CSEL 选择，返回值和写入位置也不经过分支。",
+ "notes": "长度和偏移固定不变（分支全部猜中）时短编码慢约 0.6 ns；压缩真实数据时长度不可预测，快 1.3～1.8 倍。",
+ "gen": []
+}

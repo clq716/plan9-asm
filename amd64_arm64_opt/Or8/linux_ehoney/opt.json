@@ -1,0 +1,15 @@
+{
+ "variants": [
+  "v_0ef87eba9462ce14"
+ ],
+ "functions": [
+  "Or8"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port",
+ "how": "920B 上字节宽度的独占读写比字宽度的慢，所以改在包含该字节的对齐 32 位字上做 LDAXR/STLXR，其他三个字节用掩码保持不变。",
+ "notes": "对齐的 32 位字不会跨页，不会碰到不可访问的内存。",
+ "gen": [],
+ "cores": 4
+}

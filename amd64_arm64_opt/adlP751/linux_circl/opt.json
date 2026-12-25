@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_cee03b24743a6c3d"
+ ],
+ "functions": [
+  "adlP751"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "官方 9.55 ns（链式 9.73 ns）；两种取数提前量的候选 9.43–9.94 ns（链式 9.49–9.80 ns），都不到 5% 收益。只有一条 24 字进位链，官方已按块交错取数、加法和存储，没有可省的指令。",
+ "source": "amd64_arm64/adlP751/linux_circl"
+}

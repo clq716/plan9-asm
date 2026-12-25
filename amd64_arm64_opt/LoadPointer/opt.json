@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_02387182b9e5d67f"
+ ],
+ "functions": [
+  "LoadPointer"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "只有一次加载。实测 LDAR 与普通 LDR 耗时相同（都不比空调用慢），次序更弱的 LDAPR 也不会更快。",
+ "source": "amd64_arm64/LoadPointer"
+}

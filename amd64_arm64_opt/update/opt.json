@@ -1,0 +1,22 @@
+{
+ "variants": [
+  "v_75a54745e6a3bdd5"
+ ],
+ "functions": [
+  "update"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port; the reference in the test follows xxh32zero.go of github.com/pierrec/lz4 (BSD-3-Clause)",
+ "how": "保存旋转前的值 y = v + x*P2，把乘 P1 和下一个积的加法合成一条 MADDW，每条链只剩 RORW 和 MADDW（3 周期），官方的 MADDW+RORW+MULW 每 16 字节约 5.5 周期。主循环的 x*P2 由 NEON 一条 MUL 算四个字，再用 FMOV/UMOV 送到通用寄存器，标量乘法器只跑依赖链。",
+ "notes": "第一块（buf 或输入的第一块）和最后不足两块的部分用标量 MULW。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "update_arm64.s"
+  }
+ ]
+}

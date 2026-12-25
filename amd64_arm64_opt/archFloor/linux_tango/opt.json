@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_ce9829a19ccc3257"
+ ],
+ "functions": [
+  "archFloor"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "由一条浮点指令（FRINTP、FRINTM、FRINTZ 或 FSQRT）完成，结果与 math 包的定义逐位一致，没有更短的写法。",
+ "source": "amd64_arm64/archFloor/linux_tango"
+}

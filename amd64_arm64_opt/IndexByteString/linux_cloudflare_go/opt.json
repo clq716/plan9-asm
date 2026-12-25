@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_e75290223339f47b"
+ ],
+ "functions": [
+  "IndexByteString"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "how": "官方用 NEON 每轮比较 32 字节，再用多条指令合并成掩码；这里用 SVE，比较指令直接置标志位，每个 32 字节向量只需一条分支，命中后用 brkb 和 cntp 直接得到位置。首个向量用谓词处理任意长度，其后按 32 字节对齐，读取不跨缓存行。",
+ "notes": "与 IndexByte 相同的实现，只是参数为字符串。与官方一样只读字符串内的字节。只有空字符串比官方慢 0.15 ns。",
+ "gen": []
+}

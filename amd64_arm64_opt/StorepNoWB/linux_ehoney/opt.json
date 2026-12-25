@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_6cb58e0dc495589e"
+ ],
+ "functions": [
+  "StorepNoWB"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "只有一次带 release 次序的存储。实测 STLR 2.8 ns，DMB 加 STR 5.4 ns，SWPL 7.6–55 ns，STLR 已是最快。",
+ "source": "amd64_arm64/StorepNoWB/linux_ehoney"
+}

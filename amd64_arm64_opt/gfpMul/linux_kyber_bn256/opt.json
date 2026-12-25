@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_c7224cf0004b612c"
+ ],
+ "functions": [
+  "gfpMul"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py)",
+ "how": "先算完整的 a*b（逐行，MUL/UMULH 与进位链交错），再对低 256 位做两位一组的 Montgomery 约简：m0、m1 由 t0、t1 一次算出（m1 = hi(t0*np0)+t0*np1+t1*np0），第二个商位不必等第一个约简步的乘积，约简链更短；最后加高半部分并用 SUBS/SBCS+CSEL 做一次条件减 p。全是直线代码，无数据相关的分支和访存。",
+ "notes": "独立调用约快 5%，前后依赖的链式调用约快 8%。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "mul",
+    "carry",
+    "nosched"
+   ],
+   "out": "gfpMul_arm64.s"
+  }
+ ]
+}

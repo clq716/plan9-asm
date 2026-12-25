@@ -1,0 +1,26 @@
+{
+ "variants": [
+  "v_b819bc85e7222c3b"
+ ],
+ "functions": [
+  "mulAddVWW"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port",
+ "how": "官方逐字循环，每个字的进位字都要经过一次 ADDS 和一次 ADC。这里每次循环 8 个字，用一条 ADCS 链把乘积低半与错开一个字的高半相加，达到乘法器端口的上限（每字两次乘法加半次写入，约 1.25 个周期）；不足 8 个字的部分按 1、2、4 个字成组处理。",
+ "notes": "z 可以等于 x。试过让 SVE 乘法器分担一半乘积，循环部分最多再快 10%，还要检查向量长度并另备标量版本，没有采用。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "mulAddVWW",
+    "20",
+    "-8",
+    "0"
+   ],
+   "out": "mulAddVWW_arm64.s"
+  }
+ ]
+}

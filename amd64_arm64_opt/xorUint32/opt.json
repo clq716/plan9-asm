@@ -1,0 +1,17 @@
+{
+ "variants": [
+  "v_7bcfae5f94182d6a"
+ ],
+ "functions": [
+  "xorUint32"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "atomics"
+ ],
+ "source": "指令选择来自官方代码（gVisor，Apache-2.0），预取为本项目所加",
+ "how": "在 LSE 原子指令前加 PRFM PSTL1KEEP。920B 对不在本核独占状态的缓存行会在 L1 之外执行 LSE 原子指令，每次 30–56 ns；先取得写权限后只要约 11 ns。",
+ "notes": "去掉了 LL/SC 回退和 CPU 开关变量，需要 LSE（atomics）。连续对同一个字操作时与官方相同；多个线程争抢同一个字时随核的位置从持平到快 3 倍多不等。",
+ "gen": [],
+ "cores": 2
+}

@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_786f86e2f9809770"
+ ],
+ "functions": [
+  "Exp"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "Go src/math/exp_arm64.s (BSD-3-Clause), kept unchanged for the inputs outside the fast path; the fast path was written for this port with the same operations in the same order",
+ "how": "2^-28 ≤ |x| < 512 时只做一次整数范围判断，k 用一条 FMADD 加 copysign(0.5,x)（官方两边都算再选），float64(int(k)) 用 FRINTZ，int(k) 用 SIMD 寄存器里的 FCVTZS，结果 bits(y)+k<<52 在 SIMD 寄存器里相加，省掉通用寄存器往返和乘 1.0；常数从一张表用 LDP 读取。浮点运算与官方相同、顺序相同，结果逐位相同。",
+ "notes": "NaN、无穷、|x|<2^-28 和 |x|≥512 走官方代码。用 4 万个均匀值、4 万个小值、4 万个任意位模式和全部阈值附近的值对比，结果逐位相同（含 NaN 的载荷）。",
+ "gen": []
+}

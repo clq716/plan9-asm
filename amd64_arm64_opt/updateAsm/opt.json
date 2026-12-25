@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_003122f303fd775c"
+ ],
+ "functions": [
+  "updateAsm"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "pmull"
+ ],
+ "source": "改自 MinIO crc64nvme 的 crc64_arm64.s（Copyright (c) 2025 Minio Inc.，保留版权头，许可见该项目 LICENSE）：折叠常量和最后的 Barrett 归约照搬，循环和合并为本移植改写",
+ "how": "每 16 字节仍是 2 次 PMULL（瓶颈，每拍 1 次），但把 EOR3 换成两次 EOR：920B 上 EOR3 和 PMULL 抢同一条流水线，EOR 可用四条；收尾把 8 路折叠改成互不依赖的 14 次 PMULL 加异或树，代替原来的串行链",
+ "notes": "只处理整 128 字节块，其余由调用方处理（同官方）；各长度都不比官方慢",
+ "gen": []
+}
