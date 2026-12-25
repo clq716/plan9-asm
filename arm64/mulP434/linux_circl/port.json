@@ -1,0 +1,23 @@
+{
+ "amd64": [
+  "v_969c3fa04ab86087"
+ ],
+ "core": "limbs.mul_full",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), the Go reference in port_test.go is written for this port",
+ "equality": "bit_exact",
+ "semantics": "z = x*y, exact 896-bit product of two 448-bit integers, 14 limbs; writes 112 bytes at z.",
+ "notes": "汇编由 csrc/gen.py 生成。amd64 的 MULQ 与 MULX 两条路径结果相同，合并为一个函数；amd64 用一层 Karatsuba，这里用逐行乘法，积相同。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "mulP434"
+   ],
+   "out": "mulP434_arm64.s"
+  }
+ ]
+}

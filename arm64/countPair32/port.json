@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_eda7f6ccb9c69e0a"
+ ],
+ "core": "mem.count_adjacent_equal",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port, after arm64/countPair1",
+ "equality": "bit_exact",
+ "semantics": "Returns the number of i with item i equal to item i+1, where b is a sequence of 32-byte items; overlapping runs count every adjacent pair.",
+ "notes": "每个条目的 32 位分量用 uminp 归并成一个掩码再计数，尾部逐条目比较。csrc/countpair.c 用 -DW=2、4、8、16、32 生成同族函数。64 字节和 96 字节（一对和两对条目）实测慢于纯 Go。计数用 32 位通道，最多累加 2^32-1 块就汇总一次，所以超过 512 GB 的输入也正确。",
+ "survivors": {
+  "mov w10, #0xffffffff": "每轮的块数上限 2^32-1，防止 32 位计数溢出；改小只是更早汇总，要 512 GB 以上的输入才用得到，由默认跳过的 TestPortHuge（PORT_HUGE=1）验证"
+ },
+ "gen": [
+  {
+   "c": "csrc/countpair.c",
+   "func": "count_pair",
+   "sig": "func countPair32(b []byte) int",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-DW=32"
+   ],
+   "out": "countPair32_arm64.s"
+  }
+ ]
+}

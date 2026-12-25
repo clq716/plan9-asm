@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_6c3fbb021ba49049"
+ ],
+ "core": "ascii.to_lower",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "dst[i] = src[i] for i < n, with bytes 0x41-0x5a replaced by the byte + 0x20 and every other byte, including 0x80-0xff, copied unchanged. n is min(len(dst),len(src)) as documented; the amd64 code uses the maximum by mistake.",
+ "notes": "64 字节起先用 NEON：翻转第 6 位后查 32 字节表得到要加的 0x20 或 0；尾部用 SVE 谓词。100 字节以上比纯 SVE 循环快。amd64 有缺陷：注释说取两个长度中较小者，跳转条件写反，实际取较大者，长度不等时越界读写（TestPortUpstreamDefect 在 x86 上证实）。本函数按注释取较小者；长度不等的输入不参与录制，只在 arm64 上测试。dst 可与 src 重叠，只要起点不在 src 之后；amd64 在提前 1 到 14 字节时结果错误，所以只在 arm64 上测试。",
+ "survivors": {
+  "nop cmp x8, #0x20": "去掉后沿用 128 字节循环末尾 cmp #127 的标志：剩余不足 127 字节时跳过 32 字节循环，由 SVE 尾部算出相同结果；恰好剩 127 字节时照常进入，也正确。只影响速度"
+ },
+ "gen": [
+  {
+   "c": "csrc/tolower.c",
+   "func": "lower",
+   "sig": "func BytesToLowerASCII(dst, src []byte)",
+   "march": "armv8.2-a+sve",
+   "out": "BytesToLowerASCII_arm64.s"
+  }
+ ]
+}

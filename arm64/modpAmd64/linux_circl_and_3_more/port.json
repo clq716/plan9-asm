@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_fd6d31c71c5c649b"
+ ],
+ "core": "fp25519_4x64.canon",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), whose Go code is the benchmark reference",
+ "equality": "bit_exact",
+ "semantics": "x = x mod 2^255-19, the unique value in [0,p-1], for any 256-bit x; writes 32 bytes at x.",
+ "notes": "函数名去掉 Amd64，改为 modp。对任意 256 位输入，结果都是 [0, p-1] 内的唯一值，与 amd64 逐字节相同。",
+ "survivors": {},
+ "gen": []
+}

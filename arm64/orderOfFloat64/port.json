@@ -1,0 +1,34 @@
+{
+ "amd64": [
+  "v_5c28c84b8a4c84e2"
+ ],
+ "core": "slice.order.f64",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; goOrder, goAscending and goDescending in port_test.go from parquet-go/parquet-go (Apache-2.0)",
+ "equality": "fp_elementwise_exact",
+ "semantics": "Returns +1 if no neighbours satisfy data[i] > data[i+1], else -1 if data[i] >= data[i+1] for all i, else 0; 0 for fewer than two elements. So a NaN is accepted in ascending but not in descending data.",
+ "notes": "长度是 56 的倍数时，amd64 的 AVX-512 路径会多读并比较切片后面的一个元素，结果可能错误；本实现不越界，这些长度只与标量路径对照。含 NaN 时 amd64 两条路径不一致，纯 Go 版本又是第三种规则；本实现与 amd64 标量路径相同：NaN 不破坏升序，但破坏降序。升序数据中出现 NaN 后改用逐向量循环，速度较慢。展开的主循环只在 256 位 SVE 上使用（ext 的偏移是立即数），其他向量长度走逐向量循环，结果相同。主循环按 32 字节对齐读取，用 ext 拼出前一个元素，因为跨缓存行的错位读取较慢。长度 4 和开头就失序的数据实测仍慢于纯 Go，差的是一次汇编调用的开销；长度 15 的降序数据也略慢。",
+ "survivors": {
+  "rn^1 cmp x8, #0x4": "只决定是否进入展开的主循环；不进入时由逐向量循环算出同样的结果",
+  "nop fcmge p2.d, p0/z": "第一轮的 p2 是前面比较留下的全假谓词，只会提前转入逐向量的精确循环，结果不变",
+  "nop ptrue p2.d": "只用于下一条 and，见该条",
+  "nop and p1.b, p1/z, p1.b, p2.b": "whilelt 的结果本来就只含元素首位，与 ptrue 相与不改变它"
+ },
+ "gen": [
+  {
+   "c": "csrc/order.c",
+   "func": "order",
+   "sig": "func orderOfFloat64(data []float64) int",
+   "march": "armv8.2-a+sve",
+   "out": "orderOfFloat64_arm64.s",
+   "cflags": [
+    "-DT=double",
+    "-DBITS=64",
+    "-DFLOAT"
+   ]
+  }
+ ]
+}

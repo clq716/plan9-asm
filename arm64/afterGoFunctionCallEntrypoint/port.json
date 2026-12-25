@@ -1,0 +1,17 @@
+{
+ "amd64": [
+  "v_838842d22801ef57"
+ ],
+ "core": "wazevo.after_go_call_entry",
+ "route": "scalar",
+ "cpu": [],
+ "source": "wazero wazevo/backend/isa/arm64/abi_entry_arm64.s (Apache-2.0)，R27、R20、R19 改为 R2、R17、R1",
+ "equality": "hardware_state",
+ "semantics": "Saves the current frame pointer and stack pointer at ctx+16 and ctx+24 (arm64: also the return address at ctx+32), installs the given stack pointer (amd64: also the frame pointer) and jumps to exec.",
+ "notes": "按上游 arm64 后端的约定：上下文在 R0，另把返回地址 R30 存到 ctx+32，第四个参数 framePointer 不使用；amd64 用 AX，返回地址在栈上，并把 framePointer 装入 BP。stackPointer 须 16 字节对齐。br x17 是原函数就有的尾跳转。测试写入机器码，记录收到的寄存器，破坏 R29 和 R30 后按保存值返回。无 go 基准，纯 Go 无法进入机器码。",
+ "survivors": {},
+ "gen": [],
+ "lint_ok": {
+  "touches R29 (frame pointer)": "保存 R29 是这个函数的约定，只读不写"
+ }
+}

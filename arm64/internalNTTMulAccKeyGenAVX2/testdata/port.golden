@@ -1,0 +1,6 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+random	100	08db28bc2033a15f	58a1cf7ada529caf
+edges	60	44b614960c724928	3ca7aeddcf8ca060
+near	60	6a29f5bb24186908	bcaf392465abc676
+negative	60	634ec2e7cfe0daf8	ea5a1d506d877513
+same	12	fcc1ae8e93b7c892	de16942d8e22fcd6

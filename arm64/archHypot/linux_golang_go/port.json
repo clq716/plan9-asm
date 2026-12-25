@@ -1,0 +1,16 @@
+{
+ "amd64": [
+  "v_795b3842dbb82ed4"
+ ],
+ "core": "math.hypot.f64",
+ "route": "scalar",
+ "cpu": [],
+ "source": "golang/go src/math/hypot_amd64.s (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Returns max*sqrt(1+(min/max)^2) of |p|,|q| in f64 with separate roundings; +Inf if either is infinite, else NaN if either is NaN, +0 if both are zero.",
+ "notes": "与 amd64 逐位一致（1+q*q 不融合）；Go 标准库在 arm64 上的通用版本会融合乘加，末位可能不同。实测仍慢于纯 Go：耗时主要是一次除法和一次开方，汇编调用不能内联，参数和结果要经过内存。",
+ "survivors": {
+  "rn^1 fcmp d3, d3": "只检查 d3 是否为 NaN；另一个寄存器 d2 只有在 d3 也是 NaN 时才可能是 NaN，标志 V 相同"
+ },
+ "gen": []
+}

@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_d6c6df6c016a7f66"
+ ],
+ "core": "mlkem.compress_encode.d11",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; upstream/ holds the NEON version of emmansun/gmsm (MIT) as the benchmark baseline only",
+ "equality": "bit_exact",
+ "semantics": "round(2^11*f[i]/3329) mod 2^11, packed little-endian at 11 bits; writes 352 bytes.",
+ "notes": "函数名中的 AVX2 改为 NEON。系数须在 [0,3329) 内，与原版相同；范围外的输入两边都不保证结果。只写 352 字节，不越界。执行的分支和访问的地址与数据无关。汇编由 csrc/pack.py 做软件流水并分配寄存器（csrc/sched.py 由 arm64/makeHintPolyGamma88AVX2 的同名文件扩充而来），生成时需要 clang 编码，结果固定。每个环元素实测 40.1 ns，上游 gmsm 的 NEON 版本 142 ns。",
+ "survivors": {
+  "mov x9, #0xdda0": "乘数 round(2^(31+d)/3329) 的低位有余量：乘数偏移 -119 到 +516 之内时，全部 3329 个输入的结果都不变，而这个变异只把乘数改动 1"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/pack.py",
+    "enc",
+    "11",
+    "11"
+   ],
+   "out": "ringCompressAndEncode11NEON_arm64.s"
+  }
+ ]
+}

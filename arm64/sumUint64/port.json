@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_ea2a477deb29a6bc"
+ ],
+ "core": "vec.add.u64",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "x[i] = x[i] + y[i] modulo 2^64 for i < min(len(x), len(y)); y is unchanged and nothing is returned.",
+ "notes": "x 可与 y 重叠，只要起点不在 y 之后；重叠而起点在后时，原版两条路径的结果也不一致。主循环用 NEON，尾部用 SVE 谓词。csrc/addinplace.c 用 -DW=8、16、32、64 生成同族函数。1 个和 3 个元素的输入实测仍慢于纯 Go。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/addinplace.c",
+   "func": "add_inplace",
+   "sig": "func sumUint64(x []uint64, y []uint64)",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DW=64"
+   ],
+   "out": "sumUint64_arm64.s"
+  }
+ ]
+}

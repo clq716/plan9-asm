@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_43ce09176c1e4754"
+ ],
+ "core": "vec.min.i64",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the signed minimum of the 128 int64 values of the block; writes only the return value.",
+ "notes": "函数名中的 AVX2 改为 SVE。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/blockmin.c",
+   "func": "block_min",
+   "sig": "func blockMinInt64SVE(block *[blockSize]int64) int64",
+   "march": "armv8.2-a+sve",
+   "out": "blockMinInt64SVE_arm64.s"
+  }
+ ]
+}

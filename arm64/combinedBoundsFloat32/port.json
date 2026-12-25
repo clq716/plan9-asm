@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_245b527b1d1c5d93"
+ ],
+ "core": "vec.minmax.f32",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_reduction_order",
+ "semantics": "Returns minimum and maximum of all len(data) float32 values, (0,0) for an empty slice; for NaN-free data this is the ordinary numeric min/max.",
+ "notes": "输入不应含 NaN：此时结果不确定，amd64 的两条路径结果也不一致。结果为零时符号不确定。长度 4 仍慢于纯 Go，差的是一次汇编调用的开销。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/bounds.c",
+   "func": "bounds",
+   "sig": "func combinedBoundsFloat32(data []float32) (min, max float32)",
+   "march": "armv8.2-a+sve",
+   "out": "combinedBoundsFloat32_arm64.s"
+  }
+ ]
+}

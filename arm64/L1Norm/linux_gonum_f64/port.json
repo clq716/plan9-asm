@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_7a80a77813f7c6e9"
+ ],
+ "core": "vec.l1norm.f64.4x2",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_reduction_order",
+ "semantics": "Returns the sum of |x[i]| over len(x) elements with free grouping; +Inf if an element is infinite and none is NaN.",
+ "notes": "求和分组与 amd64 不同，末尾几位可能和 amd64 不一样；测试按误差上界判断。某个通道的和已经是 +Inf、又加上一个 +Inf 时 amd64 返回 NaN（max(p+x, p-x) 中 Inf-Inf），这是原版的缺陷；本实现按文档中的 Go 语义返回 +Inf，由单独的测试覆盖。长度 8 以内实测仍慢于纯 Go，差的是一次汇编调用的开销。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/sum.c",
+   "func": "sum",
+   "sig": "func L1Norm(x []float64) (sum float64)",
+   "march": "armv8.2-a+sve",
+   "out": "L1Norm_arm64.s",
+   "cflags": [
+    "-DABS"
+   ]
+  }
+ ]
+}

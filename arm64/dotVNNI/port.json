@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_be934bb98a643558"
+ ],
+ "core": "vec.dot.i8",
+ "route": "neon",
+ "cpu": [
+  "asimddp"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the wrapping int32 sum of a[i]*b[i] over len(a) int8 elements, len(a) a multiple of 64.",
+ "notes": "SDOT 直接支持有符号乘有符号，不需要 amd64 的加 128 修正。只使用 a 的长度，不检查 b。长度不是 64 的倍数时 amd64 会越界读并且不停止，本版本忽略余下的元素。",
+ "survivors": {
+  "junk ldr x3": "b 的长度不使用，与原版一样只看 a 的长度"
+ },
+ "gen": [
+  {
+   "c": "csrc/dot.c",
+   "func": "dot",
+   "sig": "func dotNEON64(a, b []int8) int32",
+   "march": "armv8.2-a+dotprod",
+   "cflags": [
+    "-DSTEP=64"
+   ],
+   "out": "dotNEON64_arm64.s"
+  }
+ ]
+}

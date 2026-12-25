@@ -1,0 +1,31 @@
+{
+ "amd64": [
+  "v_eae5224f6dad4e79"
+ ],
+ "core": "dict.minmax.i64",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the signed minimum and maximum of dict[indexes[i]] over all i and err = 0; (0,0,0) for no indexes; err = 1 as soon as an index is >= len(dict) (min/max then unspecified partial values).",
+ "notes": "汇编只返回两个结果，用 min > max 表示下标越界，由 Go 包装函数换成 err。出错时 amd64 返回与路径有关的部分结果，本实现返回 0、0，测试只比较 err。amd64 用 len(dict) 的低 32 位检查下标，本实现用完整长度。每 16 个下标先用一次 umaxv 检查，再逐个标量加载；最后一组与前一组重叠，结果不受影响。一半元素用 NEON 比较，一半用通用寄存器的 cmp、csel，两类指令不争用执行单元，实测比全部或四分之三用 NEON 快。长度 3 实测仍慢于纯 Go，长度 15 左右持平，差的是调用开销。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/dict.c",
+   "func": "dict_bounds",
+   "sig": "func dictionaryMinMaxInt64(dict []int64, indexes []int32) (min, max int64)",
+   "march": "armv8.2-a",
+   "out": "dictionaryBoundsInt64_arm64.s",
+   "cflags": [
+    "-DT=long",
+    "-DE=s64",
+    "-DBITS=64",
+    "-DV=int64x2_t",
+    "-DMINV=(-0x7fffffffffffffffL-1)",
+    "-DMAXV=0x7fffffffffffffffL",
+    "-DMIX"
+   ]
+  }
+ ]
+}

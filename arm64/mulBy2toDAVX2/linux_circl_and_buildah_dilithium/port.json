@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_21a087658c61b1e3"
+ ],
+ "core": "dilithium.mul_2toD.u32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; refOp in port_test.go from cloudflare/circl (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "p[i]=q[i]<<13 for 256 uint32, wrapping.",
+ "notes": "不约减，移出 32 位的部分丢弃，与原版相同；p 可以与 q 相同。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/mulBy2toD.c",
+   "func": "shift_neon",
+   "sig": "func mulBy2toDNEON(p *[256]uint32, q *[256]uint32)",
+   "march": "armv8.2-a",
+   "out": "mulBy2toDNEON_arm64.s"
+  }
+ ]
+}

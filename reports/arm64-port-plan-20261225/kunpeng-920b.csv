@@ -1,0 +1,180 @@
+类型,指令或组合,周期数
+吞吐倒数,neon add.4s,0.278
+延迟,neon add.4s,2.13
+吞吐倒数,neon eor.16b,0.278
+延迟,neon eor.16b,2.13
+吞吐倒数,neon cmeq.16b,0.278
+吞吐倒数,neon mul.4s,0.556
+延迟,neon mul.4s,3.34
+吞吐倒数,neon fadd.4s,0.278
+延迟,neon fadd.4s,2.23
+吞吐倒数,neon fmul.4s,0.499
+延迟,neon fmul.4s,3.35
+吞吐倒数,neon fmla.4s,0.278
+延迟,neon fmla.4s,4.46
+延迟,neon fmla.4s(acc),2.23
+吞吐倒数,neon fdiv.4s,2.509
+吞吐倒数,neon fdiv.2d,3.067
+吞吐倒数,neon umin.16b,0.278
+吞吐倒数,neon tbl1,0.278
+吞吐倒数,neon tbl{1},0.278
+延迟,neon tbl{1},2.23
+吞吐倒数,neon tbl{2},0.278
+吞吐倒数,neon tbl{4},0.862
+吞吐倒数,neon umull.2d,0.556
+吞吐倒数,neon umlal.2d,0.556
+延迟,neon umlal.2d(acc),2.13
+吞吐倒数,neon udot.4s,0.298
+延迟,neon udot.4s(acc),2.13
+吞吐倒数,neon ushr.4s,0.278
+吞吐倒数,neon sli.4s,0.286
+吞吐倒数,neon ushl.4s,0.278
+吞吐倒数,neon xar.2d,1.113
+吞吐倒数,neon eor3,1.113
+吞吐倒数,neon bcax,1.113
+吞吐倒数,neon cnt.16b,0.278
+吞吐倒数,neon addv.16b,0.556
+吞吐倒数,neon umaxv.16b,0.556
+吞吐倒数,neon addp.16b,0.278
+吞吐倒数,neon shrn.8b,0.278
+延迟,fmov x<-d->x,5.58
+延迟,shrn+fmov+fmov (movemask),10.04
+吞吐倒数,aese+aesmc,0.556
+延迟,aese+aesmc,2.23
+吞吐倒数,pmull.1q,1.113
+延迟,pmull.1q,2.23
+吞吐倒数,sha256h,1.113
+延迟,sha256h,4.46
+吞吐倒数,sha256su1,1.113
+吞吐倒数,sha512h,1.113
+延迟,sha512h,2.23
+吞吐倒数,sha1c,1.113
+延迟,sha1c,4.46
+吞吐倒数,sm4e,1.113
+延迟,sm4e,4.46
+吞吐倒数,sm3tt1a,1.113
+吞吐倒数,scalar add,0.298
+吞吐倒数,scalar mul,0.556
+吞吐倒数,scalar umulh,0.556
+吞吐倒数,scalar madd,0.556
+吞吐倒数,scalar extr/ror,0.298
+吞吐倒数,scalar eor-lsl,0.556
+吞吐倒数,scalar add-lsl3,0.556
+延迟,scalar mul,3.34
+延迟,scalar umulh,3.35
+延迟,adcs chain,0.61
+吞吐倒数,adds+adcs+adcs+adc (4limb),1.78
+吞吐倒数,crc32cx,0.556
+延迟,crc32cx,2.07
+吞吐倒数,rbit+clz,0.586
+吞吐倒数,csel,0.344
+吞吐倒数,ldr q (L1),0.556
+吞吐倒数,"ldp q,q (L1)",0.556
+吞吐倒数,ldr x (L1),0.556
+延迟,ldr x (L1 ptr chase),4.46
+吞吐倒数,str q (L1),0.592
+吞吐倒数,"stp q,q (L1)",1.335
+吞吐倒数,sve add.s,0.556
+延迟,sve add.s,2.23
+吞吐倒数,sve eor.d,0.556
+吞吐倒数,sve fadd.s,0.556
+吞吐倒数,sve fmul.s,0.556
+延迟,sve fmul.s,3.34
+吞吐倒数,sve fmla.s,0.557
+延迟,sve fmla.s(acc),2.23
+吞吐倒数,sve mla.s,1.113
+吞吐倒数,sve mul.s,1.113
+吞吐倒数,sve mul.d,1.113
+吞吐倒数,sve umulh.d,1.113
+吞吐倒数,sve udot.s,0.556
+吞吐倒数,sve tbl.b,0.556
+吞吐倒数,sve lsr.s imm,0.556
+吞吐倒数,sve lsl.s var,0.556
+吞吐倒数,sve umin.b pred,0.556
+吞吐倒数,sve sel.b,0.556
+吞吐倒数,sve cmpeq.b,0.682
+吞吐倒数,sve compact.s,1.114
+吞吐倒数,sve cnt.b,0.556
+吞吐倒数,sve cnt.d,0.556
+吞吐倒数,sve uaddv.d,0.556
+吞吐倒数,sve whilelo.b,0.584
+延迟,sve cmpeq+brkb+cntp,17.85
+吞吐倒数,sve ld1b (L1 32B),0.556
+吞吐倒数,sve ldr z (L1 32B),0.556
+吞吐倒数,sve st1b (L1 32B),1.335
+吞吐倒数,sve ld1w gather.s,6.695
+吞吐倒数,sve ld1d gather.d,4.966
+吞吐倒数,nop,0.195
+吞吐倒数,mix 4neon+3add,0.195
+吞吐倒数,mix 2ldr q+4 eor,0.206
+吞吐倒数,mix 2ld1b z+2 eor z,0.496
+吞吐倒数,mix 2 eor z+2 eor v,0.45
+吞吐倒数,"sve eor3-like (eor z,p)",0.556
+吞吐倒数,sve revb.d,0.556
+吞吐倒数,sve splice.b,2.23
+吞吐倒数,sve uzp1.b,0.556
+吞吐倒数,sve punpklo+,0.556
+吞吐倒数,sve ptest/b.first,0.779
+吞吐倒数,neon ld1 {4x16b},1.113
+吞吐倒数,neon ld2 {2x16b},1.113
+吞吐倒数,neon ld4 {4x16b},4.455
+吞吐倒数,neon st1 {4x16b},3.096
+吞吐倒数,neon ins lane from x,0.556
+吞吐倒数,neon umov x from v,0.556
+吞吐倒数,neon sqdmulh.4s,0.556
+吞吐倒数,neon sqrdmulh.8h,0.556
+吞吐倒数,neon mul.8h,0.556
+吞吐倒数,neon umull.8h,0.556
+吞吐倒数,neon smull.4s,0.556
+吞吐倒数,neon mul.16b,0.556
+吞吐倒数,neon pmull.8h,1.113
+吞吐倒数,neon uaddlv.8h,0.556
+吞吐倒数,neon fsqrt.4s,4.738
+吞吐倒数,neon fcvtzs.4s,0.556
+吞吐倒数,neon frintm.4s,0.556
+吞吐倒数,neon fmax.4s,0.278
+吞吐倒数,neon saba.4s,0.278
+吞吐倒数,neon smlal.4s,0.556
+吞吐倒数,neon ext.16b,0.278
+吞吐倒数,neon dup.4s lane,0.278
+吞吐倒数,neon rev64.4s,0.278
+吞吐倒数,neon bsl.16b,0.306
+吞吐倒数,scalar udiv x,7.801
+吞吐倒数,"scalar ldp x,x (L1)",0.556
+吞吐倒数,"scalar stp x,x (L1)",0.605
+吞吐倒数,scalar ldrb idx,0.556
+吞吐倒数,scalar cmp+b.ne nt,0.612
+吞吐倒数,sve fdiv.s,5.016
+吞吐倒数,sve ummla.s,1.113
+吞吐倒数,neon ummla.4s,0.748
+吞吐倒数,neon add.16b,0.278
+吞吐倒数,neon add.8h,0.278
+吞吐倒数,neon add.2d,0.278
+吞吐倒数,neon sub.4s,0.278
+吞吐倒数,neon sub.2d,0.278
+吞吐倒数,neon umin.4s,0.278
+吞吐倒数,neon addp.4s,0.278
+吞吐倒数,neon cmhi.4s,0.278
+吞吐倒数,neon sqadd.4s,0.278
+吞吐倒数,neon uqsub.16b,0.278
+吞吐倒数,neon mla.4s,0.556
+吞吐倒数,sve add.b,0.556
+吞吐倒数,sve add.h,0.556
+吞吐倒数,sve add.d,0.556
+吞吐倒数,neon add.4s dst!=0,0.28
+吞吐倒数,"neon add.4s src v28,v29",0.278
+吞吐倒数,neon add+eor alt,0.278
+吞吐倒数,rotr32 shl+sri,0.556
+吞吐倒数,rot16 rev32.8h,0.278
+吞吐倒数,2xeor vs eor3,0.556
+吞吐倒数,uaddl.2d,0.278
+吞吐倒数,uaddw.2d,0.278
+吞吐倒数,xtn.2s,0.278
+吞吐倒数,sshll.4s,0.278
+吞吐倒数,mul+umulh pairs,1.112
+吞吐倒数,adcs x20,0.612
+吞吐倒数,sbcs x20,0.612
+延迟,adcs data+flag,1.11
+吞吐倒数,bfi/ubfx,0.292
+吞吐倒数,lsrv,0.292
+吞吐倒数,bic/and,0.292

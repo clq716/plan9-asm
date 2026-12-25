@@ -1,0 +1,32 @@
+{
+ "amd64": [
+  "v_64116e3438edb8b6",
+  "v_2a57be127eaa092d"
+ ],
+ "core": "vec.add.f32",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_elementwise_exact",
+ "semantics": "y[i] = x1[i] + x2[i] in f32 for 0 <= i < len(x1); writes exactly len(x1) elements of y.",
+ "notes": "NaN 只保证是 NaN，符号和载荷可能不同。输出可与输入重叠，只要起点不在输入之后。x2、y 的长度不检查，与 amd64 相同。主循环用 NEON，每轮 8 个向量，尾部用 SVE 谓词。n=3 时实测仍慢于纯 Go。",
+ "survivors": {
+  "junk ldr x3, [sp, #40]": "x2 的长度，与 amd64 一样不使用",
+  "junk ldr x5, [sp, #64]": "y 的长度，与 amd64 一样不使用"
+ },
+ "gen": [
+  {
+   "c": "csrc/elementwise.c",
+   "func": "op_slices",
+   "sig": "func AddSVE32(x1 []float32, x2 []float32, y []float32)",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DW=32",
+    "-DOP=add"
+   ],
+   "out": "AddSVE32_arm64.s"
+  }
+ ]
+}

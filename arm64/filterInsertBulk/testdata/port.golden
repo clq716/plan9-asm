@@ -1,0 +1,7 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+blocks1	25	8b27c47e934be127	65f510ef3dc42dfb
+blocks2	25	3aab2abead305de4	582696860776f078
+blocks3	25	9dfde9bee272bc8a	80fad07d40f96cec
+blocks13	25	7476aa2e74119444	e81be6e24033f191
+blocks100	25	87ce3c90af92a65c	db90cf6a223219e6
+blocks16397	5	9382b5805f6ce12c	e28bcd7736e6387a

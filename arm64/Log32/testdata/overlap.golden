@@ -1,0 +1,17 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+distance-11	9	37f13515dde4eef7	aef47410256a70c1
+distance-10	9	66793bd61aa66c22	5a079a22fcd22ad1
+distance-9	9	103a32f085407f9d	4abcd055b0039fe6
+distance-8	9	d9c4c85a6d8cfbfb	d9a609fb64a1b03f
+distance-7	9	40e18d583dc1fac7	504c33284c10dfd9
+distance-6	9	608a9e273216f26a	d50a2bdefde5961e
+distance-5	9	7c92be99190db937	87bc1e2865d79132
+distance-4	9	1426d89b260ef7ce	fada8230719f78ae
+distance-3	9	f0d97ba5df622ceb	a42b433688d06af3
+distance-2	9	25ef8a44ac676b28	c5fb034ad0e5a41e
+distance-1	9	eefa97843917c3ef	0cf3498385d5f45d
+distance0	9	790bae5733a830c2	2d800329e1ff41fd
+distance8	8	20bb805a835bdcb6	daac4339ee1ef6fe
+distance9	8	69a73e2ec98c6d15	68cabe7470d4ed8a
+distance10	8	b3ded8c61326b7ef	e47522504d71555f
+distance11	8	98cfcbbd27037af3	625ab17d940631d4

@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_e7855f5801b52ed3"
+ ],
+ "core": "i64.add",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns n+m mod 2^64; reads two stack words and writes only the result.",
+ "notes": "函数极短，实测仍慢于纯 Go：编译器会内联同样的指令，这里多出一次汇编调用。日常应直接用纯 Go。原汇编注释写返回 int32，声明与代码都是 64 位，按 64 位实现。",
+ "survivors": {},
+ "gen": []
+}

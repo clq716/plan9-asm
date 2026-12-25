@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_eff6faafc743c648"
+ ],
+ "core": "simdjson.load_const.backslash",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; escape arithmetic follows simdjson (Apache-2.0), semantics from minio/simdjson-go (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "Broadcasts 0x5c into all 64 bytes of Z16.",
+ "notes": "原函数只把常量装入 Z16，Go 观察不到；本移植写成汇编宏 INIT_ODD_BACKSLASH_SEQUENCES，与使用该常量的 BACKSLASH_MASK、ODD_ENDS 一起由可从 Go 调用的 _find_odd_backslash_sequences 包装并测试，原汇编也只能通过对应的调用者测试。prev 只能是 0 或 1；输入至少 64 字节，不检查。",
+ "survivors": {},
+ "gen": []
+}

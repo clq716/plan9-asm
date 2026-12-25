@@ -1,0 +1,28 @@
+{
+ "amd64": [
+  "v_a223d1dde2800732"
+ ],
+ "core": "vec.addconst.f64",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_elementwise_exact",
+ "semantics": "x[i] = x[i] + alpha in f64 for every i < len(x), in place.",
+ "notes": "NaN 只保证是 NaN，符号和载荷可能不同。主循环用 NEON，每轮 8 个向量，尾部用 SVE 谓词。实测 n=8 及更短时仍慢于纯 Go。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/elementwise.c",
+   "func": "op_const_inplace",
+   "sig": "func AddConst(alpha float64, x []float64)",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DW=64",
+    "-DOP=add"
+   ],
+   "out": "AddConst_arm64.s"
+  }
+ ]
+}

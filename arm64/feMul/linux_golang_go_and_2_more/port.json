@@ -1,0 +1,23 @@
+{
+ "amd64": [
+  "v_524b1f38e31b106b"
+ ],
+ "core": "fp25519_5x51.mul",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py); arithmetic and carry order from crypto/internal/fips140/edwards25519/field/fe_generic.go of Go 1.26 (BSD-3-Clause), whose Go code is the benchmark reference",
+ "equality": "bit_exact",
+ "semantics": "out = a*b mod 2^255-19 in radix 2^51 with two carry passes over all limbs at once (column sums, then carryPropagate); writes 40 bytes at out, limbs slightly above 2^51 possible.",
+ "notes": "汇编由 csrc/gen.py 生成：列表调度器按鲲鹏 920B 的乘法与整数端口安排指令，再分配寄存器。128 位列和的项序不影响结果；两次进位都与 amd64 一样同时对全部 limb 进行，结果 limb 与 amd64、feMulGeneric 逐位相同。输入 limb 约定低于 2^52，这时结果 limb 低于 2^51+2^14；输入在 2^54 以内时乘积仍正确，结果 limb 低于 2^51+2^15。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "feMul"
+   ],
+   "out": "feMul_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_1c9a9d295f5117b5"
+ ],
+ "core": "farmhash.fingerprint64",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port after the Go code of github.com/dgryski/go-farm (MIT)",
+ "equality": "bit_exact",
+ "semantics": "Returns the 64-bit FarmHash fingerprint (farmhashna naHash64) of s; reads only s and writes only the return value.",
+ "notes": "主循环每 64 字节约 39 条整数运算（含 4 次乘法）；带乘法时整数单元实测每周期只能完成约 3.5 条，因此约 11 周期一轮，实测 11.3 周期。瓶颈是运算条数，不是依赖链，所以展开两轮、调整加法次序或用 NEON 预先求消息和都不会更快。1 到 3 字节的输入按无符号字节扩展，与原版一致。约 64 字节以内实测仍慢于纯 Go，差距来自 ABI0 调用（约 2 ns）。256 字节时只快约 1.05 倍：由 100 与 256 字节的实测之差推算，每轮约 12 周期，末轮和最后的混合固定约 49 周期，占一半以上，这部分与纯 Go 的运算相同。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/farm64.c",
+   "func": "fingerprint64",
+   "sig": "func Fingerprint64(s []byte) uint64",
+   "march": "armv8.2-a",
+   "out": "Fingerprint64_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_dcbe1ba06c391189"
+ ],
+ "core": "xor.delta4_forward",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; refFwd in port_test.go from v2fly/v2ray-core (MIT)",
+ "equality": "bit_exact",
+ "semantics": "For 32-bit words from index 1 upward: x[i] ^= x[i-1] using the updated previous word (running prefix XOR); in place.",
+ "notes": "原版只接受不小于 8 的 4 的倍数，其他长度会越界；此版接受任意长度，结果与上游 Go 循环 x[i] ^= x[i-4] 相同，这部分只在 arm64 上测试。主循环用 NEON，尾部用 SVE 谓词。8 和 28 字节实测仍慢于纯 Go。前缀异或先按步长 4 个字累加，再用两次 EXT 合并，跨向量的依赖每两个向量只有一次异或。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/xorfwd.c",
+   "func": "xorfwd",
+   "sig": "func xorfwd(x []byte)",
+   "march": "armv8.2-a+sve",
+   "out": "xorfwd_arm64.s"
+  }
+ ]
+}

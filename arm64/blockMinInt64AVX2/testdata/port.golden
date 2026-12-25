@@ -1,0 +1,26 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+random g0	4	c81ba66e02490df2	1af50189a00dcf79
+positive g0	4	69aed152fe2af086	74158bd5d1485171
+random g1	4	11305b4aacd0ed95	5e20fd75890cfd6f
+positive g1	4	64b8bcd56a81b79b	04d5c325d723f612
+random g2	4	bfab7d345508dcd3	a824e46f6e9a8732
+positive g2	4	95a8f89835d7a188	b9211c66dc0618d5
+random g3	4	e12bd4456c2323d4	fa3a5b716f7f3441
+positive g3	4	27bfc214504142d6	beddd4d1220764e7
+random g4	4	98cb31f27723a7dc	e15552cdb80d93ea
+positive g4	4	487180ca28062bc6	e7cebc400b524b04
+random g5	4	831957fe09d2eced	a1423b0e092f0ca3
+positive g5	4	ae390482a5afee74	3d8a46c71e7cf4d4
+random g6	4	b2a235a4ed86864d	5d3142bc615e11d2
+positive g6	4	2d9d2867aa790419	28838ad34400bd30
+random g7	4	29492c7f17a23c5a	6d112c1ed4032eb5
+positive g7	4	ad0d7ec346aedef5	98b527427a2f3bb8
+max	2	88d3163296157a92	93bb13fac635fa8c
+single 0	64	49b8825a63f27e70	fa56cca6c53aeabe
+single 1	64	ae0adb945dfdc1c6	fa56cca6c53aeabe
+single 2	64	ba5677cbf0968a4c	fa56cca6c53aeabe
+single 3	64	6b73f93c2f2916d7	fa56cca6c53aeabe
+single 4	64	20cef71b961cd0f7	fa56cca6c53aeabe
+single 5	64	a3b9eca33b5448e0	fa56cca6c53aeabe
+single 6	64	d3de0377684d5abc	fa56cca6c53aeabe
+single 7	64	e9d106c71bc14203	fa56cca6c53aeabe

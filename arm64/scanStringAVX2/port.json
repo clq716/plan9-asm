@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_5023a6ac3dd3bff7"
+ ],
+ "core": "bytes.any_in_nibble_tables",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns 1 if some byte b of the n bytes at p has Lo[b&15] & Hi[b>>4] != 0, where tables points to Lo[16] followed by Hi[16], else 0.",
+ "notes": "128 字节主循环用 NEON，尾部用 SVE 谓词。amd64 要求 n >= 32（n 不是 32 的倍数时从 p+n-32 读最后一块），本版接受任意 n，n < 32 只在 arm64 上单独测试。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/scan.c",
+   "func": "scan_string",
+   "sig": "func scanStringSVE(p unsafe.Pointer, n int, tables *nibbleTables) int",
+   "march": "armv8.2-a+sve",
+   "out": "scanStringSVE_arm64.s"
+  }
+ ]
+}

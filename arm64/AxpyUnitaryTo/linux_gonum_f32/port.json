@@ -1,0 +1,28 @@
+{
+ "amd64": [
+  "v_5f9ee0039dacd14a"
+ ],
+ "core": "vec.axpy.f32",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_elementwise_exact",
+ "semantics": "dst[i] = alpha*x[i] + y[i] in f32, two roundings, for i < min(len(dst), len(x), len(y)).",
+ "notes": "乘和加分别舍入，不用 fmla；NaN 载荷不保证相同。主循环用 NEON，尾部用 SVE 谓词。n=3 时实测慢于纯 Go，n>=16 更快。dst 可与 x、y 重叠，只要起点在它们之前（含相同），或至少在其后 16 个元素。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/axpy.c",
+   "func": "axpy_to",
+   "sig": "func AxpyUnitaryTo(dst []float32, alpha float32, x, y []float32)",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-ffp-contract=off",
+    "-DTO"
+   ],
+   "out": "AxpyUnitaryTo_arm64.s"
+  }
+ ]
+}

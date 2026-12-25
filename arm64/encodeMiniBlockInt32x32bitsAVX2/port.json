@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_e438da09232ea6ef"
+ ],
+ "core": "bitpack.pack32.i32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Copies the 128 bytes of src to dst (width-32 packing of 32 little-endian int32 values).",
+ "notes": "先读完全部输入再写出，与 amd64 一样允许 dst 与 src 任意重叠。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/mini.c",
+   "func": "copy_block",
+   "sig": "func encodeMiniBlockInt32x32bits(dst *byte, src *[miniBlockSize]int32)",
+   "march": "armv8.2-a",
+   "out": "encodeMiniBlockInt32x32bits_arm64.s"
+  }
+ ]
+}

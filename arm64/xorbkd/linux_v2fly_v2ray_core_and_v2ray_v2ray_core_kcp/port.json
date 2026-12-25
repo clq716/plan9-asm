@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_a9d94730459e8b7f"
+ ],
+ "core": "xor.delta4_backward",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; refBkd in port_test.go from v2fly/v2ray-core (MIT)",
+ "equality": "bit_exact",
+ "semantics": "For 32-bit words from the end down to index 1: x[i] ^= x[i-1], i.e. each word is XORed with the original previous word; in place.",
+ "notes": "原版只接受不小于 8 的 4 的倍数，其他长度会越界；此版接受任意长度，结果与上游 Go 循环 x[i] ^= x[i-4] 相同，这部分只在 arm64 上测试。主循环用 NEON，尾部用 SVE 谓词。8 字节实测仍慢于纯 Go。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/xorbkd.c",
+   "func": "xorbkd",
+   "sig": "func xorbkd(x []byte)",
+   "march": "armv8.2-a+sve",
+   "out": "xorbkd_arm64.s"
+  }
+ ]
+}

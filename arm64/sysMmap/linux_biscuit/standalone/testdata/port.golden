@@ -1,0 +1,14 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+zero length	1	034fad04047d2a30	7f104f7936b0a76e
+neither shared nor private	1	535d6b2d513bc95b	7f104f7936b0a76e
+unaligned offset	1	0ef67a903470a1d3	7f104f7936b0a76e
+unaligned fixed address	1	f720b0bf1b8ab827	7f104f7936b0a76e
+bad descriptor	1	f5a576f4ef2bb4c1	8f5558b103fac598
+write-only descriptor	1	8ca17e6427239cee	0576e35a4c162b76
+length 2^62	1	8f84221d7b65fbe8	2621e8b9b82aac7e
+length 2^64-1	1	3a086a54bbee900d	2621e8b9b82aac7e
+address 2^60	1	f720b0bf1b8ab827	2621e8b9b82aac7e
+occupied address	1	6b75504d42096fb1	cc691866d07a65e9
+anonymous	12	34bec5da7adff3d2	916677d6a14e80fc
+file	7	64f9433896f729a2	bd4eb690b7395a9c
+hackmode	4	5d9849690de9b741	9c5288e8f28aa1f1

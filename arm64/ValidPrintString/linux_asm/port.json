@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_94206c9f22353c45"
+ ],
+ "core": "ascii.valid_print",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns true when every byte of s is in 0x20..0x7e (empty string: true).",
+ "notes": "主循环最多每 1 KB 检查一次，8 个最大值分开累积，长输入比每 128 字节检查一次快。代价是非法字节很靠前时也要读完 1 KB：4 KB 输入的首字节非法时约 20 ns，逐字节检查的纯 Go 只要 1.5 ns。8 字节输入实测慢于纯 Go（调用开销）。amd64 目录里的 tables_amd64.s 把 cpu.X86 固定为只读 0，测试先用 mprotect 改为可写再切换到 AVX2 路径。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/valid.c",
+   "func": "valid",
+   "sig": "func ValidPrintString(s string) bool",
+   "march": "armv8.2-a+sve",
+   "out": "ValidPrintString_arm64.s"
+  }
+ ]
+}

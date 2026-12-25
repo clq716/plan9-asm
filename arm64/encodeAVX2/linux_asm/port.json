@@ -1,0 +1,32 @@
+{
+ "amd64": [
+  "v_568d741cece05613"
+ ],
+ "core": "base64.encode_blocks",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; portLUT in port_test.go from segmentio/asm (MIT-0)",
+ "equality": "bit_exact",
+ "semantics": "Encodes whole 24-byte blocks of src to 32 characters each while at least 32 bytes remain (first block unconditional) and returns (bytes written, bytes consumed); no padding or tail handling.",
+ "notes": "返回值与 amd64 完全一致（首块无条件处理，之后剩余不少于 32 字节才继续）。lut 沿用 amd64 的 32 字节布局，调用方无须改表。只读写切片范围内的数据；短于 24 字节返回 0、0。主循环由 csrc/pass.py 生成内联汇编：每轮收尾上一块并开始下一块。LD4、ST4、ST3 在这颗 CPU 上很慢，因此用 TBL 和移位代替。dst 可与 src 重叠，只要写入区的末尾不在已消费字节的末尾之后，即每块至少提前 8 字节。",
+ "survivors": {
+  "ldr x1, [sp, #16]": "dst 的长度不使用，容量由调用方保证，与原版相同"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/pass.py",
+    "encode"
+   ],
+   "out": "csrc/pass.h"
+  },
+  {
+   "c": "csrc/encode.c",
+   "func": "encode",
+   "sig": "func encodeNEON(dst []byte, src []byte, lut *int8) (int, int)",
+   "march": "armv8.2-a",
+   "out": "encodeNEON_arm64.s"
+  }
+ ]
+}

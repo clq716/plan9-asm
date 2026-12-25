@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_afc212e5c0b3d969"
+ ],
+ "core": "fp25519_4x64.add",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), whose Go code is the benchmark reference",
+ "equality": "bit_exact",
+ "semantics": "z = x+y mod 2^255-19 as 256-bit little-endian: add, fold carry*38, then fold the second carry into limb 0 only; writes 32 bytes at z.",
+ "notes": "对任意 256 位输入与 amd64 逐位一致：进位乘 38 加回去，再次进位时，38 只加到最低一段。结果小于 2^256，不一定小于 p。z 可以是 x 或 y。",
+ "survivors": {},
+ "gen": []
+}

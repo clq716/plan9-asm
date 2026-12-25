@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_25dbad8350af1fad",
+  "v_ba9eca6cbec51939"
+ ],
+ "core": "vec.exp.f32.cephes",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; polynomial of nlpodyssey/spago matfuncs (BSD-2-Clause)",
+ "equality": "fp_elementwise_exact",
+ "semantics": "y[i] = Cephes-style exp(x[i]) for exactly i < 8 (the SSE variant: 4): x clamped to +-88.37626, n = floor(x*log2e+0.5), degree-5 polynomial, scaled by 2^n through the exponent bits; ignores both slice lengths.",
+ "notes": "AVX 版一次 8 个数，SSE 版一次 4 个数，每个元素的结果相同；本函数固定处理 8 个数，SSE 版在测试中连续调用两次。NaN（包括 signalling NaN）按上限处理，与 amd64 相同，所以不用 FMINNM。乘加分开舍入，逐位一致。每次只有两个向量，耗时由多项式的依赖链决定；用 SVE 每次算一个向量会更慢。若调用方需要处理长数组，应另写整段循环。八个数全部读入后才写出，所以 x 与 y 可以任意重叠；SSE 版分两次调用，y 在 x 之后 4 至 28 字节时结果错误，这些距离不录制。",
+ "survivors": {
+  "junk ldr x1": "x 的长度不使用，与原版相同",
+  "junk ldr x3": "y 的长度不使用，与原版相同"
+ },
+ "gen": [
+  {
+   "c": "csrc/exp8.c",
+   "func": "exp8",
+   "sig": "func ExpNEON32(x []float32, y []float32)",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-ffp-contract=off"
+   ],
+   "out": "ExpNEON32_arm64.s"
+  }
+ ]
+}

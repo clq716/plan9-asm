@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_fae8cf3f92b8b95d"
+ ],
+ "core": "bytes.contains_byte",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns whether byte needle occurs in haystack; reads only haystack.",
+ "notes": "主循环每轮 8 个向量，用链式 cmpne 省去谓词合并；实测比每轮 4 个向量和 NEON 版快。约 100 字节以内慢于 bytes.IndexByte，256 字节以上更快。",
+ "gen": [
+  {
+   "c": "csrc/contains.c",
+   "func": "contains",
+   "sig": "func ContainsByte(haystack []byte, needle byte) bool",
+   "march": "armv8.2-a+sve",
+   "out": "ContainsByte_arm64.s"
+  }
+ ],
+ "survivors": {}
+}

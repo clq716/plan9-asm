@@ -1,0 +1,11 @@
+package parquet
+
+import "plan9asm/arm64/internal/golden"
+
+// The original declares this switch in its test file.
+var hasAVX512VL bool
+
+var impls = []golden.Impl[portFn]{
+	{Name: "scalar", Enable: func() { hasAVX512VL = false }, Fn: combinedBoundsInt64},
+	{Name: "avx512", Need: "avx512f avx512vl", Enable: func() { hasAVX512VL = true }, Fn: combinedBoundsInt64},
+}

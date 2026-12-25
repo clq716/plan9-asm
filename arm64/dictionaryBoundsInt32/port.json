@@ -1,0 +1,30 @@
+{
+ "amd64": [
+  "v_d5a3594cb84d49b8"
+ ],
+ "core": "dict.minmax.i32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the signed minimum and maximum of dict[indexes[i]] over all i and err = 0; (0,0,0) for no indexes; err = 1 as soon as an index is >= len(dict) (min/max then unspecified partial values).",
+ "notes": "汇编只返回两个结果，用 min > max 表示下标越界，由 Go 包装函数换成 err。出错时 amd64 返回与路径有关的部分结果，本实现返回 0、0，测试只比较 err。amd64 用 len(dict) 的低 32 位检查下标，本实现用完整长度。每 16 个下标先用一次 umaxv 检查，再逐个标量加载；最后一组与前一组重叠，结果不受影响。长度 3 实测仍慢于纯 Go，长度 15 左右持平，差的是调用开销。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/dict.c",
+   "func": "dict_bounds",
+   "sig": "func dictionaryMinMaxInt32(dict []int32, indexes []int32) (min, max int32)",
+   "march": "armv8.2-a",
+   "out": "dictionaryBoundsInt32_arm64.s",
+   "cflags": [
+    "-DT=int",
+    "-DE=s32",
+    "-DBITS=32",
+    "-DV=int32x4_t",
+    "-DMINV=(-0x7fffffff-1)",
+    "-DMAXV=0x7fffffff"
+   ]
+  }
+ ]
+}

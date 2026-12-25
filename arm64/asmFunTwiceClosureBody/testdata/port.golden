@@ -1,0 +1,7 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+address	200	e3b0c44298fc1c14	~
+call0	200	e3d48f71091e9ef7	3dea3fe93b87966f
+call1	200	0d516fccbb7f441c	b89f9211245d0de0
+call2	200	0ca3bc9bd3d137b4	890dde0a4c22e1a3
+call3	200	bcf86d76f7acf26e	1b83b476b6ee54a5
+closures	1	e3b0c44298fc1c14	9b4c8965fe2f8406

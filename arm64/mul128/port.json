@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_1c6d90cad5c30848"
+ ],
+ "core": "u64.mul_wide",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port from the definition of the product; the original (OrcaC2, GPL-3.0) was not translated",
+ "equality": "bit_exact",
+ "semantics": "Returns the low and high 64 bits of the unsigned product x*y.",
+ "notes": "实测仍慢于纯 Go：bits.Mul64 会被编译器内联成 MUL 和 UMULH 两条指令，函数调用本身就更贵，迁移时建议直接改用 bits.Mul64（注意返回顺序相反）。",
+ "survivors": {},
+ "gen": []
+}

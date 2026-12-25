@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_29d31333c903de6d"
+ ],
+ "core": "vec.dot_inc.f64",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "fp_reduction_order",
+ "semantics": "Returns the f64 sum over k < n of x[ix+k*incX]*y[iy+k*incY], product and sum rounded separately, with one two-lane accumulator.",
+ "notes": "求和分组与 amd64 完全相同（奇偶两个累加器），逐位一致。NaN 载荷不保证相同。n 为奇数时最后一个元素加到奇数位累加器，与原版一致。乘加分别舍入，不用 fmadd。n=3 时实测仍慢于纯 Go；n=16 时与逐个累加的 Go 循环持平，比同样用两个累加器的 Go 写法慢约一成；n>=100 更快。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "DotInc",
+    "f64"
+   ],
+   "out": "DotInc_arm64.s"
+  }
+ ]
+}

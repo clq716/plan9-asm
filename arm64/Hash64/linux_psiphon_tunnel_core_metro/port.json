@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_aadd2f750c3e1117"
+ ],
+ "core": "metrohash64.sum",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; portref_test.go is the Go code of github.com/dgryski/go-metro (MIT)",
+ "equality": "bit_exact",
+ "semantics": "Returns the 64-bit MetroHash (k0=0xD6D018F5, k1=0xA2AA033B, k2=0x62992FC1, k3=0x30BC5B29) of the buffer under seed; reads only the buffer and writes only the return value.",
+ "notes": "每 32 字节的依赖链是 3 周期（加、旋转、加），整数单元限制约 4 周期，实测约 4.05 周期。乘法与加法分成两条指令：Go 编译器合成的 MADD 会把乘加放进依赖链，因而更慢。主循环一次处理 64 字节。把四次乘法改用 SVE MUL 再搬回整数寄存器会更慢。64 字节及以下实测仍慢于纯 Go 或与之持平（4 字节 5.4 对 3.4 ns），差距来自 ABI0 调用（约 2 ns），短输入的计算本身是一条无法缩短的依赖链。",
+ "survivors": {},
+ "gen": []
+}

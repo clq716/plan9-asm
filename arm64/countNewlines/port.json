@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_c507520c197dad01"
+ ],
+ "core": "bytes.count_byte",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port from the definition of the function; the original (sift, GPL-3.0) was not translated",
+ "equality": "bit_exact",
+ "semantics": "Returns the number of bytes equal to 0x0a among the first length bytes of input.",
+ "notes": "原项目为 GPL，本实现按语义编写，算法同 arm64/Count。NEON 累加版在 256 字节以上更慢，没有采用。参数 length 不检查。8 字节时与纯 Go 持平。",
+ "survivors": {
+  "nop add x14, x13, x12": "x14 仍是数据地址，大于长度，主循环执行一轮后结束，由尾部循环数完"
+ },
+ "gen": [
+  {
+   "c": "csrc/countnl.c",
+   "func": "count_newlines",
+   "sig": "func countNewlines(input []byte, length int) int",
+   "march": "armv8.2-a+sve",
+   "out": "countNewlines_arm64.s"
+  }
+ ]
+}

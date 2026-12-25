@@ -1,0 +1,23 @@
+{
+ "amd64": [
+  "v_cf17e735506d858c"
+ ],
+ "core": "fp448_7x64.sqr",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), whose Go code is the benchmark reference",
+ "equality": "bit_exact",
+ "semantics": "z = x^2 mod 2^448-2^224-1 with the same reduction as mul; writes 56 bytes at z.",
+ "notes": "汇编由 csrc/gen.py 生成。amd64 的 legacy 与 adx 两个版本结果相同，合并为一个 arm64 函数。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "sqr"
+   ],
+   "out": "sqr_arm64.s"
+  }
+ ]
+}

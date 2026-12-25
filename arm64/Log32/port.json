@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_2cf899b3040ffdf3",
+  "v_70bde9f408cdc9a0"
+ ],
+ "core": "vec.log.f32.cephes",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; polynomial of nlpodyssey/spago matfuncs (BSD-2-Clause)",
+ "equality": "fp_elementwise_exact",
+ "semantics": "y[i] = Cephes-style natural log of x[i] for exactly i < 8 (the SSE variant: 4): x raised to at least 2^-126, split into exponent and mantissa in [sqrt(1/2), sqrt(2)), degree-8 polynomial; every x <= 0 gives the bit pattern 0xffffffff; ignores both slice lengths.",
+ "notes": "AVX 版一次 8 个数，SSE 版一次 4 个数，每个元素的结果相同；本函数固定处理 8 个数，SSE 版在测试中连续调用两次。NaN（包括 signalling NaN）和次正规数按 2^-126 处理，x<=0 得到位模式 0xffffffff，都与 amd64 相同（测试比较位模式）。乘加分开舍入，逐位一致。每次只有两个向量，耗时由多项式的依赖链决定。若调用方需要处理长数组，应另写整段循环。八个数全部读入后才写出，所以 x 与 y 可以任意重叠；SSE 版分两次调用，y 在 x 之后 4 至 28 字节时结果错误，这些距离不录制。",
+ "survivors": {
+  "junk ldr x1": "x 的长度不使用，与原版相同",
+  "junk ldr x3": "y 的长度不使用，与原版相同"
+ },
+ "gen": [
+  {
+   "c": "csrc/log8.c",
+   "func": "log8",
+   "sig": "func LogNEON32(x []float32, y []float32)",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-ffp-contract=off"
+   ],
+   "out": "LogNEON32_arm64.s"
+  }
+ ]
+}

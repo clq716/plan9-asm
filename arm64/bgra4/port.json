@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_2a0c9746809bbef5"
+ ],
+ "core": "pixel.swap02.u8x4",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "In place: swaps bytes 0 and 2 of every 4-byte pixel of p; does nothing at all when len(p) is not a multiple of 4.",
+ "notes": "长度不是 4 的倍数时整个切片不动，与 amd64 一致。amd64 版是标量循环，这里用 NEON 处理主体，8 和 4 字节尾部单独处理。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/pixels.c",
+   "func": "pixels",
+   "sig": "func bgra4(p []byte)",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-DGRANULE=4",
+    "-DINPLACE"
+   ],
+   "out": "bgra4_arm64.s"
+  }
+ ]
+}

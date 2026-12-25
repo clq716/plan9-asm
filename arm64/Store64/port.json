@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_2471be7bf025cdad"
+ ],
+ "core": "atomic.store_release.u64",
+ "route": "scalar",
+ "cpu": [],
+ "source": "amd64_arm64/StoreUint64 (Go runtime, BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Stores v to *ptr as one 64-bit write; under x86 TSO this is a release store.",
+ "notes": "原实现靠 x86 TSO 使普通 MOVQ 具有 release 语义，arm64 必须用 STLR。与 x86 的差别：STLR 不约束其后的普通写，x86 上写与写始终有序；依赖这一点的调用者须另加屏障。实测仍慢于纯 Go：atomic.StoreUint64 被内联，这里多出函数调用的开销。次序测试是概率性的：把 STLR 换成普通写，多数运行能发现，但不是每次。",
+ "survivors": {},
+ "gen": []
+}

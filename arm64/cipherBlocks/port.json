@@ -1,0 +1,23 @@
+{
+ "amd64": [
+  "v_cf1c333fd3c51ae3",
+  "v_5572cf7c170cdec9"
+ ],
+ "core": "xor.repeat_key32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; upstream/ (benchmark baseline only) from gobwas/ws (MIT)",
+ "equality": "bit_exact",
+ "semantics": "In place: every little-endian 32-bit word of p is xored with key; len(p) must be a multiple of 16 (0 allowed).",
+ "notes": "长度不是 16 的倍数时，原版会越过切片一直写下去，此版只处理完整的 16 字节块，余下不动，仅在 arm64 上测试。upstream/ 是 gobwas/ws 自带的 arm64 实现（MIT），只用于性能对比。16 字节实测仍慢于纯 Go，差的是一次汇编调用的开销。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/cipher.c",
+   "func": "cipher_blocks",
+   "sig": "func cipherBlocksNEON(p []byte, key uint32)",
+   "march": "armv8.2-a",
+   "out": "cipherBlocksNEON_arm64.s"
+  }
+ ]
+}

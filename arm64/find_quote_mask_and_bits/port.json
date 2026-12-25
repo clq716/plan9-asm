@@ -1,0 +1,17 @@
+{
+ "amd64": [
+  "v_5c47e2226d2af84d",
+  "v_b18036d0dd45e111"
+ ],
+ "core": "simdjson.quote_mask",
+ "route": "crypto",
+ "cpu": [
+  "pmull"
+ ],
+ "source": "written for this port; semantics from minio/simdjson-go (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "Quote bits = (bytes == 0x22) &^ odd_ends; quote mask = prefix XOR of the quote bits (carry-less multiply by all ones) XOR *prev_inside; error mask |= (bytes < 0x20) & quote mask; *prev_inside = quote mask sign-extended from bit 63; returns the quote mask.",
+ "notes": "原函数用私有寄存器约定，Go 不能直接调用；本移植写成汇编宏 INIT_/FIND_QUOTE_MASK_AND_BITS，由可从 Go 调用的 _find_quote_mask_and_bits 包装，参数同原 AVX2 调用者（错误掩码累加）。全部计算留在向量寄存器，前缀异或用 PMULL。prev_iter_inside_quote 只能是 0 或全 1；输入至少 64 字节，不检查。",
+ "survivors": {},
+ "gen": []
+}

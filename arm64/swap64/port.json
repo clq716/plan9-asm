@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_f4976bc5e05d856a"
+ ],
+ "core": "u64.bswap_inplace",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Reverses the byte order of every 8-byte group of b in place.",
+ "notes": "len(b) 不是 8 的倍数时，末尾不足 8 字节的部分保持不变（amd64 会越界读写）。主循环用 NEON，尾部用 SVE 谓词。8 字节和 24 字节的输入实测仍慢于纯 Go。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/swap64.c",
+   "func": "swap64",
+   "sig": "func swap64(b []byte)",
+   "march": "armv8.2-a+sve",
+   "out": "swap64_arm64.s"
+  }
+ ]
+}

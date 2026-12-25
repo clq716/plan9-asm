@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_ff4056972520d514"
+ ],
+ "core": "vec.l1dist.f64",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_reduction_order",
+ "semantics": "Returns sum |s[i]-t[i]| for i < min(len(s), len(t)), with free grouping; amd64: two lanes (even and odd index) added at the end.",
+ "notes": "求和分组与 amd64 不同，末尾几位可能和 amd64 不一样；测试按误差上界判断。长度 8 以内实测仍慢于纯 Go，差的是一次汇编调用的开销。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/sum.c",
+   "func": "sum",
+   "sig": "func L1Dist(s, t []float64) float64",
+   "march": "armv8.2-a+sve",
+   "out": "L1Dist_arm64.s",
+   "cflags": [
+    "-DDIST"
+   ]
+  }
+ ]
+}

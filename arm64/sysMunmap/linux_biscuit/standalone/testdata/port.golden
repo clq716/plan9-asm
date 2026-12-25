@@ -1,0 +1,8 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+range	108	c34780f092a3c49b	4b28ed60f33bd5f4
+zero length	1	e3b0c44298fc1c14	856130ddf2277bce
+unaligned address	1	e3b0c44298fc1c14	856130ddf2277bce
+length 2^63	1	e3b0c44298fc1c14	856130ddf2277bce
+length 2^64-1	1	e3b0c44298fc1c14	856130ddf2277bce
+kernel address	1	e3b0c44298fc1c14	856130ddf2277bce
+hackmode	4	5d9849690de9b741	ca24f832e02b2daf

@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_4d96e0c27861154d"
+ ],
+ "core": "vec.sum.i64",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the sum of all elements mod 2^64; reads exactly len(s) elements.",
+ "notes": "长度 3 实测仍慢于纯 Go，差的是一次汇编调用的开销。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/sum.c",
+   "func": "sum",
+   "sig": "func AsmSumIntSliceV2(s []int) int",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DBITS=64"
+   ],
+   "out": "AsmSumIntSliceV2_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_3ff228489991f15d"
+ ],
+ "core": "delta_byte_array.decode",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "For each k < len(suffix): appends the first prefix[k] bytes of the previously produced value, then the next suffix[k] bytes of src, to dst; returns the total number of bytes produced.",
+ "notes": "函数名中的 AVX2 改为 SVE。上一个值的前两个向量（920B 上是 64 字节）留在寄存器里，用谓词把后缀直接加载到前缀之后再合并写回，避免从两次重叠写入中重新读取；按原版思路（整块 32 字节复制）写的 NEON 版本在短值上慢得多。与原版不同：不读写范围之外的字节，dst 和 src 末尾不需要留余量。原版要求第一个 prefix 为 0，这里相同。",
+ "survivors": {
+  "junk ldr x1": "dst 的长度不使用",
+  "junk ldr x3": "src 的长度不使用",
+  "junk ldr x5": "prefix 的长度不使用",
+  "mov x5, xzr": "上一个值的长度，只在第一个 prefix 大于两个向量时才用到，而约定第一个 prefix 为 0"
+ },
+ "gen": [
+  {
+   "c": "csrc/decode.c",
+   "func": "decode_sve",
+   "sig": "func decodeByteArraySVE(dst, src []byte, prefix, suffix []int32) int",
+   "march": "armv8.2-a+sve",
+   "out": "decodeByteArraySVE_arm64.s"
+  }
+ ]
+}

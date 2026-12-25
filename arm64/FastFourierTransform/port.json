@@ -1,0 +1,37 @@
+{
+ "amd64": [
+  "v_97cbe3d01e350b85",
+  "v_a97f7177125617e8",
+  "v_5683b346820793a6"
+ ],
+ "core": "fft4096.fwd.c128.nofma",
+ "route": "neon",
+ "cpu": [
+  "fcma"
+ ],
+ "source": "written for this port from the definition of the transform; the original (monetr, FSL) was not translated; csrc/sched.go after arm64/internalNTTAVX2/linux_gmsm_mlkem/csrc/sched.go",
+ "equality": "fp_reduction_order",
+ "semantics": "dst = forward DFT of src (sign -, no scaling) for exactly 4096 complex128, out of place; writes 65536 bytes at dst. The amd64 versions use radix 4 and round differently from each other; the port uses radix 8.",
+ "notes": "基 8 四趟，软件流水由 csrc/sched.go 排布；舍入与 amd64 不同（三个 amd64 版本之间也不同），误差上界见 port_test.go。蝶形里先乘 √½ 再旋转相加：反过来做时，实部加虚部会在结果仍有限的情况下溢出（测试含这种接近上限的单脉冲）。需要 FCMA 指令（FCADD、FCMLA）。",
+ "survivors": {
+  "nop fcmla v7.2d, v14.2d, v9.2d, #90": "这条指令在循环之前，处理 k=0 的蝶形，旋转因子恰为 1，加上的乘积为 0",
+  "nop fcmla v24.2d, v26.2d, v12.2d, #90": "这条指令在循环之前，处理 k=0 的蝶形，旋转因子恰为 1，加上的乘积为 0",
+  "nop fcmla v5.2d, v14.2d, v0.2d, #90": "这条指令在循环之前，处理 k=0 的蝶形，旋转因子恰为 1，加上的乘积为 0",
+  "nop fcmla v14.2d, v11.2d, v27.2d, #90": "这条指令在循环之前，处理 k=0 的蝶形，旋转因子恰为 1，加上的乘积为 0",
+  "nop fcmla v6.2d, v2.2d, v12.2d, #90": "这条指令在循环之前，处理 k=0 的蝶形，旋转因子恰为 1，加上的乘积为 0",
+  "nop fcmla v25.2d, v19.2d, v17.2d, #90": "这条指令在循环之前，处理 k=0 的蝶形，旋转因子恰为 1，加上的乘积为 0",
+  "nop fcmla v17.2d, v12.2d, v8.2d, #90": "这条指令在循环之前，处理 k=0 的蝶形，旋转因子恰为 1，加上的乘积为 0"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "go",
+    "run",
+    "csrc/fft.go",
+    "csrc/sched.go",
+    "__fastFourierTransformNEON"
+   ],
+   "out": "fastFourierTransform_arm64.s"
+  }
+ ]
+}

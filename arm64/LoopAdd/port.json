@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_7a366fba22fbee52"
+ ],
+ "core": "i64.arith_series_sum",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the sum of v0+i*step for 0 <= i < cnt mod 2^64; 0 when cnt <= 0.",
+ "notes": "原版循环 cnt 次，这里用等差数列求和公式，结果相同；基准中 loop 是照原样循环的 Go，go 是同一公式的纯 Go。收益来自公式，不来自汇编，日常用纯 Go 的公式即可。",
+ "survivors": {},
+ "gen": []
+}

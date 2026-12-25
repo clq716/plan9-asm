@@ -1,0 +1,9 @@
+package roaring
+
+// xorSliceSVE stores a[i] ^ b[i] in dst[i] for all i < len(a). Any length is valid,
+// including 0. dst and b must have at least len(a) words, this is not checked. dst may
+// overlap a and b if it starts at or before them. Any other overlap may give wrong
+// results. The main loop is NEON, the tail needs SVE.
+//
+//go:noescape
+func xorSliceSVE(dst, a, b []uint64)

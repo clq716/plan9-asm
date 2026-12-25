@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_d7c842f1ff2969a3"
+ ],
+ "core": "vec.l1norm_inc.f64.4x2",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; portGo in port_test.go from gonum/gonum (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Returns the sum of |x[i*incX]| for i < n: eight partial sums by i%8 plus a sequential 0-7 element tail; +Inf if an element is infinite and none is NaN.",
+ "notes": "按 amd64 的分组求和，有限输入逐位一致。步长为 0 时同一个元素计 n 次，与 amd64 相同。某个通道的和已经是 +Inf、又加上一个 +Inf 时 amd64 返回 NaN（max(p+x, p-x) 中 Inf-Inf），这是原版的缺陷；本实现按文档中的 Go 语义返回 +Inf，由单独的测试覆盖。长度 8 以内实测仍慢于纯 Go，差的是一次汇编调用的开销。",
+ "survivors": {
+  "junk ldr x1": "x 的长度不使用，与原版一样只看 n",
+  "nop movi v0.2d, #0x0": "函数开头已把 d0 清零，整个 v0 也随之为零"
+ },
+ "gen": [
+  {
+   "c": "csrc/l1inc.c",
+   "func": "l1inc",
+   "sig": "func L1NormInc(x []float64, n, incX int) (sum float64)",
+   "march": "armv8.2-a+sve",
+   "out": "L1NormInc_arm64.s"
+  }
+ ]
+}

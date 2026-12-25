@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_22faa096dfebee36",
+  "v_b652cf607c3f61d8"
+ ],
+ "core": "xxh3.accumulate_long",
+ "route": "neon",
+ "cpu": [],
+ "source": "adapted from arm64/accum/xxh3 of this repository (same generator); the idea of moving lanes to the integer pipes and of summing the data unswapped comes from accum_vector_neon_arm64.s of zeebo/xxh3 (BSD-2-Clause), which is kept in upstream/ as the benchmark baseline only",
+ "equality": "bit_exact",
+ "semantics": "XXH3 long-input accumulation: updates the eight accumulators acc in place with every 64-byte stripe of data[0:len] under the 192-byte key, scrambles after each 1024-byte block that is followed by more data, and always finishes with the stripe data[len-64:len] under key+121.",
+ "notes": "两个 amd64 版本合为一个 accumNEON，内核与 arm64/accum/xxh3 相同，仅参数名和类型不同。前提：len 为 0 或不小于 64，xsecret 可读 192 字节，acc 不与输入重叠；len 在 1 到 63 之间时原版会读输入之前的内存，不属于有效输入。amd64 的 SSE2 版在 len 大于 1024 时要求 xsecret 按 16 字节对齐，否则触发异常，arm64 无此限制；测试把 xsecret 放在每一种字节偏移上，只有 SSE2 版改用对齐的地址。汇编由 csrc/gen.py 生成。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "accumNEON_arm64.s"
+  }
+ ],
+ "cloned_from": "accum/xxh3"
+}

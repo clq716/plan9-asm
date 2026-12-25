@@ -1,0 +1,35 @@
+{
+ "amd64": [
+  "v_7d97aa2dbd6ef0b8"
+ ],
+ "core": "base64.decode_blocks",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; portLUT in port_test.go from segmentio/asm (MIT-0)",
+ "equality": "bit_exact",
+ "semantics": "Decodes whole 32-character blocks of src to 24 bytes each until a block holds a character outside the alphabet or fewer than 45 characters remain, and returns (bytes written, characters consumed); no padding or tail handling.",
+ "notes": "函数名去掉 AVX2，改为 NEON。与原版一样，字符 / 也被接受为 63（encoding/base64 的 URL 字母表会拒绝）。返回值与 amd64 完全一致（剩余不少于 45 个字符才继续，遇到非法字符停在该块之前）。lut 沿用 amd64 的 48 字节布局，调用方无须改表。原版每块多写 8 个零字节，本版不写；短于 45 个字符返回 0、0。不少于 333 个字符时改用整张字符表查找。主循环由 csrc/pass.py 生成内联汇编：每轮收尾上一块并开始下一块。LD4、ST4、ST3 在这颗 CPU 上很慢，因此用 TBL 和移位代替。dst 可与 src 重叠，只要起点不在 src 之后。",
+ "survivors": {
+  "ldr x1, [sp, #16]": "dst 的长度不使用，容量由调用方保证，与原版相同"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/pass.py",
+    "decode"
+   ],
+   "out": "csrc/pass.h"
+  },
+  {
+   "c": "csrc/decode.c",
+   "func": "decode",
+   "sig": "func decodeNEONURI(dst []byte, src []byte, lut *int8) (int, int)",
+   "march": "armv8.2-a",
+   "out": "decodeNEONURI_arm64.s",
+   "cflags": [
+    "-DURI"
+   ]
+  }
+ ]
+}

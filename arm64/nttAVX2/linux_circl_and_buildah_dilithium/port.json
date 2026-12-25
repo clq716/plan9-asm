@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_d4908f9c0e262ea9"
+ ],
+ "core": "dilithium.ntt.fwd.lazy",
+ "route": "neon",
+ "cpu": [
+  "asimdrdm"
+ ],
+ "source": "written for this port (csrc/ntt.go); scheduler csrc/sched.go from arm64/internalNTTAVX2/linux_gmsm_mlkem; refOp, refFast and refMont in port_test.go and Zetas in impl_amd64_test.go from cloudflare/circl (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "In-place 8-layer forward NTT (bit-reversed output) with lazy Montgomery products; inputs at most 2q, outputs at most 18q, never reduced.",
+ "notes": "逐位复现上游的非规范代表元：把系数的固定偏移移入常量表，每个蝶形只需三次 32 位乘法（MLA、SQDMULH、SQRDMLAH），生成器用整数区间检查每个常量的舍入和溢出。需要 FEAT_RDM（ARMv8.1 起必备）。前提：系数不超过 2q，与原版相同；因子表在汇编内，不使用包变量 Zetas。汇编由 csrc/ntt.go 生成（csrc/sched.go 负责排序和寄存器分配，约两分钟，结果固定，需要 clang 编码）。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "go",
+    "run",
+    "csrc/ntt.go",
+    "csrc/sched.go",
+    "nttNEON"
+   ],
+   "out": "nttNEON_arm64.s"
+  }
+ ]
+}

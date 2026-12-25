@@ -1,0 +1,12 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+shift-40	10	9ba8f6bdf5ff46c8	c4b565a2ebe34bf9
+shift-17	10	ab818c93b09871a8	307d8dd9139755d0
+shift-16	10	f0f9a32d7db0c5c0	92e68029deff2fa6
+shift-15	10	efdeaace0bbda495	bb96a9c3152d3c36
+shift-9	10	87f00f5adfa6c79f	e1fc8d883350e1b4
+shift-8	10	cbb873ec32e85f09	72ec76917bc957be
+shift-7	10	307d2fbb12d93d75	42ed8261548d797a
+shift-4	10	c64edc3b4b8e65de	4c1c92f307f97948
+shift-3	10	6979821e331f3a10	623cb02c3f97536b
+shift-2	10	0cacf7d08a6c1000	e64a12a26b92a3ba
+shift-1	10	c2355898f2c7b883	b2d806bf84411adf

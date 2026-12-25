@@ -1,0 +1,33 @@
+{
+ "amd64": [
+  "v_29ef280c994adfa8",
+  "v_c73c512a469fdde7",
+  "v_512bac18f9c80a89",
+  "v_1711e3af4cef4f0c"
+ ],
+ "core": "vec.l2sq.f64.2x4",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port from the definition of the distance; the original (monetr, FSL) was not translated",
+ "equality": "fp_reduction_order",
+ "semantics": "Returns the f64 sum of squared differences (no square root) of a and b over len(a) elements. amd64 needs a non-zero multiple of 8 (AVX) or 16 (AVX-512) elements; len(b) is not checked.",
+ "notes": "只使用第一个切片的长度，不检查第二个切片（与 amd64 相同）。求和分组与 amd64 不同，并使用融合乘加，末尾几位可能和 amd64 不一样；测试按误差上界判断。amd64 只接受 16 的非零倍数（AVX 版为 8），其他长度会越界；arm64 版接受任意长度，长度 0 返回 0，这些长度只在 arm64 上测试。",
+ "survivors": {
+  "junk ldr x3": "b 的长度不使用，与原版一样只看 a 的长度",
+  "nop movi v0.2d, #0x0": "前面的 movi d0 已经把整个 v0 清零"
+ },
+ "gen": [
+  {
+   "c": "csrc/dist.c",
+   "func": "dist",
+   "sig": "func __euclideanDistance64SVE(a, b []float64) float64",
+   "march": "armv8.2-a+sve",
+   "out": "euclideanDistance64SVE_arm64.s",
+   "cflags": [
+    "-DDIST"
+   ]
+  }
+ ]
+}

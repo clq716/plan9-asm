@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_2dc795ed35d6d7c6"
+ ],
+ "core": "wazevo.entrypoint",
+ "route": "scalar",
+ "cpu": [],
+ "source": "wazero wazevo/backend/isa/arm64/abi_entry_arm64.s (Apache-2.0)，跳转寄存器由 R27 改为 R17",
+ "equality": "hardware_state",
+ "semantics": "Loads six arguments into the wazevo entry registers and tail-jumps to the preamble code.",
+ "notes": "寄存器约定按上游 arm64 后端：R0 上下文，R1 模块，R19 参数，R24 函数，R26 栈；与 amd64 的 AX、BX、R12、R14、R13 对应，只能配合 arm64 后端生成的代码使用。上游用 R27 存放 preamble 地址，文档中的约定不含它，这里改用 R17，因为 R27 是 Go 汇编器的临时寄存器。br x17 是原函数就有的尾跳转，由生成的代码直接返回调用者。测试写入 arm64 机器码，经 mprotect 变为可执行（内核同时同步指令缓存），把收到的寄存器记录下来比较。无 go 基准，纯 Go 无法进入机器码。",
+ "survivors": {},
+ "gen": []
+}

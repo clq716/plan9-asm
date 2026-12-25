@@ -1,0 +1,4 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+random	4	01855db91f8ad247	~
+pulse	6	cffa4896fd6e79ae	~
+huge pulse	8	d791077aeecd02ed	~

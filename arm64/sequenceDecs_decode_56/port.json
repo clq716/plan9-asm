@@ -1,0 +1,19 @@
+{
+ "amd64": [
+  "v_d5046b49dfb5b877",
+  "v_fd0e1bcc6d3c37fa"
+ ],
+ "core": "zstd.sequence_decode_56",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; algorithm, table layout and error codes from klauspost/compress zstd/seqdec_amd64.s and seqdec_generic.go (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "As zstd.sequence_decode, without the second refill inside a sequence: valid when all bits of one sequence (extra bits and state bits) fit in 56. Errors: 1 match length without offset, 2 match length over 0x20002, 4 literals, 6 bit overread at the start of a sequence. ctx.iteration, ctx.litRemain and s.seqSize are updated in every case, s.prevOffset and the reader only on success.",
+ "notes": "amd64 与 BMI2 两个版本合为一个实现，由 arm64/sequenceDecs_decode 简化而来：每条序列只用一个 64 位窗口，只有流开头不足 56 位时离开主循环。流越界后两个 amd64 版本得到的垃圾值不同，本实现与 BMI2 版逐位一致，单独记录在 overread_bmi2.golden。前置条件：三张表的最大附加位数与表长对数之和不超过 56；ctx.iteration>=0；br 由 bitReader.init 得到（cursor 为 0 时只读 br.value，否则流至少 8 字节）；FSE 表有效。保留了 amd64 原版“重复偏移为 0 时改为 1”的处理，klauspost/compress 的 arm64 版没有这一步。upstream/ 只作为基准测试的对照。只有 1 条序列时实测仍慢于纯 Go（15.0 对 12.1 ns），也慢于 klauspost/compress 的 arm64 版（12.0 ns），其余规模都更快。",
+ "amd64_not_executed": {
+  "sequenceDecs_decode_56_amd64+0x22d": "此处要求偏移编号为 0，但编号 0 已在前一步单独处理（直接取 prevOffset[0]），没有字面量时编号又会加 1，所以走不到",
+  "sequenceDecs_decode_56_bmi2+0x1ec": "此处要求偏移编号为 0，但编号 0 已在前一步单独处理（直接取 prevOffset[0]），没有字面量时编号又会加 1，所以走不到"
+ },
+ "survivors": {},
+ "gen": []
+}

@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_9de3b76bd21e28fe"
+ ],
+ "core": "mlkem.decode_decompress.d11",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; upstream/ holds the NEON version of emmansun/gmsm (MIT) as the benchmark baseline only",
+ "equality": "bit_exact",
+ "semantics": "For each element of dst, reads 256 11-bit fields y from 352 bytes and writes (3329*y+2^10)>>11.",
+ "notes": "函数名中的 AVX2 改为 NEON。只读输入的 352 字节（每个环元素），不越界。分支和访问的地址都不依赖数据。汇编由 csrc/pack.py 做软件流水并分配寄存器（csrc/sched.py 取自本仓库 makeHintPolyGamma88AVX2，增加了重叠写入的顺序和双寄存器查表），生成时需要 clang 编码，结果固定。一个环元素实测 27.7 ns，比由 clang 直接编译的同一算法快；上游 gmsm 的 NEON 版本为 113 ns。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/pack.py",
+    "dec",
+    "11",
+    "7"
+   ],
+   "out": "decodeAndDecompressU11NEON_arm64.s"
+  }
+ ]
+}

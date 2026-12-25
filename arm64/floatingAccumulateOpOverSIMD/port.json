@@ -1,0 +1,30 @@
+{
+ "amd64": [
+  "v_0b78637d63434d9f"
+ ],
+ "core": "raster.accumulate.f32.over.u8",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; refPlain in port_test.go from golang/image (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "acc = float32 prefix sum of src (4-lane grouping), m = uint32(trunc(min(|acc|,1)*65535.996)); dst[i] = uint8((((dst[i]*0x101)*(0xffff-m))/0xffff + m) >> 8) for i < len(src); nothing written when len(dst) < len(src).",
+ "notes": "与 amd64 逐位一致：每 4 个一组求和，末尾 1 至 3 个依次累加；NaN 按 1 处理。乘 65535.996 再截断，等价于浮点位模式减 1 后按 16 位小数转换，已对全部 float32 穷举验证（floatingAccumulateMaskSIMD 的 TestPortDomain）。混合公式化简为 (255*65535-(255-d)*(65535-m))/(255*256)，已对全部 d、m 穷举验证与原公式相同。n=3 时调用开销使其实测仍慢于纯 Go。dst 可与 src 重叠，只要起点不在 src 之后。",
+ "survivors": {
+  "rn^1 mov w8, #0x100": "常数 0xff000100 的低 8 位不影响结果：乘积总是 256 的倍数",
+  "rn^1 mov w9, #0x100": "常数 0xff000100 的低 8 位不影响结果：乘积总是 256 的倍数"
+ },
+ "gen": [
+  {
+   "c": "csrc/accum.c",
+   "func": "accum",
+   "sig": "func floatingAccumulateOpOverSIMD(dst []uint8, src []float32)",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-ffp-contract=off",
+    "-DFLOAT",
+    "-DOVER"
+   ],
+   "out": "floatingAccumulateOpOverSIMD_arm64.s"
+  }
+ ]
+}

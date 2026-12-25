@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_457a82657591ba5f"
+ ],
+ "core": "btree.search_ge.stride2.u64",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns i/2 for the first even i with xs[i] >= k (unsigned), scanning keys at even positions in steps of 8 words, or len(xs)/2 if there is none.",
+ "notes": "任意长度都有效：arm64 版不越界，长度不是 8 的倍数（含 0）时按逐个比较的 Go 循环处理（amd64 会越界读取）。未命中返回 len/2。按内存顺序找第一个命中，不要求键有序，因此没有改用二分查找。结果与原版一样截断为 int16。每轮比较 4 个 SVE 向量；改用 NEON 或 ld2d 更慢，每轮 8 个向量只在不命中时略快。8 个和 32 个字的输入实测有的情形仍慢于纯 Go。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/search.c",
+   "func": "search_sve",
+   "sig": "func Search(xs []uint64, k uint64) int16",
+   "march": "armv8.2-a+sve",
+   "out": "Search_arm64.s"
+  }
+ ]
+}

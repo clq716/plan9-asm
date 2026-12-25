@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_f1a58410bc35536e",
+  "v_d811366931b1bca1"
+ ],
+ "core": "vec.sum.f64.2x4",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_reduction_order",
+ "semantics": "Returns the float64 sum of all len(x) elements with free grouping; +0 for an empty slice or a slice of -0.",
+ "notes": "求和分组与 amd64 不同，结果可能和 amd64 不同：差值以 Σ|x| 的舍入误差为界，正负相消时相对误差可以很大；部分和溢出时，可能一边是 NaN 或 Inf 而另一边有限（见 TestPortOverflow）；测试按误差上界判断。amd64 的 SSE 版本结果随 x 的地址变化，本实现不随地址变化。长度 8 以内实测仍慢于纯 Go，差的是一次汇编调用的开销。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/sum.c",
+   "func": "sum",
+   "sig": "func SumSVE64(x []float64) float64",
+   "march": "armv8.2-a+sve",
+   "out": "SumSVE64_arm64.s"
+  }
+ ]
+}

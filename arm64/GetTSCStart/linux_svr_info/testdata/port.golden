@@ -1,0 +1,3 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+monotonic	1	e3b0c44298fc1c14	2cb0a84d343954bb
+rate	1	e3b0c44298fc1c14	bdcd86be452d79fd

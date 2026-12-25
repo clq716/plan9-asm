@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_64d25b6a25631c5a"
+ ],
+ "core": "kyber.basemul.lazy.tangled",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port (csrc/mulhat.go); csrc/sched.go from arm64/internalNTTAVX2/linux_gmsm_mlkem; refOp and refMont in port_test.go and ZetasAVX2 in impl_amd64_test.go from cloudflare/circl (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "128 degree-1 products modulo X^2-zeta with Montgomery reduction, on tangled input; |output|<=2q.",
+ "notes": "结果不约减，与原版逐位相同；每个乘积单独做 Montgomery 约减，因为先求和再约减会得到另一个代表元。只用基础 NEON。唯一例外：两个系数同为 -32768 时 SQDMULH 饱和，结果与原版差 1；circl 的系数不会达到这个值。因子表在汇编内，不使用包变量 ZetasAVX2。p 可以与 a、b 相同。汇编由 csrc/mulhat.go 生成（csrc/sched.go 负责排序和寄存器分配，结果固定，需要 clang 编码）。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "go",
+    "run",
+    "csrc/mulhat.go",
+    "csrc/sched.go"
+   ],
+   "out": "mulHatNEON_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+closure	100	621fab916db0e2dc	dedef2d6b07b8d63
+function	1	e3b0c44298fc1c14	68b6acce6948c45e
+nil	1	e3b0c44298fc1c14	bdcd86be452d79fd

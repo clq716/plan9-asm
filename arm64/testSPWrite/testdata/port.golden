@@ -1,0 +1,3 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+marked SPWRITE	1	e3b0c44298fc1c14	0c08173828583fc6
+grow	8	e24c56e2611045ca	474ab3b46f930d9e

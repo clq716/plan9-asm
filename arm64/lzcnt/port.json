@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_57615406ad8fc92e"
+ ],
+ "core": "u64.clz",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the number of leading zero bits of x, 64 when x is 0.",
+ "notes": "函数极短，实测仍慢于纯 Go：编译器会内联同样的指令，这里多出一次汇编调用。日常应直接用纯 Go。CLZ 对 0 直接得 64，不需要原版的分支。",
+ "survivors": {},
+ "gen": []
+}

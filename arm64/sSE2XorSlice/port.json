@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_8369503c91e85f40"
+ ],
+ "core": "xor.bytes",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "out[i] ^= in[i] for i < len(in) &^ 15; the last len(in)%16 bytes are left to the Go caller.",
+ "notes": "只处理 len(in)/16*16 字节，余下字节由调用方在 Go 中异或，这里若多做一次就会抵消。out 的长度不检查，与原版相同。out 可与 in 重叠，只要起点不在 in 之后。",
+ "survivors": {
+  "junk ldr x3, [sp, #40]": "读入 len(out) 后不使用，长度只由 len(in) 决定"
+ },
+ "gen": [
+  {
+   "c": "csrc/xor.c",
+   "func": "xor_slice",
+   "sig": "func neonXorSlice(in, out []byte)",
+   "march": "armv8.2-a",
+   "out": "neonXorSlice_arm64.s"
+  }
+ ]
+}

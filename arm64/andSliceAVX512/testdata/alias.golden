@@ -1,0 +1,5 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+dst is a	9	81dea22772029fd3	e18d828c4db397ff
+dst is b	9	d9a2829d1fc97e32	99ef8c3054266565
+a is b	9	b384081a40d176ae	80709e1cebecc456
+all the same	9	ee1eb8a8dd070ec2	33fdb90f8357fe10

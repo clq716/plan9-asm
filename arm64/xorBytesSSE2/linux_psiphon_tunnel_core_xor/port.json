@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_05ea7b1d0c4d64eb"
+ ],
+ "core": "xor.bytes",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "dst[i] = a[i]^b[i] for i < n, n >= 1; raw pointers, no slice headers.",
+ "notes": "n 为 0 时原版死循环，此版直接返回。dst 可与两个源重叠，只要起点不在它们之后；amd64 从后往前处理，只有起点相同时结果才对，所以提前开始的情形只在 arm64 上测试。主循环用 NEON，每轮 128 字节，尾部用 SVE 谓词。csrc/xor.c 用宏选择参数表，五个同类目录共用。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/xor.c",
+   "func": "xor_bytes",
+   "sig": "func xorBytesSVE(dst, a, b *byte, n int)",
+   "march": "armv8.2-a+sve",
+   "out": "xorBytesSVE_arm64.s",
+   "cflags": [
+    "-DPTRS"
+   ]
+  }
+ ]
+}

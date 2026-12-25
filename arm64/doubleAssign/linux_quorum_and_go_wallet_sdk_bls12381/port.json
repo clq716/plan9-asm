@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_d29edbe72b05e810"
+ ],
+ "core": "limbs.add_mod",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port from the definition of the operation modulo p; the original (go-ethereum crypto/bls12381, LGPL-3.0) was not translated",
+ "equality": "bit_exact",
+ "semantics": "sum = a+a (carry out of limb 5 dropped); a = sum-p if that does not borrow else sum, p = BLS12-381 modulus; writes 48 bytes back to a.",
+ "notes": "对任意 384 位输入与 amd64 逐位一致（包括不小于 p 的输入：最高位丢弃，只减一次 p）。",
+ "survivors": {},
+ "gen": []
+}

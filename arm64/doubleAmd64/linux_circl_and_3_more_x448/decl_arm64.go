@@ -1,0 +1,22 @@
+package x448
+
+// Elt is a field element, 56 bytes in little-endian order.
+type Elt [56]byte
+
+// double replaces the projective point (x,z) on Curve448 by twice that point.
+// All values are taken modulo 2^448-2^224-1. Inputs may be any 448-bit value; results
+// are below 2^448 but not fully reduced and are the same bytes the amd64 version
+// returns. x and z must not alias. The time does not depend on the values.
+//
+// The CPU must have SVE. The fast code, which runs SVE and scalar instructions side
+// by side, is written for 256-bit vectors; with any other vector length the function
+// continues in doubleScalar and gives the same results.
+//
+//go:noescape
+func double(x, z *Elt)
+
+// doubleScalar is the same function with general registers only. It runs on every
+// arm64 CPU.
+//
+//go:noescape
+func doubleScalar(x, z *Elt)

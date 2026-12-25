@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_99b37daef29c8556"
+ ],
+ "core": "sortedset.dedupe",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; refDedupe in port_test.go from segmentio/asm (MIT-0)",
+ "equality": "bit_exact",
+ "semantics": "Copies the sequence of 1-byte items in src to dst dropping every item equal to its predecessor in src; returns the number of bytes kept, 0 for empty src.",
+ "notes": "amd64 只有逐项的标量循环。64 字节一块求位掩码，每八项查一次 2 KB 的重排表；尾部用 SVE COMPACT。dst 可与 src 重叠，只要起点不在 src 之后。返回长度之后、len(src) 之内的 dst 内容不确定。",
+ "survivors": {
+  "ldr x1, [sp, #16]": "dst 的长度不使用，按约定不检查"
+ },
+ "gen": [
+  {
+   "c": "csrc/dedupe.c",
+   "func": "dedupe",
+   "sig": "func dedupe1(dst []byte, src []byte) int",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DW=1"
+   ],
+   "out": "dedupe1_arm64.s"
+  }
+ ]
+}

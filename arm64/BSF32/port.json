@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_707b31670fb00f9d"
+ ],
+ "core": "u32.ctz_or_neg1",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the index of the lowest set bit of the 32-bit n, or -1 when n is 0.",
+ "notes": "函数极短，实测仍慢于纯 Go：编译器会内联同样的指令，这里多出一次汇编调用。日常应直接用纯 Go。",
+ "survivors": {},
+ "gen": []
+}

@@ -1,0 +1,31 @@
+{
+ "amd64": [
+  "v_fc6da83b8a2af740"
+ ],
+ "core": "mem.count_adjacent_equal",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port, after arm64/countPair1",
+ "equality": "bit_exact",
+ "semantics": "Returns the number of i with item i equal to item i+1, where b is a sequence of 4-byte items; overlapping runs count every adjacent pair.",
+ "notes": "主循环用 NEON，尾部用 SVE 谓词。csrc/countpair.c 用 -DW=2、4、8、16、32 生成同族函数。8 字节（一对条目）实测慢于纯 Go。计数用 32 位通道，最多累加 2^32-1 块就汇总一次，所以超过 256 GB 的输入也正确。",
+ "survivors": {
+  "mov w10, #0xffffffff": "每轮的块数上限 2^32-1，防止 32 位计数溢出；改小只是更早汇总，要 256 GB 以上的输入才用得到，由默认跳过的 TestPortHuge（PORT_HUGE=1）验证",
+  "ext v0.16b, v0.16b, v0.16b, #4": "第一个源寄存器只影响低位字节，后面只用最后一个条目",
+  "nop cmp x1, #0x3f": "去掉后主循环提前结束，剩余部分由尾部循环算完"
+ },
+ "gen": [
+  {
+   "c": "csrc/countpair.c",
+   "func": "count_pair",
+   "sig": "func countPair4(b []byte) int",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DW=4"
+   ],
+   "out": "countPair4_arm64.s"
+  }
+ ]
+}

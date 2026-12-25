@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_0b5a265c9e7eeca0"
+ ],
+ "core": "i64.add",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns a+b mod 2^64.",
+ "notes": "函数极短，实测仍慢于纯 Go：编译器会内联同样的指令，这里多出一次汇编调用。日常应直接用纯 Go。原版在零帧函数里改写 BP 而不恢复，arm64 不改 R29。",
+ "survivors": {},
+ "gen": []
+}

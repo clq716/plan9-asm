@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_722035c5730a2cab"
+ ],
+ "core": "bloom.sbbf.check",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; goCheck in port_test.go from parquet-go/parquet-go (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "Selects block i = (hi32(x)*len(f))>>32 and returns true when for all 8 words bit (lo32(x)*salt[k])>>27 of f[i][k] is set; writes only the result.",
+ "notes": "把待查的位移到符号位，八个字取最小值，结果直接从向量寄存器写入返回值。块序号用 UMULH 一次算出；块数达到 2^32 时与 amd64 的 64 位截断乘法不同，实际不会出现。f 为空时不检查，与原版相同。",
+ "survivors": {},
+ "gen": []
+}

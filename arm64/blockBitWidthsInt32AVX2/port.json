@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_88797884641ef5de"
+ ],
+ "core": "delta.bitwidths.u32.4x32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "For each of the 4 groups of 32 consecutive 32-bit values in the 128-element block, writes byte bitWidths[g] = 32 - clz(OR of the group), i.e. the bit length of the largest value read as unsigned (0 for an all-zero group); writes exactly 4 bytes.",
+ "notes": "函数名中的 AVX2 改为 NEON。四组结果留在一个向量里，用两两取最大值合并：最大值与按位或的最高位相同，位宽不变。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/widths32.c",
+   "func": "widths32_neon",
+   "sig": "func blockBitWidthsInt32NEON(bitWidths *[numMiniBlocks]byte, block *[blockSize]int32)",
+   "march": "armv8.2-a",
+   "out": "blockBitWidthsInt32NEON_arm64.s"
+  }
+ ]
+}

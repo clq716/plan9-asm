@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_60adbc77307f6574"
+ ],
+ "core": "vec.iota.i32",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "dst[i] = base + int32(i) with wrap-around for all i < len(dst); writes exactly 4*len bytes.",
+ "notes": "函数名中的 AVX2 改为 SVE。不需要原版依赖的包变量 range0n8，起始值由 SVE INDEX 生成。主循环 NEON，尾部 SVE。5 个元素时实测略慢于纯 Go。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/range.c",
+   "func": "range32",
+   "sig": "func broadcastRangeInt32SVE(dst []int32, base int32)",
+   "march": "armv8.2-a+sve",
+   "out": "broadcastRangeInt32SVE_arm64.s"
+  }
+ ]
+}

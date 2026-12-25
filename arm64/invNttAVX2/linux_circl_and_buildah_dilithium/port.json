@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_f8f6c2ae036e318a"
+ ],
+ "core": "dilithium.ntt.inv.lazy",
+ "route": "neon",
+ "cpu": [
+  "asimdrdm"
+ ],
+ "source": "written for this port (csrc/ntt.go); scheduler csrc/sched.go from arm64/internalNTTAVX2/linux_gmsm_mlkem; refOp, refFast and refMont in port_test.go and InvZetas in impl_amd64_test.go from cloudflare/circl (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "In-place inverse NTT times 2^32 with lazy Montgomery products; inputs and outputs at most 2q, not reduced to [0,q).",
+ "notes": "逐位复现上游的非规范代表元：把系数的固定偏移移入常量表，每个蝶形只需三次 32 位乘法（MLA、SQDMULH、SQRDMLAH），生成器用整数区间检查每个常量的舍入和溢出。需要 FEAT_RDM（ARMv8.1 起必备）。前提：系数不超过 2q，与原版相同；因子表在汇编内，不使用包变量 InvZetas。原测试只比较模 q 的值，本测试比较原始值，amd64 与通用实现一致。汇编由 csrc/ntt.go 生成（csrc/sched.go 负责排序和寄存器分配，结果固定，需要 clang 编码）。",
+ "survivors": {
+  "nop add v17.4s, v17.4s, v28.4s": "该常量只在位置 0 非零（把它的 32 位总和移入有符号范围）。前四列由循环之前的同一条指令处理；循环体内这条处理第 4 到 15 列，加的都是 0，因此等价。"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "go",
+    "run",
+    "csrc/ntt.go",
+    "csrc/sched.go",
+    "invNttNEON"
+   ],
+   "out": "invNttNEON_arm64.s"
+  }
+ ]
+}

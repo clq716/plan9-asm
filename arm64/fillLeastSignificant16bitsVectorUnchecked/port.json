@@ -1,0 +1,48 @@
+{
+ "amd64": [
+  "v_d89d4c600bcbaace"
+ ],
+ "core": "bitmap.decode.u32",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Writes mask + 64*i + bit (uint32, ascending) for every set bit of bitmap[i] to x starting at x[pos] and returns pos + number of values; len(x) is never looked at.",
+ "notes": "先统计总位数，再按密度选择内核：很稀疏时每 8 字求一次非零掩码、只处理非零字；稀疏时每字固定写 1、2 或 4 个值，超出才跳转；每字平均 3 到 14 位时每字节查一次位置表并写 4 个值，有字节超过 4 位时把这个字按每字节 8 个值重写；更密时每字节都写 8 个值。快速循环会多写几个值，所以在后面至少还有 8 个值的地方停下，剩下的字用精确长度写出，不会写到结果之外。表 8 KB。基准每次换一个位图，避免分支预测器记住数据。与 fillLeastSignificant16bitsVector 同一内核，去掉容量检查。",
+ "survivors": {
+  "tst x6, #0x808080808080808": "判断有没有字节超过 4 位；去掉后每个字都按每字节 8 个值重写，结果相同，只是变慢",
+  "cmp x8, x13": "密度比较；只决定用哪个等价的内核，各内核的结果相同",
+  "cmp x8, x14": "密度比较；只决定用哪个等价的内核，各内核的结果相同",
+  "lsl x12, x1, #4": "密度阈值 14n；只决定用哪个等价的内核，各内核的结果相同",
+  "sub x14, x12, x1, lsl #1": "密度阈值 14n；只决定用哪个等价的内核，各内核的结果相同",
+  "ldr x3, [sp, #40]": "x 的长度不使用，调用方保证放得下",
+  "lsl x12, x8, #2": "总位数乘 4，用来判断是否非常稀疏；只决定用哪个等价的内核，各内核的结果相同",
+  "cmp x12, x13": "密度比较；只决定用哪个等价的内核，各内核的结果相同",
+  "cmp x13, x8, lsl #1": "密度比较；只决定用哪个等价的内核，各内核的结果相同",
+  "add x13, x1, x1, lsl #1": "密度阈值 3n；只决定用哪个等价的内核，各内核的结果相同",
+  "b.ge +0x138": "按密度选择内核的跳转；只决定用哪个等价的内核，各内核的结果相同",
+  "b.ge +0x25c": "按密度选择内核的跳转；只决定用哪个等价的内核，各内核的结果相同",
+  "b.ge +0x3ec": "按密度选择内核的跳转；只决定用哪个等价的内核，各内核的结果相同",
+  "b.ge +0x5b4": "按密度选择内核的跳转；只决定用哪个等价的内核，各内核的结果相同",
+  "b.le +0x2fc": "按密度选择内核的跳转；只决定用哪个等价的内核，各内核的结果相同",
+  "addp d0, v0.2d": "不足 16 个字时没有向量计数，对全零寄存器求和仍是 0",
+  "cbnz x19, +0x880": "精确内核中判断一个字是否至少有 8 个 1，只选择逐位写出还是逐字节查表，两种写法结果相同",
+  "lsr x19, x19, #59": "精确内核中判断一个字是否至少有 8 个 1，只选择逐位写出还是逐字节查表，两种写法结果相同",
+  "mul x19, x6, x11": "精确内核中判断一个字是否至少有 8 个 1，只选择逐位写出还是逐字节查表，两种写法结果相同"
+ },
+ "gen": [
+  {
+   "c": "csrc/decode.c",
+   "func": "fill32",
+   "sig": "func fillLeastSignificant16bitsVectorUnchecked(bitmap []uint64, x []uint32, pos int, mask uint32) int",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DW=32",
+    "-DUNCHECKED"
+   ],
+   "out": "fillLeastSignificant16bitsVectorUnchecked_arm64.s"
+  }
+ ]
+}

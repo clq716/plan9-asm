@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_67c801d98cc93bb5"
+ ],
+ "core": "vec.div.f64",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "fp_elementwise_exact",
+ "semantics": "dst[i] = x[i] / y[i] in f64 for i < n = min(len(dst), len(x), len(y)); returns dst[:n] with cap(dst).",
+ "notes": "NaN 只保证是 NaN，符号和载荷可能不同。取三个切片中最短的长度。dst 可与 x、y 重叠，只要起点在它们之前（含相同），或至少在其后 8 个元素。手写的 DivTo 只写返回切片头，再跳到生成的内核 divTo。函数带三个切片参数和一个切片结果，短输入的时间主要花在调用上。更长的输入受除法器限制：实测每个 128 位除法约 2.8 周期，50 个元素要 25 个，约 70 周期，占了几乎全部时间，因此只比纯 Go 快约 1.25 倍。只用 NEON：实测纯 SVE 循环更慢，SVE 尾部在 3 个元素时也更慢；没有用倒数估计。19 个元素以内仍慢于纯 Go，差 1 到 5 ns，50 个起更快。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/div.c",
+   "func": "op_to",
+   "sig": "func divTo(dst, x, y []float64)",
+   "march": "armv8-a",
+   "cflags": [
+    "-DW=64"
+   ],
+   "out": "divToKernel_arm64.s"
+  }
+ ]
+}

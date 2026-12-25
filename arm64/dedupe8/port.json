@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_78b42b2380a22afb"
+ ],
+ "core": "sortedset.dedupe",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; refDedupe in port_test.go from segmentio/asm (MIT-0)",
+ "equality": "bit_exact",
+ "semantics": "Copies the sequence of 8-byte items in src to dst dropping every item equal to its predecessor in src; returns the number of bytes kept, 0 for empty src.",
+ "notes": "逐项写出：与前一项相等时写在同一位置，结果不变；用 cmp、cinc 推进写入位置，没有分支。segmentio/asm 的文档允许 dst 与 src 相同，但 amd64 的 AVX2 路径在这种情况下会漏删向量边界上的重复项；本版结果正确，因此原位调用只在 arm64 上单独测试，不与 amd64 记录比对。每周期约一项；SVE COMPACT 和三种 NEON 版本实测都更慢，没有采用。32 字节输入实测慢于内联的纯 Go。dst 提前一项以上开始并与 src 重叠时，amd64 的结果也正确，这类输入与 amd64 的记录比对。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/dedupe.c",
+   "func": "dedupe",
+   "sig": "func dedupe8(dst []byte, src []byte) int",
+   "march": "armv8.2-a",
+   "out": "dedupe8_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+size 0	1	3788f1bc6b60f7b8	8b25985b19615e1b
+size 4	1	8ca0119b037467a4	8b25985b19615e1b
+size 16	1	94155decf358b713	8b25985b19615e1b
+size 2^32+8	1	7b8dac0b43cbb1d4	8b25985b19615e1b
+signal 0	1	33e09633a199e7aa	8b25985b19615e1b
+signal 65	1	9277781337e16fd2	8b25985b19615e1b
+signal -1	1	27840d2455465100	8b25985b19615e1b
+set SIGKILL	1	863d7240fda42e10	8b25985b19615e1b
+set SIGSTOP	1	d36f5edfec88097a	8b25985b19615e1b
+new not mapped	1	fd4610ba6e4ea8e1	a1216d1b57a0b484
+old not mapped	1	fd4610ba6e4ea8e1	a1216d1b57a0b484
+set and get	60	a2ea44f347410bb2	e756a291f0027aec
+deliver	1	e3b0c44298fc1c14	675f18d1bcaa48cb

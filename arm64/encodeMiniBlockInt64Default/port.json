@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_76b5464c3a9278a6"
+ ],
+ "core": "bitpack.pack32.i64.or",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "ORs 32 values of bitWidth bits, LSB first, into the 4*bitWidth bytes at dst. Values must be below 1<<bitWidth.",
+ "notes": "保留 OR 写入语义。只读写结果的 4*bitWidth 字节；amd64 还会原样重写其后最多 12 字节。值必须小于 1<<bitWidth：越界值在 amd64 上会污染后面的字段，本版本的污染方式不同，不复现。csrc/default.c 用 -DT=32、64 生成两个函数。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/default.c",
+   "func": "pack_or",
+   "sig": "func encodeMiniBlockInt64Default(dst *byte, src *[miniBlockSize]int64, bitWidth uint)",
+   "march": "armv8.2-a",
+   "out": "encodeMiniBlockInt64Default_arm64.s",
+   "cflags": [
+    "-DT=64"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+package reedsolomon
+
+import "plan9asm/arm64/internal/golden"
+
+var impls = []golden.Impl[portFn]{
+	{Name: "avx2", Need: "avx2", Fn: galMulAVX2},
+	{Name: "ssse3", Need: "ssse3", Fn: galMulSSSE3},
+}

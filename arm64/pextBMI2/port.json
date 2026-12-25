@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_1552d3da81364f9e"
+ ],
+ "core": "bits.pext",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port from the definition of the instruction PEXT; the original (mieru, GPL-3.0) was not translated",
+ "equality": "bit_exact",
+ "semantics": "Extracts the bits of x at the set positions of mask into the low bits (PEXT).",
+ "notes": "实测约 16 ns/次（串行依赖，含调用），与输入无关；掩码置位少于约 16 位时慢于纯 Go 的逐位循环（4 位时 0.36 倍），32 位时约 2.5 倍。920B 没有 SVE2 的 BEXT。按半字节查表（TBL）压缩，再用 popcount 前缀和把 8 个字节移到各自位置后合并。只依据指令语义编写，没有参考 mieru（GPL）的代码。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "pext_arm64.s"
+  }
+ ]
+}

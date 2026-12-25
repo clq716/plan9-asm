@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_40020b470a7b76e6"
+ ],
+ "core": "u64.compact_nonzero",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Compacts the non-zero uint64 values of buf[0:n] to the front of buf in their original order and returns their count as int32; the content of buf[count:n] afterwards is unspecified.",
+ "notes": "函数名中的 AVX512 改为 SVE。buf[返回值:n] 的内容未定义，测试先清零再记录。基准时间包含每次调用前的数据复制（copy 一列）。用 SVE 的 COMPACT 指令挤出零值；无分支的标量循环在 16 个字以上更慢。2 个字的输入实测仍慢于纯 Go。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/filternil.c",
+   "func": "filter_nil",
+   "sig": "func FilterNilSVE(bufp *uintptr, n int32) int32",
+   "march": "armv8.2-a+sve",
+   "out": "FilterNilSVE_arm64.s"
+  }
+ ]
+}

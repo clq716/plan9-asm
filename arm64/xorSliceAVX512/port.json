@@ -1,0 +1,30 @@
+{
+ "amd64": [
+  "v_b09fb67f03d27a7e"
+ ],
+ "core": "xor.bytes",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "dst[i] = a[i] ^ b[i] for i < len(a) 64-bit words.",
+ "notes": "前提：dst 和 b 至少有 len(a) 个字，与原版一样不检查；dst 可与 a、b 重叠，只要起点不在它们之后。主循环用 NEON，尾部用 SVE 谓词。csrc/bitops.c 用宏选择运算。1 个和 4 个字的输入实测慢于纯 Go。",
+ "survivors": {
+  "ldr x1, [sp, #16]": "dst 或 b 的长度不使用，内核只用 len(a)",
+  "ldr x5, [sp, #64]": "dst 或 b 的长度不使用，内核只用 len(a)"
+ },
+ "gen": [
+  {
+   "c": "csrc/bitops.c",
+   "func": "bitops",
+   "sig": "func xorSliceSVE(dst, a, b []uint64)",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DXOR"
+   ],
+   "out": "xorSliceSVE_arm64.s"
+  }
+ ]
+}

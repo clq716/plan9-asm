@@ -1,0 +1,16 @@
+{
+ "amd64": [
+  "v_82e9fe286b6969c4"
+ ],
+ "core": "sha256.blocks",
+ "route": "crypto",
+ "cpu": [
+  "sha2"
+ ],
+ "source": "Go 1.26 standard library crypto/internal/fips140/sha256/sha256block_arm64.s (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Runs the SHA-256 compression function over the 64-byte blocks of p (big-endian words) and adds the result into dig.h[0..7]; only those 32 bytes are written.",
+ "notes": "需要 CPU 支持 SHA2 指令，函数内不做检测。与标准库版本的差别：长度截断为整块，长度为 0 直接返回，常量表放在本文件，块与块之间少一次状态搬移。",
+ "survivors": {},
+ "gen": []
+}

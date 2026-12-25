@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_e0e6bc87893b9ff9"
+ ],
+ "core": "stub.noop_slices3",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Loads the three slice pointers and lengths into registers and returns; writes no memory.",
+ "notes": "上游未完成的占位函数：只把参数读进寄存器就返回，不做加法。移植保持“什么也不做”，省去无用的读取。实测仍慢于纯 Go，差的是一次汇编调用。",
+ "survivors": {},
+ "gen": []
+}

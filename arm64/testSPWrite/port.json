@@ -1,0 +1,19 @@
+{
+ "amd64": [
+  "v_370462f0da81bf7a"
+ ],
+ "core": "runtime.sp_write_probe",
+ "route": "scalar",
+ "cpu": [],
+ "source": "runtime/test_amd64.s (Go runtime, BSD-3-Clause)",
+ "equality": "hardware_state",
+ "semantics": "Allocates a 16 KiB frame (forcing stack growth), aligns SP down to 16, restores it and returns; no result.",
+ "notes": "arm64 的 RSP 必须始终 16 字节对齐，向下取整不改变数值，但显式写 RSP 使汇编器给函数加上 SPWRITE 标志，这正是原函数的目的；测试读取运行时的函数表确认该标志（偏移 41 对应 Go 1.26 的 runtime._func）。不能加 NOSPLIT：序言里的栈增长是测试对象。Go 自己在非 amd64 上用空函数代替。没有等价的纯 Go 写法，故无 go 基准。",
+ "survivors": {
+  "and x1, x0, #0xfffffffffffffff0": "写入 RSP 的临时值只存在一条指令，下一条就恢复原值，其间没有内存访问",
+  "mov x27, #0x3f90": "汇编器生成的栈检查阈值，变异只把它改动少量，16 KB 的栈帧仍然触发增长",
+  "mov x27, #0x4008": "汇编器生成，只用来恢复 R29；调用者（Go 的 ABI 包装函数）从自己的栈帧重新装入 R29",
+  "stp x29, x30, [x20, #-8]": "汇编器生成的帧指针保存，这是叶函数，返回直接使用寄存器 R30，保存的值只供回溯使用"
+ },
+ "gen": []
+}

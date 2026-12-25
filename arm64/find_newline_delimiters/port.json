@@ -1,0 +1,15 @@
+{
+ "amd64": [
+  "v_dca43afdd79bfd92",
+  "v_3419f8e3d7f2346b"
+ ],
+ "core": "simdjson.newline_mask",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; semantics from minio/simdjson-go (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "Returns the 64-bit mask of bytes equal to 0x0a in the 64-byte block that are not set in the quote mask.",
+ "notes": "原函数用私有寄存器约定，Go 不能直接调用；本移植写成汇编宏 INIT_/FIND_NEWLINE_DELIMITERS，由可从 Go 调用的 _find_newline_delimiters 包装，参数同原调用者。raw 至少 64 字节，不检查。单块调用中约一半时间是调用开销。",
+ "survivors": {},
+ "gen": []
+}

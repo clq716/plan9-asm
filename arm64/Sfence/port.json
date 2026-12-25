@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_753ca7e37cbcf40a"
+ ],
+ "core": "fence.store",
+ "route": "scalar",
+ "cpu": [],
+ "source": "amd64_arm64/publicationBarrier/linux_biscuit (Go runtime, BSD-3-Clause), DMB option changed to ISHST",
+ "equality": "hardware_state",
+ "semantics": "Executes SFENCE: orders earlier stores before later stores; no data is written.",
+ "notes": "用 DMB ISHST 代替 SFENCE，只保证普通内存的写与写次序，不约束读；访问设备内存须改用 DSB 或 DMB OSHST。x86 普通写本来有序，arm64 上必须有此屏障。没有等价的纯 Go 写法，故无 go 基准。测试为两个线程先后写、读“数据”和“标志”两个变量，写方只靠此屏障；去掉屏障会被发现；ISHLD、ISHST 与 ISH 三者在 920B 上测不出区别，选项依据架构规范。",
+ "survivors": {},
+ "gen": []
+}

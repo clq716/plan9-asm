@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_4007c127737f5320",
+  "v_a1ec58c4fdfdf03f"
+ ],
+ "core": "vec.div.f64",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "fp_elementwise_exact",
+ "semantics": "y[i] = x1[i] / x2[i] in f64 for 0 <= i < len(x1); writes exactly len(x1) elements of y.",
+ "notes": "NaN 只保证是 NaN，符号和载荷可能不同。输出可与输入重叠，只要起点不在输入之后。x2、y 的长度不检查，与 amd64 相同。只用 NEON：实测纯 SVE 循环更慢，SVE 尾部在 3 个元素时也更慢；没有用倒数估计。n=3 和 n=7 时实测仍慢于纯 Go。",
+ "survivors": {
+  "junk ldr x3, [sp, #40]": "x2 的长度，与 amd64 一样不使用",
+  "junk ldr x5, [sp, #64]": "y 的长度，与 amd64 一样不使用"
+ },
+ "gen": [
+  {
+   "c": "csrc/div.c",
+   "func": "op_slices",
+   "sig": "func DivNEON64(x1 []float64, x2 []float64, y []float64)",
+   "march": "armv8-a",
+   "cflags": [
+    "-DW=64"
+   ],
+   "out": "DivNEON64_arm64.s"
+  }
+ ]
+}

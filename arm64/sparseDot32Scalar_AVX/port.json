@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_e07fd130259263b0"
+ ],
+ "core": "sparse.dot.f32.even_odd",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port from the definition of the sum; the original (monetr, FSL) was not translated",
+ "equality": "bit_exact",
+ "semantics": "Returns the f32 sum over k < count of dense[indices[k]]*values[k], unfused, with separate sums for even and odd k added at the end.",
+ "notes": "按定义编写，没有翻译 monetr 的代码（FSL 许可）。奇偶两路分开求和，乘加不融合，结果与 amd64 逐位一致。denseLength 与 amd64 一样被忽略，下标不检查。每次最多 8 个条目用 SVE 聚集加载：条目数为 1 到 8 且随机变化时约 10 ns，纯 Go 约 14 ns；条目数固定且不超过 5 时实测仍慢于纯 Go。",
+ "survivors": {
+  "junk ldr x1": "denseLength 不使用，与原版一样"
+ },
+ "gen": [
+  {
+   "c": "csrc/sparse_dot.c",
+   "func": "sparse_dot",
+   "sig": "func __sparseDot32ScalarSVE(dense *float32, denseLength int, indices *int32, values *float32, count int) float32",
+   "march": "armv8.2-a+sve",
+   "out": "sparseDot32ScalarSVE_arm64.s",
+   "cflags": [
+    "-ffp-contract=off"
+   ]
+  }
+ ]
+}

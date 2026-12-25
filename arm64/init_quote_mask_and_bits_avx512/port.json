@@ -1,0 +1,17 @@
+{
+ "amd64": [
+  "v_4cfb9dafb9ebc621"
+ ],
+ "core": "simdjson.load_const.quote",
+ "route": "crypto",
+ "cpu": [
+  "pmull"
+ ],
+ "source": "written for this port; semantics from minio/simdjson-go (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "Loads the byte constants 0x22, 0x80 and 0xa0 into Z17, Z18 and Z19.",
+ "notes": "原函数只把常量装入 Z17-Z19，Go 观察不到；本移植写成汇编宏 INIT_QUOTE_MASK_AND_BITS，与使用这些常量的 FIND 宏一起由可从 Go 调用的 _find_quote_mask_and_bits 包装并测试，原汇编也只能通过对应的调用者测试，代码与 arm64/find_quote_mask_and_bits 相同。常量按 NEON 指令的需要选取，与原寄存器内容不逐一对应。输入至少 64 字节，不检查。prev_iter_inside_quote 只能是 0 或全 1。",
+ "survivors": {},
+ "gen": [],
+ "cloned_from": "find_quote_mask_and_bits"
+}

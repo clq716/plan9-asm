@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_c949afb9041102e8"
+ ],
+ "core": "raster.accumulate.f32.mask.u32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; refPlain in port_test.go from golang/image (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "acc = float32 prefix sum of src (4-lane grouping); dst[i] = uint32(trunc(min(|acc|,1)*65535.996)) for i < len(src); nothing written when len(dst) < len(src).",
+ "notes": "与 amd64 逐位一致：每 4 个一组求和，末尾 1 至 3 个依次累加；NaN 按 1 处理。乘 65535.996 再截断，等价于浮点位模式减 1 后按 16 位小数转换，TestPortDomain 用全部 2^32 个 float32 验证。n=3 时调用开销使其与纯 Go 持平。dst 可与 src 重叠，只要起点不在 src 之后。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/accum.c",
+   "func": "accum",
+   "sig": "func floatingAccumulateMaskSIMD(dst []uint32, src []float32)",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-ffp-contract=off",
+    "-DFLOAT",
+    "-DMASK"
+   ],
+   "out": "floatingAccumulateMaskSIMD_arm64.s"
+  }
+ ]
+}

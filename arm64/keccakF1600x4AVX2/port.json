@@ -1,0 +1,28 @@
+{
+ "amd64": [
+  "v_eb0d0af322e64f5c"
+ ],
+ "core": "keccak.f1600.x4",
+ "route": "neon",
+ "cpu": [
+  "sha3"
+ ],
+ "source": "written for this port; the plain Go baseline in ref_test.go is from golang.org/x/crypto/sha3 (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "24-round Keccak-f[1600] on four separate 200-byte states; the same pointer may be passed more than once.",
+ "notes": "与 amd64 一样允许重复指针，每个状态都按原始输入只置换一次。amd64 用一组 256 位寄存器同时算四路；arm64 版把状态 0、1 放在 128 位向量寄存器里，同时用通用寄存器依次算状态 2 和状态 3（向量每走一轮，标量走两轮），两边指令交错执行。标量部分把多数循环移位并入下一条逻辑指令的移位操作数；向量部分混用 EOR3/RAX1/XAR/BCAX 与普通指令，因此需要 sha3 特性。csrc/round.txt 是循环体的指令顺序和寄存器分配，由离线随机搜索得到，gen.py 只负责展开成汇编，f1600x4AVX2、keccakF1600x4AVX2、permute4AVX2 三个目录共用。鲲鹏 920B 上四个状态各置换一次：本实现约 594 ns，单路标量版（arm64/keccakF1600）一次 260 ns，四次合 1040 ns，纯 Go 约 1505 ns。没有用 SVE：按本机每周期 2 条 256 位运算、且没有 XAR 和 SRI 计算，每轮至少 90 个周期，合 740 ns 以上。",
+ "survivors": {
+  "nop stp x29, x30, [x20, #-8]": "Go 汇编器自动生成的帧指针保存，只供回溯使用"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "keccakF1600x4NEON",
+    "separate"
+   ],
+   "out": "keccakF1600x4NEON_arm64.s"
+  }
+ ]
+}

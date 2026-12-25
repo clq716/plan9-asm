@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_06d1bef2013b0e71"
+ ],
+ "core": "blake3.hash8_parents",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; the plain Go baseline in ref_test.go is from zeebo/blake3 (CC0-1.0)",
+ "equality": "bit_exact",
+ "semantics": "Computes eight BLAKE3 parent chaining values (message = left_i || right_i, counter 0, block length 64, chain = key) and stores word j of parent i in out[8*j+i]. Only the low byte of flags is used and n is ignored.",
+ "notes": "与 amd64 一致：忽略 n，八路全部计算并写出；flags 只取低 8 位；out 最后才写，可以与 left、right、key 重叠。八路分成两组各四路的 NEON，同时交错执行，放不下的状态字暂存栈上（按 64 字节对齐，否则成对存取会跨缓存行，速度变慢）；指令顺序和寄存器由 csrc/gen.py 与 csrc/sched.py 生成。920B 实测约 192 ns，比用 SVE 八路一起算快。只按每周期 4 条向量指令算，下限约 155 ns；另外还受各路依赖链的延迟和暂存指令限制。",
+ "survivors": {
+  "nop stp x29, x30, [x20, #-8]": "Go 汇编器自动生成的帧指针保存，只供回溯使用",
+  "nop and x7, x7, #0xffffffffffffffc0": "只把栈上的暂存区对齐到缓存行，不对齐也在栈帧内，只影响速度"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "HashPNEON_arm64.s"
+  }
+ ]
+}

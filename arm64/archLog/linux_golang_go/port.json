@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_dd58d2e2f1b4c824"
+ ],
+ "core": "math.log.f64",
+ "route": "scalar",
+ "cpu": [],
+ "source": "golang/go src/math/log_amd64.s (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Returns the natural logarithm of x by the FreeBSD e_log polynomial in unfused f64 arithmetic; NaN for x < 0, -Inf for +-0, x itself for +Inf or NaN.",
+ "notes": "正规数的结果与 amd64 逐位一致（不融合乘加）。0 < x < 2^-1022 时 amd64 没有规格化，结果错误；本版本先乘 2^52，返回正确值。这些输入不进入录制，测试用 Go 模型断言 amd64 恰好返回预测的错误值。吞吐比标准库略快；结果依赖上一次结果的连续调用（测的是延迟）比标准库慢约 9%，因为逐位一致要求乘加不融合。",
+ "survivors": {},
+ "gen": []
+}

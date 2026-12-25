@@ -1,0 +1,16 @@
+{
+ "amd64": [
+  "v_8389d8a31925082c"
+ ],
+ "core": "cpu.cycle_counter",
+ "route": "scalar",
+ "cpu": [],
+ "source": "amd64_arm64/rdtsc (gVisor, Apache-2.0) 的做法（ISB 加 MRS CNTVCT_EL0），代码为本移植编写",
+ "equality": "hardware_state",
+ "semantics": "Executes CPUID as a serializing instruction, then RDTSC, and returns the 64-bit time-stamp counter.",
+ "notes": "CPUID 加 RDTSC 换成 ISB 加读 CNTVCT_EL0。计数频率是 CNTFRQ_EL0（920B 上 100 MHz），不是 CPU 主频，因此 GetTSCFreqMHz 之类的上游代码会得到计时器频率；分辨率 10 ns，连续两次调用可能得到相同的值，而 amd64 上严格递增。ISB 不等待前面的写对其他 CPU 可见，CPUID 会。没有等价的纯 Go 写法，对照 std 为 time.Since。",
+ "survivors": {
+  "nop isb": "920B 上读 CNTVCT_EL0 本身就等前面的指令完成：实测前面有连续缓存缺失或长乘法链时，有无 ISB 计数相同；架构规范不保证这一点，故保留"
+ },
+ "gen": []
+}

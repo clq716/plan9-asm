@@ -1,0 +1,30 @@
+{
+ "amd64": [
+  "v_a915405e0871f305"
+ ],
+ "core": "xor.bytes",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "dst[i] = src0[i]^src1[i] for i < len(src1); any length including 0.",
+ "notes": "长度取自 src1，另两个切片不能更短，与原版一样不检查。原版在剩余 16 字节以上时要求 src1 按 16 字节对齐，否则出错；此版没有这个限制，未对齐的情况只在 arm64 上测试。dst 可与两个源重叠，只要起点不在它们之后；amd64 从后往前处理，只有起点相同时结果才对，所以提前开始的情形只在 arm64 上测试。主循环用 NEON，每轮 128 字节，尾部用 SVE 谓词。csrc/xor.c 用宏选择参数表，五个同类目录共用。",
+ "survivors": {
+  "junk ldr x1, [sp, #16]": "读入 len(dst) 后不使用，长度只由 len(src1) 决定",
+  "junk ldr x3, [sp, #40]": "读入 len(src0) 后不使用，长度只由 len(src1) 决定"
+ },
+ "gen": [
+  {
+   "c": "csrc/xor.c",
+   "func": "xor_bytes",
+   "sig": "func xorSrc1(dst, src0, src1 []byte)",
+   "march": "armv8.2-a+sve",
+   "out": "xorSrc1_arm64.s",
+   "cflags": [
+    "-DSRC1"
+   ]
+  }
+ ]
+}

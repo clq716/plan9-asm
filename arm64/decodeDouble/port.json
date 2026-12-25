@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_40f4be5c73b2c4da"
+ ],
+ "core": "byte_stream_split.decode.w8",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "With n = len(dst)/8: dst[8*i+k] = src[k*n+i] for k < 8, i < n (rebuilds little-endian 64-bit values from byte planes); writes 8*n bytes.",
+ "notes": "长度不是 8 的倍数时不支持：amd64 的标量尾部此时会多写或多读一个不完整的值，未复现。主循环每次 32 个值，ZIP 两级后用 ST2 完成最后一级，实测比每次 16 个值快。",
+ "survivors": {
+  "junk ldr x3, [sp, #40]": "另一个切片的长度按约定不检查，也不使用"
+ },
+ "gen": [
+  {
+   "c": "csrc/decode8.c",
+   "func": "decode8",
+   "sig": "func decodeDouble(dst, src []byte)",
+   "march": "armv8.2-a+sve",
+   "out": "decodeDouble_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_5d54bddef3c28fa9"
+ ],
+ "core": "i64.max",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the larger of two signed 64-bit integers.",
+ "notes": "函数极短，实测仍慢于纯 Go：编译器会内联同样的指令，这里多出一次汇编调用。日常应直接用纯 Go。",
+ "survivors": {},
+ "gen": []
+}

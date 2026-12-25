@@ -1,0 +1,31 @@
+{
+ "amd64": [
+  "v_7107f50206134041"
+ ],
+ "core": "deflate.encode_literals",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; the Go loop in the benchmark is from intel/fastgo (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Huffman-codes a prefix of input (whole 16-byte groups) with the literal table into BitBuf and returns the bytes consumed.",
+ "notes": "没有用 gather 和 scatter，而是标量查表、NEON 合并、标量写出三级流水；四个码合计 57 至 64 位的块改用能跨到第九个字节的写法，超过 64 位时该块每两个码写出一次。前提：bitLen 小于 8，bits 的其余位为 0，码长 0 至 24 位。deflate 的码最长 15 位，四个码不超过 60 位，因此实际不会走到两码一次的路径。码长 13 至 15 位、1 KB 以上时速度约为纯 Go 的 1.3 倍，码长 5 至 8 位时约 1.7 倍；64 字节时分别约 1.04 和 1.2 倍。",
+ "survivors": {
+  "nop fmov w10, s16": "w10 里剩下的是输入地址的低 32 位，总是大于 56；首块因此按过长处理，每两个码写出一次，输出相同、速度变慢",
+  "nop cmp w10, #0x40": "沿用前面与 56 比较的标志：能到这里就大于 56，于是改走两码一次的路径，输出相同，只是更慢",
+  "nop cmp w16, #0x41": "沿用前面与 57 比较的标志：能到这里就不小于 57，于是改走两码一次的路径，输出相同，只是更慢",
+  "nop str x16, [sp, #8]": "编译器多余的保存：再次读取该位置之前总会先写入新值"
+ },
+ "gen": [
+  {
+   "c": "csrc/literals.c",
+   "func": "encode_literals",
+   "sig": "func encodeHuffmansArchV4(hist *histogram, input []byte, buf *BitBuf) int",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-fno-omit-frame-pointer",
+    "-momit-leaf-frame-pointer"
+   ],
+   "out": "encodeHuffmansArchV4_arm64.s"
+  }
+ ]
+}

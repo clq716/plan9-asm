@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_4863d1a9ab8c3dca"
+ ],
+ "core": "fence.load",
+ "route": "scalar",
+ "cpu": [],
+ "source": "amd64_arm64/MemoryFenceReads (gVisor, Apache-2.0) 的做法（DMB ISHLD），代码为本移植编写",
+ "equality": "hardware_state",
+ "semantics": "Executes LFENCE: orders earlier loads before later loads and stores; no data is written.",
+ "notes": "用 DMB ISHLD 代替 LFENCE，只保证普通内存的读在其后读写之前。没有复现 LFENCE 阻止后续指令提前执行的作用，围住计时读取时须改用 ISB。没有等价的纯 Go 写法，故无 go 基准。测试为两个线程先后写、读“数据”和“标志”两个变量，读方只靠此屏障；去掉屏障会被发现；ISHLD、ISHST 与 ISH 三者在鲲鹏 920B 上测不出区别，选项依据架构规范。",
+ "survivors": {},
+ "gen": []
+}

@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_7fbbe963029ba58d"
+ ],
+ "core": "dilithium.le2q_mod_q.u32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "x-q if x>=q, else x, for x<2q.",
+ "notes": "前提：系数小于 2q，与原版相同；x ≥ q+2^31 时原版按符号位判断、结果不同，不属于有效输入。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/le2qModQ.c",
+   "func": "le2q_neon",
+   "sig": "func le2qModQNEON(p *[256]uint32)",
+   "march": "armv8.2-a",
+   "out": "le2qModQNEON_arm64.s"
+  }
+ ]
+}

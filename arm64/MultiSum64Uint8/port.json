@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_e006818e1ea852d9"
+ ],
+ "core": "xxh64.multi.u8",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "For i < n = min(len(h), len(v)) stores h[i] = XXH64 with seed 0 of the little-endian bytes of v[i] (one 1-byte step plus avalanche) and returns n.",
+ "notes": "只有 256 种输入，摘要直接查 2 KB 只读表；表不在缓存时，首次调用要付取表的代价。表由 csrc/gen.py 按定义算出。单个元素时慢于纯 Go，差的是一次汇编调用的开销。h 可与 v 重叠，只要 h[:n] 的末尾不在 v[:n] 的末尾之后（每项输出比输入长，起点相同则会覆盖还没读的值）。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "MultiSum64Uint8_arm64.s"
+  }
+ ]
+}

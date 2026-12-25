@@ -1,0 +1,31 @@
+{
+ "amd64": [
+  "v_7b5da1ecb3028cca"
+ ],
+ "core": "delta_byte_array.decode_fixed16",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Like delta_byte_array.decode for 16-byte values: writes the 16 bytes of the previous value at dst, overlays 16 bytes of src at offset prefix[k], advances dst by prefix[k]+suffix[k] and src by suffix[k]; the previous value starts as zeros; returns the bytes produced.",
+ "notes": "函数名中的 AVX2 改为 SVE。上一个值留在寄存器里。每 8 个值先一次检查长度是否都为 16：是则用 NEON 从 src-prefix 处加载，按掩码与上一个值合并；否则走 SVE 谓词路径（最前面还没有消耗 16 字节 src 的部分、末尾不足 8 个的部分也走这里），任何长度都正确（超出第一个向量的部分从 dst 里的上一个值和 src 复制，只有损坏的文件才会用到；原版这时会留下 dst 里的旧内容），第一个 prefix 不为 0 时与原版一样补零。与原版不同：不读写范围之外的字节，不需要留余量。只有一个值时与纯 Go 一样快。",
+ "survivors": {
+  "junk ldr x1": "dst 的长度不使用",
+  "junk ldr x3": "src 的长度不使用",
+  "junk ldr x5": "prefix 的长度不使用",
+  "mov x9, x0": "上一个值的指针初值。第一个值的前缀不超过 16 字节，全在寄存器里，不会用到",
+  "mov x13, x9": "8 个 16 字节值之后，上一个值全在寄存器里，不会用到这个指针",
+  "cmp x9, x15": "whilelt 已设置标志，最多多跑一次空循环"
+ },
+ "gen": [
+  {
+   "c": "csrc/decode16.c",
+   "func": "decode16",
+   "sig": "func decodeByteArraySVEx128bits(dst, src []byte, prefix, suffix []int32) int",
+   "march": "armv8.2-a+sve",
+   "out": "decodeByteArraySVEx128bits_arm64.s"
+  }
+ ]
+}

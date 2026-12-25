@@ -1,0 +1,28 @@
+{
+ "amd64": [
+  "v_a1549c73c76ca71a"
+ ],
+ "core": "blas.gemv_n.f64",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "fp_reduction_order",
+ "semantics": "y[i] = beta*y[i] + alpha*sum_j a[i*lda+j]*x[j] for i < m with strides incX and incY (either may be negative); beta == 0 clears y first; returns without touching y when m or n is 0.",
+ "notes": "每行 8/4/2 个累加器并使用融合乘加，求和分组与 amd64 不同；差值以 Σ|a·x| 的舍入误差为界，正负相消时相对误差可以很大，测试按误差上界判断。单个乘积溢出而总和不溢出时，amd64 得到无穷大，本实现可能得到有限值；部分和溢出时也可能相反，amd64 有限而本实现得到 NaN 或无穷大（都见 huge_amd64_test.go 与 huge_arm64_test.go）。步长不为 1 的 x 逐个元素装入向量的各通道。与 amd64 一样，alpha 为 0 时仍参与计算（NaN 会传播）。",
+ "survivors": {
+  "junk ldr x3, [sp, #40]": "a 的长度不使用，与原版一样只看 m、n、lda",
+  "junk ldr x10, [sp, #112]": "y 的长度不使用",
+  "junk ldr x6, [sp, #72]": "x 的长度不使用",
+  "nop str x10, [sp, #8]": "y 的长度不使用",
+  "rn^1 cmp x7, #0x1": "改为比较 x 的长度：长度为 1 时 n 也是 1，两条路径结果相同；其余情况走逐个元素装载的路径，结果逐位相同"
+ },
+ "gen": [
+  {
+   "c": "csrc/gemvn.c",
+   "func": "gemvn",
+   "sig": "func GemvN(m, n uintptr, alpha float64, a []float64, lda uintptr, x []float64, incX uintptr, beta float64, y []float64, incY uintptr)",
+   "march": "armv8.2-a",
+   "out": "GemvN_arm64.s"
+  }
+ ]
+}

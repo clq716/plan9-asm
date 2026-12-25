@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_34b11bb7b07bb9cb"
+ ],
+ "core": "i64.add_scaled_loop",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns v0 + max(cnt,0)*step mod 2^64; amd64: computed by cnt repeated additions.",
+ "notes": "函数极短，实测仍慢于纯 Go：编译器会内联同样的指令，这里多出一次汇编调用。日常应直接用纯 Go。原版循环 cnt 次，这里用一条 MADD 直接算出，结果相同；基准中 loop 是照原样循环的 Go。",
+ "survivors": {},
+ "gen": []
+}

@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_d14f63b94cd510b2"
+ ],
+ "core": "fp25519_4x64.sub",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), whose Go code is the benchmark reference",
+ "equality": "bit_exact",
+ "semantics": "z = x-y mod 2^255-19 as 256-bit little-endian: subtract, fold borrow*38 twice; writes 32 bytes at z.",
+ "notes": "",
+ "survivors": {},
+ "gen": []
+}

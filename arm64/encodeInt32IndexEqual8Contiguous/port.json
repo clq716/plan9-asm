@@ -1,0 +1,23 @@
+{
+ "amd64": [
+  "v_417d3740700e5da7",
+  "v_867524d335f96495"
+ ],
+ "core": "rle.index_equal8.i32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the index of the first group of eight int32 whose elements are all equal, or len(words) when there is none.",
+ "notes": "两个 amd64 版本合成一个。amd64 的 AVX2 版本用 VPSHUFD 在每个 128 位半边内各自复制首元素，会把前四个相同、后四个是另一个相同值的组误判为全等；SSE 版本正确，本移植与 SSE 版本和定义一致，这类输入只与 SSE 版本对照。先用通用寄存器处理 n%4 组，其余每次处理四组。组内比较用跨组的成对最小值、最大值完成，实测比逐组与首元素比较快。匹配前有 3 组时实测比纯 Go 慢约一成，1 组和 8 组以上时都更快。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/indexequal8.c",
+   "func": "index_equal8",
+   "sig": "func encodeInt32IndexEqual8ContiguousNEON(words [][8]int32) int",
+   "march": "armv8.2-a",
+   "out": "encodeInt32IndexEqual8ContiguousNEON_arm64.s"
+  }
+ ]
+}

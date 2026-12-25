@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_fc7a527b33e314e0"
+ ],
+ "core": "delta.encode.i64.n128",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "In place on 128 int64: block[i] = old block[i] - old block[i-1] with old block[-1] = lastValue (wrapping); returns the old block[127].",
+ "notes": "函数名中的 AVX2 改为 NEON。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/delta64.c",
+   "func": "delta64_neon",
+   "sig": "func blockDeltaInt64NEON(block *[blockSize]int64, lastValue int64) int64",
+   "march": "armv8.2-a",
+   "out": "blockDeltaInt64NEON_arm64.s"
+  }
+ ]
+}

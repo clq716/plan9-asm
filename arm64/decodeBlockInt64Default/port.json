@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_e996b78116ca91d0"
+ ],
+ "core": "delta.decode.i64",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "In place: dst[i] = lastValue + sum_{k<=i}(dst[k] + minDelta) with wrapping int64 arithmetic; returns the final running value, or lastValue when len(dst) == 0.",
+ "notes": "原版是标量循环，这里改用 NEON：8 个元素一组求前缀和，ST2 交织写回。另外实测过手写标量（每两个元素一次进位）和逐向量扫描，长输入都更慢。n<8 只走标量。n≤15 时因调用开销实测慢于纯 Go。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/decode64.c",
+   "func": "decode64_neon",
+   "sig": "func decodeBlockInt64Default(dst []int64, minDelta, lastValue int64) int64",
+   "march": "armv8.2-a",
+   "out": "decodeBlockInt64Default_arm64.s"
+  }
+ ]
+}

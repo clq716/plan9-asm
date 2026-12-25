@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_57a55b5726aece60"
+ ],
+ "core": "fence.full",
+ "route": "scalar",
+ "cpu": [],
+ "source": "amd64_arm64/publicationBarrier/linux_biscuit (Go runtime, BSD-3-Clause), DMB option changed to ISH",
+ "equality": "hardware_state",
+ "semantics": "Executes MFENCE: orders all earlier loads and stores before all later ones; no data is written.",
+ "notes": "用 DMB ISH 代替 MFENCE，只保证普通内存在各 CPU 之间的次序；访问设备内存或等待缓存维护完成须改用 DSB。没有等价的纯 Go 写法，故无 go 基准。测试用两个线程检查两种次序（各写一个变量再读对方的变量；先写数据再写标志）：去掉 DMB 会被发现；换成较弱的 ISHLD 或 ISHST 在 920B 上没有观察到乱序，测试分辨不出，选 ISH 依据的是架构规范。",
+ "survivors": {},
+ "gen": []
+}

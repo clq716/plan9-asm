@@ -1,0 +1,32 @@
+{
+ "amd64": [
+  "v_7f703cf40c75bb5b",
+  "v_bfbeb7834a1d6eb6"
+ ],
+ "core": "xor.bytes",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "dst[i] = src0[i]^src1[i] for i < size; size is the 4th argument (offset 72), any value >= 0 including 0.",
+ "notes": "前提：三个缓冲区都至少有 size 字节，与原版一样不检查，也不读切片长度。dst 可与两个源重叠，只要起点不在它们之后；amd64 从后往前处理，只有起点相同时结果才对，所以提前开始的情形只在 arm64 上测试。主循环用 NEON，每轮 128 字节，尾部用 SVE 谓词。csrc/xor.c 用宏选择参数表，五个同类目录共用。",
+ "survivors": {
+  "junk ldr x1, [sp, #16]": "读入 len(dst) 后不使用，长度只由 size 决定",
+  "junk ldr x3, [sp, #40]": "读入 len(src0) 后不使用，长度只由 size 决定",
+  "junk ldr x5, [sp, #64]": "读入 len(src1) 后不使用，长度只由 size 决定"
+ },
+ "gen": [
+  {
+   "c": "csrc/xor.c",
+   "func": "xor_bytes",
+   "sig": "func bytesSVEsmall(dst, src0, src1 []byte, size int)",
+   "march": "armv8.2-a+sve",
+   "out": "bytesSVEsmall_arm64.s",
+   "cflags": [
+    "-DSIZE"
+   ]
+  }
+ ]
+}

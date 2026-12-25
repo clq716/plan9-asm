@@ -1,0 +1,31 @@
+{
+ "amd64": [
+  "v_8fe4287523fce19a"
+ ],
+ "core": "vec.l2norm.f64.scaled",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; portGo in port_test.go from gonum/gonum (BSD-3-Clause)",
+ "equality": "fp_reduction_order",
+ "semantics": "Returns the Euclidean norm of x without intermediate overflow or underflow; 0 for empty or all-zero input, NaN if any element is NaN, otherwise +Inf if any is infinite.",
+ "notes": "先直接累加平方和；平方和溢出、小于 2^-900、为 NaN 或 Inf 时，再整体乘 2 的幂重算一遍，因此只有结果本身溢出时才会溢出。求和分组和舍入与 amd64 的逐元素缩放算法不同，末尾几位可能不一样；测试按误差上界判断。返回的 NaN 位模式与 amd64 不同。结果离最大浮点数只差舍入误差时，两边可能一个溢出一个不溢出，测试不含这种输入。全零、极大和极小的输入要扫描两遍。长度 3 和 8 实测仍慢于纯 Go，差的是一次汇编调用的开销。基准里的 go 与本实现一样先直接累加平方，go-scaled 是 gonum 文档中的逐元素缩放循环，后者对普通输入的耗时是前者的 1.6 到 3.6 倍，只在平方溢出、要扫描两遍的输入上比 go 快。",
+ "survivors": {
+  "rn^1 mov x8, #0x7b0000000000000": "阈值 2^-900 不需要精确：在它附近两条路径都准确。进入第二遍时，和只可能小于 2^-900，或者是 Inf、NaN；与另一个阈值比较，或沿用前一次比较的标志，选出的系数相同",
+  "nop fmov d1, x8": "进入第二遍时，和只可能小于 2^-900，或者是 Inf、NaN；与另一个阈值比较，或沿用前一次比较的标志，选出的系数相同",
+  "nop fcmp d0, d1": "进入第二遍时，和只可能小于 2^-900，或者是 Inf、NaN；与另一个阈值比较，或沿用前一次比较的标志，选出的系数相同"
+ },
+ "gen": [
+  {
+   "c": "csrc/norm.c",
+   "func": "norm",
+   "sig": "func L2NormUnitary(x []float64) (norm float64)",
+   "march": "armv8.2-a+sve",
+   "out": "L2NormUnitary_arm64.s",
+   "cflags": [
+    "-fno-math-errno"
+   ]
+  }
+ ]
+}

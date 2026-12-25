@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_7f11332103416ff6"
+ ],
+ "core": "kyber.ntt.fwd.lazy.tangled",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port (csrc/ntt.go); csrc/sched.go from arm64/internalNTTAVX2/linux_gmsm_mlkem; Barrett products after Becker, Hwang, Kannwischer, Yang, Yang, \"Neon NTT\" (2021); refOp, refFast and refMont in port_test.go and ZetasAVX2 in impl_amd64_test.go from cloudflare/circl (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "7-layer forward NTT; |input|<=q gives |output|<=7q, output in tangled order.",
+ "notes": "结果不约减，与原版逐位相同（不只是模 q 同余），输出为 tangled 次序。偶数因子用 Barrett 乘法（MUL、SQRDMULH、MLA）精确复现 Montgomery 乘积的代表元，奇数因子用 MUL、两次 SQDMULH 和 SHSUB；生成器对每个因子穷举全部 65536 个输入验证。只用基础 NEON，不需要 FEAT_RDM。上游要求系数绝对值不超过 q；超出时两边都按 2^16 回绕，结果仍相同。因子表在汇编内，不使用包变量 ZetasAVX2。汇编由 csrc/ntt.go 生成（csrc/sched.go 负责排序和寄存器分配，约一分钟，结果固定，需要 clang 编码）。",
+ "survivors": {
+  "nop ldr q10, [x0, #176]": "前面第四条指令 str q10, [x0, #176] 刚把同一寄存器写到同一地址，中间没有改写 q10 或该地址，重新读取得到同样的值，因此等价。"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "go",
+    "run",
+    "csrc/ntt.go",
+    "csrc/sched.go",
+    "nttNEON"
+   ],
+   "out": "nttNEON_arm64.s"
+  }
+ ]
+}

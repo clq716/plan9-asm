@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_f3b02cd157e53d54",
+  "v_f496dec19f2c8e35"
+ ],
+ "core": "xor.matrix",
+ "route": "neon+sve",
+ "cpu": [
+  "sve",
+  "sha3"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "dst[i] = src[0][i]^src[1][i]^...^src[k-1][i] for i < len(dst), k = len(src) >= 2, len(dst) >= 1.",
+ "notes": "原版要求至少两个源、dst 非空，否则越界或死循环；此版一个源时复制，没有源时不写，dst 为空时直接返回，这些只在 arm64 上测试。源的长度不检查，与原版相同。dst 可与任意几个源重叠，只要起点不在它们之后；amd64 从后往前处理，只有起点相同时结果才对，所以提前开始的情形只在 arm64 上测试。每块先在寄存器里合并所有源再写一次。主循环用 SHA3 扩展的 EOR3 一次合并两个源，指令数比只用 EOR 少。",
+ "survivors": {
+  "nop cmp x12, #0x1ff": "标志改由前面对剩余源个数（0 或 1）与 1 的比较留下，恒为小于等于，主循环提前退出，余下字节由后面的块和 SVE 尾部循环算完，结果相同",
+  "nop cmp x14, #0x1": "内层循环末尾的比较已在剩一个源时置相等标志，结论相同"
+ },
+ "gen": [
+  {
+   "c": "csrc/matrix.c",
+   "func": "matrix",
+   "sig": "func matrixSVEsmall(dst []byte, src [][]byte)",
+   "march": "armv8.2-a+sve+sha3",
+   "out": "matrixSVEsmall_arm64.s"
+  }
+ ]
+}

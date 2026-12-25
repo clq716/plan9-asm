@@ -1,0 +1,15 @@
+{
+ "amd64": [
+  "v_3026ba239eb8f6d3",
+  "v_83f6577670650419"
+ ],
+ "core": "simdjson.whitespace_structurals",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; nibble tables from minio/simdjson-go (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "Two 64-bit masks of the block: structurals = bytes in {,:[]{}} and whitespace = bytes in {space, tab, LF, CR}.",
+ "notes": "原函数用私有寄存器约定，Go 不能直接调用；本移植写成汇编宏 INIT_/FIND_WHITESPACE_AND_STRUCTURALS，由可从 Go 调用的 _find_whitespace_and_structurals 包装，参数同原调用者。原函数用原始字节作 VPSHUFB 下标，这里先取低四位，高位字节由第二张表排除。输入至少 64 字节，不检查。",
+ "survivors": {},
+ "gen": []
+}
