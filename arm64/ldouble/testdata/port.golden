@@ -1,9 +1,0 @@
-# group, cases, input digest, output digest; recorded from the original assembly on amd64
-fixed	81	dfffc1b1a89bc8f6	8b6d0c5e27a99296
-reduced	300	f1928a6b196f698b	a76faff83d7052d1
-edge	300	bba277cfd79a34ce	3b9a8e5170f888eb
-sum near p	400	038d226fa5071a2b	0c9a74d9221685e9
-equal	400	038d226fa5071a2b	0c9a74d9221685e9
-sum near 2^384	400	038d226fa5071a2b	0c9a74d9221685e9
-near half p	400	71d6ac594ca96959	b26b16a322062d9c
-near p	400	03fc74086601e942	8626adcbe4dd4302

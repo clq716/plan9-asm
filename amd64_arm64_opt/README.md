@@ -1,9 +1,9 @@
 # 官方 arm64 汇编在鲲鹏 920B 上的复核与替换
 
-`amd64_arm64/` 收录了 484 个 x86 和 arm64 都有官方汇编的实现，整理成 452 个目录。本目录逐个回答一个问题：官方的 arm64 汇编，在鲲鹏 920B（支持 256 位 SVE 的 arm64 服务器处理器）上是不是最快的写法？
+`amd64_arm64/` 现有 347 个同时提供 x86 和 arm64 官方汇编的实现，在本目录中对应 315 个目录。下文按当前保留的目录整理了 2026-12-26 在鲲鹏 920B 上的验证和测速记录。
 
-- **250 个目录（282 个实现）不是**，换成了更快的新实现，全部在 920B 上对拍、测速后才收录。
-- **202 个目录（202 个实现）保留官方代码**，汇编正文与官方相同。保留不等于证明了最优，理由分三种，见“保留官方的目录”。
+- **154 个目录（186 个实现）采用新汇编**。这些版本在 920B 上与官方版本对拍并测速。
+- **161 个目录（161 个实现）保留官方汇编**。具体理由见“保留官方的目录”。
 
 查某个函数用 [index.csv](index.csv)：每个实现一行，列出结论、倍数、需要的 CPU 特性、做法或保留的理由。每种输入的耗时在 [results.csv](results.csv)。写之前先把处理器测了一遍，指令延迟、执行口分工这些结论在 [hardware.md](hardware.md)。
 
@@ -15,38 +15,31 @@
 
 | 领域 | 目录 | 换成新实现 | 保留官方 | 最好的输入 | 各种输入的中位数 |
 |---|---:|---:|---:|---:|---:|
-| 大整数 | 34 | 32 | 2 | 1.25× | 1.18× |
-| 椭圆曲线 P-256、SM2、P-384 | 37 | 21 | 16 | 1.35× | 1.28× |
-| 双线性配对 BN256、SM9 | 28 | 13 | 15 | 1.12× | 1.11× |
-| 同源密码 SIDH/SIKE | 18 | 15 | 3 | 1.20× | 1.19× |
-| AES-GCM、POLYVAL 与 CRC64 | 15 | 15 | 0 | 2.07× | 1.43× |
-| AES 分组与 CTR | 14 | 10 | 4 | 1.55× | 1.26× |
-| 国密 SM3、SM4、ZUC | 11 | 10 | 1 | 9.79× | 7.33× |
-| 内存、字节查找与 JSON | 23 | 23 | 0 | 3.37× | 1.34× |
-| 哈希与数学函数 | 22 | 15 | 7 | 1.67× | 1.40× |
+| 大整数 | 24 | 22 | 2 | 1.72× | 1.36× |
+| CRC32 与 CRC64 校验和 | 2 | 2 | 0 | 1.69× | 1.56× |
+| 内存、字节查找与 JSON | 22 | 22 | 0 | 3.22× | 1.37× |
+| 哈希与数学函数 | 19 | 12 | 7 | 1.69× | 1.51× |
 | S2、Snappy、LZ4 压缩 | 33 | 33 | 0 | 1.90× | 1.28× |
 | zstd 序列解码 | 23 | 23 | 0 | 2.88× | 1.94× |
 | Huffman 解码与 FSE 建表 | 18 | 18 | 0 | 2.06× | 1.59× |
 | 原子操作与屏障 | 61 | 22 | 39 | 2.28× | 1.35× |
-| 系统调用与运行时小函数 | 115 | 0 | 115 | — | — |
-| 合计 | 452 | 250 | 202 | 1.87× | 1.35× |
+| 系统调用与运行时小函数 | 113 | 0 | 113 | — | — |
+| 合计 | 315 | 154 | 161 | 2.03× | 1.48× |
 
-换掉的目录里，有 106 个在最好的输入上快了一倍以上。
-
-表里是交付前最后一次测速的数字。与开发时的测速相比，1,736 种输入中有 35 种的倍数相差超过 8%，主要是多线程争用和数据超出 L2 缓存的输入，这两类数字只看大概。
+154 个替换目录共记录了 1,419 组输入，其中 80 个目录在最好的输入上达到官方版本速度的两倍以上。表中倍数由 [results.csv](results.csv) 的两列耗时直接相除后汇总，最后保留两位小数。多线程争用和数据超出 L2 缓存时，测速波动较大。
 
 ## 用到了哪些硬件特性
 
 | 硬件特性 | 官方的写法 | 函数和最好的提升 |
 |---|---|---|
-| SVE 谓词：一条读写处理 1–32 字节的尾部 | 按长度逐位分支，或逐字节循环 | [memmove](memmove/)、[memclr](memclr/)、[memclrNoHeapPointers](memclrNoHeapPointers/)、[memcpy](memcpy/) 3.4–5.3×；[xorBytes](xorBytes/)、[maskAsm](maskAsm/)、[emitLiteral](emitLiteral/) 2.2–4.0× |
+| SVE 谓词：一条读写处理 1–32 字节的尾部 | 按长度逐位分支，或逐字节循环 | [memmove](memmove/)、[memclr](memclr/)、[memclrNoHeapPointers](memclrNoHeapPointers/)、[memcpy](memcpy/) 3.4–5.3×；[maskAsm](maskAsm/)、[emitLiteral](emitLiteral/) 2.2–3.1× |
 | SVE 比较直接置标志，每次判断 32 字节或更多 | NEON 比较后合并掩码，再搬到通用寄存器 | [Index](Index/)、[IndexString](IndexString/) 13–25×；[IndexByte](IndexByte/)、[IndexByteString](IndexByteString/)、[IndexByteTwo](IndexByteTwo/)、[lastIndexByteTwo](lastIndexByteTwo/) 1.81–2.2×；[matchLen](matchLen/)、[extendMatch](extendMatch/) 2.5–3.2× |
 | SVE 一次查三个位置的哈希表，表项里存一段哈希值，多数候选不用读内存就能排除 | 每个候选位置都读出来比较 | [encodeBlockAsm*](encodeBlockAsm/)、[encodeSnappyBlockAsm*](encodeSnappyBlockAsm/)、[calcBlockSize*](calcBlockSize/) 1.48–2.5×；[encodeBetterBlockAsm*](encodeBetterBlockAsm/)、[encodeSnappyBetterBlockAsm*](encodeSnappyBetterBlockAsm/) 1.49–2.1× |
-| SM4E、SM3、PMULL、CRC32CX 专用指令 | 用 NEON 查表模拟，或每块单独归约一次 | [encryptSm4Ecb](encryptSm4Ecb/)、[encryptSm4Xts](encryptSm4Xts/)、[decryptSm4Xts](decryptSm4Xts/)、[decryptBlocksChain](decryptBlocksChain/) 21–49×；[gcmSm4Enc](gcmSm4Enc/)、[gcmSm4Dec](gcmSm4Dec/) 15–16×；[gcmAesData](gcmAesData/)、[polyvalBlocksUpdateAsm](polyvalBlocksUpdateAsm/) 3.1–3.6×；[eia256RoundTag8](eia256RoundTag8/)、[eiaRoundTag4](eiaRoundTag4/) 1.58–1.72×；[crc32Int64BatchHash](crc32Int64BatchHash/) 1.85× |
-| 每周期两条改标志的加减：几条进位链同时推进 | 一条进位链每周期只前进一个字 | [addVV](addVV/)、[subVV](subVV/) 1.13–1.82×；[addMulVVW1024](addMulVVW1024/)、[addMulVVW1536](addMulVVW1536/)、[addMulVVW2048](addMulVVW2048/) 1.12–1.20×；[p256OrdMul](p256OrdMul/)、[p256OrdSqr](p256OrdSqr/)、[gfpMul](gfpMul/)、[gfpSqr](gfpSqr/) 1.07–1.42×；[fp384Mul](fp384Mul/) 2.1× |
+| CRC32CX 与 PMULL 分担校验和计算 | 单独写出每个结果，或依次合并各路校验值 | [crc32Int64BatchHash](crc32Int64BatchHash/) 1.85×、[updateAsm](updateAsm/) 1.53× |
+| 每周期两条改标志的加减指令，几条进位链同时推进 | 一条进位链每周期只前进一个字 | [addVV](addVV/)、[subVV](subVV/) 1.13–1.82× |
 | 整数口和 NEON 口同时干活 | 只用整数口，NEON 口空着 | [shlVU](shlVU/)、[shrVU](shrVU/)、[lshVU](lshVU/)、[rshVU](rshVU/) 1.63–1.75×；[addVW](addVW/)、[subVW](subVW/) 1.38–5.6× |
 | MADD 合并乘法和下一步的加法，缩短依赖链 | 乘法和加法各算一次 | [writeBlocks](writeBlocks/)、[Sum64](Sum64/)、[update](update/) 1.68–1.92× |
-| NEON 查表（TBL）和三路异或（EOR3） | 逐项读取、逐项按掩码选择 | [p256Select](p256Select/)、[p256SelectAffine](p256SelectAffine/)、[p256SelectBase](p256SelectBase/) 1.56–3.1×；[cvtLZ4*](cvtLZ4BlockAsm/) 2.6–2.8×；[decompress1x_4b_main_loop](decompress1x_4b_main_loop/)、[decompress4x_4b_main_loop](decompress4x_4b_main_loop/) 2.3–2.4× |
+| 查表选择编码或一次解出两个符号 | 按标记逐项分支或逐个解码 | [cvtLZ4*](cvtLZ4BlockAsm/) 2.6–2.8×；[decompress1x_4b_main_loop](decompress1x_4b_main_loop/)、[decompress4x_4b_main_loop](decompress4x_4b_main_loop/) 2.3–2.4× |
 | 整数口很宽：几个互不依赖的步骤交错执行 | 一步接一步，处理器大半空着 | [sequenceDecs_decode](sequenceDecs_decode/)、[sequenceDecs_decode_56](sequenceDecs_decode_56/) 1.91–2.3×；[sequenceDecs_decodeSync](sequenceDecs_decodeSync/)、[sequenceDecs_decodeSync_safe](sequenceDecs_decodeSync_safe/) 2.6–3.6×；[sequenceDecs_executeSimple_amd64](sequenceDecs_executeSimple_amd64/)、[sequenceDecs_executeSimple_safe_amd64](sequenceDecs_executeSimple_safe_amd64/) 2.9–5.0×；[buildDtable_asm](buildDtable_asm/) 2.4–2.6× |
 | LSE2：对齐的 16 字节 LDP 就是原子读 | LDAXP 独占读，多个读者互相抢缓存行 | [loadUint128](loadUint128/)、[loadUint128_](loadUint128_/) 18× |
 | LSE 原子指令，先用 PRFM 取得缓存行的写权限 | LSE 指令单独用，缓存行不由本核独占时每次要 30–56 ns | 6 个目录，例如 [andUint32](andUint32/) 3.0–4.6× |
@@ -54,11 +47,9 @@
 
 倍数取每个目录最好的输入，范围是这几个函数各目录的最小和最大值。典型输入的提升要小一些，见 [index.csv](index.csv) 的“中位倍数”。
 
-国密这几个函数的倍数要打折扣看：gmsm 在有 SM3、SM4 指令的 CPU 上默认走自己的另一套函数，只有关掉硬件加速时才会调用 `decryptBlocksChain`、`encryptSm4Ecb`、`encryptSm4Xts`、`decryptSm4Xts`、`gcmSm4Enc`、`gcmSm4Dec` 和 `blockMultBy4`。与 gmsm 默认用的 SM4 指令版本相比，处理 16 KiB 数据时，新的 XTS 快到 1.9 倍，GCM 快到 1.2–1.3 倍；想用上要把调用接过去，数字和说明在各目录的 `notes` 里。
-
 ## 哪些输入会变慢
 
-替换的门槛是：最好的输入至少快 5%，没有输入慢 3% 以上。下面 25 个目录有输入慢了 5% 以上，因为其他输入的收益明显更大，仍然替换；另有 9 个目录最慢的输入慢 3%–5%。每个目录的取舍写在 `notes` 里。如果你的调用正好集中在变慢的那种输入，就继续用官方版本。
+原定替换条件是最好倍数至少 1.05，最低倍数不低于 0.97。部分目录在其他输入上收益较大，仍采用了新汇编。其中 24 个目录的最低倍数低于 0.95，另有 9 个目录介于 0.95 和 0.97 之间。下表按未舍入的倍数选出前一组。各目录的 `notes` 记录了取舍。如果你的输入集中在这些较慢的情况，可以继续用官方版本。
 
 | 目录 | 最慢的输入 | 倍数 | 同一目录最好的输入 |
 |---|---|---:|---:|
@@ -67,7 +58,6 @@
 | [Index/linux_ehoney](Index/linux_ehoney/) | 8 字节的子串，就在开头 | 0.66× | 13.30× |
 | [Index/linux_biscuit](Index/linux_biscuit/) | 8 字节的子串，就在开头 | 0.66× | 24.87× |
 | [emitRepeat](emitRepeat/) | 每次都是 offset 4096、length 8 | 0.79× | 1.71× |
-| [sha256Blocks](sha256Blocks/) | 128 字节 | 0.82× | 1.14× |
 | [emitCopy/linux_snappy_and_huatuo](emitCopy/linux_snappy_and_huatuo/) | 每次都是 offset 4096、length 100 | 0.84× | 1.76× |
 | [emitCopy/linux_compress_s2](emitCopy/linux_compress_s2/) | 每次都是 offset 100、length 8 | 0.85× | 1.85× |
 | [emitCopyNoRepeat](emitCopyNoRepeat/) | 每次都是 offset 4096、length 8 | 0.85× | 1.89× |
@@ -99,20 +89,18 @@
 
 | 理由 | 目录 | 函数 |
 |---|---:|---|
-| 看代码就能判断没有可优化的计算：系统调用封装、取符号地址、读一个字段、单条浮点指令、几条指令的小函数 | 119 | `access`、`addrOfCompareAndSwapUint32`、`addrOfDieTrampoline`、`AddrOfGetpid`、`addrOfHobAddr`、`addrOfInitStubProcess`、`addrOfLoadUint32`、`addrOfMemclr`、`addrOfMemcpy`、`addrOfSignalHandler`、`addrOfSigsysHandler`、`AddrOfSpinLoop`、`addrOfStackTop`、`addrOfStart`、`addrOfStub`、`addrOfSwapUint32`、`addrOfSwapUint64`、`AddrOfSyscallLoop`、`AddrOfTouch`、`AddrOfTwiddleRegsFault`、`AddrOfTwiddleRegsSyscall`、`archCeil`、`archFloor`、`archTrunc`、`asmFunc`、`Ceil`、`closefd`、`closeonexec`、`connect`、`Current`、`epollcreate`、`epollcreate1`、`epollctl`、`epollwait`、`exit`×2、`exitThread`、`FloatingPointWorks`、`Floor`、`fp384Cmov`、`futex`×2、`g0LayoutOK`、`GetCaller`、`GetCallerSkip1`、`getFP`、`GetG`、`getG`、`getg`×2、`Getpid`、`getpid`、`getrlimit`、`gettid`、`goid`、`goidAt`、`gptr`、`madvise`×3、`mincore`、`nativecall`、`open`、`p256BigToLittle`×3、`pipe`、`pipe2`、`PtrStaticData`、`PtrStaticText`、`raise`×2、`raiseproc`、`RawSyscall`×2、`RawSyscall6`、`RawSyscallNoError`、`rawSyscallNoError`、`rawVforkSyscall`×2、`read`×2、`RewindAndSetgid`、`rt_sigaction`×2、`rtsigprocmask`×2、`runtimeEnableWriteBarrier`、`sbrk0`、`sched_getaffinity`、`secretEraseRegisters`、`setitimer`×2、`setNonblock`、`sigaltstack`×3、`signalHandler`、`socket`、`Sqrt`×2、`stubCall`、`sys_clock_gettime`、`sys_exit`、`sys_getrandom`、`sys_write`、`sysMmap`、`sysMunmap`、`tgkill`、`timer_create`、`timer_delete`、`timer_settime`、`TrailingZeros64`、`Trunc`、`usleep`×2、`write`×2、`write1` |
-| 写过候选，或测过可替代的指令，没有稳定快 5% 以上的写法 | 63 | `add`、`AddUint32`、`AddUint64`、`adlP503`、`adlP751`、`And`、`archMax`、`archMin`、`atomicTestAndSetFirstBit`、`atomicTestAndSetSecondBit`、`copyResultsBy4`、`cswapP751`、`curvePointMovCond`、`decryptBlockAsm`×2、`encryptBlockAsm`×2、`Full`、`gfp12Copy`、`gfP12MovCond`、`gfp6Copy`、`gfpCopy`、`gfpMarshal`、`LoadPointer`、`LoadUint16`、`LoadUint32`、`loadUint32`、`LoadUint64`、`Max`、`MemoryFenceReads`、`Min`、`MostSignificantOne64`、`Move`、`mulAddVWW`、`mulWW`、`Or`、`publicationBarrier`、`Read`、`Read8`、`resetNode`、`Store`、`Store64`、`Store8`、`StorepNoWB`、`StoreUint32`、`StoreUint64`、`SwapUint32`、`swapUint32`、`SwapUint64`、`swapUint64`、`twistPointMovCond`、`Write`×2、`Write64`、`Write8`、`Xadd`×2、`Xadd64`×2、`Xchg`×2、`Xchg64`×2 |
-| 只量了官方的耗时，没有写候选。按指令数估计余地不大，但没有证实 | 20 | `fp384Add`、`fp384Neg`、`fp384Sub`、`gfpAdd`×3、`gfpDouble`、`gfpNeg`×3、`gfpTriple`、`p256FromMont`×4、`p256NegCond`×4、`p256OrdReduce` |
+| 系统调用封装、取符号地址、读字段、单条浮点指令等，经代码审查判断优化空间很小 | 113 | `access`、`addrOfCompareAndSwapUint32`、`addrOfDieTrampoline`、`AddrOfGetpid`、`addrOfHobAddr`、`addrOfInitStubProcess`、`addrOfLoadUint32`、`addrOfMemclr`、`addrOfMemcpy`、`addrOfSignalHandler`、`addrOfSigsysHandler`、`AddrOfSpinLoop`、`addrOfStackTop`、`addrOfStart`、`addrOfStub`、`addrOfSwapUint32`、`addrOfSwapUint64`、`AddrOfSyscallLoop`、`AddrOfTouch`、`AddrOfTwiddleRegsFault`、`AddrOfTwiddleRegsSyscall`、`archCeil`、`archFloor`、`archTrunc`、`asmFunc`、`Ceil`、`closefd`、`closeonexec`、`connect`、`Current`、`epollcreate`、`epollcreate1`、`epollctl`、`epollwait`、`exit`×2、`exitThread`、`FloatingPointWorks`、`Floor`、`futex`×2、`g0LayoutOK`、`GetCaller`、`GetCallerSkip1`、`getFP`、`GetG`、`getG`、`getg`×2、`Getpid`、`getpid`、`getrlimit`、`gettid`、`goid`、`goidAt`、`gptr`、`madvise`×3、`mincore`、`nativecall`、`open`、`pipe`、`pipe2`、`raise`×2、`raiseproc`、`RawSyscall`×2、`RawSyscall6`、`RawSyscallNoError`、`rawSyscallNoError`、`rawVforkSyscall`×2、`read`×2、`RewindAndSetgid`、`rt_sigaction`×2、`rtsigprocmask`×2、`runtimeEnableWriteBarrier`、`sbrk0`、`sched_getaffinity`、`secretEraseRegisters`、`setitimer`×2、`setNonblock`、`sigaltstack`×3、`signalHandler`、`socket`、`Sqrt`×2、`stubCall`、`sys_clock_gettime`、`sys_exit`、`sys_getrandom`、`sys_write`、`sysMmap`、`sysMunmap`、`tgkill`、`timer_create`、`timer_delete`、`timer_settime`、`TrailingZeros64`、`Trunc`、`usleep`×2、`write`×2、`write1` |
+| 写过候选，或测过可替代的指令，没有稳定快 5% 以上的写法 | 48 | `add`、`AddUint32`、`AddUint64`、`And`、`archMax`、`archMin`、`atomicTestAndSetFirstBit`、`atomicTestAndSetSecondBit`、`Full`、`LoadPointer`、`LoadUint16`、`LoadUint32`、`loadUint32`、`LoadUint64`、`Max`、`MemoryFenceReads`、`Min`、`MostSignificantOne64`、`Move`、`mulAddVWW`、`mulWW`、`Or`、`publicationBarrier`、`Read`、`Read8`、`resetNode`、`Store`、`Store64`、`Store8`、`StorepNoWB`、`StoreUint32`、`StoreUint64`、`SwapUint32`、`swapUint32`、`SwapUint64`、`swapUint64`、`Write`×2、`Write64`、`Write8`、`Xadd`×2、`Xadd64`×2、`Xchg`×2、`Xchg64`×2 |
 
-`×2` 表示同名函数有两个目录。最后一类都是只有几纳秒的模运算小函数，可能还有提升空间。
+`×2` 表示同名函数有两个目录。
 
 ## 使用
 
 每个目录可以单独拿走：复制 `.s` 文件和不带 `_test` 的 `.go` 文件，改掉包名即可。函数签名、参数布局和栈上的约定与官方相同，可以直接换掉原项目里的同名文件。同一个包的几个目录合到一起时，重复的声明只留一份，类型用原项目里的定义。
 
-- **CPU 特性**：`opt.json` 的 `cpu` 列出需要的可选特性，名字与 `/proc/cpuinfo` 相同；125 个目录的列表为空，ARMv8.0 就能运行。其余的是：`sve`（69）、`pmull`（20）、`sha3`（20）、`aes`（19）、`atomics`（17）、`sm4`（6）、`uscat`（3）、`sm3`（1）、`crc32`（1）、`ecv`（1）、`sha1`（1）、`sha2`（1），括号里是目录数。920B 全部具备。
-- **没有回退**：除下一条的几个函数外，汇编里不检测 CPU，也去掉了官方原有的回退分支。要在别的处理器上运行，调用前自己检测（例如 `golang.org/x/sys/cpu` 的 `cpu.ARM64.HasSVE`），不满足时用官方版本。
-- **自带检测的**：`blockMultBy4`、`encryptSm4Ecb`、`encryptSm4Xts`、`decryptSm4Xts`、`gcmSm4Enc`、`gcmSm4Dec` 会读取内核提供的特性位，没有 SM3 或 SM4 指令时执行官方代码。
-- **SVE 向量长度**：69 个目录用到 SVE，都不依赖向量长度。128 位和 256 位在 920B 上实测，512、1024、2048 位在 QEMU 里跑过同样的测试。
+- **CPU 特性**见各目录的 `opt.json`。154 个替换目录中，70 个无需可选特性。其余目录用到 `sve`（62）、`atomics`（17）、`uscat`（3）、`pmull`（2）、`crc32`（1）、`ecv`（1）。一个目录可以要求多种特性，920B 全部具备。
+- **回退**由调用方处理。新汇编不检测 CPU 特性。在其他处理器上运行前可用 `golang.org/x/sys/cpu` 的 `cpu.ARM64.HasSVE` 等标志检查，缺少所需特性时使用官方版本。
+- **SVE 向量长度**可变。62 个使用 SVE 的目录都在 920B 上测过 128 位和 256 位，在 QEMU 中测过 512、1024 和 2048 位。
 - **栈**：huff0 的解码函数、FSE 建表（`buildDtable_asm`）和 zstd 的 `sequenceDecs_decodeSync*` 在栈上放表或缓冲区，每次调用要 0.9–8.2 KB 栈空间，空间不够时由 Go 自动扩栈。
 - **前置条件**：写在 `decl_arm64.go` 的注释和 `opt.json` 的 `notes` 里。要特别留意 [shlVU/linux_biscuit](shlVU/linux_biscuit/)：新实现从高位往低位处理，`z` 不能从下方与 `x` 重叠。
 - **操作系统**：只在 Linux 上编译和运行过。
@@ -127,11 +115,11 @@
 4. 检查反汇编：没有占用 Go 保留的寄存器，用到的可选 CPU 特性与 `cpu` 一致。
 5. 绑核测速，官方与新实现轮流执行，取多轮最小值。主频偏离 2.9 GHz 时折算到 2.9 GHz。
 
-交付前对全部目录又做了一次验收（2026-12-26）：
+2026-12-26 的原始验收覆盖了当时的全部目录，以下为历史记录。清理语料后未重新进行硬件验收。
 
-- 两台 920B 上每个目录换 40 组随机种子，结果全部一致。对输入敏感的 228 个目录（大整数、加解密、哈希、内存、压缩和解压）又限时多跑了一批，每个目录至少 58 组，中位数 942 组。
-- 逐条修改新实现的机器指令（换成空操作、改寄存器、反转分支条件），共试了 62,617 处，99.0% 被测试发现。没被发现的只抽查了一部分：大多只影响快慢，例如走了另一条等价的路径；原子操作里有几处是去掉了保证内存次序的指令，这类测试看不出来。
-- 156 个没有用到 SVE、SHA-3、SM4 这类较新指令的目录，在 QEMU 的 Cortex-A53 或 A76 型号上也通过了测试，较老的处理器可以用。
+- 两台 920B 上每个新实现目录换 40 组随机种子，结果全部一致。对输入敏感的目录还做了限时追加测试。
+- 逐条修改新实现的机器指令，检查测试能否发现变化。未发现的只抽查了一部分，多数只影响快慢。原子操作里有几处涉及内存次序，这类测试无法检出。
+- 部分不需要较新指令的目录也通过了 QEMU 的 Cortex-A53 或 A76 测试。
 - 整个目录在一台 920B 上用 `go test ./...` 直接编译运行，全部通过。
 - 保留的目录逐个核对，汇编正文与官方文件相同，没有重复测试。
 
@@ -159,9 +147,9 @@ cd amd64_arm64_opt && go test -run '^$' -bench . ./extendMatch
 OPT_HOSTS=hosts.json python3 amd64_arm64_opt/tools/opt.py check extendMatch
 ```
 
-151 个目录的汇编由 `csrc/` 里的 Python 脚本生成，改脚本后用 `opt.py gen <目录>` 重新生成；其余 99 个是手写的。
+154 个替换目录中，75 个由 `csrc/` 里的 Python 脚本生成。改脚本后用 `opt.py gen <目录>` 重新生成。其余 79 个目录的汇编为手写。
 
-`go vet ./...` 会报 41 条参数名、声明之类的提示，都出在官方原文里（`upstream/` 和保留的目录），新实现没有。
+原始验收时，`go vet ./...` 报出的参数名和声明等提示都来自官方原文（`upstream/` 和保留的目录）。
 
 ## 目录里有什么
 

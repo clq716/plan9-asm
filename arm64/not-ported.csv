@@ -24,15 +24,12 @@ v_033b80bc380fda58,checkAVX,amd64/checkAVX,bytedance/tango、golang/go,cpu.probe
 v_d16f212c38d5467f,cpuHasAVX2,amd64/cpuHasAVX2,pierrec/lz4,cpu.has_avx2,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
 v_0b1090c0160d4657,cpuHasPrefetchW,amd64/cpuHasPrefetchW,pierrec/lz4,cpu.has_prefetchw,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
 v_74d00074869c550a,cpuid,amd64/cpuid/linux_dcrd_cpufeat,BytomDAO/bytom、Golangltd/codeclass、Psiphon-Labs/psiphon-tunnel-core、ZenGeekLabs/DJOneHub、bytedance/tango、ccfos/huatuo、cloudflare/cfssl、cloudflare/go、decred/dcrd、dvyukov/go-fuzz、emmansun/gmsm、eolinker/goku_lite、go-delve/delve、gobwas/ws、goccy/go-json、golang/go、golang/sys、icexin/eggos、mit-pdos/biscuit、moby/buildkit、nobiyou/wx_channel、podman-container-tools/buildah、qtgolang/SunnyNet、rogerbush007-a11y/DJOneHub-mac-enhanced、seccome/Ehoney、skycoin/skycoin、u-root/u-root、xssnick/tonutils-go、zboya/golang_runtime_reading,cpu.cpuid,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
-v_0324c1488f7d10ec,cpuidAmd64,amd64/cpuidAmd64/linux_codeclass,Golangltd/codeclass、Psiphon-Labs/psiphon-tunnel-core,cpu.cpuid,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
 v_970eab5b6b996e04,cpuidAsm,amd64/cpuidAsm/linux_3z9wopt_main,3z9w/3z9wopt,cpu.cpuid,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
 v_4b26b78f5fb9f1a1,cpuidAsm,amd64/cpuidAsm/linux_node_feature_discovery_cpuid,kubernetes-sigs/node-feature-discovery,cpu.cpuid,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
 v_7c491ce882bd4eab,cpuid_low,amd64/cpuid_low/linux_u_root,intel/cpuid、u-root/u-root,cpu.cpuid,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
 v_a32576fb7042f1b4,currentCPU,amd64/currentCPU,gvisor/gvisor,gvisor.current_vcpu_gs,按 amd64 ring0 入口的布局用 GS 相对寻址；arm64 的 KVM 平台在 bluepill 里通过 TPIDR_EL1 识别 vCPU。
 v_67ee1163b2fe39af,finit,amd64/finit,mit-pdos/biscuit,cpu.x87_init,x87 浮点单元只有 x86 有。
 v_04d11fcfbb44e28b,getcs,amd64/getcs,gvisor/gvisor,cpu.read_cs,段寄存器只有 x86 有；arm64 最接近的是 CurrentEL，在 EL0 读不到。
-v_8f8ae528a33833f6,hasAESNI,amd64/hasAESNI,honeytrap/honeytrap、mit-pdos/biscuit、zboya/golang_runtime_reading,cpu.has_aes,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
-v_4c346a4ee9c506fd,hasGCMAsm,amd64/hasGCMAsm,mit-pdos/biscuit、zboya/golang_runtime_reading,cpu.has_aes_pclmul,执行 CPUID 并检查 ECX 的第 25 和第 1 位；arm64 上对应的是运行时读取的 HWCAP AES 和 PMULL 标志。
 v_ea237ba5da288d3e,hasSSE2,amd64/hasSSE2,Golangltd/codeclass,cpu.has_sse2,检测的是 x86 指令集扩展，在 arm64 上没有意义。
 v_c75a2f9b3d367cff,havePOPCNT,amd64/havePOPCNT,alecthomas/gometalinter,cpu.has_popcnt,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
 v_91e7e18d385acf6e,haveSSE4_1,amd64/haveSSE4_1,google/font-go,cpu.has_sse41,检测的是 x86 指令集扩展，在 arm64 上没有意义。
@@ -43,11 +40,6 @@ v_53ea36bee7a732da,native,amd64/native,ProjectClash/Clash-Legacy、gvisor/gvisor
 v_b78f6ec9221e598e,rflags,amd64/rflags,mit-pdos/biscuit,cpu.read_rflags,RFLAGS 是 x86 寄存器；arm64 分成 NZCV 和 DAIF，DAIF 在 EL0 通常读不到。
 v_f2d2518d87352708,stmxcsr,amd64/stmxcsr/linux_gvisor_kvm,gvisor/gvisor,cpu.stmxcsr,MXCSR 只有 x86 有；arm64 对应的是分开的 FPCR 和 FPSR，各位的位置也不同。
 v_4806c4137bec9863,stmxcsr,amd64/stmxcsr/linux_gvisor_ring0,gvisor/gvisor,cpu.stmxcsr,MXCSR 只有 x86 有；arm64 对应的是分开的 FPCR 和 FPSR，各位的位置也不同。
-v_78152e9b35ca8d92,supportSSE4,amd64/supportSSE4,BytomDAO/bytom、Golangltd/codeclass,cpu.has_sse41,检测 x86 的 CPUID 特性位；arm64 一定有 NEON，SVE 由 HWCAP 报告。
-v_8737a65dccdf0a84,supportSSSE3,amd64/supportSSSE3,BytomDAO/bytom、Golangltd/codeclass,cpu.has_ssse3,检测 x86 的 CPUID 特性位，arm64 不需要对应的函数。
-v_d15f18adbe50799f,supportsCPUID,amd64/supportsCPUID,decred/dcrd,cpu.supports_cpuid,EFLAGS.ID 位和 CPUID 只有 x86 有。
-v_0cce7f94fc44d1be,supportsSSE4,amd64/supportsSSE4,BytomDAO/bytom、Golangltd/codeclass,cpu.has_sse41,检测 x86 的 CPUID 特性位；arm64 一定有 NEON，SVE 由 HWCAP 报告。
 v_804882a3fbb2c182,x86extensions,amd64/x86extensions/linux_compress_and_3_more,Psiphon-Labs/psiphon-tunnel-core、ccfos/huatuo、klauspost/compress、moby/buildkit、neuvector/neuvector、podman-container-tools/buildah、skycoin/skycoin、u-root/u-root,cpu.has_bmi1_bmi2,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
 v_57e8dcd0b8c528d1,xgetbv,amd64/xgetbv/linux_biscuit_and_golang_runtime_reading_cpu,dvyukov/go-fuzz、mit-pdos/biscuit、zboya/golang_runtime_reading,cpu.xgetbv,XCR0 只有 x86 有；arm64 内核通过 HWCAP 公布已启用的向量状态。
-v_f649eae82c68993c,xgetbv,amd64/xgetbv/linux_dcrd_compress,decred/dcrd,cpu.xgetbv,读取 x86 的扩展控制寄存器，判断系统保存哪些向量状态；arm64 上 HWCAP 已经包含这个信息。
 v_659f1fd1e028ff98,xgetbv,amd64/xgetbv/linux_gmsm_and_11_more_cpu,BytomDAO/bytom、Golangltd/codeclass、Psiphon-Labs/psiphon-tunnel-core、ZenGeekLabs/DJOneHub、bytedance/tango、ccfos/huatuo、cloudflare/cfssl、cloudflare/go、emmansun/gmsm、eolinker/goku_lite、gobwas/ws、goccy/go-json、golang/go、golang/sys、mit-pdos/biscuit、moby/buildkit、nobiyou/wx_channel、podman-container-tools/buildah、qtgolang/SunnyNet、rogerbush007-a11y/DJOneHub-mac-enhanced、seccome/Ehoney、skycoin/skycoin、u-root/u-root、zboya/golang_runtime_reading,cpu.xgetbv,XCR0 只有 x86 有；arm64 内核通过 HWCAP 公布已启用的向量状态。

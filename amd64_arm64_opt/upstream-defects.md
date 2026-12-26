@@ -1,6 +1,6 @@
 # 官方 arm64 汇编的问题
 
-核对 `amd64_arm64/` 里的官方 arm64 汇编时，发现下面 5 处问题，都在鲲鹏 920B 上复现过。这里只看了 arm64 代码；x86 一侧的问题见 [arm64/upstream-defects.md](../arm64/upstream-defects.md)。
+核对 `amd64_arm64/` 里的官方 arm64 汇编时，发现下面 3 处问题，都在鲲鹏 920B 上复现过。这里只看了 arm64 代码；x86 一侧的问题见 [arm64/upstream-defects.md](../arm64/upstream-defects.md)。
 
 这些问题没有报告给上游，`amd64_arm64/` 里的文件保持原样。上游的新版本有没有改正，没有核对。
 
@@ -9,8 +9,6 @@
 | `compareAndSwapUint128`（bytedance/gopkg） | 不保证内存次序 | 会执行到这条路径；没有观察到队列因此出错 |
 | `shlVU`（mit-pdos/biscuit） | 原地左移 64 位以上时结果错误 | 会，条件见下文 |
 | `Lookup`（segmentio/asm） | key 为 nil 时崩溃 | 取决于使用者，公开函数没有写明限制 |
-| `doubleTweaks`（emmansun/gmsm） | 长度不足 16 时一直往后写 | 不会 |
-| `blockMultBy4`（emmansun/gmsm） | 块数为 0 时读越界 | 不会 |
 
 ## compareAndSwapUint128 不保证内存次序（bytedance/gopkg）
 
@@ -35,19 +33,3 @@
 - 证据：`Lookup(set, nil)` 触发段错误；非 nil 的空切片正常返回。
 - 位置：[Lookup_arm64.s:81](../amd64_arm64/Lookup/linux_asm/Lookup_arm64.s#L81)，读取在第 41 行。
 - 本目录的版本：把 nil 当作空 key。
-
-## doubleTweaks 在长度不足 16 时一直往后写（emmansun/gmsm）
-
-循环先写 16 字节，再把计数加一与总块数比较。总块数为 0 时永远不相等，会一直写到不可访问的内存才停。gmsm 每次传的是一整批的长度，不会碰到。
-
-- 证据：切片长度为 0、8、15 时，切片后面到内存页末尾的 4096、4088、4081 字节全部被改写，然后触发段错误；长度为 16 和 32 时正常。
-- 位置：[doubleTweaks_arm64.s:66](../amd64_arm64/doubleTweaks/doubleTweaks_arm64.s#L66)
-- 本目录的版本：长度不足 16 时不写 tweaks。
-
-## blockMultBy4 在块数为 0 时读越界（emmansun/gmsm）
-
-循环同样先处理一块再判断，块数减成负数后继续循环。gmsm 不会传 0。
-
-- 证据：`blocks` 为 0 时读过输入末尾，触发段错误；为 1 时正常。
-- 位置：[blockMultBy4_arm64.s:202](../amd64_arm64/blockMultBy4/blockMultBy4_arm64.s#L202)，判断在第 299 行。
-- 本目录的版本：直接返回。

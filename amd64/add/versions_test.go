@@ -21,7 +21,7 @@ func TestMain(m *testing.M) {
 	var versions []string
 	switch runtime.GOOS {
 	case "linux":
-		versions = []string{"linux_celo_blockchain_bls12377", "testdata/linux_celo_blockchain_bls12381", "linux_quorum_and_go_wallet_sdk_bls12381", "linux_scion_hub"}
+		versions = []string{"linux_scion_hub"}
 	default:
 		fmt.Printf("SKIP: no implementation for %s\n", runtime.GOOS)
 		return

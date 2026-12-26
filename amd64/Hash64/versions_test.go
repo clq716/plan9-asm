@@ -21,7 +21,7 @@ func TestMain(m *testing.M) {
 	var versions []string
 	switch runtime.GOOS {
 	case "linux":
-		versions = []string{"linux_parquet_go_aeshash", "linux_psiphon_tunnel_core_metro"}
+		versions = []string{"linux_psiphon_tunnel_core_metro"}
 	default:
 		fmt.Printf("SKIP: no implementation for %s\n", runtime.GOOS)
 		return

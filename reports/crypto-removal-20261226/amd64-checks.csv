@@ -1,0 +1,43 @@
+﻿测试目录,清理后本机结果,清理前复测结果
+amd64/FilterNilAVX512/linux_golang_go,SIGILL,SIGILL
+amd64/FilterNilAVX512/linux_tango,SIGILL,SIGILL
+amd64/__finalize_structurals/isolated,AVX-512 unavailable,AVX-512 unavailable
+amd64/__find_newline_delimiters/isolated,AVX-512 unavailable,AVX-512 unavailable
+amd64/__find_quote_mask_and_bits/isolated,AVX-512 unavailable,AVX-512 unavailable
+amd64/__find_whitespace_and_structurals/isolated,AVX-512 unavailable,AVX-512 unavailable
+amd64/__flatten_bits_incremental/isolated,AVX-512 unavailable,AVX-512 unavailable
+amd64/__init_newline_delimiters_avx512/isolated,AVX-512 unavailable,AVX-512 unavailable
+amd64/__init_odd_backslash_sequences_avx512/isolated,AVX-512 unavailable,AVX-512 unavailable
+amd64/__init_quote_mask_and_bits_avx512/isolated,AVX-512 unavailable,AVX-512 unavailable
+amd64/__init_whitespace_and_structurals_avx512/isolated,AVX-512 unavailable,AVX-512 unavailable
+amd64/accum/xxh3,SIGILL,SIGILL
+amd64/accumBlock,SIGILL,SIGILL
+amd64/accumBlocks,SIGILL,SIGILL
+amd64/andCardSliceAVX512,SIGILL,SIGILL
+amd64/andNotSliceAVX512,SIGILL,SIGILL
+amd64/andSliceAVX512,SIGILL,SIGILL
+amd64/combinedBoundsInt64/isolated/default,SIGILL,SIGILL
+amd64/combinedBoundsInt64/isolated/avx512,AVX-512 unavailable,AVX-512 unavailable
+amd64/dotVNNI,SIGILL,SIGILL
+amd64/encodeDouble,SIGILL,SIGILL
+amd64/encodeFloat,SIGILL,SIGILL
+amd64/encodeHuffmansArchV4,SIGILL,SIGILL
+amd64/encodeTokensArchV4,SIGILL,SIGILL
+amd64/fillArrayANDNOTVector,SIGILL,SIGILL
+amd64/fillArrayANDVector,SIGILL,SIGILL
+amd64/fillArraySkipVector,SIGILL,SIGILL
+amd64/fillArrayVector,SIGILL,SIGILL
+amd64/fillArrayXORVector,SIGILL,SIGILL
+amd64/fillLeastSignificant16bitsVector,SIGILL,SIGILL
+amd64/fillLeastSignificant16bitsVectorUnchecked,SIGILL,SIGILL
+amd64/lz77Asm32kL12V4,SIGILL,SIGILL
+amd64/lz77Asm32kL15V4,SIGILL,SIGILL
+amd64/lz77Asm4kL12V4,SIGILL,SIGILL
+amd64/lz77Asm4kL15V4,SIGILL,SIGILL
+amd64/orCardSliceAVX512,SIGILL,SIGILL
+amd64/orSliceAVX512,SIGILL,SIGILL
+amd64/updateAsm512,SIGILL,SIGILL
+amd64/xorSliceAVX512,SIGILL,SIGILL
+amd64_arm64/connect/linux_golang_go/isolated,TestConnect 返回 -110（超时）,未复跑，目录内容未变
+amd64/dotByteVNNI512Asm,测试全部跳过,未复跑，目录内容未变
+amd64/l2ByteVNNI512Asm,测试全部跳过,未复跑，目录内容未变

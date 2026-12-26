@@ -1,4 +1,0 @@
-# group, cases, input digest, output digest; recorded from the original assembly on amd64
-constant	64	b48d6492d124bc89	50e0cca6b7f68da2
-single	512	68472c70b9c02dbe	4c88d4aa5391df0a
-random	64	3b169bb420c5eec0	d5b58a250f0b5ec4

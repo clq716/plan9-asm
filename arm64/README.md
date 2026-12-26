@@ -1,35 +1,33 @@
 # amd64 汇编函数的 arm64 实现
 
-`amd64/` 收录的 705 个汇编实现只有 x86 版本。本目录给其中 653 个写了 arm64 汇编，分布在 573 个目录，按鲲鹏 920B（支持 256 位 SVE 的 arm64 服务器处理器）优化。其余 52 个离开 x86 没有意义（例如 CPUID 和 AVX 状态检测），没有移植，逐条原因见 [not-ported.csv](not-ported.csv)。
+`amd64/` 收录了 468 个仅有 x86 版本的上游汇编实现。本目录为其中 424 个实现提供了面向鲲鹏 920B 的 arm64 汇编，分布在 359 个目录中。其余 44 个实现依赖 x86 特有功能，例如 CPUID 和 AVX 状态检测，未移植的原因见 [not-ported.csv](not-ported.csv)。
 
-按函数查找用 [index.csv](index.csv)：每个 amd64 实现一行，列出对应的 arm64 目录和函数、需要的 CPU 特性、相对纯 Go 的倍数、来源和差别说明。`运算` 一列相同的，做的是同一种计算。
+按函数查找用 [index.csv](index.csv)。每个已移植的 amd64 实现占一行，列出对应的 arm64 目录和函数、需要的 CPU 特性、相对纯 Go 的倍数、来源和差别说明。`运算` 一列相同的，做的是同一种计算。
 
-全部目录都在 920B 上验证过：同一份测试先在 x86 上跑原汇编并记录结果，再在 920B 上回放比较。做法见“怎么验证的”。
+以下数据按当前保留的目录汇总，沿用移植时在 x86 和鲲鹏 920B 上记录的测试与测速结果。测试先在 x86 上运行上游汇编并记录结果，再在 920B 上回放比较。
 
 ## 速度
 
-在 920B 上与纯 Go 比较。每个目录取提升最大的那种输入，再按领域取中位数；没有纯 Go 对照的目录不计入。最后一列是去掉最低和最高各 10% 的目录后的范围。
+在 920B 上与纯 Go 比较，每个目录取所有已测输入中的最高倍数，再按领域计算中位数。统计只包含有纯 Go 对照的目录。计算范围时，从两端各去掉 10% 的目录，去掉的数量向下取整。
 
-| 领域 | 目录 | 提升中位数 | 中间 80% 的目录 |
-|---|---:|---:|---|
-| Parquet 编码与统计 | 89 | 5.8× | 2.2–17.4× |
-| 大整数与椭圆曲线 | 87 | 1.5× | 1.2–2.4× |
-| 后量子密码与 Keccak | 71 | 11.0× | 3.5–20.3× |
-| 哈希与对称密码 | 47 | 3.4× | 1.5–8.6× |
-| 非密码哈希与校验和 | 24 | 1.7× | 1.2–5.1× |
-| 数值计算 | 77 | 5.1× | 1.7–18.3× |
-| 字节、位图与 JSON | 83 | 6.4× | 2.6–21.8× |
-| 压缩与图像 | 52 | 4.4× | 2.4–15.2× |
-| 运行时与小函数 | 43 | 1.0× | 0.4–6.5× |
-| 合计 | 573 | 4.0× | 1.4–16.4× |
+| 领域 | 目录 | 有纯 Go 对照 | 提升中位数 | 去掉两端后的范围 |
+|---|---:|---:|---:|---:|
+| Parquet 编码与统计 | 86 | 86 | 5.8× | 2.2–17.4× |
+| Base58 编解码 | 4 | 4 | 3.7× | 3.1–7.7× |
+| 非密码哈希与校验和 | 14 | 14 | 2.8× | 1.4–5.1× |
+| 数值计算 | 77 | 77 | 5.1× | 1.7–18.3× |
+| 字节、位图与 JSON | 83 | 82 | 6.4× | 2.6–21.8× |
+| 压缩与图像 | 52 | 52 | 4.4× | 2.4–15.2× |
+| 运行时与小函数 | 43 | 29 | 1.0× | 0.4–6.5× |
+| 合计 | 359 | 344 | 4.6× | 1.6–16.9× |
 
 每种输入的耗时见 [results.csv](results.csv)。其中 x86 一列是原汇编在一台支持 AVX-512 的 x86 服务器上的耗时，两种机器不同，只作参考。
 
-有 30 个目录在测过的输入上最多只比纯 Go 快 5%，或者更慢。多数是只有几条指令的函数，编译器能把同样的 Go 代码内联，汇编却要多一次调用。能直接写 Go 就不必用它们（括号里是提升最大的那种输入的倍数）：
+有 24 个目录在测过的输入上最多只比纯 Go 快 5%，或者更慢。多数是只有几条指令的函数，编译器能把同样的 Go 代码内联，汇编却要多一次调用。能直接写 Go 就不必用它们（括号里是提升最大的那种输入的倍数）：
 
-[Add2](Add2/)（0.98×）、[AsmAdd](AsmAdd/)（0.98×）、[AsmAddSlice__todo](AsmAddSlice__todo/)（0.13×）、[AsmIf](AsmIf/)（0.71×）、[AsmLoopAdd](AsmLoopAdd/)（0.97×）、[AsmMax](AsmMax/)（0.59×）、[AsmMin](AsmMin/)（0.59×）、[BSF](BSF/)（0.76×）、[BSF32](BSF32/)（0.77×）、[GetPkgValue](GetPkgValue/)（1.00×）、[MatchMetadata](MatchMetadata/)（0.80×）、[Store64](Store64/)（0.41×）、[Sum/linux_advanced_go_programming_book_sum](Sum/linux_advanced_go_programming_book_sum/)（0.97×）、[add/linux_scion_hub](add/linux_scion_hub/)（0.97×）、[adlP434/linux_circl](adlP434/linux_circl/)（0.99×）、[archHypot/linux_golang_go](archHypot/linux_golang_go/)（0.81×）、[asmFunTwiceClosureBody](asmFunTwiceClosureBody/)（1.00×）、[divmod](divmod/)（0.75×）、[finalize/linux_psiphon_tunnel_core](finalize/linux_psiphon_tunnel_core/)（0.82×）、[finalize_structurals](finalize_structurals/)（0.63×）、[lzcnt](lzcnt/)（0.81×）、[mul128](mul128/)（0.79×）、[mul512Amd64/linux_circl](mul512Amd64/linux_circl/)（0.91×）、[ptrToFunc](ptrToFunc/)（0.21×）、[storeRelease](storeRelease/)（0.39×）、[sulP434/linux_circl](sulP434/linux_circl/)（1.02×）、[sysMmap/linux_biscuit/standalone](sysMmap/linux_biscuit/standalone/)（1.00×）、[sysMunmap/linux_biscuit/standalone](sysMunmap/linux_biscuit/standalone/)（1.01×）、[sysSigaction/standalone](sysSigaction/standalone/)（1.02×）、[v2Sqrt](v2Sqrt/)（0.82×）。
+[Add2](Add2/)（0.98×）、[AsmAdd](AsmAdd/)（0.98×）、[AsmAddSlice__todo](AsmAddSlice__todo/)（0.13×）、[AsmIf](AsmIf/)（0.71×）、[AsmLoopAdd](AsmLoopAdd/)（0.97×）、[AsmMax](AsmMax/)（0.59×）、[AsmMin](AsmMin/)（0.59×）、[BSF](BSF/)（0.76×）、[BSF32](BSF32/)（0.77×）、[GetPkgValue](GetPkgValue/)（1.00×）、[MatchMetadata](MatchMetadata/)（0.80×）、[Store64](Store64/)（0.41×）、[Sum/linux_advanced_go_programming_book_sum](Sum/linux_advanced_go_programming_book_sum/)（0.97×）、[add/linux_scion_hub](add/linux_scion_hub/)（0.97×）、[archHypot/linux_golang_go](archHypot/linux_golang_go/)（0.81×）、[asmFunTwiceClosureBody](asmFunTwiceClosureBody/)（1.00×）、[divmod](divmod/)（0.75×）、[finalize_structurals](finalize_structurals/)（0.63×）、[lzcnt](lzcnt/)（0.81×）、[ptrToFunc](ptrToFunc/)（0.21×）、[storeRelease](storeRelease/)（0.39×）、[sysMmap/linux_biscuit/standalone](sysMmap/linux_biscuit/standalone/)（1.00×）、[sysMunmap/linux_biscuit/standalone](sysMunmap/linux_biscuit/standalone/)（1.01×）、[sysSigaction/standalone](sysSigaction/standalone/)（1.02×）。
 
-另有 179 个目录在部分输入上比纯 Go 慢 5% 以上，多数是只有几个元素的短输入。每个目录最慢时的倍数见 [index.csv](index.csv) 的“相对纯 Go 最低倍数”。
+另有 164 个目录的最高倍数超过 1.05×，但在部分输入上低于 0.95×，多数是只有几个元素的短输入。每个目录最慢时的倍数见 [index.csv](index.csv) 的“相对纯 Go 最低倍数”。
 
 2 个目录没有纯 Go 版本，只与标准库里作用相近的函数比较（倍数取提升最大的输入，小于 1 表示更慢）：[Copy](Copy/)（0.93×）、[GetTSCStart/linux_svr_info](GetTSCStart/linux_svr_info/)（1.56×）。
 
@@ -39,10 +37,10 @@
 
 每个目录可以单独拿走：复制其中的 `.s` 文件和不带 `_test` 的 `.go` 文件，改掉包名即可。许可证也要一并带上：目录里有 `LICENSE` 的直接复制；没有、但文件头提到 LICENSE 的，全文在 [licenses/](licenses/)。
 
-- **函数名**：原名带 x86 指令集的，换成 NEON 或 SVE，或者去掉，例如 `AddAVX32` 变成 `AddSVE32`，`mulADX` 变成 `mul`。同一目录里原有的多个指令集版本合成一个。把同一个包的几个目录合到一起时，重复的声明只留一份，类型改用原项目里的定义。
+- **函数名**：原名带 x86 指令集的，换成 NEON 或 SVE，或者去掉，例如 `AddAVX32` 变成 `AddSVE32`。同一目录里原有的多个指令集版本合成一个。把同一个包的几个目录合到一起时，重复的声明只留一份，类型改用原项目里的定义。
 - **前置条件**：写在 `decl_arm64.go` 的英文注释里，包括允许的长度、能否重叠、NaN 怎么处理。
-- **CPU 特性**：`port.json` 的 `cpu` 列出需要的可选特性，名字与 `/proc/cpuinfo` 相同。有 361 个目录的列表为空，ARMv8.0 就能运行；其余的在调用前要自己检测（例如用 `golang.org/x/sys/cpu` 的 `cpu.ARM64.HasSVE`），汇编里没有检测。
-- **SVE 向量长度**：170 个目录用到 SVE，都在 128 位和 256 位向量上实测过，512 到 2048 位在 QEMU 里跑过同样的测试。
+- **CPU 特性**：`port.json` 的 `cpu` 列出需要的可选特性，名字与 `/proc/cpuinfo` 相同。有 178 个目录的列表为空，ARMv8.0 就能运行；其余的在调用前要自己检测（例如用 `golang.org/x/sys/cpu` 的 `cpu.ARM64.HasSVE`），汇编里没有检测。
+- **SVE 向量长度**：167 个目录用到 SVE，都在 128 位和 256 位向量上实测过，512 到 2048 位在 QEMU 里跑过同样的测试。
 - **操作系统**：只在 Linux 上运行过。Linux、macOS 和 Windows 的 arm64 都能编译，汇编不使用平台寄存器 R18。[sysMmap](sysMmap/linux_biscuit/standalone/)、[sysMunmap](sysMunmap/linux_biscuit/standalone/)、[sysSigaction](sysSigaction/standalone/) 直接发起 Linux 系统调用，[cpuArchLevel](cpuArchLevel/) 依赖 Linux 内核提供的 ID 寄存器读取，这四个加了构建约束，只能用于 Linux。
 
 ## 与 amd64 原版的差别
@@ -68,7 +66,7 @@
 
 - **换随机输入**：`tools/port.py soak` 换随机种子在两台机器上各跑一遍，每个目录至少 60 组，结果全部一致。
 - **CPU 特性**：在 QEMU 里换成只具备 `cpu` 所列特性的处理器型号回放，确认没有漏写。
-- **上游项目**：把 571 个目录的函数接进 70 个上游项目，在 920B 上跑了项目自带的测试。不能整体构建的项目（例如内核），取出相关的包或按它的调用代码写最小调用；与别的项目代码相同的几处没有重复运行。其中 48 个目录的函数，从上游的公开接口走不到，由测试直接调用。没有接过的是 [mixBlocksSSE2/linux_goku_lite](mixBlocksSSE2/linux_goku_lite/)、[xorBlocksSSE2/linux_goku_lite](xorBlocksSSE2/linux_goku_lite/)。在公开接口上测了 331 项，相对纯 Go 构建的倍数中位数是 2.3×。各项目的结果和接入时要注意的地方见 [integration.md](integration.md)。
+- **上游项目**的接入测试覆盖了当前保留的全部目录。项目无法整体构建时，测试只覆盖相关包或最小调用。部分函数由测试直接调用。清理前的完整测试范围和结果见 [integration.md](integration.md)。
 
 ## 重新运行
 
@@ -82,7 +80,7 @@ cd arm64 && go test ./Count
 
 重新记录或重做全部检查用 `tools/port.py`。它通过免密 SSH 把源码传到测试机上编译运行，需要：
 
-- 一台 x86（至少 4 核；要跑全原版的所有路径，还得支持 AVX-512（含 VBMI2、VNNI、VPOPCNTDQ）和 SHA-NI）和一台 arm64（至少 8 核），都是 Linux，装有 Go 1.24 或更高版本、python3、binutils（`nm`、`objdump`）和 `taskset`。
+- 一台 x86（至少 4 核）和一台 arm64（至少 8 核），都是 Linux，装有 Go 1.24 或更高版本、python3、binutils（`nm`、`objdump`）和 `taskset`。要跑全原版的所有路径，x86 还得支持 AVX-512（含 VBMI2、VNNI、VPOPCNTDQ）。
 - 环境变量 `PORT_HOSTS` 指向一个写有登录方式的 JSON 文件，格式见 `tools/port.py` 开头，其中 `work` 是测试机上的工作目录，会自动创建。
 
 ```bash

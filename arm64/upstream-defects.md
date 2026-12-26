@@ -1,5 +1,7 @@
 # 原版汇编的缺陷
 
+> 本文保留清理前的测试记录，统计和行号对应提交 `46d9dc41`。已移除的实现仅保留名称或原路径。当前收录范围见 [index.csv](index.csv)。
+
 给 `amd64/` 里的汇编写 arm64 版本时，移植和复查的 AI 代理记下了原版的 104 处可疑行为。之后由另一批代理逐处核对：写测试运行原汇编，能拿到上游源码的还检查了它的调用方式。其中 46 处不收录，大多是因为只有违反调用前提才会出现、原项目走不到，或者本来就不算错。其余 58 处整理成下面 60 条。
 
 不收录的 46 处里有九处是真实的错误，只是不在本仓库的汇编里。前六处错在 Go 代码，后三处的汇编本仓库没有收录：
@@ -69,40 +71,40 @@ dst 和 src 是同一个切片、机器支持 AVX2，并且 dedupe4 至少有 6 
 len 至少为 2、输入都在合法范围 [0,q) 内，某一项乘积的蒙哥马利结果略大于 q，而前面的累加值又接近 q 时，返回值不小于 q=8380417，应当小于 q。单看这个函数，结果模 q 仍然正确。但上游紧接着调用 internalInverseNTTAVX2，它做减法时要求输入小于 q：同组的另一个系数更小时，减法变成负数并回绕，最后得到模 q 也不对的系数。签名、验签、生成密钥都直接调用它，正常使用可以碰到，但很少见；这样的例子已经找到：只检查 ML-DSA-87 签名循环的第一轮，试了约 5900 万条消息，有一条的签名无效，Sign 不报错，验签却不通过。
 
 - 证据：在 x86 上复现。随机合法输入，len=2 时 100000 个多项式出现 11 个不小于 q 的，len=4 时 50000 个出现 5 个。len=2：vec=[8376841,8377039]、row=[8377911,8379654] 得到 8383637，正确是 3220；vec=[8379034,8377200]、row=[8377041,8378494] 得到 8393970，正确是 13553。用上游源码连着做逆 NTT：len=4，系数 1 取上面第二组值，系数 0 为 0，1000 个多项式全部算错，第一个里 256 个系数错了 128 个；同样输入走 Go 通用版本结果正确。另外给逆 NTT 的一个随机位置用 c+q 代替 c（c<16352），300000 次有 131 次最终结果不同。整个签名过程：密钥种子为 32 个 0，签名用的随机数全为 0，消息是整数 57711089 的 8 字节小端表示，用公开的 Sign 得到的签名通不过 VerifyWithOptions；用 purego 标签编译，同一消息的签名不同，并且能通过验证。原因：第 107 行直接累加没有约减的乘积，之后只减一次 q；同一上游文件的 nttMulAccAVX2 已经补了这次约减，注释写明是模糊测试发现的。
-- 位置：[nttMatRowVecMulAVX2_amd64.s:107](../amd64/nttMatRowVecMulAVX2/nttMatRowVecMulAVX2_amd64.s#L107)
-- arm64 版：[nttMatRowVecMulAVX2](nttMatRowVecMulAVX2/) 先累加 64 位乘积，最后完全约减。在 920B 上同样的输入得到 3220 和 13553，随机测试没有出现不小于 q 的值。
+- 位置：`nttMatRowVecMulAVX2_amd64.s:107`
+- arm64 版：`nttMatRowVecMulAVX2` 先累加 64 位乘积，最后完全约减。在 920B 上同样的输入得到 3220 和 13553，随机测试没有出现不小于 q 的值。
 
 ### freeze 把一处比较的方向写反（旧版 x/crypto curve25519）
 
 进位之后第 1 到第 4 段都是 2^51-1，即数值在 [2^255-2^51, 2^255) 内时，只有恰好等于 p=2^255-19 时结果正确：p+1 到 p+18 原样返回，没有约减；小于 p 的值被错误地减去 p，最低一段回绕，得到完全不同的数。随机输入碰到的概率约为 2^-204。但知道私钥的人可以构造一个点，让 ScalarMult 的结果落在这个范围，所以公开接口能走到，X25519 会输出错误的共享密钥。bytom 的节点间加密连接（p2p/connection/secret_connection.go）经 nacl/box 用到这个包。
 
 - 证据：在 x86 上复现。单独运行：输入 p-1，应当原样返回，实际得到 [ffffffffffffffff,0,0,0,0]；输入 p-2 得到 [fffffffffffffffe,0,0,0,0]；输入 p+1 原样返回，应当是 1；输入 p 得到 0，正确。再把 BytomDAO/bytom 里的整个旧包编译运行，构造点使正确结果为 p-16：旧包 ScalarMult 输出 f0ffffffffffff 后面全是 0，Go 标准库 crypto/ecdh 输出 ddffff...ff7f（正是 p-16）；p-100 和 p-135 同样出错。原因：CMPQ R10,SI 后接 CMOVQLT，在 2^51-19 小于第 0 段时清除“要减 p”的标记，应当是第 0 段小于 2^51-19 时才清除。
-- 位置：[freeze/linux_codeclass_and_2_more/freeze_amd64.s:50](../amd64/freeze/linux_codeclass_and_2_more/freeze_amd64.s#L50)、[51](../amd64/freeze/linux_codeclass_and_2_more/freeze_amd64.s#L51)。代码来自 BytomDAO/bytom、Golangltd/codeclass、eolinker/goku_lite、kubernetes-retired/contrib、mit-pdos/biscuit、seccome/Ehoney、zboya/golang_runtime_reading
-- arm64 版：[freeze/linux_codeclass_and_2_more](freeze/linux_codeclass_and_2_more/) 按正确定义实现。同一组输入在 920B 上，p-1、p-2、p-1000、p+1、p+5、p+18 等全部正确。
+- 位置：`freeze/linux_codeclass_and_2_more/freeze_amd64.s:50`、`51`。代码来自 BytomDAO/bytom、Golangltd/codeclass、eolinker/goku_lite、kubernetes-retired/contrib、mit-pdos/biscuit、seccome/Ehoney、zboya/golang_runtime_reading
+- arm64 版：`freeze/linux_codeclass_and_2_more` 按正确定义实现。同一组输入在 920B 上，p-1、p-2、p-1000、p+1、p+5、p+18 等全部正确。
 
 ### fqSqr 的 BMI2 路径丢掉一次借位（SunnyNet 收录的旧版 circl fourq）
 
 输入两个分量的低 64 位相同、并且 a0 小于 a1 时，第一个分量 c0 变成 (a0+a1)\*(a0-a1+2^64)，不是正确的 a0²-a1²。支持 BMI2 的处理器（现在的机器）都走这条路径。随机输入碰到的概率约为 2^-65，但外部传入的坐标可以专门这样选，公开的 Point.Unmarshal 会直接对它做平方，有效的点编码会解码成不在曲线上的点。SunnyNet 里的 curve4q 包导入了它，用公开的 curve4q.Shared 计算共享密钥时，有些合法公钥会被当作非法而拒绝；在 SunnyNet 源码里没有找到再导入 curve4q 的代码。
 
 - 证据：在 x86 上复现。a=(0, 2^64)：c0 得到 7fffffffffffffffffffffffffffffff，即 0，正确是 7ffffffffffffffffffffffffffffffd；a=(5, 2^64+5) 也得到 7fffffffffffffffffffffffffffffff，正确是 7ffffffffffffff5fffffffffffffffd。低 64 位相同的 200000 组随机输入错 100027 组，完全随机的 200000 组没有错。用上游完整源码与 circl 对比：低 64 位相同的 9955 个有效编码中 4936 个解码错误；从正确的点做标量乘，2000 次错 1033 次。公开的 curve4q.Shared：低 64 位相同的 10092 个合法公钥被拒绝 5048 个，没有得到过错误的密钥；随机生成的 9827 个合法公钥没有一个被拒绝。原因：第 148 行 SBBQ 产生的借位应由第 159 行接着用，但中间第 153 行的 ADDQ 改写了进位标志。circl 当前版本把这条 SBBQ 提前了，上面的输入全部正确。
-- 位置：[fqSqr/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h:148](../amd64/fqSqr/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h#L148)、[153](../amd64/fqSqr/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h#L153)、[159](../amd64/fqSqr/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h#L159)
-- arm64 版：[fqSqr/linux_sunnynet](fqSqr/linux_sunnynet/) 正确传递借位。同样的输入在 920B 上，低 64 位相同的 200000 组没有错误。
+- 位置：`fqSqr/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h:148`、`153`、`159`
+- arm64 版：`fqSqr/linux_sunnynet` 正确传递借位。同样的输入在 920B 上，低 64 位相同的 200000 组没有错误。
 
 ### fqMul、fqSqr 在没有 BMI2 的处理器上少做进位折叠（SunnyNet 收录的旧版 circl fourq）
 
 hasBMI2 为 false，而且中间结果接近一段的边界时（例如 a0\*b0-a1\*b1 为负且低位接近 0，或分量接近 p=2^127-1），第一个分量可能比正确值多 2（模 p 不相等），两个分量都可能大于 p，而后续加法要求输入不大于 p。整体后果是解码出的点不在曲线上，标量乘结果也会错。带 BMI2 的处理器不走这条路径。随机输入 300000 组没有出错，但对方可以选择坐标，公开的 Point.Unmarshal 就能走到。SunnyNet 里只有 curve4q 包导入了它，没有找到再导入 curve4q 的代码。
 
 - 证据：在 x86 上复现。关闭 BMI2：fqMul 计算 (0,p-1)×(0,p-1)，c0 得到 2^128-1（模 p 为 1），正确是 p-1；计算 (p-1,p-1) 的平方，c1 得到 2^127+1，正确是 2；circl 自带测试的一组数，c0 得到 340282366920938463463374607431768211454，正确是 170141183460469231731687303715884105725。fqSqr 对 (0,p-1) 和 (p-1,p-1) 得到同样的错误值。用上游完整源码与 circl 对比（关闭 BMI2）：两个分量各取 0 到 8 或 p-9 到 p-1 的 10082 个有效编码中，435 个解码错误；从正确的点做标量乘，2000 次错 15 次。circl 当前版本的同名宏多了几步折叠，并有专门测试，上面的输入全部正确。
-- 位置：[fqMul/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h:117](../amd64/fqMul/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h#L117)、[129](../amd64/fqMul/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h#L129)、[fqSqr/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h:117](../amd64/fqSqr/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h#L117)、[129](../amd64/fqSqr/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h#L129)
-- arm64 版：[fqMul/linux_sunnynet](fqMul/linux_sunnynet/)、[fqSqr/linux_sunnynet](fqSqr/linux_sunnynet/) 按正确定义实现，同样的输入在 920B 上全部正确。
+- 位置：`fqMul/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h:117`、`129`、`fqSqr/linux_sunnynet/include/a3b7713d8a03c732_fq_amd64.h:117`、`129`
+- arm64 版：`fqMul/linux_sunnynet`、`fqSqr/linux_sunnynet` 按正确定义实现，同样的输入在 920B 上全部正确。
 
 ### salsa2020XORKeyStream 一次算四块时重复累加计数器高 32 位（bytom、codeclass 收录的 x/crypto）
 
 长度不小于 256 字节，并且 64 位块计数器的高 32 位不为 0，或在处理中进位到高 32 位时，从出错的那一块起密钥流不对，与其他正确实现不能互相解密；同一次调用里后面的块也都错。公开函数 salsa.XORKeyStream 直接接收计数器，传入这样的值就会触发。如果计数器从 0 开始，要连续加密约 256 GiB 才会遇到；bytom 自己经 nacl/secretbox 使用，每帧只有约 1 KB，不受影响。
 
 - 证据：在 x86 上复现。密钥和随机数全为 0，块从 0 数起。计数器 2^32、256 字节：第 2、3 块错，第 2 块开头得到 7cb5f36d25083f31，应为 542ef270b565257b。计数器 2^32-1、256 字节：第 2、3 块错。计数器 2^32-3、512 字节：第 4 到 7 块错。计数器 2^32、192 字节：正确。计数器 0：都正确。直接调用汇编和经公开的 salsa.XORKeyStream 调用，出错的块相同。原因：DX 里已经有高 32 位，第 111、118、125 行又加了一次。另外两份副本 linux_crypto_and_4_more 和 linux_goku_lite 用同样的输入全部正确。
-- 位置：[salsa2020XORKeyStream/linux_bytom_and_codeclass/salsa2020XORKeyStream_amd64.s:111](../amd64/salsa2020XORKeyStream/linux_bytom_and_codeclass/salsa2020XORKeyStream_amd64.s#L111)、[118](../amd64/salsa2020XORKeyStream/linux_bytom_and_codeclass/salsa2020XORKeyStream_amd64.s#L118)、[125](../amd64/salsa2020XORKeyStream/linux_bytom_and_codeclass/salsa2020XORKeyStream_amd64.s#L125)。代码来自 BytomDAO/bytom、Golangltd/codeclass
-- arm64 版：[salsa2020XORKeyStream/linux_bytom_and_codeclass](salsa2020XORKeyStream/linux_bytom_and_codeclass/) 始终使用正确的 64 位计数器，同样的输入在 920B 上全部正确。
+- 位置：`salsa2020XORKeyStream/linux_bytom_and_codeclass/salsa2020XORKeyStream_amd64.s:111`、`118`、`125`。代码来自 BytomDAO/bytom、Golangltd/codeclass
+- arm64 版：`salsa2020XORKeyStream/linux_bytom_and_codeclass` 始终使用正确的 64 位计数器，同样的输入在 920B 上全部正确。
 
 ### Ger（f64）在步长为负时算错（gonum）
 
@@ -237,8 +239,8 @@ gather32AVX2 的步长不小于 306783379 字节，或 gather64AVX2 的步长不
 处理完某一块后，c[0] 达到 2^63 或以上时，c[1] 每块多加 1；c[1] 参与压缩计算，后面的摘要也会错。正常计算摘要要输入 2^63 字节才会到，实际不会发生。公开的 UnmarshalBinary 不检查计数器，载入一个计数器很大的状态就能触发。只有没有 AVX 和 AVX2 的机器才走这个函数；不过 x/crypto 的 hashBlocksAVX 和 hashBlocksAVX2（本仓库没有收录）用了同样的比较，实测结果错得一样，所以换机器也避不开。
 
 - 证据：在 x86 上复现。三个副本结果相同。c={2^63, 0}、3 块：得到 c[1]=3，应为 0。c[0]=2^63-384、3 块：得到 c[1]=1，应为 0。c[0]=2^64-256、3 块：得到 c[1]=2，应为 1。公开接口（x/crypto，把处理器特性开关依次改为 AVX2、AVX、SSE4 和纯 Go）：载入 c[0]=2^63-128 的状态，再写入 400 字节，三种汇编得到的 BLAKE2b-256 摘要都以 ac40beae 开头，c[1]=3；纯 Go 得到 47c02d30，c[1]=0。c[0]=2^62+128 时四种结果相同。原因：加 128 之后用 CMPQ R8,$0x80 加 JGE（有符号）判断，应当用无符号的 JAE。普通短消息会让 c[0] 先减成接近 2^64 的数，加 128 后又变小，这种情况结果正确。
-- 位置：[hashBlocksSSE4/linux_crypto_and_4_more/hashBlocksSSE4_amd64.s:30](../amd64/hashBlocksSSE4/linux_crypto_and_4_more/hashBlocksSSE4_amd64.s#L30)、[hashBlocksSSE4/linux_cloudflare_go/hashBlocksSSE4_amd64.s:140](../amd64/hashBlocksSSE4/linux_cloudflare_go/hashBlocksSSE4_amd64.s#L140)、[hashBlocksSSE4/linux_bytom_and_2_more/hashBlocksSSE4_amd64.s:142](../amd64/hashBlocksSSE4/linux_bytom_and_2_more/hashBlocksSSE4_amd64.s#L142)。代码来自 Psiphon-Labs/psiphon-tunnel-core、golang/crypto、moby/buildkit、podman-container-tools/buildah、t8y2/motty、cloudflare/go、BytomDAO/bytom、Golangltd/codeclass、eolinker/goku_lite
-- arm64 版：[hashBlocksSSE4](hashBlocksSSE4/) 下的三个目录按 128 位计数，同样的输入在 920B 上全部得到正确值。
+- 位置：`hashBlocksSSE4/linux_crypto_and_4_more/hashBlocksSSE4_amd64.s:30`、`hashBlocksSSE4/linux_cloudflare_go/hashBlocksSSE4_amd64.s:140`、`hashBlocksSSE4/linux_bytom_and_2_more/hashBlocksSSE4_amd64.s:142`。代码来自 Psiphon-Labs/psiphon-tunnel-core、golang/crypto、moby/buildkit、podman-container-tools/buildah、t8y2/motty、cloudflare/go、BytomDAO/bytom、Golangltd/codeclass、eolinker/goku_lite
+- arm64 版：hashBlocksSSE4 下的三个目录按 128 位计数，同样的输入在 920B 上全部得到正确值。
 
 ### LinfDist 遇到 NaN 时会忘掉前面的最大值（gonum）
 
@@ -319,16 +321,16 @@ DEFLATE 数据里某次复制的距离超过已经输出的字节数时，数据
 每次调用都会发生。processBlockSSE（Argon2）每处理一块都会调用这两个函数，正常使用就能触发。异或结果不受影响，但从函数返回到调用者自己返回之前，靠帧指针取得的调用栈会被截断，阻塞分析这类性能分析结果会缺少上层函数。没有看到崩溃。
 
 - 证据：在 x86 上复现。调用前把 BP 设为 0x1234，返回后两个函数都是 0x0。再让 inner 先调用汇编、然后等待通道：阻塞分析只记录到 chanrecv1、inner；不调用汇编时能记录到 chanrecv1、inner、middle、outer、TestD 等完整调用栈。原因与上一条相同：栈帧大小为 0，Go 汇编器不会自动保存 BP。另一份副本 linux_crypto_and_5_more 不用 BP，没有这个问题。
-- 位置：[mixBlocksSSE2/linux_goku_lite/mixBlocksSSE2_amd64.s:15](../amd64/mixBlocksSSE2/linux_goku_lite/mixBlocksSSE2_amd64.s#L15)、[xorBlocksSSE2/linux_goku_lite/xorBlocksSSE2_amd64.s:15](../amd64/xorBlocksSSE2/linux_goku_lite/xorBlocksSSE2_amd64.s#L15)
-- arm64 版：[mixBlocksSSE2/linux_goku_lite](mixBlocksSSE2/linux_goku_lite/)、[xorBlocksSSE2/linux_goku_lite](xorBlocksSSE2/linux_goku_lite/) 不使用帧指针寄存器 R29，没有这个问题（只读过代码）。
+- 位置：`mixBlocksSSE2/linux_goku_lite/mixBlocksSSE2_amd64.s:15`、`xorBlocksSSE2/linux_goku_lite/xorBlocksSSE2_amd64.s:15`
+- arm64 版：`mixBlocksSSE2/linux_goku_lite`、`xorBlocksSSE2/linux_goku_lite` 不使用帧指针寄存器 R29，没有这个问题（只读过代码）。
 
 ### blocksAmd64SSE2 要求状态按 16 字节对齐，没有写明，不对齐时程序崩溃（codeclass、psiphon-tunnel-core 收录的 Yawning/chacha20）
 
 状态地址不是 16 的倍数时，程序直接退出，报 unexpected fault address 0x0、fatal error: fault。codeclass 版处理任意块数都会触发，psiphon 版要处理 4 块及以上。NewCipher 单独分配的 Cipher 是 144 字节，地址正好对齐，不会触发；使用者把 Cipher 按值放进自己的结构体（例如前面有一个 uint64），再调用公开的 ReKey，就可能不对齐。机器支持 AVX2 时，codeclass 版处理单块仍走这个函数；psiphon 版的多块会改走 AVX2 函数，所以只在没有 AVX2 的机器上触发。psiphon-tunnel-core 的 QUIC 混淆和 prng 包使用它，都是用 NewCipher 单独分配，实测 501 个地址全部对齐，不会触发；收录的 codeclass 源码里没有找到使用它的代码。
 
 - 证据：在 x86 上复现。结构体第一个字段是 uint64，后面按值放 Cipher，状态地址除以 16 余 8。codeclass 版处理 1、2、3、4、5 块全部崩溃；psiphon 版处理 1、2、3 块正常，4、5 块崩溃。余数为 0 时，两版测的 1 块和 4 块都正常。原因：codeclass 版用 MOVO 读状态，这条指令要求对齐；psiphon 版已把这些读取改成 MOVOU，但第 270 行起的 PADDL 0(AX) 等指令仍要求对齐，漏改了。
-- 位置：[blocksAmd64SSE2/linux_codeclass/blocksAmd64SSE2_amd64.s:22](../amd64/blocksAmd64SSE2/linux_codeclass/blocksAmd64SSE2_amd64.s#L22)、[348](../amd64/blocksAmd64SSE2/linux_codeclass/blocksAmd64SSE2_amd64.s#L348)、[blocksAmd64SSE2/linux_psiphon_tunnel_core/blocksAmd64SSE2_amd64.s:270](../amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core/blocksAmd64SSE2_amd64.s#L270)。代码来自 Golangltd/codeclass、Psiphon-Labs/psiphon-tunnel-core
-- arm64 版：[blocksAmd64SSE2/linux_codeclass](blocksAmd64SSE2/linux_codeclass/)、[blocksAmd64SSE2/linux_psiphon_tunnel_core](blocksAmd64SSE2/linux_psiphon_tunnel_core/) 没有对齐要求，状态地址除以 16 余 8 时，1 到 5 块在 920B 上都正常。
+- 位置：`blocksAmd64SSE2/linux_codeclass/blocksAmd64SSE2_amd64.s:22`、`348`、`blocksAmd64SSE2/linux_psiphon_tunnel_core/blocksAmd64SSE2_amd64.s:270`。代码来自 Golangltd/codeclass、Psiphon-Labs/psiphon-tunnel-core
+- arm64 版：`blocksAmd64SSE2/linux_codeclass`、`blocksAmd64SSE2/linux_psiphon_tunnel_core` 没有对齐要求，状态地址除以 16 余 8 时，1 到 5 块在 920B 上都正常。
 
 ### dictionaryBoundsBE128 收到非 nil 的空切片时停不下来（parquet-go）
 
@@ -359,7 +361,7 @@ indexes 长度为 0、但指针不是 nil 时（例如 s[:0]），把切片后�
 只有直接用 n=0 调用才会触发，函数注释没有写明这个限制。pion/transport 唯一的调用者 XorBytes，以及 Go 标准库的 subtle.XORBytes，在 n 为 0 时都先返回，所以碰不到。两个函数的指令相同，标准库那份只多了两条 PCALIGN。
 
 - 证据：在 x86 上复现。两个函数结果相同：传入 4096 字节的缓冲区和 n=0，4096 字节全部被改写，随后访问越界崩溃。原因：n=0 被当成 16 的倍数，进入每次 16 字节的循环；循环先加 16，再判断是否等于 n，永远不等于 0。
-- 位置：[xorBytesSSE2/linux_psiphon_tunnel_core_xor/xorBytesSSE2_amd64.s:28](../amd64/xorBytesSSE2/linux_psiphon_tunnel_core_xor/xorBytesSSE2_amd64.s#L28)、[xorBytes/linux_tango_and_psiphon_tunnel_core/xorBytes_amd64.s:29](../amd64_arm64/xorBytes/linux_tango_and_psiphon_tunnel_core/xorBytes_amd64.s#L29)。代码来自 Psiphon-Labs/psiphon-tunnel-core、bytedance/tango、cloudflare/go、golang/go
+- 位置：[xorBytesSSE2/linux_psiphon_tunnel_core_xor/xorBytesSSE2_amd64.s:28](../amd64/xorBytesSSE2/linux_psiphon_tunnel_core_xor/xorBytesSSE2_amd64.s#L28)、`xorBytes/linux_tango_and_psiphon_tunnel_core/xorBytes_amd64.s:29`。代码来自 Psiphon-Labs/psiphon-tunnel-core、bytedance/tango、cloudflare/go、golang/go
 - arm64 版：[xorBytesSSE2/linux_psiphon_tunnel_core_xor](xorBytesSSE2/linux_psiphon_tunnel_core_xor/) 在 n=0 时直接返回，实测改写 0 字节。标准库的 xorBytes 本来就有 arm64 版，不在移植范围内。
 
 ### AxpyInc、AxpyIncTo、ScalInc、ScalIncTo（f64）和 DotInc、DdotInc（f32）在 n 为负时越界读写（gonum）
@@ -375,8 +377,8 @@ n 转成 int 后为负数时发生访问错误，前四个函数崩溃前已改�
 输入不足 64 字节时，不会得到可以恢复的 panic，而是一直往后读内存，直到碰到不可读的地址，整个程序退出。Blocks 的说明要求至少 64 字节，同时写明不足时会 panic，与实际不符。它是内部包，外部不能直接调用；上游唯一的调用者 hasher.go 每次都传入不少于 64 字节，所以目前走不到，影响很小。
 
 - 证据：在 x86 上复现。普通的 63 字节切片：三个版本都以 fatal error: fault 退出，测试里的 recover 没有起作用。数据紧贴不可访问页时，0 和 63 字节都出错；64、65、128 字节都正常。原因：块数算出来是 0，循环末尾先减 1 再判断是否为 0，几乎不会结束。
-- 位置：[blocks/linux_dcrd_compress/blocksAVX_amd64.s:120](../amd64/blocks/linux_dcrd_compress/blocksAVX_amd64.s#L120)、[1253](../amd64/blocks/linux_dcrd_compress/blocksAVX_amd64.s#L1253)、[blocks/linux_dcrd_compress/blocksSSE2_amd64.s:104](../amd64/blocks/linux_dcrd_compress/blocksSSE2_amd64.s#L104)、[1678](../amd64/blocks/linux_dcrd_compress/blocksSSE2_amd64.s#L1678)、[blocks/linux_dcrd_compress/blocksSSE41_amd64.s:120](../amd64/blocks/linux_dcrd_compress/blocksSSE41_amd64.s#L120)、[1309](../amd64/blocks/linux_dcrd_compress/blocksSSE41_amd64.s#L1309)
-- arm64 版：[blocks/linux_dcrd_compress](blocks/linux_dcrd_compress/) 只处理完整的块，不足 64 字节时什么也不做，也不会 panic，已在 920B 上运行。
+- 位置：`blocks/linux_dcrd_compress/blocksAVX_amd64.s:120`、`1253`、`blocks/linux_dcrd_compress/blocksSSE2_amd64.s:104`、`1678`、`blocks/linux_dcrd_compress/blocksSSE41_amd64.s:120`、`1309`
+- arm64 版：`blocks/linux_dcrd_compress` 只处理完整的块，不足 64 字节时什么也不做，也不会 panic，已在 920B 上运行。
 
 ### accumSSE2 要求密钥按 16 字节对齐，没有写明，不对齐时程序崩溃（bytedance/gopkg 的 xxhash3）
 
@@ -441,8 +443,8 @@ dst 和 src 长度不同时按较长的处理，会越界写 dst，或越界读 
 每次调用都会发生。多读的 8 字节不参与计算，结果不受影响；如果 192 字节缓冲区后面紧接着不可访问的页，程序会因非法内存访问而崩溃。上游在 η=3（ML-KEM-512）时直接调用它，传入的是 192 字节的局部数组，后面通常还有可读内存，所以实际使用中一般看不出来。
 
 - 证据：在 x86 上复现。把 192 字节缓冲区放在不可访问页之前，最后一个字节地址是 0x7f60fbeeffff，函数在地址 0x7f60fbef0000 触发内存错误；放在普通缓冲区里则正常返回。原因：每轮读 32 字节，只前进 24 字节，最后一轮从偏移 168 读到 199。
-- 位置：[samplePolyCBD3AVX2_amd64.s:75](../amd64/samplePolyCBD3AVX2/samplePolyCBD3AVX2_amd64.s#L75)
-- arm64 版：[samplePolyCBD3AVX2](samplePolyCBD3AVX2/) 不越界：每次处理 48 字节，最后一组从偏移 32 读取。在 920B 上用同样的缓冲区布局，没有触发内存错误。
+- 位置：`samplePolyCBD3AVX2_amd64.s:75`
+- arm64 版：`samplePolyCBD3AVX2` 不越界：每次处理 48 字节，最后一组从偏移 32 读取。在 920B 上用同样的缓冲区布局，没有触发内存错误。
 
 ## 结果正确但变慢（7 条）
 
@@ -483,8 +485,8 @@ dst 和 src 长度不同时按较长的处理，会越界写 dst，或越界读 
 ML-KEM 解密时使用这些函数，结果正确。在下面的服务器处理器上，每次调用都会变慢：每个环元素要 136.4 到 154.5 ns，改掉后只要 11.9 到 20.6 ns。在桌面处理器 Core i7-10700 上看不出变慢。
 
 - 证据：在 x86 上复现。原版和只改这几条指令的版本轮流运行，各取 200 轮最小值，输出相同。decodeAndDecompressU10AVX2：136.4 ns，改后 17.5 ns；decodeAndDecompressU11AVX2：141.5 ns，改后 20.6 ns；ringDecodeAndDecompress5AVX2：154.5 ns，改后 14.5 ns；ringDecodeAndDecompress4AVX2：150.9 ns，改后 11.9 ns。前三个只把 MOVOU、MOVQ、PINSRW 换成对应的 VEX 编码指令（VMOVDQU、VMOVQ、VPINSRW），第四个只在 RET 前加 VZEROUPPER，它的代价由返回后执行的 SSE 指令承担。以上在服务器处理器上测得；i7-10700 上同样比较，四个函数的原版与改后相差不到 5%。
-- 位置：[decodeAndDecompressU10AVX2_amd64.s:63](../amd64/decodeAndDecompressU10AVX2/decodeAndDecompressU10AVX2_amd64.s#L63)、[decodeAndDecompressU11AVX2_amd64.s:99](../amd64/decodeAndDecompressU11AVX2/decodeAndDecompressU11AVX2_amd64.s#L99)、[ringDecodeAndDecompress5AVX2_amd64.s:87](../amd64/ringDecodeAndDecompress5AVX2/ringDecodeAndDecompress5AVX2_amd64.s#L87)、[89](../amd64/ringDecodeAndDecompress5AVX2/ringDecodeAndDecompress5AVX2_amd64.s#L89)、[ringDecodeAndDecompress4AVX2_amd64.s:104](../amd64/ringDecodeAndDecompress4AVX2/ringDecodeAndDecompress4AVX2_amd64.s#L104)
-- arm64 版：不受影响，NEON 没有这种状态切换。port.json 记录的 920B 用时：[ringDecodeAndDecompress4AVX2](ringDecodeAndDecompress4AVX2/) 15.8 ns，[ringDecodeAndDecompress5AVX2](ringDecodeAndDecompress5AVX2/) 19.0 ns，[decodeAndDecompressU10AVX2](decodeAndDecompressU10AVX2/) 20.8 ns，[decodeAndDecompressU11AVX2](decodeAndDecompressU11AVX2/) 27.7 ns。
+- 位置：`decodeAndDecompressU10AVX2_amd64.s:63`、`decodeAndDecompressU11AVX2_amd64.s:99`、`ringDecodeAndDecompress5AVX2_amd64.s:87`、`89`、`ringDecodeAndDecompress4AVX2_amd64.s:104`
+- arm64 版：不受影响，NEON 没有这种状态切换。port.json 记录的 920B 用时：`ringDecodeAndDecompress4AVX2` 15.8 ns，`ringDecodeAndDecompress5AVX2` 19.0 ns，`decodeAndDecompressU10AVX2` 20.8 ns，`decodeAndDecompressU11AVX2` 27.7 ns。
 
 ### 8 个 lz77Asm V3、V4 函数用完 AVX 后没有清理寄存器，在部分处理器上处理可压缩数据时比 V1 慢（intel/fastgo）
 
@@ -509,8 +511,8 @@ ML-KEM 解密时使用这些函数，结果正确。在下面的服务器处理�
 注释写着“固定住准确的期望值”，代码只检查输出不全为 0，然后打印摘要，汇编算错时测试照样通过。BLAKE2b 的三个目录只有这一项功能测试，等于没有核对结果；BLAKE2s 另有一项测试，比较 SSE2、SSSE3、SSE4 三个版本，三个版本错得一样时也发现不了。直接运行本仓库自带的测试就会遇到，与原项目无关。未改动的汇编算得对。
 
 - 证据：在 x86 上复现。在副本里把三个 BLAKE2s 汇编的常量 0x6a09e667 改成 0x6a09e668，三个目录的两项测试仍全部通过，打印的摘要是 36e7298f...，正确值是 56f34e8b...。把 BLAKE2b 的 0x6a09e667f3bcc908 改成 0x6a09e667f3bcc909，三个目录的测试也都通过，摘要是 9e9b80a1...，正确值以 c3582f71... 开头。未改动的汇编：BLAKE2s 摘要与 Python hashlib 完全一致，BLAKE2b 的前 32 字节与 hashlib 一致。
-- 位置：[hashBlocks/linux_crypto_and_2_more/hashblocks_test.go:69](../amd64/hashBlocks/linux_crypto_and_2_more/hashblocks_test.go#L69)、[hashBlocks/linux_bytom_and_2_more/hashblocks_test.go:69](../amd64/hashBlocks/linux_bytom_and_2_more/hashblocks_test.go#L69)、[hashBlocks/linux_cloudflare_go/hashblocks_test.go:69](../amd64/hashBlocks/linux_cloudflare_go/hashblocks_test.go#L69)、[hashBlocksSSE4/linux_crypto_and_4_more/hashblocks_test.go:30](../amd64/hashBlocksSSE4/linux_crypto_and_4_more/hashblocks_test.go#L30)、[hashBlocksSSE4/linux_bytom_and_2_more/hashblocks_test.go:30](../amd64/hashBlocksSSE4/linux_bytom_and_2_more/hashblocks_test.go#L30)、[hashBlocksSSE4/linux_cloudflare_go/hashblocks_test.go:30](../amd64/hashBlocksSSE4/linux_cloudflare_go/hashblocks_test.go#L30)
-- arm64 版：[hashBlocks](hashBlocks/)、[hashBlocksSSE4](hashBlocksSSE4/) 下的测试另外写了参考实现，并核对摘要（TestPort、TestPortDigest），没有这个问题。
+- 位置：`hashBlocks/linux_crypto_and_2_more/hashblocks_test.go:69`、`hashBlocks/linux_bytom_and_2_more/hashblocks_test.go:69`、`hashBlocks/linux_cloudflare_go/hashblocks_test.go:69`、`hashBlocksSSE4/linux_crypto_and_4_more/hashblocks_test.go:30`、`hashBlocksSSE4/linux_bytom_and_2_more/hashblocks_test.go:30`、`hashBlocksSSE4/linux_cloudflare_go/hashblocks_test.go:30`
+- arm64 版：hashBlocks、hashBlocksSSE4 下的测试另外写了参考实现，并核对摘要（TestPort、TestPortDigest），没有这个问题。
 
 ### accum/xxh3 的测试传入的密钥太短，汇编读到密钥切片之外
 

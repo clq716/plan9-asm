@@ -7,16 +7,17 @@
     "available_at_cleanup": false
   },
   "excluded": {
-    "variants": 1455,
-    "functions": 525,
-    "direct": 59,
+    "variants": 1829,
+    "functions": 767,
+    "direct": 224,
     "libc": 628,
     "categories": {
-      "amd64": 263,
-      "amd64_arm64": 1192
+      "amd64": 500,
+      "amd64_arm64": 1329
     },
     "reasons": {
       "bsd_only": 193,
+      "cryptography": 374,
       "darwin_abi": 1,
       "darwin_only": 32,
       "darwin_probe": 2,
@@ -37,20 +38,20 @@
     }
   },
   "retained": {
-    "variants": 1189,
-    "functions": 942,
-    "groups": 859,
-    "directories": 879,
-    "direct": 377,
-    "amd64": 705,
-    "amd64_arm64": 484
+    "variants": 815,
+    "functions": 681,
+    "groups": 610,
+    "directories": 627,
+    "direct": 212,
+    "amd64": 468,
+    "amd64_arm64": 347
   },
   "family_grouping": {
-    "variants": 213,
-    "families": 67,
-    "shared_logical_names": 20,
-    "flat": 577,
-    "nested": 302
+    "variants": 187,
+    "families": 61,
+    "shared_logical_names": 17,
+    "flat": 466,
+    "nested": 161
   },
   "static_lenses": {
     "amd64_empty": {
@@ -270,13 +271,13 @@
       "directories": 3
     },
     "pool": {
-      "variants": 1102,
-      "functions": 877,
-      "groups": 794,
-      "direct": 365,
-      "amd64": 698,
-      "amd64_arm64": 404,
-      "directories": 811
+      "variants": 728,
+      "functions": 616,
+      "groups": 545,
+      "direct": 200,
+      "amd64": 461,
+      "amd64_arm64": 267,
+      "directories": 559
     }
   },
   "proposed_partition": {
@@ -312,102 +313,106 @@
     },
     "priority": {
       "title": "优先静态评估",
-      "variants": 1086,
-      "functions": 864,
-      "groups": 781,
-      "direct": 365,
-      "amd64": 683,
-      "amd64_arm64": 403,
-      "directories": 796
+      "variants": 712,
+      "functions": 603,
+      "groups": 532,
+      "direct": 200,
+      "amd64": 446,
+      "amd64_arm64": 266,
+      "directories": 544
     }
   },
   "snapshot": {
-    "group": 431,
-    "source": 697,
-    "standalone": 61
+    "group": 304,
+    "source": 511,
+    "standalone": 0
   },
   "current_actions": {
-    "report": "reports/validation-set-final-20261223/README.md",
-    "verify_report": "reports/validation-set-final-20261223/audit.txt",
+    "report": "reports/crypto-removal-20261226/README.md",
+    "removed": 374,
+    "removed_by_reason": {
+      "cryptography": 374
+    },
+    "removed_whole_directories": 252,
+    "removed_partial_directories": 3,
+    "removed_port_directories": 214,
+    "removed_opt_directories": 137,
+    "removed_test_contexts": 15,
+    "removed_assembly_files": 1213,
+    "removed_indexed_bodies": 484,
+    "compiler": "go1.26.10",
     "tests_run": true,
     "benchmark_run": true,
-    "removed": 11,
-    "removed_by_reason": {
-      "privileged_kernel_io": 6,
-      "ptrace_signal_destructive_stub": 2,
-      "unobservable_hint": 2,
-      "upstream_asm_defect": 1
+    "benchmark_scope": "5 affected amd64 test entries, benchtime=1x",
+    "compiled_test_directories": {
+      "amd64": 718,
+      "arm64": 315
     },
-    "removed_whole_directories": 10,
-    "removed_partial_directories": 0,
-    "added_fixed_variants": 41,
-    "added_fixed_directories": 34,
-    "added_fixed_combos": 63,
-    "benchmark_exempt_variants": 4,
-    "benchmark_exempt_combos": 8,
-    "clean_copy_directories": 26,
-    "clean_copy_runs": 37,
-    "compiler": "go1.26.10",
-    "targeted_compilation_failures": 0
+    "native_amd64_test_directories": {
+      "passed_with_or_without_skips": 676,
+      "skipped_all": 2,
+      "failed": 40
+    },
+    "arm64_native_run": false
   },
   "by_directory": {
     "amd64": {
-      "variants": 705,
-      "functions": 622,
-      "groups": 544,
-      "directories": 544,
-      "direct": 225,
-      "amd64": 705,
+      "variants": 468,
+      "functions": 448,
+      "groups": 382,
+      "directories": 382,
+      "direct": 131,
+      "amd64": 468,
       "amd64_arm64": 0
     },
     "amd64_arm64": {
-      "variants": 484,
-      "functions": 346,
-      "groups": 335,
-      "directories": 335,
-      "direct": 152,
+      "variants": 347,
+      "functions": 256,
+      "groups": 245,
+      "directories": 245,
+      "direct": 81,
       "amd64": 0,
-      "amd64_arm64": 484
+      "amd64_arm64": 347
     }
   },
   "assembly_files": {
-    "amd64": 1159,
-    "arm64": 423
+    "amd64": 795,
+    "arm64": 303
   },
   "test_entries": {
-    "with_both": 1185,
+    "with_both": 811,
     "functional_only": 4,
     "missing": 0,
-    "direct_with_both": 377,
+    "direct_with_both": 212,
     "by_directory": {
-      "all": 879,
+      "all": 627,
       "partial": 0,
       "none": 0
     },
     "by_function": {
-      "all": 942,
+      "all": 681,
       "partial": 0,
       "none": 0
     },
     "by_category": {
-      "amd64": 705,
-      "amd64_arm64": 484
+      "amd64": 468,
+      "amd64_arm64": 347
     }
   },
   "direct_extraction": {
-    "input": 139,
-    "added": 139,
-    "groups": 125,
+    "input": 36,
+    "added": 36,
+    "groups": 34,
     "os": {
-      "linux": 139
+      "linux": 36
     },
     "category": {
-      "amd64": 81,
-      "amd64_arm64": 58
+      "amd64": 14,
+      "amd64_arm64": 22
     },
     "unattached": 0,
-    "test_functions": 163,
-    "bench_functions": 154,
+    "test_functions": 37,
+    "bench_functions": 36,
     "compiled": false,
     "test_run": false,
     "benchmark_run": false
@@ -417,45 +422,35 @@
     "source_report": "reports/validation-set-final-20261223",
     "report": "reports/validation-set-final-20261223/README.md",
     "verify_report": "reports/validation-set-final-20261223/audit.txt",
-    "entries": 1189,
-    "linux_applicable": 1189,
-    "passed": 1189,
+    "entries": 815,
+    "linux_applicable": 815,
+    "passed": 815,
     "build_failed": 0,
     "test_failed": 0,
     "not_applicable": 0,
     "cross_compile_only": 0,
-    "functional_passed": 1189,
-    "benchmark_completed": 1185,
+    "functional_passed": 815,
+    "benchmark_completed": 811,
     "benchmark_exempt": 4,
     "by_arch": {
       "amd64": {
-        "applicable": 1189,
-        "test_passed": 1189,
+        "applicable": 815,
+        "test_passed": 815,
         "test_failed": 0,
-        "benchmark_completed": 1185,
+        "benchmark_completed": 811,
         "benchmark_exempt": 4
       },
       "arm64": {
-        "applicable": 484,
-        "test_passed": 484,
+        "applicable": 347,
+        "test_passed": 347,
         "test_failed": 0,
-        "benchmark_completed": 480,
+        "benchmark_completed": 343,
         "benchmark_exempt": 4
       }
     },
-    "clean_copy": {
-      "directories": 26,
-      "runs": 37,
-      "combos": 63,
-      "combos_passed": 63,
-      "non_terminal_combos": 63,
-      "terminal_exempt_combos": 0,
-      "target_evidence_passed": 63,
-      "files_unchanged_runs": 37
-    },
-    "historical": false,
-    "history_entries": 1189,
-    "native_new": 41
+    "historical": true,
+    "history_entries": 815,
+    "native_new": 0
   },
   "deduplication": {
     "input_variants": 1849,
@@ -496,7 +491,7 @@
       "redundant_test_contexts": 8,
       "previous_report": "reports/dedup-20261222"
     },
-    "active_merged_variants": 439,
+    "active_merged_variants": 201,
     "active_mapping": "reports/linux-only-20261222/merged.csv",
     "active_sources": "reports/linux-only-20261222/sources.json"
   },
