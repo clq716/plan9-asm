@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_2730686df71ca99f"
+ ],
+ "core": "vec.sum_lanes8.u64",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; the declaration in decl_arm64.go after Consensys-Incorporated/gnark-crypto (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "For n blocks of eight 64-bit words, adds word j of each block to t[j], j=0..7.",
+ "notes": "n 是每块 8 个字的块数；和按 2^64 回绕，与原版相同，调用方负责不溢出。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/sumvec.c",
+   "func": "sum_vec",
+   "sig": "func sumVec(t *uint64, a *Element, n uint64)",
+   "march": "armv8.2-a",
+   "out": "sumVec_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+  "directory": "corpus/stubcall/gvisor_ptrace/upstream",
+  "implementations": [
+    {
+      "implementation_id": "v_303b6ab5ee91e394",
+      "arch": "amd64_arm64",
+      "version_path": "corpus/stubcall/gvisor_ptrace/upstream/linux_gvisor_ptrace",
+      "symbol": "stubCall",
+      "signature": "func(uintptr,uintptr)()",
+      "source": {
+        "projects": "gvisor/gvisor",
+        "commits": {
+          "gvisor/gvisor": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54"
+        },
+        "upstream_files": [
+          "pkg/sentry/platform/ptrace/stub_amd64.s",
+          "pkg/sentry/platform/ptrace/stub_arm64.s",
+          "pkg/sentry/platform/systrap/stub_amd64.s",
+          "pkg/sentry/platform/systrap/stub_arm64.s"
+        ]
+      },
+      "test": "TestStubCall",
+      "benchmark": "BenchmarkStubCall",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "corpus/stubcall/gvisor_ptrace/upstream/run_test.go",
+          "target": "corpus/stubcall/gvisor_ptrace/upstream/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "fb9e46f535677ab723abd5974261cc144d230a2ca40d3ce524888ecbd7d12553",
+          "size": 9030,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in corpus/stubcall/gvisor_ptrace/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": []
+    }
+  ]
+}

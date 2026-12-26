@@ -1,0 +1,117 @@
+{
+  "directory": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango",
+  "implementations": [
+    {
+      "implementation_id": "v_f196d83b4994a4f5",
+      "arch": "amd64+arm64 (task record: arm64; amd64 regression included)",
+      "version_path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango",
+      "symbol": "addMulVVW1024",
+      "signature": "func(z, x *uint, y uint) (c uint)",
+      "source": {
+        "project": "bytedance/tango, cloudflare/go, dedis/kyber, golang/go",
+        "commit": "0651925c427ca1066c6777eb9a484015f027d697 (tango); golang/go 1192fc9be83423b42cc25e60aa37fda88d95521a; cloudflare/go 37bc41c6ff79507200a315b72834fce6ca427a7e; dedis/kyber 3194be036a906ef79fa0e87d439bfd7d6e4e0afe",
+        "upstream_files": [
+          "compatible/bigmod/nat_amd64.s, src/crypto/internal/fips140/bigmod/nat_amd64.s",
+          "compatible/bigmod/nat_arm64.s, src/crypto/internal/fips140/bigmod/nat_arm64.s"
+        ]
+      },
+      "test": "TestAddMulVVW1024",
+      "benchmark": "BenchmarkAddMulVVW1024",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/addMulVVW1024_arm64.s",
+          "purpose": "Byte-identical copy of the original arm64 dispatcher entry (original JMP preserved) for the arm64 test package.",
+          "target": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/addMulVVW1024_arm64.s",
+          "sha256": "31d0d2481925d0d6f3261311c687c372eabe145423937b382844e7010249b129",
+          "size": 321,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "arm64 suffix; !purego (line 5)",
+          "execution_path": "isolated module plan9.local/amd64_arm64/addMulVVW1024/linux_golang_go_and_tango/isolated, package bigmod",
+          "verification": "sha256 equals version root addMulVVW1024_arm64.s; go list SFiles includes it"
+        },
+        {
+          "artifact": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/nat_arm64_helper_arm64.s",
+          "purpose": "Verbatim fragment of the matching upstream nat_arm64.s addMulVVWx helper (from its TEXT line through RET), with only //go:build !purego and #include textflag.h prepended. Resolves the original arm64 entry's JMP target without changing the entry or algorithm.",
+          "target": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/nat_arm64_helper_arm64.s",
+          "sha256": "c86d090982c977d8cde2705a1d403819f6232a5088550d7633aeed8d5debdbf0",
+          "size": 1072,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "arm64, !purego",
+          "execution_path": "isolated arm64 package",
+          "verification": "fragment sha256 f7b20962e3c8c18a55fe36347ece5d0fa57e68963b62f39d9e65bfe19feb55cb; go list SFiles includes nat_arm64_helper_arm64.s; TestAddMulVVW1024 checks all 16 output words, carry, full 64-bit y against math/big oracle"
+        },
+        {
+          "artifact": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/interface.go",
+          "purpose": "Byte-identical copy of original interface declaration for isolated package.",
+          "target": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/interface.go",
+          "sha256": "6beb9222f8e1f17f029cd72900ba15481b1d7b941bee0278de7c8c2e5182c275",
+          "size": 343,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "original tag",
+          "execution_path": "isolated module",
+          "verification": "sha256 equals version root interface.go"
+        },
+        {
+          "artifact": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/addMulVVW1024_test.go",
+          "purpose": "Rewritten functional tests + benchmark (on amd64 root package and arm64 isolated package): math/big independent oracle, 16 words, full 64-bit y, 12 random + carry overflow/chain edges, supportADX=false/true branches on amd64, input immutability.",
+          "target": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/addMulVVW1024_test.go",
+          "sha256": "ca4033b750c5754b772f27d01d2dff4bd96195064295f7fe594b8bc17146b4f0",
+          "size": 4247,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "test file",
+          "execution_path": "version module (amd64) / isolated (arm64)",
+          "verification": "TestAddMulVVW1024 and BenchmarkAddMulVVW1024"
+        },
+        {
+          "artifact": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/support_unsafe.go",
+          "purpose": "Small helper for deterministic random byte filling of []uint.",
+          "target": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/support_unsafe.go",
+          "sha256": "863396e68e66a801421964b33d2aa0e63fc8873e6e35fcb1fec6540349469824",
+          "size": 157,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "Go support file",
+          "execution_path": "package bigmod",
+          "verification": "compiles and used by test"
+        },
+        {
+          "artifact": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/addMulVVW1024_test.go",
+          "purpose": "Byte-identical copy of the version root addMulVVW1024_test.go for the arm64 isolated test package (separate go.mod because the arm64 entry JMP target helper is supplied there).",
+          "target": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/addMulVVW1024_test.go",
+          "sha256": "ca4033b750c5754b772f27d01d2dff4bd96195064295f7fe594b8bc17146b4f0",
+          "size": 4247,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "test file",
+          "execution_path": "isolated module plan9.local/amd64_arm64/addMulVVW1024/linux_golang_go_and_tango/isolated (arm64)",
+          "verification": "sha256 equals version root addMulVVW1024_test.go; TestAddMulVVW1024 and BenchmarkAddMulVVW1024"
+        },
+        {
+          "artifact": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/support_unsafe.go",
+          "purpose": "Byte-identical copy of the version root support_unsafe.go for the arm64 isolated test package.",
+          "target": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/support_unsafe.go",
+          "sha256": "863396e68e66a801421964b33d2aa0e63fc8873e6e35fcb1fec6540349469824",
+          "size": 157,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "Go support file",
+          "execution_path": "isolated module package bigmod",
+          "verification": "sha256 equals version root support_unsafe.go"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/addMulVVW1024_arm64.s",
+          "sha256": "31d0d2481925d0d6f3261311c687c372eabe145423937b382844e7010249b129"
+        },
+        {
+          "path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/interface.go",
+          "sha256": "6beb9222f8e1f17f029cd72900ba15481b1d7b941bee0278de7c8c2e5182c275"
+        },
+        {
+          "path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/addMulVVW1024_amd64.s",
+          "sha256": "3e6dafb2d4e5abfa82f1f8ec2dace676c4f6e621ade1176657b378a31d4604d7"
+        }
+      ]
+    }
+  ],
+  "notes": "arm64 entry JMPs to addMulVVWx(SB) defined in upstream nat_arm64.s; the helper fragment is provided in isolated/ so the original entry bytes stay untouched."
+}

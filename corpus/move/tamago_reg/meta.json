@@ -1,0 +1,40 @@
+{
+  "group": "move",
+  "logical": "Move",
+  "variants": [
+    {
+      "id": "v_00cb2ce7b024822a",
+      "function": "Move",
+      "go_package": "reg",
+      "projects": [
+        "usbarmory/tamago"
+      ],
+      "path": "corpus/move/tamago_reg/upstream",
+      "test_path": "corpus/move/tamago_reg/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/move/tamago_reg/upstream/Move_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "usbarmory/tamago",
+          "commit": "2c54d231b125835816e567649882686739ebf982",
+          "package_dir": "internal/reg",
+          "amd64_files": [
+            "internal/reg/reg_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/reg/reg_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/move/tamago_reg/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/move/tamago_reg/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "group": "needescapeblocks",
+  "logical": "needEscapeBlocks",
+  "variants": [
+    {
+      "id": "v_685c9b9202877a71",
+      "function": "needEscapeBlocks",
+      "go_package": "log",
+      "projects": [
+        "phuslu/log"
+      ],
+      "path": "corpus/needescapeblocks/log/upstream",
+      "test_path": "corpus/needescapeblocks/log/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/needescapeblocks/log/upstream/needEscapeBlocks_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "phuslu/log",
+          "commit": "fc739ba3c69bf5fa7a93737c43d3128bdf6acb79",
+          "package_dir": ".",
+          "amd64_files": [
+            "fastescape_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "fastescape_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/needescapeblocks/log/arm64",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/needescapeblocks/log/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/needescapeblocks/log/arm64",
+        "inputs": 9
+      }
+    }
+  ]
+}

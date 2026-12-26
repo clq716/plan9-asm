@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_066e3f461dc7de8b"
+ ],
+ "core": "blake2b.blocks",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; refPrecomputed and refGeneric in port_test.go from golang/crypto (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "For each 128-byte block add 128 to the 128-bit counter c and run the 12-round BLAKE2b compression into h; writes h and c.",
+ "notes": "前提：len(blocks) 是 128 的非零倍数；amd64 是先执行后判断的循环，长度不合要求时会越界，arm64 版只处理完整块，长度不足 128 时什么也不做。与 amd64 的差异：amd64 用有符号比较判断计数器进位，某块处理后 c[0] 达到 2^63 或以上时每块都会多给 c[1] 加 1；arm64 版按 RFC 7693 做 128 位计数，这类输入不参与两机对照，由 TestPortLargeCounter 单独测试（真实消息长度到不了）。只用通用寄存器：用 SHA3 的 XAR 做异或加循环移位的 NEON 写法比纯 Go 还慢，所以不用。每块约 350 周期，按每周期 4 条整数运算计下限是 336 周期。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "hashBlocks"
+   ],
+   "out": "hashBlocks_arm64.s"
+  }
+ ],
+ "cloned_from": "corpus/hashblockssse4/blake2b_shared/arm64/crypto_and_4_more"
+}

@@ -1,0 +1,304 @@
+{
+  "group": "gfpmul",
+  "logical": "gfpMul",
+  "variants": [
+    {
+      "id": "v_baa31132d9bb2c1a",
+      "function": "gfpMul",
+      "go_package": "bn256",
+      "projects": [
+        "cloudflare/bn256"
+      ],
+      "path": "corpus/gfpmul/shared/upstream/linux_bn256",
+      "test_path": "corpus/gfpmul/shared/upstream/linux_bn256",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/gfpmul/shared/upstream/linux_bn256/gfpMul_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "cloudflare/bn256",
+          "commit": "22942e3c14a0ba588ca4327a08d5e0a5da809242",
+          "package_dir": ".",
+          "amd64_files": [
+            "gfp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "gfp_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/gfpmul/shared/arm64/bn256",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/gfpmul/shared/arm64/bn256/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gfpmul/shared/arm64/bn256",
+        "inputs": 2
+      }
+    },
+    {
+      "id": "v_ca1d5f7093b855db",
+      "function": "gfpMul",
+      "go_package": "bn256",
+      "projects": [
+        "0xPolygon/bor",
+        "bnb-chain/bsc",
+        "ethereum/go-ethereum"
+      ],
+      "path": "corpus/gfpmul/shared/upstream/linux_bor_and_go_ethereum_bn256",
+      "test_path": "corpus/gfpmul/shared/upstream/linux_bor_and_go_ethereum_bn256",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/gfpmul/shared/upstream/linux_bor_and_go_ethereum_bn256/gfpMul_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "0xPolygon/bor",
+          "commit": "b64ddae6df80708aed1fb4b78792288a0aa0f10a",
+          "package_dir": "crypto/bn256/cloudflare",
+          "amd64_files": [
+            "crypto/bn256/cloudflare/gfp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "crypto/bn256/cloudflare/gfp_arm64.s"
+          ]
+        },
+        {
+          "project": "ethereum/go-ethereum",
+          "commit": "849a9dfaabc9875c506b10bde7d0c64a3bfa26af",
+          "package_dir": "crypto/bn256/cloudflare",
+          "amd64_files": [
+            "crypto/bn256/cloudflare/gfp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "crypto/bn256/cloudflare/gfp_arm64.s"
+          ]
+        },
+        {
+          "project": "bnb-chain/bsc",
+          "commit": "26d60afe34077c39b428c79a51f1e3b4dfb669d7",
+          "package_dir": "crypto/bn256/cloudflare",
+          "amd64_files": [
+            "crypto/bn256/cloudflare/gfp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "crypto/bn256/cloudflare/gfp_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/gfpmul/shared/arm64/bor_and_go_ethereum_bn256",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/gfpmul/shared/arm64/bor_and_go_ethereum_bn256/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gfpmul/shared/arm64/bor_and_go_ethereum_bn256",
+        "inputs": 2
+      }
+    },
+    {
+      "id": "v_6cbc538adfb119e7",
+      "function": "gfpMul",
+      "go_package": "bn256",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/gfpmul/shared/upstream/linux_gmsm_bn256",
+      "test_path": "corpus/gfpmul/shared/upstream/linux_gmsm_bn256",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/gfpmul/shared/upstream/linux_gmsm_bn256/gfpMul_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/sm9/bn256",
+          "amd64_files": [
+            "internal/sm9/bn256/gfp_cmn_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/sm9/bn256/gfp_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/gfpmul/shared/arm64/gmsm_bn256",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/gfpmul/shared/arm64/gmsm_bn256/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gfpmul/shared/arm64/gmsm_bn256",
+        "inputs": 2
+      }
+    },
+    {
+      "id": "v_ac463d9bf916dfe0",
+      "function": "gfpMul",
+      "go_package": "bn254",
+      "projects": [
+        "dedis/kyber"
+      ],
+      "path": "corpus/gfpmul/shared/upstream/linux_kyber_bn254",
+      "test_path": "corpus/gfpmul/shared/upstream/linux_kyber_bn254",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/gfpmul/shared/upstream/linux_quorum_and_go_wallet_sdk_bn256/body/gfpMul_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "dedis/kyber",
+          "commit": "3194be036a906ef79fa0e87d439bfd7d6e4e0afe",
+          "package_dir": "pairing/bn254",
+          "amd64_files": [
+            "pairing/bn254/gfp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "pairing/bn254/gfp_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/gfpmul/shared/arm64/kyber_bn254",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/gfpmul/shared/arm64/kyber_bn254/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gfpmul/shared/arm64/kyber_bn254",
+        "inputs": 2
+      }
+    },
+    {
+      "id": "v_c7224cf0004b612c",
+      "function": "gfpMul",
+      "go_package": "bn256",
+      "projects": [
+        "dedis/kyber"
+      ],
+      "path": "corpus/gfpmul/shared/upstream/linux_kyber_bn256",
+      "test_path": "corpus/gfpmul/shared/upstream/linux_kyber_bn256",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/gfpmul/shared/upstream/linux_kyber_bn256/gfpMul_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "dedis/kyber",
+          "commit": "3194be036a906ef79fa0e87d439bfd7d6e4e0afe",
+          "package_dir": "pairing/bn256",
+          "amd64_files": [
+            "pairing/bn256/gfp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "pairing/bn256/gfp_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/gfpmul/shared/arm64/kyber_bn256",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/gfpmul/shared/arm64/kyber_bn256/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gfpmul/shared/arm64/kyber_bn256",
+        "inputs": 2
+      }
+    },
+    {
+      "id": "v_67e842cd2736695b",
+      "function": "gfpMul",
+      "go_package": "bn256",
+      "projects": [
+        "Consensys-inc-archive/quorum",
+        "celo-org/celo-blockchain",
+        "microsoft/Forerunner",
+        "okx/go-wallet-sdk"
+      ],
+      "path": "corpus/gfpmul/shared/upstream/linux_quorum_and_go_wallet_sdk_bn256",
+      "test_path": "corpus/gfpmul/shared/upstream/linux_quorum_and_go_wallet_sdk_bn256",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/gfpmul/shared/upstream/linux_quorum_and_go_wallet_sdk_bn256/body/gfpMul_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "celo-org/celo-blockchain",
+          "commit": "b1b88599dae455ccc08a1084acea6ccdcb817612",
+          "package_dir": "crypto/bn256/cloudflare",
+          "amd64_files": [
+            "crypto/bn256/cloudflare/gfp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "crypto/bn256/cloudflare/gfp_arm64.s"
+          ]
+        },
+        {
+          "project": "microsoft/Forerunner",
+          "commit": "81cef6b59086814cfdc0fcbc31f7e5ac492f5f13",
+          "package_dir": "crypto/bn256/cloudflare",
+          "amd64_files": [
+            "crypto/bn256/cloudflare/gfp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "crypto/bn256/cloudflare/gfp_arm64.s"
+          ]
+        },
+        {
+          "project": "Consensys-inc-archive/quorum",
+          "commit": "5ffacc482866197bd500062abfd6dca33262ac67",
+          "package_dir": "crypto/bn256/cloudflare",
+          "amd64_files": [
+            "crypto/bn256/cloudflare/gfp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "crypto/bn256/cloudflare/gfp_arm64.s"
+          ]
+        },
+        {
+          "project": "okx/go-wallet-sdk",
+          "commit": "89c5153f4669b0d81658b37bae902b62d495d574",
+          "package_dir": "crypto/go-ethereum/crypto/bn256/cloudflare",
+          "amd64_files": [
+            "crypto/go-ethereum/crypto/bn256/cloudflare/gfp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "crypto/go-ethereum/crypto/bn256/cloudflare/gfp_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/gfpmul/shared/arm64/quorum_and_go_wallet_sdk_bn256",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/gfpmul/shared/arm64/quorum_and_go_wallet_sdk_bn256/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gfpmul/shared/arm64/quorum_and_go_wallet_sdk_bn256",
+        "inputs": 2
+      }
+    }
+  ]
+}

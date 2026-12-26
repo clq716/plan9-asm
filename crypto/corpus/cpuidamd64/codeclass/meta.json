@@ -1,0 +1,49 @@
+{
+  "group": "cpuidamd64",
+  "logical": "cpuidAmd64",
+  "variants": [
+    {
+      "id": "v_0324c1488f7d10ec",
+      "function": "cpuidAmd64",
+      "go_package": "chacha20",
+      "projects": [
+        "Golangltd/codeclass",
+        "Psiphon-Labs/psiphon-tunnel-core"
+      ],
+      "path": "corpus/cpuidamd64/codeclass/upstream/linux_codeclass",
+      "test_path": "corpus/cpuidamd64/codeclass/upstream/linux_codeclass",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "interface{}/src/github.com/Yawning/chacha20",
+          "amd64_files": [
+            "interface{}/src/github.com/Yawning/chacha20/chacha20_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "psiphon/common/crypto/Yawning/chacha20",
+          "amd64_files": [
+            "psiphon/common/crypto/Yawning/chacha20/chacha20_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

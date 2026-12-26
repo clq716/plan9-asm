@@ -1,0 +1,44 @@
+{
+  "group": "addmulvvw256",
+  "logical": "addMulVVW256",
+  "variants": [
+    {
+      "id": "v_4e56dc6891150eeb",
+      "function": "addMulVVW256",
+      "go_package": "bigmod",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/addmulvvw256/gmsm_bigmod/upstream",
+      "test_path": "corpus/addmulvvw256/gmsm_bigmod/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/addmulvvw256/gmsm_bigmod/upstream/addMulVVW256_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/bigmod",
+          "amd64_files": [
+            "internal/bigmod/nat_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/bigmod/nat_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/addmulvvw256/gmsm_bigmod/arm64",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/addmulvvw256/gmsm_bigmod/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/addmulvvw256/gmsm_bigmod/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

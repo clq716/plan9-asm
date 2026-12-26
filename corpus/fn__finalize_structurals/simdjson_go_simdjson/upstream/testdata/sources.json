@@ -1,0 +1,132 @@
+{
+  "directory": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream",
+  "implementations": [
+    {
+      "implementation_id": "v_d87c30dc5a8d4b61",
+      "arch": "amd64",
+      "version_path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream",
+      "symbol": "__finalize_structurals",
+      "signature": "func()",
+      "source": {
+        "project": "minio/simdjson-go",
+        "commit": "20f0d8f7fb4b83073553b8e6ae82e3cb9700c92b",
+        "upstream_file": "finalize_structurals_amd64.s",
+        "caller": "find_structural_bits_amd64.s calls __finalize_structurals with DI=structurals, SI=whitespace, DX=quote_mask, CX=quote_bits, R8=&prev_iter_ends_pseudo_pred"
+      },
+      "test": "TestFinalizeStructuralsViaCaller",
+      "benchmark": "BenchmarkFinalizeStructuralsViaCaller",
+      "measurement": "via caller (upstream _finalize_structurals argument loader wrapper; register ABI target)",
+      "records": [
+        {
+          "artifact": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/finalize_structurals_amd64.s",
+          "purpose": "Byte-identical copy of original __finalize_structurals_amd64.s under a non-underscore filename (leading '__' is ignored by the go tool, so the corpus filename is never compiled). No instruction changes.",
+          "target": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/finalize_structurals_amd64.s",
+          "sha256": "64e2d55076e146d12da6d8fe59450f93a8a1ddb90771ae799ac1da6b5a8607b8",
+          "size": 818,
+          "license": "Apache-2.0 (MinIO SIMDJSON header / LICENSE)",
+          "build_conditions": "!noasm !appengine gc (legacy +build line preserved)",
+          "execution_path": "isolated module plan9.local/amd64/__finalize_structurals/isolated, package simdjson",
+          "verification": "sha256 == 64e2d55076e146d12da6d8fe59450f93a8a1ddb90771ae799ac1da6b5a8607b8 (same as original); go list SFiles; TestFinalizeStructuralsViaCaller uses upstream 8 vectors + 2000 model cases + stateful prev carry"
+        },
+        {
+          "artifact": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/caller_finalize_amd64.s",
+          "purpose": "Contains upstream _finalize_structurals wrapper verbatim (fragment from finalize_structurals_amd64.s: loads DI/SI/DX/CX/R8 from Go args, CALLs target, stores AX) plus a test-only _finalize_structurals_avx512 register-loading trampoline (KMOVQ K5/K7/K6 from args, same CALL) for the AVX512 variant.",
+          "target": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/caller_finalize_amd64.s",
+          "sha256": "0e0e351ea872302051e914329b0ef99d0f359030be05f9b515464c4c6f011749",
+          "size": 1156,
+          "license": "Apache-2.0 (MinIO SIMDJSON header / LICENSE)",
+          "build_conditions": "amd64",
+          "execution_path": "test package only",
+          "verification": "wrapper fragment sha256 a2e4e19682b4a098753388ba7704961215b0c3fbab1fcacf365c8eff6dd4e874; tests call wrappers and compare with upstream expected vectors and Go model"
+        },
+        {
+          "artifact": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/include/db4615558423854d_common.h",
+          "purpose": "Byte-identical copy of the original include header referenced by both target .s files.",
+          "target": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/include/db4615558423854d_common.h",
+          "sha256": "db4615558423854d6bc2a287f84881054b998afc0168981033b474d4904470fe",
+          "size": 200,
+          "license": "Apache-2.0 (MinIO SIMDJSON header / LICENSE)",
+          "build_conditions": "include",
+          "execution_path": "isolated package include",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/finalize_test.go",
+          "purpose": "Functional tests + benchmarks: upstream TestFinalizeStructurals vectors, independent bit-model, repeated stateful calls, default/AVX512 cross-check; requires AVX512F for AVX512 test.",
+          "target": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/finalize_test.go",
+          "sha256": "35bc3c1dc9e21c74dd8824b4025d8c2e98163a8b9f058d0c00ae8dd50948b066",
+          "size": 4727,
+          "license": "Apache-2.0 (MinIO SIMDJSON header / LICENSE)",
+          "build_conditions": "test file",
+          "execution_path": "go test in isolated",
+          "verification": "TestFinalizeStructuralsViaCaller and TestFinalizeStructuralsAVX512ViaCaller + benchmarks"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/__finalize_structurals_amd64.s",
+          "sha256": "64e2d55076e146d12da6d8fe59450f93a8a1ddb90771ae799ac1da6b5a8607b8"
+        },
+        {
+          "path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/interface___finalize_structurals.go",
+          "sha256": "ebafa8600bb09c32c51917f2d37c34defdc59998c1c4983924d70cc8eacc8a16"
+        },
+        {
+          "path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/include/db4615558423854d_common.h",
+          "sha256": "db4615558423854d6bc2a287f84881054b998afc0168981033b474d4904470fe"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_4ecab2222a712e78",
+      "arch": "amd64",
+      "version_path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream",
+      "symbol": "__finalize_structurals_avx512",
+      "signature": "func()",
+      "source": {
+        "project": "minio/simdjson-go",
+        "commit": "20f0d8f7fb4b83073553b8e6ae82e3cb9700c92b",
+        "upstream_file": "finalize_structurals_amd64.s",
+        "caller": "find_structural_bits_avx512_amd64.s: after preceding find_* helpers set K5/K6/K7, loads DX=quote_mask, R8=&prev_iter_ends_pseudo_pred and calls __finalize_structurals_avx512"
+      },
+      "test": "TestFinalizeStructuralsAVX512ViaCaller",
+      "benchmark": "BenchmarkFinalizeStructuralsAVX512ViaCaller",
+      "measurement": "via test-only register-loading trampoline mirroring upstream call-site K5/K6/K7 state",
+      "records": [
+        {
+          "artifact": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/finalize_structurals_avx512_amd64.s",
+          "purpose": "Byte-identical copy of original __finalize_structurals_avx512_amd64.s under a non-underscore filename so the go tool compiles it. No instruction changes.",
+          "target": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/finalize_structurals_avx512_amd64.s",
+          "sha256": "60373a67eb0f9c2b7ab663f7b5bc552299729db527d6e741bdcc982af271c3b6",
+          "size": 945,
+          "license": "Apache-2.0 (MinIO SIMDJSON header / LICENSE)",
+          "build_conditions": "!noasm !appengine gc (legacy +build line preserved)",
+          "execution_path": "isolated module, package simdjson",
+          "verification": "sha256 == 60373a67eb0f9c2b7ab663f7b5bc552299729db527d6e741bdcc982af271c3b6 (same as original); go list SFiles; TestFinalizeStructuralsAVX512ViaCaller runs upstream vectors + 2000 model cases + cross-check vs default"
+        },
+        {
+          "artifact": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/caller_finalize_amd64.s",
+          "purpose": "Test-only _finalize_structurals_avx512 trampoline sets K5=structurals, K7=whitespace, K6=quotebits (upstream call-site state), DX=quote_mask, R8=prev ptr, then executes the same CALL instruction; used only because the upstream helper chain that establishes K registers is outside this function directory.",
+          "target": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated/caller_finalize_amd64.s",
+          "sha256": "0e0e351ea872302051e914329b0ef99d0f359030be05f9b515464c4c6f011749",
+          "size": 1156,
+          "license": "Apache-2.0 (MinIO SIMDJSON header / LICENSE)",
+          "build_conditions": "amd64",
+          "execution_path": "test package only",
+          "verification": "TestFinalizeStructuralsAVX512ViaCaller vs upstream vectors/model/default outputs"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/__finalize_structurals_avx512_amd64.s",
+          "sha256": "60373a67eb0f9c2b7ab663f7b5bc552299729db527d6e741bdcc982af271c3b6"
+        },
+        {
+          "path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/interface___finalize_structurals_avx512.go",
+          "sha256": "c3260530dd2a7a50a29ff1461e7b20229354a734729d040e0733600239c47a55"
+        }
+      ]
+    }
+  ],
+  "notes": "Original .s files start with '__' and are ignored by the go tool; isolated/ uses byte-identical renamed copies. Default variant uses the verbatim upstream _finalize_structurals caller wrapper (via-caller). AVX512 variant uses a test-only register-loading trampoline because upstream sets K5/K6/K7 in find_* helpers outside this function directory; this is recorded as a coverage limitation (not the full upstream caller chain)."
+}

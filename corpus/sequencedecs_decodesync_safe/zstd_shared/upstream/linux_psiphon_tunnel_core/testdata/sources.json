@@ -1,0 +1,666 @@
+{
+  "directory": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+  "implementations": [
+    {
+      "implementation_id": "v_2d57731b3a446d8a",
+      "arch": "amd64",
+      "version_path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+      "symbol": "sequenceDecs_decodeSync_safe_amd64",
+      "signature": "func(*sequenceDecs, *bitReader, *decodeSyncAsmContext) int",
+      "source": {
+        "project": "Psiphon-Labs/psiphon-tunnel-core",
+        "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+        "upstream_file": "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s; amd64 entry includes ../linux_buildah_and_skycoin/body/sequenceDecs_decodeSync_safe*.s",
+        "caller": "vendor/github.com/klauspost/compress/zstd/seqdec_asm.go, seqdec_amd64.go, seqdec_arm64.go (decodeSyncAsmContext sizeof 232)"
+      },
+      "test": "TestSequenceDecsDecodeSyncSafeAmd64",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncSafeAmd64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/go.mod",
+          "sha256": "8133d8634733b929ea1c5c605d6a5fdca37dde9a64dd38bf93be3ca242f3cbdd",
+          "size": 95,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/run_test.go",
+          "sha256": "f210bde02af3456923f0e64b5b22874db2eff10485a5dcdfa819dcd9750a1a01",
+          "size": 10108,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/support_zstd.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/support_zstd.go",
+          "sha256": "134b52cc5b7c85ff2c7aae32f12308c32faaec9c0ef687f2baf3a5d4d5cab55d",
+          "size": 9515,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package zstd",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_amd64_test.go",
+          "sha256": "df5fd0be50a4a7f8f791d55e4e08903ef96b83855ec9ac5a6fc2f064662896a2",
+          "size": 996,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_arm64_test.go",
+          "sha256": "ce3887428926ee066480f29322d8e44aba6d89dd7ce4a3b81905e8d9b3074130",
+          "size": 534,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "sha256": "292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0",
+          "size": 20740,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "sha256": "9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e",
+          "size": 18533,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "sha256": "584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5",
+          "size": 15385,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "sha256": "50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498",
+          "size": 50,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_layout_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_layout_test.go",
+          "sha256": "217df45ebe90439cc0a1d66a1d22dd442eed432e482a6837a5cfd1ecf1c50a88",
+          "size": 5152,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_sync_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_sync_test.go",
+          "sha256": "5055b904e3aa32e1090401afa230aad6e1a1387828131cb51e708c93225db1a4",
+          "size": 7278,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "test and benchmark functions"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_amd64.go",
+          "sha256": "98c97dd064e161a1968a59ba80d7a1f73a4bf43c523f1d7ec11fd3e119af418e"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_arm64.go",
+          "sha256": "b163de857f5e36bd672999fffe2519e18b5765974bcdb15c7888df9a69f78e88"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_bmi2_amd64.go",
+          "sha256": "8dc7b0b4570c2286e977e36398c27827823e13ee85a55f40771870d616a7a5a1"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_amd64.s",
+          "sha256": "64588c5cd68c80f27bfa34f3555128c80bb37e33f7b27057bc1b5228457af858"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_arm64.s",
+          "sha256": "1fd74e7022a31ecaa77100e984f5acd513a82035499e5a5adf450f801573760c"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_bmi2_amd64.s",
+          "sha256": "654e2b7ea4c48c787bdb3c1c9a1067a4f31f5086fc89ba37c372a317a35ad3fa"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_2d57731b3a446d8a",
+      "arch": "arm64",
+      "version_path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+      "symbol": "sequenceDecs_decodeSync_safe_arm64",
+      "signature": "func(*sequenceDecs, *bitReader, *decodeSyncAsmContext) int",
+      "source": {
+        "project": "Psiphon-Labs/psiphon-tunnel-core",
+        "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+        "upstream_file": "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s; amd64 entry includes ../linux_buildah_and_skycoin/body/sequenceDecs_decodeSync_safe*.s",
+        "caller": "vendor/github.com/klauspost/compress/zstd/seqdec_asm.go, seqdec_amd64.go, seqdec_arm64.go (decodeSyncAsmContext sizeof 232)"
+      },
+      "test": "TestSequenceDecsDecodeSyncSafeArm64",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncSafeArm64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/go.mod",
+          "sha256": "8133d8634733b929ea1c5c605d6a5fdca37dde9a64dd38bf93be3ca242f3cbdd",
+          "size": 95,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/run_test.go",
+          "sha256": "f210bde02af3456923f0e64b5b22874db2eff10485a5dcdfa819dcd9750a1a01",
+          "size": 10108,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/support_zstd.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/support_zstd.go",
+          "sha256": "134b52cc5b7c85ff2c7aae32f12308c32faaec9c0ef687f2baf3a5d4d5cab55d",
+          "size": 9515,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package zstd",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_amd64_test.go",
+          "sha256": "df5fd0be50a4a7f8f791d55e4e08903ef96b83855ec9ac5a6fc2f064662896a2",
+          "size": 996,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_arm64_test.go",
+          "sha256": "ce3887428926ee066480f29322d8e44aba6d89dd7ce4a3b81905e8d9b3074130",
+          "size": 534,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "sha256": "292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0",
+          "size": 20740,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "sha256": "9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e",
+          "size": 18533,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "sha256": "584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5",
+          "size": 15385,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "sha256": "50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498",
+          "size": 50,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_layout_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_layout_test.go",
+          "sha256": "217df45ebe90439cc0a1d66a1d22dd442eed432e482a6837a5cfd1ecf1c50a88",
+          "size": 5152,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_sync_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_sync_test.go",
+          "sha256": "5055b904e3aa32e1090401afa230aad6e1a1387828131cb51e708c93225db1a4",
+          "size": 7278,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "test and benchmark functions"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_amd64.go",
+          "sha256": "98c97dd064e161a1968a59ba80d7a1f73a4bf43c523f1d7ec11fd3e119af418e"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_arm64.go",
+          "sha256": "b163de857f5e36bd672999fffe2519e18b5765974bcdb15c7888df9a69f78e88"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_bmi2_amd64.go",
+          "sha256": "8dc7b0b4570c2286e977e36398c27827823e13ee85a55f40771870d616a7a5a1"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_amd64.s",
+          "sha256": "64588c5cd68c80f27bfa34f3555128c80bb37e33f7b27057bc1b5228457af858"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_arm64.s",
+          "sha256": "1fd74e7022a31ecaa77100e984f5acd513a82035499e5a5adf450f801573760c"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_bmi2_amd64.s",
+          "sha256": "654e2b7ea4c48c787bdb3c1c9a1067a4f31f5086fc89ba37c372a317a35ad3fa"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_c4655a6a3876cc78",
+      "arch": "amd64",
+      "version_path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+      "symbol": "sequenceDecs_decodeSync_safe_bmi2",
+      "signature": "func(*sequenceDecs, *bitReader, *decodeSyncAsmContext) int",
+      "source": {
+        "project": "Psiphon-Labs/psiphon-tunnel-core",
+        "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+        "upstream_file": "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s; amd64 entry includes ../linux_buildah_and_skycoin/body/sequenceDecs_decodeSync_safe*.s",
+        "caller": "vendor/github.com/klauspost/compress/zstd/seqdec_asm.go, seqdec_amd64.go, seqdec_arm64.go (decodeSyncAsmContext sizeof 232)"
+      },
+      "test": "TestSequenceDecsDecodeSyncSafeBmi2",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncSafeBmi2",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/go.mod",
+          "sha256": "8133d8634733b929ea1c5c605d6a5fdca37dde9a64dd38bf93be3ca242f3cbdd",
+          "size": 95,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/run_test.go",
+          "sha256": "f210bde02af3456923f0e64b5b22874db2eff10485a5dcdfa819dcd9750a1a01",
+          "size": 10108,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/support_zstd.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/support_zstd.go",
+          "sha256": "134b52cc5b7c85ff2c7aae32f12308c32faaec9c0ef687f2baf3a5d4d5cab55d",
+          "size": 9515,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package zstd",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_amd64_test.go",
+          "sha256": "df5fd0be50a4a7f8f791d55e4e08903ef96b83855ec9ac5a6fc2f064662896a2",
+          "size": 996,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_arm64_test.go",
+          "sha256": "ce3887428926ee066480f29322d8e44aba6d89dd7ce4a3b81905e8d9b3074130",
+          "size": 534,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "sha256": "292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0",
+          "size": 20740,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "sha256": "9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e",
+          "size": 18533,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "sha256": "584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5",
+          "size": 15385,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "sha256": "50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498",
+          "size": 50,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_layout_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_layout_test.go",
+          "sha256": "217df45ebe90439cc0a1d66a1d22dd442eed432e482a6837a5cfd1ecf1c50a88",
+          "size": 5152,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_sync_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_sync_test.go",
+          "sha256": "5055b904e3aa32e1090401afa230aad6e1a1387828131cb51e708c93225db1a4",
+          "size": 7278,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "test and benchmark functions"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_amd64.go",
+          "sha256": "98c97dd064e161a1968a59ba80d7a1f73a4bf43c523f1d7ec11fd3e119af418e"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_arm64.go",
+          "sha256": "b163de857f5e36bd672999fffe2519e18b5765974bcdb15c7888df9a69f78e88"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_bmi2_amd64.go",
+          "sha256": "8dc7b0b4570c2286e977e36398c27827823e13ee85a55f40771870d616a7a5a1"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_amd64.s",
+          "sha256": "64588c5cd68c80f27bfa34f3555128c80bb37e33f7b27057bc1b5228457af858"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_arm64.s",
+          "sha256": "1fd74e7022a31ecaa77100e984f5acd513a82035499e5a5adf450f801573760c"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_bmi2_amd64.s",
+          "sha256": "654e2b7ea4c48c787bdb3c1c9a1067a4f31f5086fc89ba37c372a317a35ad3fa"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_c4655a6a3876cc78",
+      "arch": "arm64",
+      "version_path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+      "symbol": "sequenceDecs_decodeSync_safe_arm64",
+      "signature": "func(*sequenceDecs, *bitReader, *decodeSyncAsmContext) int",
+      "source": {
+        "project": "Psiphon-Labs/psiphon-tunnel-core",
+        "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+        "upstream_file": "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s; amd64 entry includes ../linux_buildah_and_skycoin/body/sequenceDecs_decodeSync_safe*.s",
+        "caller": "vendor/github.com/klauspost/compress/zstd/seqdec_asm.go, seqdec_amd64.go, seqdec_arm64.go (decodeSyncAsmContext sizeof 232)"
+      },
+      "test": "TestSequenceDecsDecodeSyncSafeArm64",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncSafeArm64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/go.mod",
+          "sha256": "8133d8634733b929ea1c5c605d6a5fdca37dde9a64dd38bf93be3ca242f3cbdd",
+          "size": 95,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/run_test.go",
+          "sha256": "f210bde02af3456923f0e64b5b22874db2eff10485a5dcdfa819dcd9750a1a01",
+          "size": 10108,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/support_zstd.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/support_zstd.go",
+          "sha256": "134b52cc5b7c85ff2c7aae32f12308c32faaec9c0ef687f2baf3a5d4d5cab55d",
+          "size": 9515,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package zstd",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_amd64_test.go",
+          "sha256": "df5fd0be50a4a7f8f791d55e4e08903ef96b83855ec9ac5a6fc2f064662896a2",
+          "size": 996,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sync_arm64_test.go",
+          "sha256": "ce3887428926ee066480f29322d8e44aba6d89dd7ce4a3b81905e8d9b3074130",
+          "size": 534,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.blk",
+          "sha256": "292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0",
+          "size": 20740,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 292aa2b788ce52b08de8fa99c487c08251ebee4838a2a56704426ec135936ff0"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-1525-lits-1498-prev-2009476-797934-2994405-win-4194304.want.csv",
+          "sha256": "9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e",
+          "size": 18533,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 9b9d2b8ef78235d2a5d77d5ec0e239dce8448ca27a4bde95744b593d3b27f70e"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "purpose": "Sequence decoder test vector extracted unmodified from upstream klauspost/compress zstd/testdata/seqs.zip (three serialized FSE decoders + sequence bitstream); static read-only.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.blk",
+          "sha256": "584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5",
+          "size": 15385,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 584fda41790f880db925f67ded81924f599d7cdb1a01a9b3a02fbf89a30783b5"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "purpose": "Expected decoded sequence values extracted unmodified from upstream zstd/testdata/seqs-want.zip (row 0: final prevOffset; rows: mo,ml,ll).",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/testdata/n-2-lits-0-prev-620601-689171-848-win-8388608.want.csv",
+          "sha256": "50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498",
+          "size": 50,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 50ae636a0e1980471c7eb3e6bf1e37d7f737339fe19c375a86f14d9eecb66498"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_layout_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_layout_test.go",
+          "sha256": "217df45ebe90439cc0a1d66a1d22dd442eed432e482a6837a5cfd1ecf1c50a88",
+          "size": 5152,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_sync_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/zstd_sync_test.go",
+          "sha256": "5055b904e3aa32e1090401afa230aad6e1a1387828131cb51e708c93225db1a4",
+          "size": 7278,
+          "license": "BSD-3-Clause (klauspost/compress zstd files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core",
+          "verification": "test and benchmark functions"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_amd64.go",
+          "sha256": "98c97dd064e161a1968a59ba80d7a1f73a4bf43c523f1d7ec11fd3e119af418e"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_arm64.go",
+          "sha256": "b163de857f5e36bd672999fffe2519e18b5765974bcdb15c7888df9a69f78e88"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/interface_sequenceDecs_decodeSync_safe_bmi2_amd64.go",
+          "sha256": "8dc7b0b4570c2286e977e36398c27827823e13ee85a55f40771870d616a7a5a1"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_amd64.s",
+          "sha256": "64588c5cd68c80f27bfa34f3555128c80bb37e33f7b27057bc1b5228457af858"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_arm64.s",
+          "sha256": "1fd74e7022a31ecaa77100e984f5acd513a82035499e5a5adf450f801573760c"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync_safe/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decodeSync_safe_bmi2_amd64.s",
+          "sha256": "654e2b7ea4c48c787bdb3c1c9a1067a4f31f5086fc89ba37c372a317a35ad3fa"
+        }
+      ]
+    }
+  ],
+  "notes": "Version-specific zstd package using upstream seqs.zip fixtures n-1525 and n-2; positive path compares against independent applySequences; boundary: short history -> errorMatchOffTooBig(3), zero output room -> errorNotEnoughSpace(5) with guarded backing for safe copies. The amd64 entry .s includes ../linux_buildah_and_skycoin/body/sequenceDecs_decodeSync_safe*.s (frozen original); copy the whole function directory, not this version directory alone."
+}

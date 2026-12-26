@@ -1,0 +1,54 @@
+{
+  "group": "equalfoldstring",
+  "logical": "EqualFoldString",
+  "variants": [
+    {
+      "id": "v_6ca7395f6147cfed",
+      "function": "EqualFoldString",
+      "go_package": "ascii",
+      "projects": [
+        "ccfos/huatuo",
+        "segmentio/asm"
+      ],
+      "path": "corpus/equalfoldstring/asm/upstream/linux_asm",
+      "test_path": "corpus/equalfoldstring/asm/upstream/linux_asm",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "segmentio/asm",
+          "commit": "1cfacc81a878d4a07b13f51f2368cd86893d23fa",
+          "package_dir": "ascii",
+          "amd64_files": [
+            "ascii/equal_fold_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "ccfos/huatuo",
+          "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+          "package_dir": "vendor/github.com/segmentio/asm/ascii",
+          "amd64_files": [
+            "vendor/github.com/segmentio/asm/ascii/equal_fold_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/equalfoldstring/asm/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/equalfoldstring/asm/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/equalfoldstring/asm/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

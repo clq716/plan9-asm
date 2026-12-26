@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_72fd8ed365f38dea"
+ ],
+ "core": "mlkem.basemul_acc.mont",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port (csrc/basemul.go); Barrett products after Becker, Hwang, Kannwischer, Yang, Yang, \"Neon NTT\" (2021)",
+ "equality": "bit_exact",
+ "semantics": "As mlkem.basemul.mont, then acc[i]=(acc[i]+product[i]) mod q.",
+ "notes": "函数名中的 AVX2 改为 NEON。汇编由 csrc/basemul.go 生成（csrc/sched.go 负责指令排序和寄存器分配，结果固定，需要 clang 编码）。两项乘积先在 32 位内精确相加，再统一约减一次。只用基础 NEON，不需要 FEAT_RDM；因子表在汇编内，不需要包变量 gammaMulTable。前提：系数在 [0,q)，与原版相同；范围外的输入两边都不保证结果。上游 gmsm 也有同名的 NEON 函数，实测比本版慢得多，所以没有沿用。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "go",
+    "run",
+    "csrc/basemul.go",
+    "csrc/sched.go",
+    "internalNTTMulAccNEON"
+   ],
+   "out": "internalNTTMulAccNEON_arm64.s"
+  }
+ ]
+}

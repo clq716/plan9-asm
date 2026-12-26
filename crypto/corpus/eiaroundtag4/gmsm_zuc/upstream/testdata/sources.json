@@ -1,0 +1,82 @@
+{
+  "directory": "corpus/eiaroundtag4/gmsm_zuc/upstream",
+  "implementations": [
+    {
+      "implementation_id": "v_617bda7493bc8de1",
+      "arch": "amd64_arm64",
+      "version_path": "corpus/eiaroundtag4/gmsm_zuc/upstream",
+      "symbol": "eiaRoundTag4",
+      "signature": "func(*uint32,*uint32,*byte)()",
+      "source": {
+        "projects": "emmansun/gmsm",
+        "commits": {
+          "emmansun/gmsm": "89d7ddf79264df8615e27eae39c7dd05140fcd38"
+        },
+        "upstream_files": [
+          "internal/zuc/eia_asm_amd64.s",
+          "internal/zuc/eia_asm_arm64.s"
+        ]
+      },
+      "test": "TestEiaRoundTag4",
+      "benchmark": "BenchmarkEiaRoundTag4",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "corpus/eiaroundtag4/gmsm_zuc/upstream/eiaRoundTag4_test.go",
+          "target": "corpus/eiaroundtag4/gmsm_zuc/upstream/eiaRoundTag4_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "9c85f6ce987484911db29044e21d0603d79da3ce7e17fbef3abacb9a77ca4f3f",
+          "size": 3155,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/eiaroundtag4/gmsm_zuc/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/eiaroundtag4/gmsm_zuc/upstream/go.mod",
+          "target": "corpus/eiaroundtag4/gmsm_zuc/upstream/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "e87c4390356973d0fd487eb015bed1d4f5bacdd70b35e85d6f3e690f4c6209e9",
+          "size": 53,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/eiaroundtag4/gmsm_zuc/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/eiaroundtag4/gmsm_zuc/upstream/run_test.go",
+          "target": "corpus/eiaroundtag4/gmsm_zuc/upstream/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "361e43fd1187fd6183d3db1ccdd0f3bb3d39215d4153abd6599400814c00fbf9",
+          "size": 9018,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in corpus/eiaroundtag4/gmsm_zuc/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/eiaroundtag4/gmsm_zuc/upstream/eiaRoundTag4_amd64.s",
+          "sha256": "ecab8d43b87f4fe80246a7dc2779f0ec90df2e41767273a3b23e09ced90ceafe",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/eiaroundtag4/gmsm_zuc/upstream/eiaRoundTag4_arm64.s",
+          "sha256": "5071862c444ba3656c1161587df4e49a85d8f05f3c937b36f1ee90961d336ff2",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/eiaroundtag4/gmsm_zuc/upstream/eiaRoundTag4_test.go",
+          "sha256": "9c85f6ce987484911db29044e21d0603d79da3ce7e17fbef3abacb9a77ca4f3f",
+          "role": "test entry (current)"
+        },
+        {
+          "path": "corpus/eiaroundtag4/gmsm_zuc/upstream/interface.go",
+          "sha256": "9db38de78a74ea39b7b27e271bdd0babf067b56aeac817afce66372436f3c03d",
+          "role": "frozen original (unchanged)"
+        }
+      ]
+    }
+  ]
+}

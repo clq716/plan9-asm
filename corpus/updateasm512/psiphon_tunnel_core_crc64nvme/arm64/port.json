@@ -1,0 +1,16 @@
+{
+ "amd64": [
+  "v_c0795fc5df19fcf7"
+ ],
+ "core": "crc64nvme.update",
+ "route": "crypto",
+ "cpu": [
+  "pmull"
+ ],
+ "source": "adapted from updateAsm (arm64) of github.com/minio/crc64nvme (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "Extends the CRC-64/NVMe value crc (reflected polynomial 0x9a6c9329ac4bc9b5, complemented on entry and exit) over the complete 128-byte blocks of p and returns it; nothing is written to memory.",
+ "notes": "改编自 corpus/updateasm/psiphon_tunnel_core_crc64nvme/upstream 的 arm64 版。每 128 字节要 16 次 PMULL，这台机器每周期只能启动一次，下限 16 周期（每周期 8 字节），实测 16.3 周期。原 arm64 版用 EOR3 合并，而 EOR3 与 PMULL 共用同一条流水线，这里改用两条 EOR，64 KB 输入实测 2885 ns，原 arm64 版为 4444 ns；最后折叠七个通道时把异或改成树形。长度不是 128 的倍数时忽略尾部，小于 128 时原样返回 crc，与原版一致。",
+ "survivors": {},
+ "gen": []
+}

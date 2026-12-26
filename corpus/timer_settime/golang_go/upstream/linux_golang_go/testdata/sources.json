@@ -1,0 +1,205 @@
+{
+  "directory": "corpus/timer_settime/golang_go/upstream/linux_golang_go",
+  "implementations": [
+    {
+      "implementation_id": "v_ef8f86f943543b3a",
+      "arch": "amd64_arm64",
+      "arches_tested": [
+        "amd64",
+        "arm64"
+      ],
+      "version_path": "corpus/timer_settime/golang_go/upstream/linux_golang_go",
+      "symbol": "timer_settime",
+      "signature": "func(int32,int32,*itimerspec,*itimerspec)(int32)",
+      "source": {
+        "project": "bytedance/tango",
+        "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+        "upstream_files": [
+          "src/runtime/sys_linux_amd64.s",
+          "src/runtime/sys_linux_arm64.s"
+        ],
+        "projects": [
+          {
+            "project": "bytedance/tango",
+            "commit": "0651925c427ca1066c6777eb9a484015f027d697"
+          },
+          {
+            "project": "golang/go",
+            "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a"
+          }
+        ]
+      },
+      "test": "TestTimerSettime",
+      "benchmark": "BenchmarkTimerSettime",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/_body_amd64.s",
+          "purpose": "Byte-identical copy of the original amd64 body corpus/timer_settime/golang_go/upstream/linux_golang_go/timer_settime_amd64.s inside the test package.",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/_body_amd64.s",
+          "sha256": "726243d670d874a77b1182aa8d672c31f2fc13083dee922f0dcd63f0b2761041",
+          "size": 565,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_amd64.s",
+          "execution_path": "module plan9.local/amd64_arm64/timer_settime/linux_golang_go/isolated/standalone",
+          "verification": "sha256 equals original timer_settime_amd64.s"
+        },
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/_body_arm64.s",
+          "purpose": "Byte-identical copy of the original arm64 body corpus/timer_settime/golang_go/upstream/linux_golang_go/timer_settime_arm64.s inside the test package.",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/_body_arm64.s",
+          "sha256": "20bd984941620eb6344f9bb7462b7ecafb41607c5651b4a4d31ec31e00aecfca",
+          "size": 560,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_arm64.s",
+          "execution_path": "module plan9.local/amd64_arm64/timer_settime/linux_golang_go/isolated/standalone",
+          "verification": "sha256 equals original timer_settime_arm64.s"
+        },
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/entry_amd64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·timer_settime ·timer_settime + include local body.",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/entry_amd64.s",
+          "sha256": "29c3a018969b1b66fd4574530696874eea12ed97a71f0b4ec6d93f064404a165",
+          "size": 330,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles=[entry_amd64.s]",
+          "verification": "nm/objdump standalone.timer_settime.abi0; required amd64 test"
+        },
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/entry_arm64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·timer_settime ·timer_settime + include local body.",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/entry_arm64.s",
+          "sha256": "2fff755d95be035c6e2e22e691fdb4ab47de17f26ab875befb4db94d1761096f",
+          "size": 330,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled .s; SFiles=[entry_arm64.s]",
+          "verification": "nm/objdump standalone.timer_settime.abi0; required arm64 test"
+        },
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/include/3d9fd4ba01e38625_go_tls.h",
+          "purpose": "Byte-identical copy of the version include header 3d9fd4ba01e38625_go_tls.h.",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/include/3d9fd4ba01e38625_go_tls.h",
+          "sha256": "3d9fd4ba01e38625f13f17d0c0755a8e20043871af3d860197861974f0d48d39",
+          "size": 1467,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/include/7832f3b0a3d91852_abi_amd64.h",
+          "purpose": "Byte-identical copy of the version include header 7832f3b0a3d91852_abi_amd64.h.",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/include/7832f3b0a3d91852_abi_amd64.h",
+          "sha256": "7832f3b0a3d91852a53705f3df6d16d69e1e785cfd1d733ee33229411cd26717",
+          "size": 2795,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/include/ea02dbdbe31f4467_abi_arm64.h",
+          "purpose": "Byte-identical copy of the version include header ea02dbdbe31f4467_abi_arm64.h.",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/include/ea02dbdbe31f4467_abi_arm64.h",
+          "sha256": "ea02dbdbe31f446716c290bbeb5b98f940ab71c1756c5a7da68711ef73e2b3ec",
+          "size": 1531,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/interface.go",
+          "purpose": "Test-package declaration: func(int32,int32,*itimerspec,*itimerspec)(int32).",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/interface.go",
+          "sha256": "6f11bffc650983290747dcea2b90ba3ddbab5d404e3d60e97253c5ed8d0def61",
+          "size": 105,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "linked call used by test/bench"
+        },
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/support.go",
+          "purpose": "Kernel type definitions and hackmode/hack_* placeholders required by the body; hackmode stays zero so the real syscall path runs.",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/support.go",
+          "sha256": "f313499d8417ed2cfe92260bba4d1ffc9625940b0d413487040ec7d818820600",
+          "size": 296,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "unsafe.Sizeof/Offsetof assertions; test asserts hackmode==0"
+        },
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/timer_settime_test.go",
+          "purpose": "Functional test and benchmark: independent kernel-side observations, error paths and state restoration; benchmark uses a safe query/error/idempotent path.",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/timer_settime_test.go",
+          "sha256": "3a4398e8e160251cd1e0364b6a6b76722b05733e75feb0729c444a20bb60bd8f",
+          "size": 3816,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "isolated child go test where signals/threads are involved; benchmark",
+          "verification": "TestTimerSettime and BenchmarkTimerSettime"
+        },
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/go.mod",
+          "purpose": "Standalone module for the test package (no external dependencies).",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/isolated/standalone/go.mod",
+          "sha256": "1a41cf7bdcdf337919bdb94d54ca41b2c08beef2b0ac4c284eaad02dc0371ec9",
+          "size": 90,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.24",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "corpus/timer_settime/golang_go/upstream/linux_golang_go/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64, arm64 in isolated/standalone.",
+          "target": "corpus/timer_settime/golang_go/upstream/linux_golang_go/run_test.go",
+          "sha256": "7e4f580f0efab338f272796fca1fd2ea880b31e92da0b35633fdf1cc2dade8dc",
+          "size": 9132,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/timer_settime/golang_go/upstream/linux_golang_go/interface.go",
+          "sha256": "807f7b56afef1cc60af022dbaeee7310dc223dbe5547cda16a54633f97e89ec1",
+          "size": 347
+        },
+        {
+          "path": "corpus/timer_settime/golang_go/upstream/linux_golang_go/timer_settime_amd64.s",
+          "sha256": "726243d670d874a77b1182aa8d672c31f2fc13083dee922f0dcd63f0b2761041",
+          "size": 565
+        },
+        {
+          "path": "corpus/timer_settime/golang_go/upstream/linux_golang_go/timer_settime_arm64.s",
+          "sha256": "20bd984941620eb6344f9bb7462b7ecafb41607c5651b4a4d31ec31e00aecfca",
+          "size": 560
+        },
+        {
+          "path": "corpus/timer_settime/golang_go/upstream/linux_golang_go/include/3d9fd4ba01e38625_go_tls.h",
+          "sha256": "3d9fd4ba01e38625f13f17d0c0755a8e20043871af3d860197861974f0d48d39",
+          "size": 1467
+        },
+        {
+          "path": "corpus/timer_settime/golang_go/upstream/linux_golang_go/include/7832f3b0a3d91852_abi_amd64.h",
+          "sha256": "7832f3b0a3d91852a53705f3df6d16d69e1e785cfd1d733ee33229411cd26717",
+          "size": 2795
+        },
+        {
+          "path": "corpus/timer_settime/golang_go/upstream/linux_golang_go/include/ea02dbdbe31f4467_abi_arm64.h",
+          "sha256": "ea02dbdbe31f446716c290bbeb5b98f940ab71c1756c5a7da68711ef73e2b3ec",
+          "size": 1531
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "notes": "Other versions in this function directory are outside batch 1 scope."
+}

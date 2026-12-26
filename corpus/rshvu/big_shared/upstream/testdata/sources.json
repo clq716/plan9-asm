@@ -1,0 +1,83 @@
+{
+  "directory": "corpus/rshvu/big_shared/upstream",
+  "implementations": [
+    {
+      "implementation_id": "v_d01a88fdad1ff75b",
+      "arch": "amd64_arm64",
+      "version_path": "corpus/rshvu/big_shared/upstream",
+      "symbol": "rshVU",
+      "signature": "func([]Word,[]Word,uint)(Word)",
+      "source": {
+        "projects": "bytedance/tango | golang/go",
+        "commits": {
+          "bytedance/tango": "0651925c427ca1066c6777eb9a484015f027d697",
+          "golang/go": "1192fc9be83423b42cc25e60aa37fda88d95521a"
+        },
+        "upstream_files": [
+          "src/math/big/arith_amd64.s",
+          "src/math/big/arith_arm64.s"
+        ]
+      },
+      "test": "TestRshVU",
+      "benchmark": "BenchmarkRshVU",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "corpus/rshvu/big_shared/upstream/go.mod",
+          "target": "corpus/rshvu/big_shared/upstream/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "c11b5ae9f0866a71d19ca93327b789e33d59d7a645036fa4e95238aa5e18604f",
+          "size": 46,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/rshvu/big_shared/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/rshvu/big_shared/upstream/rshVU_test.go",
+          "target": "corpus/rshvu/big_shared/upstream/rshVU_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "46c6c144335bcca82eb0aef13e48137335e482841e727a871c994cc618341b9f",
+          "size": 2712,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/rshvu/big_shared/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/rshvu/big_shared/upstream/run_test.go",
+          "target": "corpus/rshvu/big_shared/upstream/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "cc3b222d0f5fa686d11c76bdabc6190304dbdeb4e119324592955722482e18cd",
+          "size": 8976,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in corpus/rshvu/big_shared/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/rshvu/big_shared/upstream/interface.go",
+          "sha256": "7068276929139cfc88a1e5291abe78a26a6470e3f673b3dcdfa74e9f164d49f2",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/rshvu/big_shared/upstream/rshVU_amd64.s",
+          "sha256": "51de137b94974d969d3b9d6ecfeb5ca38328108396bef9a406536491585e1275",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/rshvu/big_shared/upstream/rshVU_arm64.s",
+          "sha256": "e35af0b6c8219ee8f9d09252e9f3ee42c493be74a57d04d32511450a5bb60da4",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/rshvu/big_shared/upstream/rshVU_test.go",
+          "sha256": "46c6c144335bcca82eb0aef13e48137335e482841e727a871c994cc618341b9f",
+          "role": "test entry (current)"
+        }
+      ]
+    }
+  ]
+}

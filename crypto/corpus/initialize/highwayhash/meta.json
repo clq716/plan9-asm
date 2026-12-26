@@ -1,0 +1,114 @@
+{
+  "group": "initialize",
+  "logical": "initialize",
+  "variants": [
+    {
+      "id": "v_2465cb864eeae0ad",
+      "function": "initializeAVX2",
+      "go_package": "highwayhash",
+      "projects": [
+        "minio/highwayhash",
+        "vitessio/vitess"
+      ],
+      "path": "corpus/initialize/highwayhash/upstream/linux_highwayhash",
+      "test_path": "corpus/initialize/highwayhash/upstream/linux_highwayhash",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "partial",
+      "upstream_arm64_path": "corpus/initialize/highwayhash/arm64/upstream/highwayhash_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "minio/highwayhash",
+          "commit": "070ab1a87a76ab3c81950392f2991dc0ba638585",
+          "package_dir": ".",
+          "amd64_files": [
+            "highwayhashAVX2_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "highwayhash_arm64.s"
+          ]
+        },
+        {
+          "project": "vitessio/vitess",
+          "commit": "6813f0b22a709b9e03b79b5996b16823371d396b",
+          "package_dir": "go/vt/vthash/highway",
+          "amd64_files": [
+            "go/vt/vthash/highway/highwayhashAVX2_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "minio/highwayhash",
+        "path": "corpus/initialize/highwayhash/arm64/upstream/highwayhash_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/initialize/highwayhash/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/initialize/highwayhash/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/initialize/highwayhash/arm64",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_b37ccdc46a2f8401",
+      "function": "initializeSSE4",
+      "go_package": "highwayhash",
+      "projects": [
+        "minio/highwayhash",
+        "vitessio/vitess"
+      ],
+      "path": "corpus/initialize/highwayhash/upstream/linux_highwayhash",
+      "test_path": "corpus/initialize/highwayhash/upstream/linux_highwayhash",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "partial",
+      "upstream_arm64_path": "corpus/initialize/highwayhash/arm64/upstream/highwayhash_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "minio/highwayhash",
+          "commit": "070ab1a87a76ab3c81950392f2991dc0ba638585",
+          "package_dir": ".",
+          "amd64_files": [
+            "highwayhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "highwayhash_arm64.s"
+          ]
+        },
+        {
+          "project": "vitessio/vitess",
+          "commit": "6813f0b22a709b9e03b79b5996b16823371d396b",
+          "package_dir": "go/vt/vthash/highway",
+          "amd64_files": [
+            "go/vt/vthash/highway/highwayhash_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "minio/highwayhash",
+        "path": "corpus/initialize/highwayhash/arm64/upstream/highwayhash_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/initialize/highwayhash/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/initialize/highwayhash/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/initialize/highwayhash/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "group": "writeblocks",
+  "logical": "writeBlocks",
+  "variants": [
+    {
+      "id": "v_98c27671b8b6bf42",
+      "function": "writeBlocks",
+      "go_package": "xxhash",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "klauspost/compress",
+        "moby/buildkit",
+        "neuvector/neuvector",
+        "podman-container-tools/buildah",
+        "skycoin/skycoin",
+        "u-root/u-root"
+      ],
+      "path": "corpus/writeblocks/xxhash_shared_98c27671/upstream/linux_compress_and_3_more",
+      "test_path": "corpus/writeblocks/xxhash_shared_98c27671/upstream/linux_compress_and_3_more",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/writeblocks/xxhash_shared_98c27671/upstream/linux_compress_and_3_more/writeBlocks_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd/internal/xxhash",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "neuvector/neuvector",
+          "commit": "9d4edc55c0d22530123c027f54ebf13db07ed79b",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd/internal/xxhash",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "u-root/u-root",
+          "commit": "b42b8ab77e5108143327530677cd940cf8d0f5fa",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd/internal/xxhash",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd/internal/xxhash",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "klauspost/compress",
+          "commit": "47aca017e71425e6c528438d41a755926da2198f",
+          "package_dir": "zstd/internal/xxhash",
+          "amd64_files": [
+            "zstd/internal/xxhash/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "zstd/internal/xxhash/xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd/internal/xxhash",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "skycoin/skycoin",
+          "commit": "f42973179f1edcda35aa1f90b631049a4f29eae4",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd/internal/xxhash",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/writeblocks/xxhash_shared_98c27671/arm64/compress_and_3_more",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/writeblocks/xxhash_shared_98c27671/arm64/compress_and_3_more/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/writeblocks/xxhash_shared_98c27671/arm64/compress_and_3_more",
+        "inputs": 5
+      }
+    },
+    {
+      "id": "v_bb74082a42763e94",
+      "function": "writeBlocks",
+      "go_package": "xxhash",
+      "projects": [
+        "ccfos/huatuo",
+        "cespare/xxhash",
+        "cloudflare/cfssl",
+        "moby/buildkit",
+        "neuvector/neuvector",
+        "podman-container-tools/buildah"
+      ],
+      "path": "corpus/writeblocks/xxhash_shared_98c27671/upstream/linux_xxhash_and_5_more",
+      "test_path": "corpus/writeblocks/xxhash_shared_98c27671/upstream/linux_xxhash_and_5_more",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/writeblocks/xxhash_shared_98c27671/upstream/linux_xxhash_and_5_more/writeBlocks_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "ccfos/huatuo",
+          "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd/internal/xxhash",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/internal/xxhash/xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "ccfos/huatuo",
+          "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+          "package_dir": "vendor/github.com/cespare/xxhash/v2",
+          "amd64_files": [
+            "vendor/github.com/cespare/xxhash/v2/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/cespare/xxhash/v2/xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "cespare/xxhash",
+          "commit": "ab37246c889f9db16b606fda1c232d659df9271d",
+          "package_dir": ".",
+          "amd64_files": [
+            "xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "cloudflare/cfssl",
+          "commit": "e67926cc38c87f38a7c11a2d77d6d46b72163b3b",
+          "package_dir": "vendor/github.com/cespare/xxhash/v2",
+          "amd64_files": [
+            "vendor/github.com/cespare/xxhash/v2/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/cespare/xxhash/v2/xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/github.com/cespare/xxhash/v2",
+          "amd64_files": [
+            "vendor/github.com/cespare/xxhash/v2/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/cespare/xxhash/v2/xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "neuvector/neuvector",
+          "commit": "9d4edc55c0d22530123c027f54ebf13db07ed79b",
+          "package_dir": "vendor/github.com/cespare/xxhash/v2",
+          "amd64_files": [
+            "vendor/github.com/cespare/xxhash/v2/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/cespare/xxhash/v2/xxhash_arm64.s"
+          ]
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/github.com/cespare/xxhash/v2",
+          "amd64_files": [
+            "vendor/github.com/cespare/xxhash/v2/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/cespare/xxhash/v2/xxhash_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/writeblocks/xxhash_shared_98c27671/arm64/xxhash_and_5_more",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/writeblocks/xxhash_shared_98c27671/arm64/xxhash_and_5_more/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/writeblocks/xxhash_shared_98c27671/arm64/xxhash_and_5_more",
+        "inputs": 5
+      }
+    }
+  ]
+}

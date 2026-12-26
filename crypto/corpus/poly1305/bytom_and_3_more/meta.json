@@ -1,0 +1,85 @@
+{
+  "group": "poly1305",
+  "logical": "poly1305",
+  "variants": [
+    {
+      "id": "v_1901950bf3bc7a1b",
+      "function": "poly1305",
+      "go_package": "poly1305",
+      "projects": [
+        "BytomDAO/bytom",
+        "Golangltd/codeclass",
+        "mit-pdos/biscuit",
+        "skycoin/skycoin",
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/poly1305/bytom_and_3_more/upstream/linux_bytom_and_3_more",
+      "test_path": "corpus/poly1305/bytom_and_3_more/upstream/linux_bytom_and_3_more",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "BytomDAO/bytom",
+          "commit": "bbcba3df60758d507405c00a2e85a2b337da092f",
+          "package_dir": "lib/golang.org/x/crypto/poly1305",
+          "amd64_files": [
+            "lib/golang.org/x/crypto/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "interface{}/src/golang.org/x/crypto/poly1305",
+          "amd64_files": [
+            "interface{}/src/golang.org/x/crypto/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/vendor/golang_org/x/crypto/poly1305",
+          "amd64_files": [
+            "src/vendor/golang_org/x/crypto/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/vendor/golang_org/x/crypto/poly1305",
+          "amd64_files": [
+            "src/vendor/golang_org/x/crypto/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "skycoin/skycoin",
+          "commit": "f42973179f1edcda35aa1f90b631049a4f29eae4",
+          "package_dir": "src/cipher/poly1305",
+          "amd64_files": [
+            "src/cipher/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/poly1305/bytom_and_3_more/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/poly1305/bytom_and_3_more/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/poly1305/bytom_and_3_more/arm64",
+        "inputs": 7
+      }
+    }
+  ]
+}

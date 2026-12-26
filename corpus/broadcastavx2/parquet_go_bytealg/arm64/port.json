@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_d67537954b7c1f18"
+ ],
+ "core": "mem.set.u8",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Sets every byte of dst[0:len] to src; writes exactly len bytes.",
+ "notes": "函数名中的 AVX2 改为 SVE。32 字节以上用 NEON 成对存储加重叠的末尾，32 字节以下用 SVE 谓词存储。5 字节时实测略慢于纯 Go。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/broadcast.c",
+   "func": "broadcast",
+   "sig": "func broadcastSVE(dst []byte, src byte)",
+   "march": "armv8.2-a+sve",
+   "out": "broadcastSVE_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "amd64": [
+  "v_83c8ae44531e2c98"
+ ],
+ "core": "vec.linfdist.f64",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; portGo in port_test.go from gonum/gonum (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Returns max |s[i]-t[i]| for i < min(len(s), len(t)), starting from +0; NaN handling follows MAXPD.",
+ "notes": "结果为零时本实现总是 +0；两个输入是符号不同的零时 amd64 可能返回 -0，测试不比较这个符号。其他结果逐位相同，含 NaN 时也与 amd64 一致（NaN 只有在所在通道的最后一个位置才会留下）：先用会保留 NaN 的 FMAX 求最大值，结果为 NaN 时再按原版的两通道顺序重算一遍，因此含 NaN 的输入较慢。重算时每 16 个元素先看有没有 NaN，没有就只用这一块的最大值，只有含 NaN 的块逐对处理：128 个元素中有 NaN 时约 92 ns，没有时 37 ns，纯 Go 约 129 ns。Go 文档中的参考代码对 NaN 的处理与原版汇编不同。长度 3 实测仍慢于纯 Go。",
+ "survivors": {
+  "nop movi v0.2d, #0x0": "第二遍开始时 d0 是 NaN，和 0 一样会被第一个差值替换，初值不影响结果",
+  "nop movi d0, #0x0": "只有长度为 1 且差为 NaN 时才执行，NaN 与任何值比较都为假，结果总是 NaN",
+  "nop movi d1, #0x0": "只有长度为 1 且差为 NaN 时才执行，偶数通道是 NaN，比较为假，奇数通道的初值不影响结果",
+  "nop mov z0.q, q0": "写 v0 时 z0 的高位已清零，而 0 是绝对值求最大值的单位元，不复制也不影响结果",
+  "rn^1 fcmp d0, d0": "只检查 d0 是否为 NaN；与另一个寄存器比较时，d0 为 NaN 仍得到无序，否则最多多走一次结果相同的慢路径",
+  "rn^1 fcmeq v2.2d, v1.2d, v1.2d": "改为比较本块最大值与已有最大值：两者相等说明没有 NaN，仍走快路径；不等时逐对处理，结果相同",
+  "nop cmp x8, #0x10": "前面的 subs x9, x8, #16 已设置同样的标志，其间没有指令改标志"
+ },
+ "gen": [
+  {
+   "c": "csrc/linf.c",
+   "func": "linf",
+   "sig": "func LinfDist(s, t []float64) float64",
+   "march": "armv8.2-a+sve",
+   "out": "LinfDist_arm64.s"
+  }
+ ]
+}

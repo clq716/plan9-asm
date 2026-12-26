@@ -1,0 +1,166 @@
+{
+  "group": "salsa2020xorkeystream",
+  "logical": "salsa2020XORKeyStream",
+  "variants": [
+    {
+      "id": "v_f2ed56bcae5344f1",
+      "function": "salsa2020XORKeyStream",
+      "go_package": "salsa",
+      "projects": [
+        "BytomDAO/bytom",
+        "Golangltd/codeclass"
+      ],
+      "path": "corpus/salsa2020xorkeystream/salsa_shared/upstream/linux_bytom_and_codeclass",
+      "test_path": "corpus/salsa2020xorkeystream/salsa_shared/upstream/linux_bytom_and_codeclass",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "BytomDAO/bytom",
+          "commit": "bbcba3df60758d507405c00a2e85a2b337da092f",
+          "package_dir": "lib/golang.org/x/crypto/salsa20/salsa",
+          "amd64_files": [
+            "lib/golang.org/x/crypto/salsa20/salsa/salsa2020_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "interface{}/src/golang.org/x/crypto/salsa20/salsa",
+          "amd64_files": [
+            "interface{}/src/golang.org/x/crypto/salsa20/salsa/salsa2020_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/salsa2020xorkeystream/salsa_shared/arm64/bytom_and_codeclass",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/salsa2020xorkeystream/salsa_shared/arm64/bytom_and_codeclass/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/salsa2020xorkeystream/salsa_shared/arm64/bytom_and_codeclass",
+        "inputs": 7
+      }
+    },
+    {
+      "id": "v_9bfd0fa8a2166705",
+      "function": "salsa2020XORKeyStream",
+      "go_package": "salsa",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "golang/crypto",
+        "moby/buildkit",
+        "podman-container-tools/buildah",
+        "t8y2/motty"
+      ],
+      "path": "corpus/salsa2020xorkeystream/salsa_shared/upstream/linux_crypto_and_4_more",
+      "test_path": "corpus/salsa2020xorkeystream/salsa_shared/upstream/linux_crypto_and_4_more",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/golang.org/x/crypto/salsa20/salsa",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/salsa20/salsa/salsa20_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "golang/crypto",
+          "commit": "988db5b9fb6ef97414c924ef49936378bcf0ca9c",
+          "package_dir": "salsa20/salsa",
+          "amd64_files": [
+            "salsa20/salsa/salsa20_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/golang.org/x/crypto/salsa20/salsa",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/salsa20/salsa/salsa20_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/golang.org/x/crypto/salsa20/salsa",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/salsa20/salsa/salsa20_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "t8y2/motty",
+          "commit": "79ee0c364ce2a5ace22179a2e2ad0ea2a36a6f85",
+          "package_dir": "third_party/golang.org/x/crypto/salsa20/salsa",
+          "amd64_files": [
+            "third_party/golang.org/x/crypto/salsa20/salsa/salsa20_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/salsa2020xorkeystream/salsa_shared/arm64/crypto_and_4_more",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/salsa2020xorkeystream/salsa_shared/arm64/crypto_and_4_more/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/salsa2020xorkeystream/salsa_shared/arm64/crypto_and_4_more",
+        "inputs": 7
+      }
+    },
+    {
+      "id": "v_2d481212d38374c2",
+      "function": "salsa2020XORKeyStream",
+      "go_package": "salsa",
+      "projects": [
+        "eolinker/goku_lite"
+      ],
+      "path": "corpus/salsa2020xorkeystream/salsa_shared/upstream/linux_goku_lite",
+      "test_path": "corpus/salsa2020xorkeystream/salsa_shared/upstream/linux_goku_lite",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "eolinker/goku_lite",
+          "commit": "553e6cf2b22a981c8eb9203304aff8acee159dc2",
+          "package_dir": "pkg/mod/golang.org/x/crypto@v0.0.0-20200221231518-2aa609cf4a9d/salsa20/salsa",
+          "amd64_files": [
+            "pkg/mod/golang.org/x/crypto@v0.0.0-20200221231518-2aa609cf4a9d/salsa20/salsa/salsa20_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/salsa2020xorkeystream/salsa_shared/arm64/goku_lite",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/salsa2020xorkeystream/salsa_shared/arm64/goku_lite/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/salsa2020xorkeystream/salsa_shared/arm64/goku_lite",
+        "inputs": 7
+      }
+    }
+  ]
+}

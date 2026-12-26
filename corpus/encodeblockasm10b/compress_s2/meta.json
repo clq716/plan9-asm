@@ -1,0 +1,46 @@
+{
+  "group": "encodeblockasm10b",
+  "logical": "encodeBlockAsm10B",
+  "variants": [
+    {
+      "id": "v_60e28cf520e6f4f4",
+      "function": "encodeBlockAsm10B",
+      "go_package": "s2",
+      "projects": [
+        "klauspost/compress"
+      ],
+      "path": "corpus/encodeblockasm10b/compress_s2/upstream",
+      "test_path": "corpus/encodeblockasm10b/compress_s2/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/encodeblockasm10b/compress_s2/upstream/encodeBlockAsm10B_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "klauspost/compress",
+          "commit": "47aca017e71425e6c528438d41a755926da2198f",
+          "package_dir": "s2",
+          "amd64_files": [
+            "s2/encodeblock_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "s2/encodeblock_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/encodeblockasm10b/compress_s2/arm64",
+      "status": "optimized",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/encodeblockasm10b/compress_s2/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/encodeblockasm10b/compress_s2/arm64",
+        "inputs": 12
+      }
+    }
+  ]
+}

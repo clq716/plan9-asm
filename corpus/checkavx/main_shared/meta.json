@@ -1,0 +1,49 @@
+{
+  "group": "checkavx",
+  "logical": "checkAVX",
+  "variants": [
+    {
+      "id": "v_033b80bc380fda58",
+      "function": "checkAVX",
+      "go_package": "main",
+      "projects": [
+        "bytedance/tango",
+        "golang/go"
+      ],
+      "path": "corpus/checkavx/main_shared/upstream",
+      "test_path": "corpus/checkavx/main_shared/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/runtime/testdata/testprog",
+          "amd64_files": [
+            "src/runtime/testdata/testprog/cpuflags_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/runtime/testdata/testprog",
+          "amd64_files": [
+            "src/runtime/testdata/testprog/cpuflags_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "用途是证明 AVX 指令能执行；arm64 没有 AVX。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

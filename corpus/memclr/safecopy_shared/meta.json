@@ -1,0 +1,86 @@
+{
+  "group": "memclr",
+  "logical": "memclr",
+  "variants": [
+    {
+      "id": "v_47bde3a2c7d7fec1",
+      "function": "memclr",
+      "go_package": "safecopy",
+      "projects": [
+        "ProjectClash/Clash-Legacy"
+      ],
+      "path": "corpus/memclr/safecopy_shared/upstream/linux_clash_legacy",
+      "test_path": "corpus/memclr/safecopy_shared/upstream/linux_clash_legacy",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/memclr/safecopy_shared/upstream/linux_clash_legacy/memclr_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/gvisor/pkg/safecopy",
+          "amd64_files": [
+            "third_party/gvisor/pkg/safecopy/memclr_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "third_party/gvisor/pkg/safecopy/memclr_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/memclr/safecopy_shared/arm64/clash_legacy",
+      "status": "optimized",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/memclr/safecopy_shared/arm64/clash_legacy/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/memclr/safecopy_shared/arm64/clash_legacy",
+        "inputs": 14
+      }
+    },
+    {
+      "id": "v_8334da7f63935a50",
+      "function": "memclr",
+      "go_package": "safecopy",
+      "projects": [
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/memclr/safecopy_shared/upstream/linux_gvisor",
+      "test_path": "corpus/memclr/safecopy_shared/upstream/linux_gvisor",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/memclr/safecopy_shared/upstream/linux_gvisor/memclr_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/safecopy",
+          "amd64_files": [
+            "pkg/safecopy/memclr_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "pkg/safecopy/memclr_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/memclr/safecopy_shared/arm64/gvisor",
+      "status": "optimized",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/memclr/safecopy_shared/arm64/gvisor/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/memclr/safecopy_shared/arm64/gvisor",
+        "inputs": 20
+      }
+    }
+  ]
+}

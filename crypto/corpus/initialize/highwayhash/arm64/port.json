@@ -1,0 +1,15 @@
+{
+ "amd64": [
+  "v_2465cb864eeae0ad",
+  "v_b37ccdc46a2f8401"
+ ],
+ "core": "highwayhash.initialize",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; portref_test.go and upstream/ are github.com/minio/highwayhash (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "Fills the 16-word HighwayHash state from a 32-byte key: v0 = key ^ init0, v1 = (key with the 32-bit halves of each word swapped) ^ init1, mul0 = init0, mul1 = init1.",
+ "notes": "AVX2 与 SSE4 两个原版结果相同，合为一个 NEON 函数。约 16 条指令，时间主要是 ABI0 调用本身（空调用约 2.5 ns）。key 长度不检查，固定读 32 字节，与原版一致。",
+ "survivors": {},
+ "gen": []
+}

@@ -1,0 +1,113 @@
+{
+  "group": "hash128",
+  "logical": "Hash128",
+  "variants": [
+    {
+      "id": "v_2cab8c14e4ed73b2",
+      "function": "Hash128",
+      "go_package": "siphash",
+      "projects": [
+        "piotrnar/gocoin"
+      ],
+      "path": "corpus/hash128/shared/upstream/linux_gocoin_siphash",
+      "test_path": "corpus/hash128/shared/upstream/linux_gocoin_siphash",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "piotrnar/gocoin",
+          "commit": "af6c90bfdda2bb861574c512118729cd8b1f0a43",
+          "package_dir": "lib/others/siphash",
+          "amd64_files": [
+            "lib/others/siphash/hash128_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hash128/shared/arm64/gocoin_siphash",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/hash128/shared/arm64/gocoin_siphash/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hash128/shared/arm64/gocoin_siphash",
+        "inputs": 7
+      }
+    },
+    {
+      "id": "v_39413c26f21501f5",
+      "function": "Hash128",
+      "go_package": "aeshash",
+      "projects": [
+        "parquet-go/parquet-go"
+      ],
+      "path": "corpus/hash128/shared/upstream/linux_parquet_go_aeshash",
+      "test_path": "corpus/hash128/shared/upstream/linux_parquet_go_aeshash",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "parquet-go/parquet-go",
+          "commit": "047e1ba3dbbe977476f8aaad7dbed3c0ca5ec374",
+          "package_dir": "hashprobe/aeshash",
+          "amd64_files": [
+            "hashprobe/aeshash/aeshash_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hash128/shared/arm64/parquet_go_aeshash",
+      "status": "ported",
+      "cpu": [
+        "aes"
+      ],
+      "metadata": "corpus/hash128/shared/arm64/parquet_go_aeshash/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hash128/shared/arm64/parquet_go_aeshash",
+        "inputs": 2
+      }
+    },
+    {
+      "id": "v_99fadba1705c033d",
+      "function": "Hash128",
+      "go_package": "siphash",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core"
+      ],
+      "path": "corpus/hash128/shared/upstream/linux_psiphon_tunnel_core_siphash",
+      "test_path": "corpus/hash128/shared/upstream/linux_psiphon_tunnel_core_siphash",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/dchest/siphash",
+          "amd64_files": [
+            "vendor/github.com/dchest/siphash/hash128_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hash128/shared/arm64/psiphon_tunnel_core_siphash",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/hash128/shared/arm64/psiphon_tunnel_core_siphash/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hash128/shared/arm64/psiphon_tunnel_core_siphash",
+        "inputs": 7
+      }
+    }
+  ]
+}

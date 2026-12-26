@@ -1,0 +1,210 @@
+{
+  "directory": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream",
+  "implementations": [
+    {
+      "implementation_id": "v_424f89aadf1dacf5",
+      "arch": "amd64",
+      "version_path": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream",
+      "symbol": "decodeHuffmanAsmArchV3",
+      "signature": "func(*inflate, []byte, int) (int, int)",
+      "source": {
+        "project": "intel/fastgo",
+        "commit": "9dafba17efe288bcf30e19ced1d8ea4e7b77f1ea",
+        "upstream_file": "compress/flate/decode_amd64.s (function decodeHuffmanAsmArchV3) and compress/flate/inflate_table.go RFC 1951 tables",
+        "caller": "compress/flate/decode_amd64.go decodeHuffman (cpu.ArchLevel >= 3; output[:len-outBufferSlop], inBufferSlop=24; errno mapping 0/1/2/-1/-2/-3); state layout from inflate.go, huffcode.go, header.go"
+      },
+      "test": "TestDecodeHuffmanAsmArchV3",
+      "benchmark": "BenchmarkDecodeHuffmanAsmArchV3",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/flate_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/flate_test.go",
+          "sha256": "83fca23a89e9a09e8c5356db8b57e9dfc5f0de389e0eac64aa139961476aace8",
+          "size": 12013,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/decodehuffmanasmarchv3/fastgo_flate/upstream",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/go.mod",
+          "sha256": "3357b534686b1c624f577f421ffbd2e8474e5ad4a4d26ca2cb9d9694e63dba9b",
+          "size": 57,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in corpus/decodehuffmanasmarchv3/fastgo_flate/upstream",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/run_test.go",
+          "sha256": "56bf18ead3d54450b375253f4ea424fd523ff5b550ef8d69f609b46f882a777c",
+          "size": 8839,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/support_flate.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/support_flate.go",
+          "sha256": "3b7b656cecb85be36aac06fd9cc454b44e834e4f351328788900ae426e83837c",
+          "size": 3168,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "test support file",
+          "execution_path": "package flate",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/input.bin",
+          "purpose": "State.input remaining bytes at the asm call (compressed DEFLATE block data plus slop).",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/input.bin",
+          "sha256": "a2addfffe019cefc9194dc01b55f58ee606f5f18d83ed0ea35106d93e3c6dd56",
+          "size": 1303,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 a2addfffe019cefc9194dc01b55f58ee606f5f18d83ed0ea35106d93e3c6dd56"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/meta.json",
+          "purpose": "fastgo caller observation metadata: sizeof(inflate), written before/after, errno, input consumption, bits/bitsLen and overflow fields.",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/meta.json",
+          "sha256": "bd544e1efca00af4b67bd15a998f64b9e803a51a37e52b66baaa0faf7104981a",
+          "size": 419,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 bd544e1efca00af4b67bd15a998f64b9e803a51a37e52b66baaa0faf7104981a"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/output_full_after.bin",
+          "purpose": "Full output buffer after the real fastgo caller's asm invocation.",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/output_full_after.bin",
+          "sha256": "4ca0835b88b07c647737a71e9f8419f574edbd109f9758942747faee0695404e",
+          "size": 65536,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 4ca0835b88b07c647737a71e9f8419f574edbd109f9758942747faee0695404e"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/output_prefix.bin",
+          "purpose": "Initial output buffer prefix (output[:written_before]).",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/output_prefix.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/plain.bin",
+          "purpose": "Original plaintext compressed with stdlib compress/flate, used as independent output oracle.",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/plain.bin",
+          "sha256": "353f603921e8b6d50be19c8c35ebf5d7a343a83708e65dc9964e538d877024a6",
+          "size": 6000,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 353f603921e8b6d50be19c8c35ebf5d7a343a83708e65dc9964e538d877024a6"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/state_before.bin",
+          "purpose": "Raw bytes of the fastgo inflate struct captured immediately before decodeHuffmanAsmArchV3 inside the real decodeHuffman caller (input slice header zeroed).",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/mixed6000/state_before.bin",
+          "sha256": "04e5934ce7862fe62571e7f1afca3d17b5c6d116f1d88382de3b52ff905c1e8e",
+          "size": 28168,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 04e5934ce7862fe62571e7f1afca3d17b5c6d116f1d88382de3b52ff905c1e8e"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/input.bin",
+          "purpose": "State.input remaining bytes at the asm call (compressed DEFLATE block data plus slop).",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/input.bin",
+          "sha256": "744b45c18839d42eb32500a358edc10b903540e522669f66eb08609907b1ec14",
+          "size": 176,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 744b45c18839d42eb32500a358edc10b903540e522669f66eb08609907b1ec14"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/meta.json",
+          "purpose": "fastgo caller observation metadata: sizeof(inflate), written before/after, errno, input consumption, bits/bitsLen and overflow fields.",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/meta.json",
+          "sha256": "aeb054ff34a1011563d5cbba054396ff185937c7ba29a51608691f02c4334ae2",
+          "size": 424,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 aeb054ff34a1011563d5cbba054396ff185937c7ba29a51608691f02c4334ae2"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/output_full_after.bin",
+          "purpose": "Full output buffer after the real fastgo caller's asm invocation.",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/output_full_after.bin",
+          "sha256": "c61691e64533bbcf34f39742b49912fcb17d16fdfd8786874a1e0f1876de4d8a",
+          "size": 65536,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 c61691e64533bbcf34f39742b49912fcb17d16fdfd8786874a1e0f1876de4d8a"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/output_prefix.bin",
+          "purpose": "Initial output buffer prefix (output[:written_before]).",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/output_prefix.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/plain.bin",
+          "purpose": "Original plaintext compressed with stdlib compress/flate, used as independent output oracle.",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/plain.bin",
+          "sha256": "12cf6c0cf3f603ee27216eb23304ab0d0bba4ae5287f83315c9101a5ffd6e92d",
+          "size": 4096,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 12cf6c0cf3f603ee27216eb23304ab0d0bba4ae5287f83315c9101a5ffd6e92d"
+        },
+        {
+          "artifact": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/state_before.bin",
+          "purpose": "Raw bytes of the fastgo inflate struct captured immediately before decodeHuffmanAsmArchV3 inside the real decodeHuffman caller (input slice header zeroed).",
+          "target": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/testdata/text4096trail/state_before.bin",
+          "sha256": "8c9fe79d7f046968d2d385e9fc5ba3c15fe56dbcb757ac03a1727660c12c32e0",
+          "size": 28168,
+          "license": "BSD-3-Clause (Intel Corporation fastgo; target slice header)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 8c9fe79d7f046968d2d385e9fc5ba3c15fe56dbcb757ac03a1727660c12c32e0"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/decodeHuffmanAsmArchV3_amd64.s",
+          "sha256": "d76ad82bcd10f0cd023b00aaf66e41af36c986916025b021f5d711020e931fdd"
+        },
+        {
+          "path": "corpus/decodehuffmanasmarchv3/fastgo_flate/upstream/interface.go",
+          "sha256": "f6a5210fd8d0a1c15af6a5890012efaff12d86bf28d81fec1cabebd7fd04edf3"
+        }
+      ]
+    }
+  ],
+  "notes": "Intel fastgo DEFLATE Huffman asm target (C06 v_424f89aadf1dacf5). Fixtures were generated offline by running the real fastgo decodeHuffman caller (ArchLevel 3) on stdlib-compress/flate streams; tests compare written/errno, full output buffer, plaintext bytes, input consumption, bits/bitsLen and overflow fields, plus output-overflow (2), truncated-input (1) and invalid-symbol (-2) boundaries."
+}

@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_24511a332d9c723c"
+ ],
+ "core": "runtime.addr_sched_nmspinning",
+ "route": "scalar",
+ "cpu": [],
+ "source": "gVisor addrOfSpinning (Apache-2.0)，取地址改为 MOVD $runtime·sched+偏移",
+ "equality": "hardware_state",
+ "semantics": "Returns the address of runtime.sched plus the constant 116, intended to be the nmspinning counter.",
+ "notes": "直接引用运行时内部符号 runtime.sched，偏移 116 与 Go 1.26.10 的 schedt 布局一致：测试观察到该计数只在 0 到 GOMAXPROCS 之间，且唤醒 goroutine 时会大于 0。其他 Go 版本须重新核对。gVisor 在非 amd64 上不使用此函数。没有等价的纯 Go 写法，故无 go 基准。",
+ "survivors": {},
+ "gen": []
+}

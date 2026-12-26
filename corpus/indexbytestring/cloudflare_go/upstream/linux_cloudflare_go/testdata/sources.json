@@ -1,0 +1,162 @@
+{
+  "directory": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go",
+  "implementations": [
+    {
+      "implementation_id": "v_e75290223339f47b",
+      "arch": "amd64+arm64",
+      "version_path": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go",
+      "symbol": "IndexByteString",
+      "signature": "func(string,byte)(int)",
+      "source": {
+        "project": "cloudflare/go, mit-pdos/biscuit, seccome/Ehoney",
+        "commit": "cloudflare/go 37bc41c6ff79507200a315b72834fce6ca427a7e; mit-pdos/biscuit 70d8496d1d31ec332f09200184229b743d433d45; seccome/Ehoney 3712e644d326466a7d64b1dec937064c6f7db8d7",
+        "upstream_files": [
+          "src/internal/bytealg/indexbyte_amd64.s",
+          "src/internal/bytealg/indexbyte_arm64.s",
+          "tool/go/src/internal/bytealg/indexbyte_amd64.s",
+          "tool/go/src/internal/bytealg/indexbyte_arm64.s"
+        ]
+      },
+      "test": "TestIndexByteString",
+      "benchmark": "BenchmarkIndexByteString",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/indexbytestring/cloudflare_go/upstream/run_test.go",
+          "purpose": "Unified explicit-file-list entry point (//go:build ignore): TestMain dispatches standard go test subprocesses, checks go list SFiles/GoFiles, target test pass and benchmark ns/op+B/op+allocs/op; exits non-zero on missing target, SKIP, failure or empty selection.",
+          "target": "corpus/indexbytestring/cloudflare_go/upstream/run_test.go",
+          "sha256": "e2a79b9f11cfc4c4e7de937dc9b24a9996ef71ef6dd797872c3e11bd6a413184",
+          "size": 9129,
+          "license": "BSD-3-Clause (Go Authors / cloudflare/go file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "go test -count=1 -v run_test.go and go test -count=1 -run '^$' -bench=. -benchmem run_test.go from function root; targets listed in manifest"
+        },
+        {
+          "artifact": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/go.mod",
+          "purpose": "Module definition for the self-contained test package; no external dependencies or replace directives.",
+          "target": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/go.mod",
+          "sha256": "4ca40c9f64dea3a3a6ec1711e6b8d77ae64f42ba506275adbf3af1b3cfca3ff5",
+          "size": 76,
+          "license": "BSD-3-Clause (Go Authors / cloudflare/go file headers)",
+          "build_conditions": "n/a",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "go test runs offline with GOPROXY=off and empty GOMODCACHE"
+        },
+        {
+          "artifact": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/run_test.go",
+          "purpose": "Unified explicit-file-list entry point (//go:build ignore): TestMain dispatches standard go test subprocesses, checks go list SFiles/GoFiles, target test pass and benchmark ns/op+B/op+allocs/op; exits non-zero on missing target, SKIP, failure or empty selection.",
+          "target": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/run_test.go",
+          "sha256": "589973637a4b12084c48323e9320b0a8588d1c82886a91a544da688dd62acd6a",
+          "size": 9089,
+          "license": "BSD-3-Clause (Go Authors / cloudflare/go file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "go test -count=1 -v run_test.go and go test -count=1 -run '^$' -bench=. -benchmem run_test.go from function root; targets listed in manifest"
+        },
+        {
+          "artifact": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/IndexByteString_amd64.s",
+          "purpose": "Combined test copy: original corpus entry bytes preserved as prefix, then #include 'go_asm.h' and the verbatim upstream static helper body (indexbody<> or indexbytebody<>) appended so the file-local static symbol resolves. Entry instructions unchanged.",
+          "target": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/IndexByteString_amd64.s",
+          "sha256": "6145ea77f09791027ae0c71c4df49c03206020980f2eccfe466b52b492aab1ed",
+          "size": 2972,
+          "license": "BSD-3-Clause (Go Authors / cloudflare/go file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "prefix bytes == original corpus entry (or effective included entry for the linux_biscuit arm64 include wrapper); go list SFiles includes it; tests vs bytes/strings Index/IndexByte"
+        },
+        {
+          "artifact": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/IndexByteString_arm64.s",
+          "purpose": "Combined test copy: original corpus entry bytes preserved as prefix, then #include 'go_asm.h' and the verbatim upstream static helper body (indexbody<> or indexbytebody<>) appended so the file-local static symbol resolves. Entry instructions unchanged.",
+          "target": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/IndexByteString_arm64.s",
+          "sha256": "027d5e4fe2561d442b3a51b9a359fc988d3c68ef2f666a9cda2543ae38d688fd",
+          "size": 3162,
+          "license": "BSD-3-Clause (Go Authors / cloudflare/go file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "prefix bytes == original corpus entry (or effective included entry for the linux_biscuit arm64 include wrapper); go list SFiles includes it; tests vs bytes/strings Index/IndexByte"
+        },
+        {
+          "artifact": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/cpuflag_amd64.s",
+          "purpose": "Test-only asm helper exposing the Go runtime internal/cpu.X86 byte at the declared offset.",
+          "target": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/cpuflag_amd64.s",
+          "sha256": "c864671bc7abec27548bcfe9a4e20d1a0937f07f4db6a668bdc9a68791230716",
+          "size": 353,
+          "license": "BSD-3-Clause (Go Authors / cloudflare/go file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "TestCPUFlagOffset"
+        },
+        {
+          "artifact": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/cpuflag_amd64_test.go",
+          "purpose": "Functional tests and benchmark for IndexByteString: independent oracle, legal/boundary inputs, branch/CPU-offset assertions where applicable; TestIndexByteString / BenchmarkIndexByteString.",
+          "target": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/cpuflag_amd64_test.go",
+          "sha256": "fa393af5dfb25c43e6031adfc979ca5839ab45c26843abd003ef0391e8c88179",
+          "size": 626,
+          "license": "BSD-3-Clause (Go Authors / cloudflare/go file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "TestIndexByteString and BenchmarkIndexByteString run in package bytealg (module plan9.local/amd64_arm64/IndexByteString/linux_cloudflare_go/isolated)"
+        },
+        {
+          "artifact": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/go.mod",
+          "purpose": "Module definition for the self-contained test package; no external dependencies or replace directives.",
+          "target": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/go.mod",
+          "sha256": "61320277559c9ca5dbb0f765abb65f3109b4e283d2da6a9b06871b6ad1881b23",
+          "size": 85,
+          "license": "BSD-3-Clause (Go Authors / cloudflare/go file headers)",
+          "build_conditions": "n/a",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "go test runs offline with GOPROXY=off and empty GOMODCACHE"
+        },
+        {
+          "artifact": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/interface.go",
+          "purpose": "Byte-identical copy of the original interface declaration for the isolated test package.",
+          "target": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/interface.go",
+          "sha256": "c4127880f23a10cd6b9f0a371905b836ae39d54dbfc6bc3c1067ae3421e67703",
+          "size": 386,
+          "license": "BSD-3-Clause (Go Authors / cloudflare/go file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "sha256 equals original interface.go (c4127880f23a10cd6b9f0a371905b836ae39d54dbfc6bc3c1067ae3421e67703)"
+        },
+        {
+          "artifact": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/support_amd64.go",
+          "purpose": "Declares the Go constant that go_asm.h exposes to the combined asm copy for the internal/cpu.X86 field offset used by the original bytealg helper (HasSSE42/HasAVX2). Go 1.26.10 layout: CacheLinePad[64] + 35 bool fields.",
+          "target": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/support_amd64.go",
+          "sha256": "c883cad83967510adbc687ef15fcd8dabae35608ee296529c3391d2d40371fa3",
+          "size": 603,
+          "license": "BSD-3-Clause (Go Authors / cloudflare/go file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "TestCPUFlagOffset compares internal/cpu.X86+offset byte against Linux /proc/cpuinfo flag; verified on Go 1.26.10 amd64 remote"
+        },
+        {
+          "artifact": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/testindexbytestring_test.go",
+          "purpose": "Functional tests and benchmark for IndexByteString: independent oracle, legal/boundary inputs, branch/CPU-offset assertions where applicable; TestIndexByteString / BenchmarkIndexByteString.",
+          "target": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/isolated/testindexbytestring_test.go",
+          "sha256": "6b50e6468f14e61e9ae61ff161623d28dd7f3c8708c05becadf92a9f94fc75a3",
+          "size": 1611,
+          "license": "BSD-3-Clause (Go Authors / cloudflare/go file headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bytealg, workdir isolated",
+          "verification": "TestIndexByteString and BenchmarkIndexByteString run in package bytealg (module plan9.local/amd64_arm64/IndexByteString/linux_cloudflare_go/isolated)"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/IndexByteString_amd64.s",
+          "sha256": "cce8c33e2671c7879e5295c21bdb4588d415b9453127ffbf121638f76973df9e"
+        },
+        {
+          "path": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/IndexByteString_arm64.s",
+          "sha256": "5f457e3155da4044b7ed08b7cd1efc3f928fa698b21407243c72df77441fcbf5"
+        },
+        {
+          "path": "corpus/indexbytestring/cloudflare_go/upstream/linux_cloudflare_go/interface.go",
+          "sha256": "c4127880f23a10cd6b9f0a371905b836ae39d54dbfc6bc3c1067ae3421e67703"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "group": "dotnibblenibble",
+  "logical": "DotNibbleNibble",
+  "variants": [
+    {
+      "id": "v_9eea5aee91137011",
+      "function": "dotNibbleNibbleAVX2Asm",
+      "go_package": "asm",
+      "projects": [
+        "weaviate/weaviate"
+      ],
+      "path": "corpus/dotnibblenibble/weaviate_asm/upstream",
+      "test_path": "corpus/dotnibblenibble/weaviate_asm/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/dotnibblenibble/weaviate_asm/arm64/upstream/dot_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "weaviate/weaviate",
+          "commit": "ecb637e4761fc935b77d83b1c1f3e2f06fb1202c",
+          "package_dir": "adapters/repos/db/vector/hnsw/distancer/asm",
+          "amd64_files": [
+            "adapters/repos/db/vector/hnsw/distancer/asm/dot_byte_nibble_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "adapters/repos/db/vector/hnsw/distancer/asm/dot_byte_nibble_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "weaviate/weaviate",
+        "path": "corpus/dotnibblenibble/weaviate_asm/arm64/upstream/dot_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/dotnibblenibble/weaviate_asm/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve",
+        "asimddp"
+      ],
+      "metadata": "corpus/dotnibblenibble/weaviate_asm/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/dotnibblenibble/weaviate_asm/arm64",
+        "inputs": 5
+      }
+    },
+    {
+      "id": "v_16765271035ac6bd",
+      "function": "dotNibbleNibbleVNNI512Asm",
+      "go_package": "asm",
+      "projects": [
+        "weaviate/weaviate"
+      ],
+      "path": "corpus/dotnibblenibble/weaviate_asm/upstream",
+      "test_path": "corpus/dotnibblenibble/weaviate_asm/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/dotnibblenibble/weaviate_asm/arm64/upstream/dot_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "weaviate/weaviate",
+          "commit": "ecb637e4761fc935b77d83b1c1f3e2f06fb1202c",
+          "package_dir": "adapters/repos/db/vector/hnsw/distancer/asm",
+          "amd64_files": [
+            "adapters/repos/db/vector/hnsw/distancer/asm/dot_byte_nibble_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "adapters/repos/db/vector/hnsw/distancer/asm/dot_byte_nibble_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "weaviate/weaviate",
+        "path": "corpus/dotnibblenibble/weaviate_asm/arm64/upstream/dot_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/dotnibblenibble/weaviate_asm/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve",
+        "asimddp"
+      ],
+      "metadata": "corpus/dotnibblenibble/weaviate_asm/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/dotnibblenibble/weaviate_asm/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

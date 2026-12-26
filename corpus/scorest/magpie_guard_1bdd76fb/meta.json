@@ -1,0 +1,44 @@
+{
+  "group": "scorest",
+  "logical": "scoresT",
+  "variants": [
+    {
+      "id": "v_1bdd76fb4e50ffb1",
+      "function": "scoresT",
+      "go_package": "guard",
+      "projects": [
+        "yetone/magpie"
+      ],
+      "path": "corpus/scorest/magpie_guard_1bdd76fb/upstream",
+      "test_path": "corpus/scorest/magpie_guard_1bdd76fb/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/scorest/magpie_guard_1bdd76fb/upstream/scoresT_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "yetone/magpie",
+          "commit": "fae35d5395733be535c41ce92c562049ccb85019",
+          "package_dir": "internal/pii/guard",
+          "amd64_files": [
+            "internal/pii/guard/kernel_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/pii/guard/kernel_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/scorest/magpie_guard_1bdd76fb/arm64",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/scorest/magpie_guard_1bdd76fb/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/scorest/magpie_guard_1bdd76fb/arm64",
+        "inputs": 4
+      }
+    }
+  ]
+}

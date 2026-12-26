@@ -1,0 +1,33 @@
+{
+ "amd64": [
+  "v_9eea5aee91137011",
+  "v_16765271035ac6bd"
+ ],
+ "core": "vec.dot.u4_u4",
+ "route": "neon+sve",
+ "cpu": [
+  "sve",
+  "asimddp"
+ ],
+ "source": "written for this port; upstream/ (benchmark baseline only) from weaviate/weaviate (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Returns the uint32 (mod 2^32) sum over i < n bytes of (a[i]&15)*(b[i]&15) + (a[i]>>4)*(b[i]>>4).",
+ "notes": "n 可以为 0；只读取 n 个字节。结果按 2^32 取模，与 amd64 逐位一致。主循环每 16 字节用 5 次运算代替 6 次：由 al*b、a*bh、al*bh 三个和推出结果；除以 16 要求和不溢出，所以每 64 KB 归约一次。两个 amd64 版本结果相同，合并为一个函数。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/bytesum.c",
+   "func": "bytesum",
+   "sig": "func dotNibbleNibbleSVEAsm(a, b *byte, n int) uint32",
+   "march": "armv8.2-a+sve+dotprod",
+   "cflags": [
+    "-DNIBNIB",
+    "-mllvm",
+    "-enable-misched=0",
+    "-mllvm",
+    "-enable-post-misched=0"
+   ],
+   "out": "dotNibbleNibbleSVEAsm_arm64.s"
+  }
+ ]
+}

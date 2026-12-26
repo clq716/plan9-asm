@@ -1,0 +1,54 @@
+{
+  "group": "addrofmemclr",
+  "logical": "addrOfMemclr",
+  "variants": [
+    {
+      "id": "v_b77534ac1f5e6cc5",
+      "function": "addrOfMemclr",
+      "go_package": "safecopy",
+      "projects": [
+        "ProjectClash/Clash-Legacy",
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/addrofmemclr/safecopy_shared/upstream",
+      "test_path": "corpus/addrofmemclr/safecopy_shared/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/addrofmemclr/safecopy_shared/upstream/addrOfMemclr_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/gvisor/pkg/safecopy",
+          "amd64_files": [
+            "third_party/gvisor/pkg/safecopy/memclr_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "third_party/gvisor/pkg/safecopy/memclr_arm64.s"
+          ]
+        },
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/safecopy",
+          "amd64_files": [
+            "pkg/safecopy/memclr_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "pkg/safecopy/memclr_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/addrofmemclr/safecopy_shared/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/addrofmemclr/safecopy_shared/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

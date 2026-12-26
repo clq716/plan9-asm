@@ -1,0 +1,43 @@
+{
+  "group": "search",
+  "logical": "Search",
+  "variants": [
+    {
+      "id": "v_457a82657591ba5f",
+      "function": "Search",
+      "go_package": "simd",
+      "projects": [
+        "dgraph-io/ristretto"
+      ],
+      "path": "corpus/search/ristretto_simd/upstream",
+      "test_path": "corpus/search/ristretto_simd/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "dgraph-io/ristretto",
+          "commit": "a56a38ebeec716a0da3d20a46b417ca2ab7c81f4",
+          "package_dir": "z/simd",
+          "amd64_files": [
+            "z/simd/search_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/search/ristretto_simd/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/search/ristretto_simd/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/search/ristretto_simd/arm64",
+        "inputs": 8
+      }
+    }
+  ]
+}

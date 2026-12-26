@@ -1,0 +1,17 @@
+{
+ "amd64": [
+  "v_6ab226d876157bd3"
+ ],
+ "core": "linux.munmap",
+ "route": "scalar",
+ "cpu": [],
+ "source": "corpus/sysmunmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go (Go runtime, BSD-3-Clause), hackmode branch added, crash address 0xf1 as on amd64",
+ "equality": "bit_exact",
+ "semantics": "Calls Linux munmap and crashes the process on error; returns nothing.",
+ "notes": "svc 是系统调用本身，调用号 215。出错时与 amd64 一样向地址 0xf1 写 4 字节而崩溃（参考的 Go arm64 源码写到以 -errno 为基址的地方，Go 会报另一种错误），在 Go 程序里表现为可恢复的空指针 panic，测试据此检查。b 到 hack_munmap 是 hackmode 非零时的尾跳转，与原实现相同；变量 hackmode 和函数 hack_munmap 只是占位，代替 biscuit 内核里的同名定义。addr 须按系统页大小对齐，arm64 的页可能大于 4096，测试一律用 64 KB 的倍数。arm64 内核忽略 munmap 地址的最高字节（如 2^60 等同 0，不报错），amd64 报 EINVAL。没有测试 errno 为 4095（错误码范围的上界）的情况，因为内核不会返回它。",
+ "survivors": {
+  "rn^1 svc #0x0": "Linux 忽略 svc 的立即数",
+  "rn^1 mov x0, #0xf1": "变异得到的仍是 4096 以下的地址，写入同样崩溃，Go 对这些地址只报空指针而不给出地址"
+ },
+ "gen": []
+}

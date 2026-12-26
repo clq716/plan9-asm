@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_8166fece8e5f3b82"
+ ],
+ "core": "ascii.valid",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns true when no byte of s is >= 0x80 (empty string: true).",
+ "notes": "主循环每 256 字节检查一次，比每 128 字节检查一次快。8 字节和 24 字节输入实测慢于纯 Go（调用开销）。amd64 目录里的 tables_amd64.s 把 cpu.X86 固定为只读 0，测试先用 mprotect 改为可写再切换到 AVX2 路径。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/valid.c",
+   "func": "valid",
+   "sig": "func ValidString(s string) bool",
+   "march": "armv8.2-a+sve",
+   "out": "ValidString_arm64.s"
+  }
+ ]
+}

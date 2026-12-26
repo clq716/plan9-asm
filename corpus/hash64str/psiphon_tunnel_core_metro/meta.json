@@ -1,0 +1,41 @@
+{
+  "group": "hash64str",
+  "logical": "Hash64Str",
+  "variants": [
+    {
+      "id": "v_3553d983bb576516",
+      "function": "Hash64Str",
+      "go_package": "metro",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core"
+      ],
+      "path": "corpus/hash64str/psiphon_tunnel_core_metro/upstream",
+      "test_path": "corpus/hash64str/psiphon_tunnel_core_metro/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/dgryski/go-metro",
+          "amd64_files": [
+            "vendor/github.com/dgryski/go-metro/metro_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hash64str/psiphon_tunnel_core_metro/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/hash64str/psiphon_tunnel_core_metro/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hash64str/psiphon_tunnel_core_metro/arm64",
+        "inputs": 8
+      }
+    }
+  ]
+}

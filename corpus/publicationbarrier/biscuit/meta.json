@@ -1,0 +1,54 @@
+{
+  "group": "publicationbarrier",
+  "logical": "publicationBarrier",
+  "variants": [
+    {
+      "id": "v_182ad3eb3edeb690",
+      "function": "publicationBarrier",
+      "go_package": "runtime",
+      "projects": [
+        "mit-pdos/biscuit",
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/publicationbarrier/biscuit/upstream/linux_biscuit",
+      "test_path": "corpus/publicationbarrier/biscuit/upstream/linux_biscuit",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/publicationbarrier/biscuit/upstream/linux_biscuit/publicationBarrier_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/runtime/atomic_arm64.s"
+          ]
+        },
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/runtime/atomic_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/publicationbarrier/biscuit/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/publicationbarrier/biscuit/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

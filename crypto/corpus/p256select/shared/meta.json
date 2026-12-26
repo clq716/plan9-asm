@@ -1,0 +1,202 @@
+{
+  "group": "p256select",
+  "logical": "p256Select",
+  "variants": [
+    {
+      "id": "v_e3e74f57350e91b7",
+      "function": "p256Select",
+      "go_package": "nistec",
+      "projects": [
+        "cloudflare/go"
+      ],
+      "path": "corpus/p256select/shared/upstream/linux_cloudflare_go_nistec",
+      "test_path": "corpus/p256select/shared/upstream/linux_cloudflare_go_nistec",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/p256select/shared/upstream/linux_tango_nistec/body/p256Select_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/crypto/internal/nistec",
+          "amd64_files": [
+            "src/crypto/internal/nistec/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/internal/nistec/p256_asm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/p256select/shared/arm64/cloudflare_go_nistec",
+      "status": "optimized",
+      "cpu": [
+        "sha3"
+      ],
+      "metadata": "corpus/p256select/shared/arm64/cloudflare_go_nistec/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/p256select/shared/arm64/cloudflare_go_nistec",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_a7459b170941182e",
+      "function": "p256Select",
+      "go_package": "elliptic",
+      "projects": [
+        "mit-pdos/biscuit",
+        "seccome/Ehoney",
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/p256select/shared/upstream/linux_ehoney_elliptic",
+      "test_path": "corpus/p256select/shared/upstream/linux_ehoney_elliptic",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "partial",
+      "upstream_arm64_path": "corpus/p256select/shared/upstream/linux_ehoney_elliptic/p256Select_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/crypto/elliptic",
+          "amd64_files": [
+            "src/crypto/elliptic/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/crypto/elliptic",
+          "amd64_files": [
+            "src/crypto/elliptic/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/crypto/elliptic",
+          "amd64_files": [
+            "tool/go/src/crypto/elliptic/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "tool/go/src/crypto/elliptic/p256_asm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/p256select/shared/arm64/ehoney_elliptic",
+      "status": "optimized",
+      "cpu": [
+        "sha3"
+      ],
+      "metadata": "corpus/p256select/shared/arm64/ehoney_elliptic/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/p256select/shared/arm64/ehoney_elliptic",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_069109535996f4fe",
+      "function": "p256Select",
+      "go_package": "sm2ec",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/p256select/shared/upstream/linux_gmsm_sm2ec",
+      "test_path": "corpus/p256select/shared/upstream/linux_gmsm_sm2ec",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/p256select/shared/upstream/linux_gmsm_sm2ec/p256Select_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/sm2ec",
+          "amd64_files": [
+            "internal/sm2ec/p256_common_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/sm2ec/p256_asm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/p256select/shared/arm64/gmsm_sm2ec",
+      "status": "optimized",
+      "cpu": [
+        "sha3"
+      ],
+      "metadata": "corpus/p256select/shared/arm64/gmsm_sm2ec/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/p256select/shared/arm64/gmsm_sm2ec",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_0007720a56169e5d",
+      "function": "p256Select",
+      "go_package": "nistec",
+      "projects": [
+        "bytedance/tango",
+        "golang/go"
+      ],
+      "path": "corpus/p256select/shared/upstream/linux_tango_nistec",
+      "test_path": "corpus/p256select/shared/upstream/linux_tango_nistec",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/p256select/shared/upstream/linux_tango_nistec/body/p256Select_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/crypto/internal/fips140/nistec",
+          "amd64_files": [
+            "src/crypto/internal/fips140/nistec/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/internal/fips140/nistec/p256_asm_arm64.s"
+          ]
+        },
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/crypto/internal/fips140/nistec",
+          "amd64_files": [
+            "src/crypto/internal/fips140/nistec/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/internal/fips140/nistec/p256_asm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/p256select/shared/arm64/tango_nistec",
+      "status": "optimized",
+      "cpu": [
+        "sha3"
+      ],
+      "metadata": "corpus/p256select/shared/arm64/tango_nistec/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/p256select/shared/arm64/tango_nistec",
+        "inputs": 4
+      }
+    }
+  ]
+}

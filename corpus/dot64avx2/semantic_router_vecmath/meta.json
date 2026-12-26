@@ -1,0 +1,51 @@
+{
+  "group": "dot64avx2",
+  "logical": "dot64AVX2",
+  "variants": [
+    {
+      "id": "v_3cfaa15d8d69517a",
+      "function": "dot64AVX2",
+      "go_package": "vecmath",
+      "projects": [
+        "vllm-project/semantic-router"
+      ],
+      "path": "corpus/dot64avx2/semantic_router_vecmath/upstream",
+      "test_path": "corpus/dot64avx2/semantic_router_vecmath/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/dot64avx2/semantic_router_vecmath/arm64/upstream/vecmath_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "vllm-project/semantic-router",
+          "commit": "711452ac8a04f69b0aa073abf5474602cd8ed086",
+          "package_dir": "src/semantic-router/pkg/embedding/vecmath",
+          "amd64_files": [
+            "src/semantic-router/pkg/embedding/vecmath/vecmath_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "src/semantic-router/pkg/embedding/vecmath/vecmath_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "vllm-project/semantic-router",
+        "path": "corpus/dot64avx2/semantic_router_vecmath/arm64/upstream/vecmath_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/dot64avx2/semantic_router_vecmath/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/dot64avx2/semantic_router_vecmath/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/dot64avx2/semantic_router_vecmath/arm64",
+        "inputs": 6
+      }
+    }
+  ]
+}

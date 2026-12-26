@@ -1,0 +1,27 @@
+{
+ "variants": [
+  "v_84d396ca8fb288c9",
+  "v_51ab250e086b66cf"
+ ],
+ "functions": [
+  "decompress4x_8b_main_loop_arm64"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port; 语义、上下文布局和停止条件取自 klauspost/compress huff0（BSD-3-Clause），双符号表的思路见 zstd 的 X2 解码表",
+ "how": "在栈上建 11 位索引的双符号表，每次查表解出 1–2 个符号；建表用 NEON 成段复制。四个流逐符号交错，重新装载窗口与最后一次查表重叠，关键路径上没有额外的装载；各流进度不同，用分段循环和“停靠”保证不越过官方代码的停止点。短输入直接用调用者的表，把重装载提前合并进比特容器。",
+ "notes": "每流不足约 210 个符号，或最短码超过 5 位（熵很高）时不建双符号表，只用合并重装载的单符号循环。双符号表放在栈上，栈帧约 8.4 KB：栈较小的协程第一次调用时会扩一次栈，这笔一次性开销不在测速数字里。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "decompress4x_8b_main_loop_arm64",
+    "4x",
+    "8b",
+    "inner"
+   ],
+   "out": "decompress4x_8b_main_loop_arm64.s"
+  }
+ ]
+}

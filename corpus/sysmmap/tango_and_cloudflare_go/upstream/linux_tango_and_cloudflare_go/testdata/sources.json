@@ -1,0 +1,219 @@
+{
+  "directory": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go",
+  "implementations": [
+    {
+      "implementation_id": "v_a31afa09c8a6b8c0",
+      "arch": "amd64_arm64",
+      "arches_tested": [
+        "amd64",
+        "arm64"
+      ],
+      "version_path": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go",
+      "symbol": "sysMmap",
+      "signature": "func(unsafe.Pointer,uintptr,int32,int32,int32,uint32)(unsafe.Pointer,int)",
+      "source": {
+        "project": "bytedance/tango",
+        "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+        "upstream_files": [
+          "src/runtime/sys_linux_amd64.s",
+          "src/runtime/sys_linux_arm64.s",
+          "tool/go/src/runtime/sys_linux_amd64.s",
+          "tool/go/src/runtime/sys_linux_arm64.s"
+        ],
+        "projects": [
+          {
+            "project": "bytedance/tango",
+            "commit": "0651925c427ca1066c6777eb9a484015f027d697"
+          },
+          {
+            "project": "cloudflare/go",
+            "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e"
+          },
+          {
+            "project": "golang/go",
+            "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a"
+          },
+          {
+            "project": "seccome/Ehoney",
+            "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7"
+          },
+          {
+            "project": "zboya/golang_runtime_reading",
+            "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d"
+          }
+        ]
+      },
+      "test": "TestSysMmap",
+      "benchmark": "BenchmarkSysMmap",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/_body_amd64.s",
+          "purpose": "Byte-identical copy of the original amd64 body corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/sysMmap_amd64.s inside the test package.",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/_body_amd64.s",
+          "sha256": "934f7ec23403f430d93ede195c2438e61d7b37bc1a13613dea37eceec9ee8e8f",
+          "size": 700,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_amd64.s",
+          "execution_path": "module plan9.local/amd64_arm64/sysMmap/linux_tango_and_cloudflare_go/isolated/standalone",
+          "verification": "sha256 equals original sysMmap_amd64.s"
+        },
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/_body_arm64.s",
+          "purpose": "Byte-identical copy of the original arm64 body corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/sysMmap_arm64.s inside the test package.",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/_body_arm64.s",
+          "sha256": "566d7372dc46dd8eeb54627b884a2780d28416d736b6fd7e28716f7edd1030bb",
+          "size": 683,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_arm64.s",
+          "execution_path": "module plan9.local/amd64_arm64/sysMmap/linux_tango_and_cloudflare_go/isolated/standalone",
+          "verification": "sha256 equals original sysMmap_arm64.s"
+        },
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/entry_amd64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·sysMmap ·sysMmap + include local body.",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/entry_amd64.s",
+          "sha256": "1a953a116469c943f253ea1c8d1b0ed532364e031d65eb928aa261ca17304098",
+          "size": 312,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles=[entry_amd64.s]",
+          "verification": "nm/objdump standalone.sysMmap.abi0; required amd64 test"
+        },
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/entry_arm64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·sysMmap ·sysMmap + include local body.",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/entry_arm64.s",
+          "sha256": "0e88fefcab4567b7b97cdfb885ffa29c1630a29659809ebe12b270c6feb00bf1",
+          "size": 312,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled .s; SFiles=[entry_arm64.s]",
+          "verification": "nm/objdump standalone.sysMmap.abi0; required arm64 test"
+        },
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/include/253985b0412d66fd_go_tls.h",
+          "purpose": "Byte-identical copy of the version include header 253985b0412d66fd_go_tls.h.",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/include/253985b0412d66fd_go_tls.h",
+          "sha256": "253985b0412d66fd6657b0fcfa54eef45d036c66a7cd00b0ac37a3da2166a4e1",
+          "size": 366,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/include/7832f3b0a3d91852_abi_amd64.h",
+          "purpose": "Byte-identical copy of the version include header 7832f3b0a3d91852_abi_amd64.h.",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/include/7832f3b0a3d91852_abi_amd64.h",
+          "sha256": "7832f3b0a3d91852a53705f3df6d16d69e1e785cfd1d733ee33229411cd26717",
+          "size": 2795,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/include/ea02dbdbe31f4467_abi_arm64.h",
+          "purpose": "Byte-identical copy of the version include header ea02dbdbe31f4467_abi_arm64.h.",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/include/ea02dbdbe31f4467_abi_arm64.h",
+          "sha256": "ea02dbdbe31f446716c290bbeb5b98f940ab71c1756c5a7da68711ef73e2b3ec",
+          "size": 1531,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/interface.go",
+          "purpose": "Test-package declaration: func(unsafe.Pointer,uintptr,int32,int32,int32,uint32)(unsafe.Pointer,int).",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/interface.go",
+          "sha256": "d80de82d538760c37af5515e90960e844212ed4203d87343bae77466cba1c153",
+          "size": 155,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "linked call used by test/bench"
+        },
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/support.go",
+          "purpose": "Kernel type definitions and hackmode/hack_* placeholders required by the body; hackmode stays zero so the real syscall path runs.",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/support.go",
+          "sha256": "5bffe283c15ad378efd109ca92f3db602a2b9511e84c2ccf6eeb4b95ce608f75",
+          "size": 113,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "unsafe.Sizeof/Offsetof assertions; test asserts hackmode==0"
+        },
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/sysMmap_test.go",
+          "purpose": "Functional test and benchmark: independent kernel-side observations, error paths and state restoration; benchmark uses a safe query/error/idempotent path.",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/sysMmap_test.go",
+          "sha256": "40c366c11328c6b896ba6d4c5852c98b326027cb1f8357b8e2731f5daefffa85",
+          "size": 2733,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "isolated child go test where signals/threads are involved; benchmark",
+          "verification": "TestSysMmap and BenchmarkSysMmap"
+        },
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/go.mod",
+          "purpose": "Standalone module for the test package (no external dependencies).",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/isolated/standalone/go.mod",
+          "sha256": "c0fdcb6daa617f76d2c15ed687ae839d91afb7418e97f7704e5ffcee4236dca0",
+          "size": 98,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.24",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64, arm64 in isolated/standalone.",
+          "target": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/run_test.go",
+          "sha256": "d9049090e699f8db46a4fae86dd20b2c3a38e481a9fb97e1a067f1d4a70ea0ca",
+          "size": 9112,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/interface.go",
+          "sha256": "81e0cc1b2bf53c5019919ce0cdef980746d5e7ae68991601430a222199d043f4",
+          "size": 504
+        },
+        {
+          "path": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/sysMmap_amd64.s",
+          "sha256": "934f7ec23403f430d93ede195c2438e61d7b37bc1a13613dea37eceec9ee8e8f",
+          "size": 700
+        },
+        {
+          "path": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/sysMmap_arm64.s",
+          "sha256": "566d7372dc46dd8eeb54627b884a2780d28416d736b6fd7e28716f7edd1030bb",
+          "size": 683
+        },
+        {
+          "path": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/include/253985b0412d66fd_go_tls.h",
+          "sha256": "253985b0412d66fd6657b0fcfa54eef45d036c66a7cd00b0ac37a3da2166a4e1",
+          "size": 366
+        },
+        {
+          "path": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/include/7832f3b0a3d91852_abi_amd64.h",
+          "sha256": "7832f3b0a3d91852a53705f3df6d16d69e1e785cfd1d733ee33229411cd26717",
+          "size": 2795
+        },
+        {
+          "path": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/include/ea02dbdbe31f4467_abi_arm64.h",
+          "sha256": "ea02dbdbe31f446716c290bbeb5b98f940ab71c1756c5a7da68711ef73e2b3ec",
+          "size": 1531
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "notes": "Other versions in this function directory are outside batch 1 scope."
+}

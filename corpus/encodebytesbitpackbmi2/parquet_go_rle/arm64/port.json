@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_b45839df8fed99cc"
+ ],
+ "core": "bitpack.pack.u8.w1_8",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "For each 8-byte word of src keeps the low bitWidth bits of every byte and packs them LSB first into bitWidth bytes at dst; returns len(src)*bitWidth.",
+ "notes": "arm64 没有 PEXT：按 8、16、32、64 位逐级移位合并，再用 TBL 压紧。结果之后的清零范围与 amd64 相同。试过 USHR 加 BIF、固定宽度立即数两种写法，都更慢。只有 1 个字时实测慢于纯 Go。dst 可与 src 重叠，只要起点不在 src 之后。",
+ "survivors": {
+  "ldr x1, [sp, #16]": "dst 的长度不使用",
+  "mov w10, #0x6": "只算主循环的进入和继续条件；去掉后更早转到逐对处理的循环，结果相同"
+ },
+ "gen": [
+  {
+   "c": "csrc/packbytes.c",
+   "func": "pack_words",
+   "sig": "func encodeBytesBitpackNEON(dst []byte, src []uint64, bitWidth uint) int",
+   "march": "armv8.2-a",
+   "out": "encodeBytesBitpackNEON_arm64.s"
+  }
+ ]
+}

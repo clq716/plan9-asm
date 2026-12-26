@@ -1,0 +1,23 @@
+{
+ "amd64": [
+  "v_92ca0a35494fbb1d"
+ ],
+ "core": "fp25519_5x51.freeze",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py, shared with the other 5x51 ports); algorithm of reduce in crypto/internal/fips140/edwards25519/field/fe.go of Go 1.26 (BSD-3-Clause), whose Go code is the benchmark reference",
+ "equality": "bit_exact",
+ "semantics": "Replace the five limbs by the canonical representative in [0, 2^255-19). amd64: three sequential carry passes then one conditional subtraction of p; arm64: Go's reduce (one parallel carry, then v or v+19-2^255 chosen by the carry out of 2^255, both carried from limb 0 to limb 4 side by side). Both give the unique canonical limbs wherever amd64 is right.",
+ "notes": "amd64 原版有缺陷：第 50-51 行 CMPQ R10,SI / CMOVQLT 的比较方向反了，进位后 limb 1-4 全为 2^51-1 时（数值在 [2^255-2^51, 2^255)），只有恰好等于 p 时结果正确，其余要么未约简（p+1..p+18）要么 limb 0 下溢。移植按正确语义实现，与 amd64 在其余输入上逐位相同；这些输入不进录制，由 impl_arm64_test.go 的 TestPortAmd64Range 对照 math/big 检查，impl_amd64_test.go 的 TestPortAmd64Defect 在 x86 上实测证明原版的错误结果。算法取自 Go 的 reduce，但 v 与 v+19 两条进位链同时计算、最后用 CSEL 选择，缩短了依赖链。limb 可到 63 位。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "freeze"
+   ],
+   "out": "freeze_arm64.s"
+  }
+ ]
+}

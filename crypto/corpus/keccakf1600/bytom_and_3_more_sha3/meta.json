@@ -1,0 +1,211 @@
+{
+  "group": "keccakf1600",
+  "logical": "keccakF1600",
+  "variants": [
+    {
+      "id": "v_260a1975098f02ea",
+      "function": "keccakF1600",
+      "go_package": "sha3",
+      "projects": [
+        "33cn/chain33",
+        "BytomDAO/bytom",
+        "Golangltd/codeclass",
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "Ptkatz/OrcaC2",
+        "bnb-chain/bsc",
+        "bytedance/tango",
+        "cloudflare/go",
+        "eolinker/goku_lite",
+        "ethereum/go-ethereum",
+        "golang/go",
+        "nebulasio/go-nebulas",
+        "seccome/Ehoney"
+      ],
+      "path": "corpus/keccakf1600/bytom_and_3_more_sha3/upstream/linux_bytom_and_3_more_sha3",
+      "test_path": "corpus/keccakf1600/bytom_and_3_more_sha3/upstream/linux_bytom_and_3_more_sha3",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "partial",
+      "upstream_arm64_path": "corpus/keccakf1600/bytom_and_3_more_sha3/arm64/upstream/keccak_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "bnb-chain/bsc",
+          "commit": "26d60afe34077c39b428c79a51f1e3b4dfb669d7",
+          "package_dir": "crypto/keccak",
+          "amd64_files": [
+            "crypto/keccak/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "ethereum/go-ethereum",
+          "commit": "849a9dfaabc9875c506b10bde7d0c64a3bfa26af",
+          "package_dir": "crypto/keccak",
+          "amd64_files": [
+            "crypto/keccak/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "BytomDAO/bytom",
+          "commit": "bbcba3df60758d507405c00a2e85a2b337da092f",
+          "package_dir": "lib/golang.org/x/crypto/sha3",
+          "amd64_files": [
+            "lib/golang.org/x/crypto/sha3/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/tjfoc/gmsm/vendor/golang.org/x/crypto/sha3",
+          "amd64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/tjfoc/gmsm/vendor/golang.org/x/crypto/sha3/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "interface{}/src/golang.org/x/crypto/sha3",
+          "amd64_files": [
+            "interface{}/src/golang.org/x/crypto/sha3/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/tjfoc/gmsm/vendor/golang.org/x/crypto/sha3",
+          "amd64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/tjfoc/gmsm/vendor/golang.org/x/crypto/sha3/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Ptkatz/OrcaC2",
+          "commit": "8e11fd2cc52814bf308074c356f070e6a2fd7ee0",
+          "package_dir": "Orca_Puppet/pkg/go-engine/crypto/cryptonight/inter/sha3",
+          "amd64_files": [
+            "Orca_Puppet/pkg/go-engine/crypto/cryptonight/inter/sha3/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Ptkatz/OrcaC2",
+          "commit": "8e11fd2cc52814bf308074c356f070e6a2fd7ee0",
+          "package_dir": "Orca_Server/pkg/go-engine/crypto/cryptonight/inter/sha3",
+          "amd64_files": [
+            "Orca_Server/pkg/go-engine/crypto/cryptonight/inter/sha3/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "eolinker/goku_lite",
+          "commit": "553e6cf2b22a981c8eb9203304aff8acee159dc2",
+          "package_dir": "pkg/mod/golang.org/x/crypto@v0.0.0-20200221231518-2aa609cf4a9d/sha3",
+          "amd64_files": [
+            "pkg/mod/golang.org/x/crypto@v0.0.0-20200221231518-2aa609cf4a9d/sha3/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "33cn/chain33",
+          "commit": "b20f32e31fd068537e2717e69b19b8403fa5e3d3",
+          "package_dir": "common/crypto/sha3",
+          "amd64_files": [
+            "common/crypto/sha3/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/vendor/golang.org/x/crypto/sha3",
+          "amd64_files": [
+            "src/vendor/golang.org/x/crypto/sha3/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "vendor/golang.org/x/crypto/sha3",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/sha3/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "nebulasio/go-nebulas",
+          "commit": "be27d30e2eab5d1b7dab13e21456f52981acecbf",
+          "package_dir": "crypto/sha3",
+          "amd64_files": [
+            "crypto/sha3/keccakf_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/crypto/internal/fips140/sha3",
+          "amd64_files": [
+            "src/crypto/internal/fips140/sha3/sha3_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha3/sha3_arm64.s"
+          ]
+        },
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha3",
+          "amd64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha3/sha3_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/crypto/internal/fips140/sha3",
+          "amd64_files": [
+            "src/crypto/internal/fips140/sha3/sha3_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "golang/go",
+        "path": "corpus/keccakf1600/bytom_and_3_more_sha3/arm64/upstream/keccak_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/keccakf1600/bytom_and_3_more_sha3/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/keccakf1600/bytom_and_3_more_sha3/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/keccakf1600/bytom_and_3_more_sha3/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

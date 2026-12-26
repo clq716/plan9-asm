@@ -1,0 +1,41 @@
+{
+  "group": "squarereduceadx",
+  "logical": "squareReduceADX",
+  "variants": [
+    {
+      "id": "v_e4a860ae23609bdc",
+      "function": "squareReduceADX",
+      "go_package": "field4x64",
+      "projects": [
+        "decred/dcrd"
+      ],
+      "path": "corpus/squarereduceadx/dcrd_field4x64/upstream",
+      "test_path": "corpus/squarereduceadx/dcrd_field4x64/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "decred/dcrd",
+          "commit": "1468d0bc71add1bd1bb4c3c384336a360821a8d5",
+          "package_dir": "dcrec/secp256k1/field4x64",
+          "amd64_files": [
+            "dcrec/secp256k1/field4x64/element_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/squarereduceadx/dcrd_field4x64/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/squarereduceadx/dcrd_field4x64/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/squarereduceadx/dcrd_field4x64/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "group": "addrofentry",
+  "logical": "addrOfEntry",
+  "variants": [
+    {
+      "id": "v_5c4bb330ac453e5e",
+      "function": "addrOfEntry",
+      "go_package": "trampoline",
+      "projects": [
+        "u-root/u-root"
+      ],
+      "path": "corpus/addrofentry/u_root_trampoline/upstream",
+      "test_path": "corpus/addrofentry/u_root_trampoline/upstream/isolated",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "u-root/u-root",
+          "commit": "b42b8ab77e5108143327530677cd940cf8d0f5fa",
+          "package_dir": "pkg/boot/multiboot/internal/trampoline",
+          "amd64_files": [
+            "pkg/boot/multiboot/internal/trampoline/trampoline_linux_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "目标地址在 u-root 的 multiboot 跳板里，那是 32/64 位 x86 启动代码，上游只有 trampoline_linux_amd64.s。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

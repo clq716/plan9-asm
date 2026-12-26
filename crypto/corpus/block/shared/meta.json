@@ -1,0 +1,650 @@
+{
+  "group": "block",
+  "logical": "block",
+  "variants": [
+    {
+      "id": "v_a711110f99fa4ee8",
+      "function": "block",
+      "go_package": "sha256",
+      "projects": [
+        "mit-pdos/biscuit",
+        "seccome/Ehoney",
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/block/shared/upstream/linux_biscuit_and_2_more_sha256",
+      "test_path": "corpus/block/shared/upstream/linux_biscuit_and_2_more_sha256",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/crypto/sha256",
+          "amd64_files": [
+            "src/crypto/sha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/crypto/sha256",
+          "amd64_files": [
+            "tool/go/src/crypto/sha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/crypto/sha256",
+          "amd64_files": [
+            "src/crypto/sha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/biscuit_and_2_more_sha256",
+      "status": "ported",
+      "cpu": [
+        "sha2"
+      ],
+      "metadata": "corpus/block/shared/arm64/biscuit_and_2_more_sha256/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/biscuit_and_2_more_sha256",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_64ef379b788bd728",
+      "function": "blockAMD64",
+      "go_package": "sha512",
+      "projects": [
+        "mit-pdos/biscuit",
+        "seccome/Ehoney",
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/block/shared/upstream/linux_biscuit_and_2_more_sha512",
+      "test_path": "corpus/block/shared/upstream/linux_biscuit_and_2_more_sha512",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/crypto/sha512",
+          "amd64_files": [
+            "src/crypto/sha512/sha512block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/crypto/sha512",
+          "amd64_files": [
+            "tool/go/src/crypto/sha512/sha512block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/crypto/sha512",
+          "amd64_files": [
+            "src/crypto/sha512/sha512block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/biscuit_and_2_more_sha512",
+      "status": "ported",
+      "cpu": [
+        "sha512"
+      ],
+      "metadata": "corpus/block/shared/arm64/biscuit_and_2_more_sha512/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/biscuit_and_2_more_sha512",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_28292831d2077124",
+      "function": "blockAVX2",
+      "go_package": "sha512",
+      "projects": [
+        "mit-pdos/biscuit",
+        "seccome/Ehoney",
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/block/shared/upstream/linux_biscuit_and_2_more_sha512",
+      "test_path": "corpus/block/shared/upstream/linux_biscuit_and_2_more_sha512",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/crypto/sha512",
+          "amd64_files": [
+            "src/crypto/sha512/sha512block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/crypto/sha512",
+          "amd64_files": [
+            "tool/go/src/crypto/sha512/sha512block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/crypto/sha512",
+          "amd64_files": [
+            "src/crypto/sha512/sha512block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/biscuit_and_2_more_sha512",
+      "status": "ported",
+      "cpu": [
+        "sha512"
+      ],
+      "metadata": "corpus/block/shared/arm64/biscuit_and_2_more_sha512/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/biscuit_and_2_more_sha512",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_c609e9c6728da7e1",
+      "function": "block",
+      "go_package": "md5",
+      "projects": [
+        "cloudflare/cfssl",
+        "mit-pdos/biscuit",
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/block/shared/upstream/linux_biscuit_and_golang_runtime_reading_md5",
+      "test_path": "corpus/block/shared/upstream/linux_biscuit_and_golang_runtime_reading_md5",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/crypto/md5",
+          "amd64_files": [
+            "src/crypto/md5/md5block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/crypto/md5",
+          "amd64_files": [
+            "src/crypto/md5/md5block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "cloudflare/cfssl",
+          "commit": "e67926cc38c87f38a7c11a2d77d6d46b72163b3b",
+          "package_dir": "scan/crypto/md5",
+          "amd64_files": [
+            "scan/crypto/md5/md5block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/biscuit_and_golang_runtime_reading_md5",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/block/shared/arm64/biscuit_and_golang_runtime_reading_md5/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/biscuit_and_golang_runtime_reading_md5",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_90aa0301e5be467a",
+      "function": "block",
+      "go_package": "sha1",
+      "projects": [
+        "cloudflare/cfssl"
+      ],
+      "path": "corpus/block/shared/upstream/linux_cfssl_sha1",
+      "test_path": "corpus/block/shared/upstream/linux_cfssl_sha1",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/cfssl",
+          "commit": "e67926cc38c87f38a7c11a2d77d6d46b72163b3b",
+          "package_dir": "scan/crypto/sha1",
+          "amd64_files": [
+            "scan/crypto/sha1/sha1block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/cfssl_sha1",
+      "status": "ported",
+      "cpu": [
+        "sha1"
+      ],
+      "metadata": "corpus/block/shared/arm64/cfssl_sha1/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/cfssl_sha1",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_82e9fe286b6969c4",
+      "function": "block",
+      "go_package": "sha256",
+      "projects": [
+        "cloudflare/cfssl",
+        "mit-dci/lit"
+      ],
+      "path": "corpus/block/shared/upstream/linux_cfssl_sha256",
+      "test_path": "corpus/block/shared/upstream/linux_cfssl_sha256",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/cfssl",
+          "commit": "e67926cc38c87f38a7c11a2d77d6d46b72163b3b",
+          "package_dir": "scan/crypto/sha256",
+          "amd64_files": [
+            "scan/crypto/sha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "mit-dci/lit",
+          "commit": "8c3d3b49f2cedfb4edf57166b25b2568b87e8365",
+          "package_dir": "crypto/fastsha256",
+          "amd64_files": [
+            "crypto/fastsha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/cfssl_sha256",
+      "status": "ported",
+      "cpu": [
+        "sha2"
+      ],
+      "metadata": "corpus/block/shared/arm64/cfssl_sha256/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/cfssl_sha256",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_1615c5606b5fb72f",
+      "function": "block",
+      "go_package": "sha512",
+      "projects": [
+        "cloudflare/cfssl"
+      ],
+      "path": "corpus/block/shared/upstream/linux_cfssl_sha512",
+      "test_path": "corpus/block/shared/upstream/linux_cfssl_sha512",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/cfssl",
+          "commit": "e67926cc38c87f38a7c11a2d77d6d46b72163b3b",
+          "package_dir": "scan/crypto/sha512",
+          "amd64_files": [
+            "scan/crypto/sha512/sha512block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/cfssl_sha512",
+      "status": "ported",
+      "cpu": [
+        "sha512"
+      ],
+      "metadata": "corpus/block/shared/arm64/cfssl_sha512/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/cfssl_sha512",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_4e79e5119b8dc232",
+      "function": "block",
+      "go_package": "notsha256",
+      "projects": [
+        "cloudflare/go"
+      ],
+      "path": "corpus/block/shared/upstream/linux_cloudflare_go_notsha256",
+      "test_path": "corpus/block/shared/upstream/linux_cloudflare_go_notsha256",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/cmd/internal/notsha256",
+          "amd64_files": [
+            "src/cmd/internal/notsha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/cloudflare_go_notsha256",
+      "status": "ported",
+      "cpu": [
+        "sha2"
+      ],
+      "metadata": "corpus/block/shared/arm64/cloudflare_go_notsha256/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/cloudflare_go_notsha256",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_368d62b291895f71",
+      "function": "block",
+      "go_package": "sha256",
+      "projects": [
+        "cloudflare/go"
+      ],
+      "path": "corpus/block/shared/upstream/linux_cloudflare_go_sha256",
+      "test_path": "corpus/block/shared/upstream/linux_cloudflare_go_sha256",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/crypto/sha256",
+          "amd64_files": [
+            "src/crypto/sha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/cloudflare_go_sha256",
+      "status": "ported",
+      "cpu": [
+        "sha2"
+      ],
+      "metadata": "corpus/block/shared/arm64/cloudflare_go_sha256/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/cloudflare_go_sha256",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_9e39aa9061168949",
+      "function": "blockAVX2",
+      "go_package": "sha256",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "bytedance/tango",
+        "golang/go"
+      ],
+      "path": "corpus/block/shared/upstream/linux_golang_go_and_2_more_sha256",
+      "test_path": "corpus/block/shared/upstream/linux_golang_go_and_2_more_sha256",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256",
+          "amd64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/crypto/internal/fips140/sha256",
+          "amd64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/crypto/internal/fips140/sha256",
+          "amd64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/golang_go_and_2_more_sha256",
+      "status": "ported",
+      "cpu": [
+        "sha2"
+      ],
+      "metadata": "corpus/block/shared/arm64/golang_go_and_2_more_sha256/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/golang_go_and_2_more_sha256",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_6a0a2c4e75011ee0",
+      "function": "blockSHANI",
+      "go_package": "sha256",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "bytedance/tango",
+        "golang/go"
+      ],
+      "path": "corpus/block/shared/upstream/linux_golang_go_and_2_more_sha256",
+      "test_path": "corpus/block/shared/upstream/linux_golang_go_and_2_more_sha256",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256",
+          "amd64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/crypto/internal/fips140/sha256",
+          "amd64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/crypto/internal/fips140/sha256",
+          "amd64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/golang_go_and_2_more_sha256",
+      "status": "ported",
+      "cpu": [
+        "sha2"
+      ],
+      "metadata": "corpus/block/shared/arm64/golang_go_and_2_more_sha256/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/golang_go_and_2_more_sha256",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_cfce721ce1067bac",
+      "function": "blockAVX2",
+      "go_package": "sha1",
+      "projects": [
+        "bytedance/tango",
+        "golang/go"
+      ],
+      "path": "corpus/block/shared/upstream/linux_golang_go_and_tango_sha1",
+      "test_path": "corpus/block/shared/upstream/linux_golang_go_and_tango_sha1",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/crypto/sha1",
+          "amd64_files": [
+            "src/crypto/sha1/sha1block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/crypto/sha1",
+          "amd64_files": [
+            "src/crypto/sha1/sha1block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/golang_go_and_tango_sha1",
+      "status": "ported",
+      "cpu": [
+        "sha1"
+      ],
+      "metadata": "corpus/block/shared/arm64/golang_go_and_tango_sha1/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/golang_go_and_tango_sha1",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_7b3dff4098e307ec",
+      "function": "blockSHANI",
+      "go_package": "sha1",
+      "projects": [
+        "bytedance/tango",
+        "golang/go"
+      ],
+      "path": "corpus/block/shared/upstream/linux_golang_go_and_tango_sha1",
+      "test_path": "corpus/block/shared/upstream/linux_golang_go_and_tango_sha1",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/crypto/sha1",
+          "amd64_files": [
+            "src/crypto/sha1/sha1block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/crypto/sha1",
+          "amd64_files": [
+            "src/crypto/sha1/sha1block_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/block/shared/arm64/golang_go_and_tango_sha1",
+      "status": "ported",
+      "cpu": [
+        "sha1"
+      ],
+      "metadata": "corpus/block/shared/arm64/golang_go_and_tango_sha1/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/shared/arm64/golang_go_and_tango_sha1",
+        "inputs": 4
+      }
+    }
+  ]
+}

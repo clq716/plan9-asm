@@ -1,0 +1,169 @@
+{
+  "directory": "corpus/madvise/runtime_shared/upstream/linux_biscuit",
+  "implementations": [
+    {
+      "implementation_id": "v_d228bce0f53dd38f",
+      "arch": "amd64_arm64",
+      "arches_tested": [
+        "amd64",
+        "arm64"
+      ],
+      "version_path": "corpus/madvise/runtime_shared/upstream/linux_biscuit",
+      "symbol": "madvise",
+      "signature": "func(unsafe.Pointer,uintptr,int32)()",
+      "source": {
+        "project": "mit-pdos/biscuit",
+        "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+        "upstream_files": [
+          "src/runtime/sys_linux_amd64.s",
+          "src/runtime/sys_linux_arm64.s"
+        ],
+        "projects": [
+          {
+            "project": "mit-pdos/biscuit",
+            "commit": "70d8496d1d31ec332f09200184229b743d433d45"
+          }
+        ]
+      },
+      "test": "TestMadvise",
+      "benchmark": "BenchmarkMadvise",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/_body_amd64.s",
+          "purpose": "Byte-identical copy of the original amd64 body corpus/madvise/runtime_shared/upstream/linux_biscuit/madvise_amd64.s inside the test package.",
+          "target": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/_body_amd64.s",
+          "sha256": "f3752162b8dbaf4dcb52af5349dd16e63629a8d4c9879d807b70736a49a077ec",
+          "size": 575,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_amd64.s",
+          "execution_path": "module plan9.local/amd64_arm64/madvise/linux_biscuit/isolated/standalone",
+          "verification": "sha256 equals original madvise_amd64.s"
+        },
+        {
+          "artifact": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/_body_arm64.s",
+          "purpose": "Byte-identical copy of the original arm64 body corpus/madvise/runtime_shared/upstream/linux_biscuit/madvise_arm64.s inside the test package.",
+          "target": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/_body_arm64.s",
+          "sha256": "9a8cbce15429a72990922793fe355943e7e7914802fe0948aed40073eb44b6f2",
+          "size": 498,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_arm64.s",
+          "execution_path": "module plan9.local/amd64_arm64/madvise/linux_biscuit/isolated/standalone",
+          "verification": "sha256 equals original madvise_arm64.s"
+        },
+        {
+          "artifact": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/entry_amd64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·madvise ·madvise, runtime·hackmode ·hackmode + include local body.",
+          "target": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/entry_amd64.s",
+          "sha256": "7b59687ccb5010a3da5d82841b40a8fb0f0808f0b56fdffc5568fd408eead1ac",
+          "size": 349,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles=[entry_amd64.s]",
+          "verification": "nm/objdump standalone.madvise.abi0; required amd64 test"
+        },
+        {
+          "artifact": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/entry_arm64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·madvise ·madvise + include local body.",
+          "target": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/entry_arm64.s",
+          "sha256": "83dbc2217bdb2a77a05c4f2bbb2cd3052a7750cfd367cd6cebb1dacd933f6bb2",
+          "size": 312,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled .s; SFiles=[entry_arm64.s]",
+          "verification": "nm/objdump standalone.madvise.abi0; required arm64 test"
+        },
+        {
+          "artifact": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/include/4b3c812cf116780f_go_tls.h",
+          "purpose": "Byte-identical copy of the version include header 4b3c812cf116780f_go_tls.h.",
+          "target": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by _body_*.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/interface.go",
+          "purpose": "Test-package declaration: func(unsafe.Pointer,uintptr,int32)().",
+          "target": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/interface.go",
+          "sha256": "029e9c519cd43682e1987c01143250068e969f9c40c6e47e178e6c8c5aa3b09a",
+          "size": 105,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "linked call used by test/bench"
+        },
+        {
+          "artifact": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/support.go",
+          "purpose": "Kernel type definitions and hackmode/hack_* placeholders required by the body; hackmode stays zero so the real syscall path runs.",
+          "target": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/support.go",
+          "sha256": "babb482858dcb33a7bf444c847a1266d37617217b4db04f38fceed0b074dde6a",
+          "size": 162,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package target in standalone module",
+          "verification": "unsafe.Sizeof/Offsetof assertions; test asserts hackmode==0"
+        },
+        {
+          "artifact": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/madvise_test.go",
+          "purpose": "Functional test and benchmark: independent kernel-side observations, error paths and state restoration; benchmark uses a safe query/error/idempotent path.",
+          "target": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/madvise_test.go",
+          "sha256": "3efa51fc4bd524fecef4dfdcd2ddb8d111d319cb70838d04cce56669f34caf64",
+          "size": 1585,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "isolated child go test where signals/threads are involved; benchmark",
+          "verification": "TestMadvise and BenchmarkMadvise"
+        },
+        {
+          "artifact": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/go.mod",
+          "purpose": "Standalone module for the test package (no external dependencies).",
+          "target": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone/go.mod",
+          "sha256": "54aba4a614183005b327f33cb322aa8e8b9579b985072c9090b93cdde5be7eff",
+          "size": 82,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.24",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "corpus/madvise/runtime_shared/upstream/linux_biscuit/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64, arm64 in isolated/standalone.",
+          "target": "corpus/madvise/runtime_shared/upstream/linux_biscuit/run_test.go",
+          "sha256": "e74e38126b1cc4d9a45a59a46ce573d624d9a2fdcda5ab69fa0a481b934a2ffc",
+          "size": 9112,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/madvise/runtime_shared/upstream/linux_biscuit/interface.go",
+          "sha256": "b525656e8e28e4b8669bdd5c94bef4c61dfca4795ffe4f93b1d969ae5931510d",
+          "size": 324
+        },
+        {
+          "path": "corpus/madvise/runtime_shared/upstream/linux_biscuit/madvise_amd64.s",
+          "sha256": "f3752162b8dbaf4dcb52af5349dd16e63629a8d4c9879d807b70736a49a077ec",
+          "size": 575
+        },
+        {
+          "path": "corpus/madvise/runtime_shared/upstream/linux_biscuit/madvise_arm64.s",
+          "sha256": "9a8cbce15429a72990922793fe355943e7e7914802fe0948aed40073eb44b6f2",
+          "size": 498
+        },
+        {
+          "path": "corpus/madvise/runtime_shared/upstream/linux_biscuit/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453
+        }
+      ],
+      "notes": ""
+    }
+  ],
+  "notes": "Other versions in this function directory are outside batch 1 scope."
+}

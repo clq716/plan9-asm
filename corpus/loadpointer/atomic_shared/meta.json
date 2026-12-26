@@ -1,0 +1,54 @@
+{
+  "group": "loadpointer",
+  "logical": "LoadPointer",
+  "variants": [
+    {
+      "id": "v_02387182b9e5d67f",
+      "function": "LoadPointer",
+      "go_package": "atomic",
+      "projects": [
+        "mit-pdos/biscuit",
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/loadpointer/atomic_shared/upstream",
+      "test_path": "corpus/loadpointer/atomic_shared/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/loadpointer/atomic_shared/upstream/LoadPointer_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/sync/atomic",
+          "amd64_files": [
+            "src/sync/atomic/asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/sync/atomic/asm_arm64.s"
+          ]
+        },
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/sync/atomic",
+          "amd64_files": [
+            "src/sync/atomic/asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/sync/atomic/asm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/loadpointer/atomic_shared/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/loadpointer/atomic_shared/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

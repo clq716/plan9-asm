@@ -1,0 +1,60 @@
+{
+  "group": "indexbyte",
+  "logical": "IndexByte",
+  "variants": [
+    {
+      "id": "v_457926d66bc3c345",
+      "function": "IndexByte",
+      "go_package": "bytealg",
+      "projects": [
+        "cloudflare/go",
+        "seccome/Ehoney"
+      ],
+      "path": "corpus/indexbyte/cloudflare_go/upstream/linux_cloudflare_go",
+      "test_path": "corpus/indexbyte/cloudflare_go/upstream/linux_cloudflare_go/isolated",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/indexbyte/cloudflare_go/upstream/linux_cloudflare_go/IndexByte_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/internal/bytealg",
+          "amd64_files": [
+            "src/internal/bytealg/indexbyte_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/internal/bytealg/indexbyte_arm64.s"
+          ]
+        },
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/internal/bytealg",
+          "amd64_files": [
+            "tool/go/src/internal/bytealg/indexbyte_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "tool/go/src/internal/bytealg/indexbyte_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/indexbyte/cloudflare_go/arm64",
+      "status": "optimized",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/indexbyte/cloudflare_go/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/indexbyte/cloudflare_go/arm64",
+        "inputs": 22
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_d6e3bc7c9f019865"
+ ],
+ "core": "delta_byte_array.decode_offsets",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "offsets[0] = 0, offsets[i+1] = offsets[i] + prefix[i] + suffix[i] mod 2^32 for i < len(suffix); writes len(suffix)+1 uint32.",
+ "notes": "原版是标量循环，这里用 NEON 每 16 个元素一组求前缀和。n=4 时因调用开销慢于纯 Go，n=15 时持平。offsets 可与 prefix、suffix 重叠，只要至少提前一项开始。起点相同时 amd64 结果正确（先读后写），本版错误：每组最后一个和写在下一组第一项上；纯 Go 循环先写 offsets[0]=0，结果也错。先读后写的写法（错位存储或提前加载下一组）实测长输入更慢，没有采用。",
+ "survivors": {
+  "junk ldr x1": "offsets 的长度参数不使用",
+  "junk ldr x3": "prefix 的长度参数不使用",
+  "nop cmp x9, #0x4": "沿用主循环末次比较的标志：剩余不少于 4 个时最多改由标量尾部处理，结果相同"
+ },
+ "gen": [
+  {
+   "c": "csrc/offsets.c",
+   "func": "offsets_neon",
+   "sig": "func decodeByteArrayOffsets(offsets []uint32, prefix, suffix []int32)",
+   "march": "armv8.2-a",
+   "out": "decodeByteArrayOffsets_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "group": "cnsingleroundasm",
+  "logical": "CnSingleRoundAsm",
+  "variants": [
+    {
+      "id": "v_1fda907736144671",
+      "function": "CnSingleRoundAsm",
+      "go_package": "aes",
+      "projects": [
+        "Ptkatz/OrcaC2"
+      ],
+      "path": "corpus/cnsingleroundasm/orcac2_aes/upstream",
+      "test_path": "corpus/cnsingleroundasm/orcac2_aes/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Ptkatz/OrcaC2",
+          "commit": "8e11fd2cc52814bf308074c356f070e6a2fd7ee0",
+          "package_dir": "Orca_Puppet/pkg/go-engine/crypto/cryptonight/inter/aes",
+          "amd64_files": [
+            "Orca_Puppet/pkg/go-engine/crypto/cryptonight/inter/aes/cn_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Ptkatz/OrcaC2",
+          "commit": "8e11fd2cc52814bf308074c356f070e6a2fd7ee0",
+          "package_dir": "Orca_Server/pkg/go-engine/crypto/cryptonight/inter/aes",
+          "amd64_files": [
+            "Orca_Server/pkg/go-engine/crypto/cryptonight/inter/aes/cn_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/cnsingleroundasm/orcac2_aes/arm64",
+      "status": "ported",
+      "cpu": [
+        "aes"
+      ],
+      "metadata": "corpus/cnsingleroundasm/orcac2_aes/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/cnsingleroundasm/orcac2_aes/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

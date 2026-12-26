@@ -1,0 +1,38 @@
+{
+  "group": "fxsave",
+  "logical": "Fxsave",
+  "variants": [
+    {
+      "id": "v_d8da6a0a7c1f2620",
+      "function": "Fxsave",
+      "go_package": "sys",
+      "projects": [
+        "icexin/eggos"
+      ],
+      "path": "corpus/fxsave/eggos_sys/upstream",
+      "test_path": "corpus/fxsave/eggos_sys/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "icexin/eggos",
+          "commit": "78b167e4f34946b41fc39fe444bfc44133ab1ecb",
+          "package_dir": "kernel/sys",
+          "amd64_files": [
+            "kernel/sys/sys_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "FXSAVE 保存区和 x87 状态只有 x86 有。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

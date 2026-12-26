@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_421ec0a97ed0cf17"
+ ],
+ "core": "vec.cumprod.f64.g4",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "fp_reduction_order",
+ "semantics": "dst[i] = running product of s[0..i] in f64 with 4-element grouping for i < n = min(len(dst),len(s)); returns dst[:n] with cap(dst).",
+ "notes": "分组与 amd64 完全相同，逐位一致；与逐个相乘的 Go 循环舍入不同，两个元素先乘，积溢出时会得到无穷大而循环的结果有限（下溢则得到 0）（amd64 同样如此，测试含这种输入）。关键路径为每 4 个元素 2 次乘法。返回切片由 Go 包装函数构造。n<=16 时实测慢于纯 Go，n>=100 更快。dst 与 s 可以重叠，只要 dst 的起点不在 s 之后。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/cum.c",
+   "func": "cum",
+   "sig": "func cumProd(dst, s *float64, n int)",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-ffp-contract=off",
+    "-DPROD"
+   ],
+   "out": "CumProd_arm64.s"
+  }
+ ]
+}

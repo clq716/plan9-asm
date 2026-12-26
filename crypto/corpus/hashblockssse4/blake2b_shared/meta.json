@@ -1,0 +1,177 @@
+{
+  "group": "hashblockssse4",
+  "logical": "hashBlocksSSE4",
+  "variants": [
+    {
+      "id": "v_0fd7d54f9adce91b",
+      "function": "hashBlocksSSE4",
+      "go_package": "blake2b",
+      "projects": [
+        "BytomDAO/bytom",
+        "Golangltd/codeclass",
+        "eolinker/goku_lite"
+      ],
+      "path": "corpus/hashblockssse4/blake2b_shared/upstream/linux_bytom_and_2_more",
+      "test_path": "corpus/hashblockssse4/blake2b_shared/upstream/linux_bytom_and_2_more",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "BytomDAO/bytom",
+          "commit": "bbcba3df60758d507405c00a2e85a2b337da092f",
+          "package_dir": "lib/golang.org/x/crypto/blake2b",
+          "amd64_files": [
+            "lib/golang.org/x/crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "interface{}/src/golang.org/x/crypto/blake2b",
+          "amd64_files": [
+            "interface{}/src/golang.org/x/crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "eolinker/goku_lite",
+          "commit": "553e6cf2b22a981c8eb9203304aff8acee159dc2",
+          "package_dir": "pkg/mod/golang.org/x/crypto@v0.0.0-20200221231518-2aa609cf4a9d/blake2b",
+          "amd64_files": [
+            "pkg/mod/golang.org/x/crypto@v0.0.0-20200221231518-2aa609cf4a9d/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hashblockssse4/blake2b_shared/arm64/bytom_and_2_more",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/hashblockssse4/blake2b_shared/arm64/bytom_and_2_more/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hashblockssse4/blake2b_shared/arm64/bytom_and_2_more",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_066e3f461dc7de8b",
+      "function": "hashBlocksSSE4",
+      "go_package": "blake2b",
+      "projects": [
+        "cloudflare/go"
+      ],
+      "path": "corpus/hashblockssse4/blake2b_shared/upstream/linux_cloudflare_go",
+      "test_path": "corpus/hashblockssse4/blake2b_shared/upstream/linux_cloudflare_go",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/vendor/golang.org/x/crypto/blake2b",
+          "amd64_files": [
+            "src/vendor/golang.org/x/crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hashblockssse4/blake2b_shared/arm64/cloudflare_go",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/hashblockssse4/blake2b_shared/arm64/cloudflare_go/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hashblockssse4/blake2b_shared/arm64/cloudflare_go",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_7637ef38afe21982",
+      "function": "hashBlocksSSE4",
+      "go_package": "blake2b",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "golang/crypto",
+        "moby/buildkit",
+        "podman-container-tools/buildah",
+        "t8y2/motty"
+      ],
+      "path": "corpus/hashblockssse4/blake2b_shared/upstream/linux_crypto_and_4_more",
+      "test_path": "corpus/hashblockssse4/blake2b_shared/upstream/linux_crypto_and_4_more",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/golang.org/x/crypto/blake2b",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "golang/crypto",
+          "commit": "988db5b9fb6ef97414c924ef49936378bcf0ca9c",
+          "package_dir": "blake2b",
+          "amd64_files": [
+            "blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/golang.org/x/crypto/blake2b",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/golang.org/x/crypto/blake2b",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "t8y2/motty",
+          "commit": "79ee0c364ce2a5ace22179a2e2ad0ea2a36a6f85",
+          "package_dir": "third_party/golang.org/x/crypto/blake2b",
+          "amd64_files": [
+            "third_party/golang.org/x/crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hashblockssse4/blake2b_shared/arm64/crypto_and_4_more",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/hashblockssse4/blake2b_shared/arm64/crypto_and_4_more/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hashblockssse4/blake2b_shared/arm64/crypto_and_4_more",
+        "inputs": 4
+      }
+    }
+  ]
+}

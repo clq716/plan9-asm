@@ -1,0 +1,146 @@
+{
+  "directory": "corpus/memmove/runtime_shared/upstream/linux_biscuit",
+  "implementations": [
+    {
+      "implementation_id": "v_8ceeb9253d6d956e",
+      "arch": "amd64+arm64",
+      "arches_tested": [
+        "amd64",
+        "arm64"
+      ],
+      "version_path": "corpus/memmove/runtime_shared/upstream/linux_biscuit",
+      "symbol": "memmove",
+      "signature": "func(unsafe.Pointer,unsafe.Pointer,uintptr)() unsafe=unsafe",
+      "source": {
+        "project": "mit-pdos/biscuit",
+        "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+        "upstream_files": [
+          "src/runtime/memmove_amd64.s",
+          "src/runtime/memmove_arm64.s"
+        ],
+        "projects": [
+          {
+            "project": "mit-pdos/biscuit",
+            "commit": "70d8496d1d31ec332f09200184229b743d433d45"
+          }
+        ]
+      },
+      "test": "TestMemmove",
+      "benchmark": "BenchmarkMemmove64 + BenchmarkMemmove4096",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/_body_amd64.s",
+          "purpose": "Byte-identical copy of the original amd64 body corpus/memmove/runtime_shared/upstream/linux_biscuit/memmove_amd64.s inside the test package; no instruction added or removed.",
+          "target": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/_body_amd64.s",
+          "sha256": "3a486b2d78dc1ccfcf0b2960ecad498a00eb3221439d198bcf5d9a2baabbf878",
+          "size": 12492,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_amd64.s",
+          "execution_path": "module plan9.local/amd64_arm64/memmove/linux_biscuit/isolated/standalone",
+          "verification": "sha256 equals original memmove_amd64.s; not in go list SFiles"
+        },
+        {
+          "artifact": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/_body_arm64.s",
+          "purpose": "Byte-identical copy of the original arm64 body corpus/memmove/runtime_shared/upstream/linux_biscuit/memmove_arm64.s inside the test package; no instruction added or removed.",
+          "target": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/_body_arm64.s",
+          "sha256": "6810cf9fb3dfe1cb9e1e26f9193764d8d75ca8b065da7befacd545627f736279",
+          "size": 2883,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_arm64.s",
+          "execution_path": "module plan9.local/amd64_arm64/memmove/linux_biscuit/isolated/standalone",
+          "verification": "sha256 equals original memmove_arm64.s; not in go list SFiles"
+        },
+        {
+          "artifact": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/entry_amd64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·memmove ·memmove, runtime·useAVXmemmove ·useAVXmemmove, runtime·support_erms ·support_erms, then #include \"_body_amd64.s\".",
+          "target": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/entry_amd64.s",
+          "sha256": "d9f85fb408097ad31d00e09b949217b6a2e1231b4f05eb57c7cc5787e397c0e1",
+          "size": 396,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles=[entry_amd64.s]",
+          "verification": "nm/objdump standalone.memmove.abi0; required amd64 test"
+        },
+        {
+          "artifact": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/entry_arm64.s",
+          "purpose": "Namespace/compile wrapper: #define runtime·memmove ·memmove, then #include \"_body_arm64.s\".",
+          "target": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/entry_arm64.s",
+          "sha256": "def253f166c0df205d5c1d89574ecc0748124dd7850137067ed3f2a681e7e623",
+          "size": 235,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled .s; SFiles=[entry_arm64.s]",
+          "verification": "nm/objdump standalone.memmove.abi0; required arm64 test"
+        },
+        {
+          "artifact": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/interface.go",
+          "purpose": "Test-package declaration: func memmove(to, from unsafe.Pointer, n uintptr) plus the useAVXmemmove/support_erms feature-switch variables toggled by the test.",
+          "target": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/interface.go",
+          "sha256": "262f48aff5c653e2cab6d6afbc5dda7c24739e83a1b00de069e26dd1b189f906",
+          "size": 300,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package rtmemmove in standalone module",
+          "verification": "linked calls from memmove_test.go"
+        },
+        {
+          "artifact": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/memmove_test.go",
+          "purpose": "Functional test and benchmarks: {false,true}x{false,true} feature switches (AVX true only when host supports it), exhaustive lengths 0..8192 with rotating unaligned offsets and guard bytes, forward/backward/identical overlap against stdlib copy oracle; benchmarks 64B and 4096B with host-real feature flags.",
+          "target": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/memmove_test.go",
+          "sha256": "a0beca79738d83ee55041e21c8f9b570054b9fcb4d8fdc6c92367e0110d0dd15",
+          "size": 4887,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "go test in isolated/standalone; benchmarks BenchmarkMemmove64/BenchmarkMemmove4096",
+          "verification": "TestMemmove, BenchmarkMemmove64, BenchmarkMemmove4096"
+        },
+        {
+          "artifact": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/go.mod",
+          "purpose": "Standalone module for the test package (no external dependencies).",
+          "target": "corpus/memmove/runtime_shared/upstream/linux_biscuit/isolated/standalone/go.mod",
+          "sha256": "2363f99bf25acfe22b42635d516662b311a9471a878f047a7ae2c4f18718546c",
+          "size": 82,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.24",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "corpus/memmove/runtime_shared/upstream/linux_biscuit/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64 and arm64 in isolated/standalone, verifying go list SFiles/GoFiles and TestMemmove + both benchmarks.",
+          "target": "corpus/memmove/runtime_shared/upstream/linux_biscuit/run_test.go",
+          "sha256": "b305e0552a5bf1b89b0deed6517500c5fcea52516cb7588838302826e1a0ef73",
+          "size": 9622,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/memmove/runtime_shared/upstream/linux_biscuit/memmove_amd64.s",
+          "sha256": "3a486b2d78dc1ccfcf0b2960ecad498a00eb3221439d198bcf5d9a2baabbf878",
+          "size": 12492
+        },
+        {
+          "path": "corpus/memmove/runtime_shared/upstream/linux_biscuit/memmove_arm64.s",
+          "sha256": "6810cf9fb3dfe1cb9e1e26f9193764d8d75ca8b065da7befacd545627f736279",
+          "size": 2883
+        },
+        {
+          "path": "corpus/memmove/runtime_shared/upstream/linux_biscuit/interface.go",
+          "sha256": "8c3fada3f52d8845b5d60684af73742ee385ef9081780d6bc11ae102dad99a2f",
+          "size": 322
+        },
+        {
+          "path": "corpus/memmove/runtime_shared/upstream/linux_biscuit/go.mod",
+          "sha256": "d347c47ef0793cb15c934a110eded2124b98210a825f12fee0a5567666a8adb7",
+          "size": 62
+        }
+      ],
+      "notes": "Both architectures exercised on their native remote hosts. amd64 body reads runtime feature switches useAVXmemmove/support_erms; standalone binds them to package variables. arm64 body has no feature switches (the same variables exist but are unused). Old root memmove_c15_test.go and isolated/{go.mod,memmove_c15_test.go} were removed; old isolated wrapper .s and interface.go remain untouched."
+    }
+  ]
+}

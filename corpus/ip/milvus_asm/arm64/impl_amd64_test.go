@@ -1,0 +1,32 @@
+//go:build plan9_record
+
+package asm
+
+import (
+	"math"
+	"testing"
+
+	"plan9asm/internal/golden"
+)
+
+var impls = []golden.Impl[portFn]{
+	{Name: "avx+fma", Need: "avx fma", Fn: IP},
+}
+
+// TestPortOverflow: the partial sums of the original stay finite for this input,
+// those of the arm64 version do not (see impl_arm64_test.go).
+func TestPortOverflow(t *testing.T) {
+	golden.Each(t, impls, func(im golden.Impl[portFn]) {
+		x := make([]float32, 32)
+		y := make([]float32, 32)
+		for i := range y {
+			y[i] = 1
+		}
+		for i, s := range []float32{1, 1, -1, -1} {
+			x[4*i] = s * math.MaxFloat32
+		}
+		if got := im.Fn(x, y); got != 0 {
+			t.Fatalf("%s: got %v want 0", im.Name, got)
+		}
+	})
+}

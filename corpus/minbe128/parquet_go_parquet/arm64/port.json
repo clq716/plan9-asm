@@ -1,0 +1,30 @@
+{
+ "amd64": [
+  "v_d8fa935d61dce0dc"
+ ],
+ "core": "vec.min.be128",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns a 16-byte slice that points INTO data at the lexicographically smallest element (big-endian unsigned 128-bit order), or nil for empty input; writes nothing.",
+ "notes": "汇编只返回下标，由可内联的 Go 包装函数取出切片，因此汇编参数不逃逸。amd64 的 AVX-512 路径（n>=16）用错误的字节反转表 bswap128，忽略每个值下标为 9 的字节，可能返回错误的值；本实现按标量路径的正确规则比较全部 16 字节。录制用的输入把这个字节固定为 0，它参与比较的情形只在 arm64 上单独测试。有多个相同极值时返回第一个（与 amd64 标量路径一致，AVX-512 路径可能返回另一个）。前 16 个值成对无分支比较；其后每 4 个值只用一次分支排除高 8 字节都不更优的组；不能排除的组太多时（如高 8 字节全相等的小数值 decimal），随后 128 个值改为逐个比较，每个值一次分支。只用通用寄存器：换成 NEON 没有更快。高 8 字节全相等且不超过约 16 个值时比纯 Go 慢，因为前 16 个值不用分支，不依赖数据是否好预测。",
+ "survivors": {
+  "b.ne +0x148": "计数只决定何时改为逐个比较，两种比较方式结果相同",
+  "mov w15, #0x2": "计数只决定何时改为逐个比较，两种比较方式结果相同",
+  "mov w15, #0x4": "计数只决定何时改为逐个比较，两种比较方式结果相同",
+  "subs x15, x15, #0x1": "计数只决定何时改为逐个比较，两种比较方式结果相同"
+ },
+ "gen": [
+  {
+   "c": "csrc/be128.c",
+   "func": "best128",
+   "sig": "func minBE128Index(data [][16]byte) int",
+   "march": "armv8.2-a",
+   "out": "minBE128_arm64.s",
+   "cflags": [
+    "-DMIN"
+   ]
+  }
+ ]
+}

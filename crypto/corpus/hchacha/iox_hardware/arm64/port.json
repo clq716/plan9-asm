@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_85d835309b82b589",
+  "v_f9f978af18fd1c45"
+ ],
+ "core": "chacha20.hchacha",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port from draft-irtf-cfrg-xchacha; the original (Yawning Angel, AGPL-3.0) was not translated; goQuarter and goHChaCha in port_test.go from golang/crypto (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Runs the 20-round ChaCha permutation on constants | key (32 bytes) | nonce (16 bytes) and writes state words 0-3 and 12-15 (32 bytes) to dst, without adding the initial state.",
+ "notes": "上游为 AGPL-3.0，本实现按 XChaCha 草案的定义独立编写。两个 amd64 版本合并为一个函数。只算一个分组时 NEON 受依赖链延迟限制，标量四路交错更快。",
+ "survivors": {
+  "junk ldr x1, [sp, #16]": "key 的长度参数按约定不检查，C 函数没有使用",
+  "junk ldr x3, [sp, #40]": "nonce 的长度参数按约定不检查，C 函数没有使用"
+ },
+ "gen": [
+  {
+   "c": "csrc/hchacha.c",
+   "func": "hchacha",
+   "sig": "func hChaCha(key, nonce []byte, dst *byte)",
+   "march": "armv8.2-a",
+   "out": "hChaCha_arm64.s"
+  }
+ ]
+}

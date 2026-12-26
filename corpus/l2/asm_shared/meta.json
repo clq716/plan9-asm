@@ -1,0 +1,62 @@
+{
+  "group": "l2",
+  "logical": "L2",
+  "variants": [
+    {
+      "id": "v_58cf4e13d6f024a9",
+      "function": "L2",
+      "go_package": "asm",
+      "projects": [
+        "milvus-io/milvus",
+        "weaviate/weaviate"
+      ],
+      "path": "corpus/l2/asm_shared/upstream",
+      "test_path": "corpus/l2/asm_shared/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "partial",
+      "upstream_arm64_path": "corpus/l2/asm_shared/arm64/upstream/l2_sve_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "milvus-io/milvus",
+          "commit": "1b05dd5d8cad4d2355eef498f8e789765359c1e6",
+          "package_dir": "pkg/util/distance/asm",
+          "amd64_files": [
+            "pkg/util/distance/asm/l2_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "weaviate/weaviate",
+          "commit": "ecb637e4761fc935b77d83b1c1f3e2f06fb1202c",
+          "package_dir": "adapters/repos/db/vector/hnsw/distancer/asm",
+          "amd64_files": [
+            "adapters/repos/db/vector/hnsw/distancer/asm/l2_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "adapters/repos/db/vector/hnsw/distancer/asm/l2_sve_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "weaviate/weaviate",
+        "path": "corpus/l2/asm_shared/arm64/upstream/l2_sve_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/l2/asm_shared/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/l2/asm_shared/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/l2/asm_shared/arm64",
+        "inputs": 7
+      }
+    }
+  ]
+}

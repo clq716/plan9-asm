@@ -1,0 +1,76 @@
+{
+  "group": "xorbkd",
+  "logical": "xorbkd",
+  "variants": [
+    {
+      "id": "v_a9d94730459e8b7f",
+      "function": "xorbkd",
+      "go_package": "kcp",
+      "projects": [
+        "XTLS/Xray-core",
+        "master-coder-ll/v2ray-web-manager",
+        "v2fly/v2ray-core",
+        "v2ray/v2ray-core"
+      ],
+      "path": "corpus/xorbkd/v2fly_v2ray_core_and_v2ray_v2ray_core_kcp/upstream/linux_v2fly_v2ray_core_and_v2ray_v2ray_core_kcp",
+      "test_path": "corpus/xorbkd/v2fly_v2ray_core_and_v2ray_v2ray_core_kcp/upstream/linux_v2fly_v2ray_core_and_v2ray_v2ray_core_kcp",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "v2fly/v2ray-core",
+          "commit": "1d5839f89560ae1fab46679f029f092511660d24",
+          "package_dir": "transport/internet/kcp",
+          "amd64_files": [
+            "transport/internet/kcp/xor_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "v2ray/v2ray-core",
+          "commit": "d80440f3d57b45c829dbf513306f7adf9a0f3f76",
+          "package_dir": "transport/internet/kcp",
+          "amd64_files": [
+            "transport/internet/kcp/xor_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "master-coder-ll/v2ray-web-manager",
+          "commit": "bb5e32c3820b269381aa5bf80ac259b3783fac59",
+          "package_dir": "v2ray-jdk/src/main/proto/v2ray.com/core/transport/internet/kcp",
+          "amd64_files": [
+            "v2ray-jdk/src/main/proto/v2ray.com/core/transport/internet/kcp/xor_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "XTLS/Xray-core",
+          "commit": "a352b7807651abd31eb14f02306c0b2a1314d010",
+          "package_dir": "transport/internet/finalmask/mkcp/original",
+          "amd64_files": [
+            "transport/internet/finalmask/mkcp/original/xor_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/xorbkd/v2fly_v2ray_core_and_v2ray_v2ray_core_kcp/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/xorbkd/v2fly_v2ray_core_and_v2ray_v2ray_core_kcp/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/xorbkd/v2fly_v2ray_core_and_v2ray_v2ray_core_kcp/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "group": "countnewlines",
+  "logical": "countNewlines",
+  "variants": [
+    {
+      "id": "v_c507520c197dad01",
+      "function": "countNewlines",
+      "go_package": "main",
+      "projects": [
+        "svent/sift"
+      ],
+      "path": "corpus/countnewlines/sift_main/upstream",
+      "test_path": "corpus/countnewlines/sift_main/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "svent/sift",
+          "commit": "76db109f2aeac08d9ca1d29999dd1a6272f7051c",
+          "package_dir": ".",
+          "amd64_files": [
+            "matching_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/countnewlines/sift_main/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/countnewlines/sift_main/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/countnewlines/sift_main/arm64",
+        "inputs": 6
+      }
+    }
+  ]
+}

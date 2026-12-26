@@ -1,0 +1,247 @@
+{
+  "directory": "corpus/secreteraseregisters/tango/upstream",
+  "implementations": [
+    {
+      "implementation_id": "v_98f3c0e487683257",
+      "arch": "amd64+arm64",
+      "arches_tested": [
+        "amd64",
+        "arm64"
+      ],
+      "version_path": "corpus/secreteraseregisters/tango/upstream/linux_tango",
+      "symbol": "secretEraseRegisters",
+      "signature": "func()()",
+      "source": {
+        "project": "bytedance/tango",
+        "commit": "0651925c",
+        "upstream_files": [
+          "src/runtime/secret_amd64.s",
+          "src/runtime/secret_arm64.s"
+        ],
+        "projects": [
+          {
+            "project": "bytedance/tango",
+            "commit": "0651925c"
+          }
+        ],
+        "companion_mcall_source": "upstream bytedance/tango src/runtime/secret_{amd64,arm64}.s (second TEXT verbatim in support_mcall_{amd64,arm64}.s)"
+      },
+      "test": "TestSecretEraseRegisters",
+      "benchmark": "BenchmarkSecretEraseRegisters",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/_body_amd64.s",
+          "purpose": "Byte-identical copy of the original amd64 body corpus/secreteraseregisters/tango/upstream/linux_tango/secretEraseRegisters_amd64.s inside the test package.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/_body_amd64.s",
+          "sha256": "7c1d8f23df2faa9acdd24ba79a6f9c8a0a6715553c0841c79399abe390e2d896",
+          "size": 781,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_amd64.s",
+          "execution_path": "module plan9.local/amd64_arm64/secretEraseRegisters/linux_tango/isolated/standalone",
+          "verification": "sha256 equals original secretEraseRegisters_amd64.s"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/_body_arm64.s",
+          "purpose": "Byte-identical copy of the original arm64 body corpus/secreteraseregisters/tango/upstream/linux_tango/secretEraseRegisters_arm64.s inside the test package.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/_body_arm64.s",
+          "sha256": "498022b649d3d71c6e937873613fa6cdb79824cfbe101cc257ee382666bab2cc",
+          "size": 323,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_arm64.s",
+          "execution_path": "module plan9.local/amd64_arm64/secretEraseRegisters/linux_tango/isolated/standalone",
+          "verification": "sha256 equals original secretEraseRegisters_arm64.s"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/entry_amd64.s",
+          "purpose": "Isolated entry: #include \"_body_amd64.s\" (original symbol is already package-local).",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/entry_amd64.s",
+          "sha256": "0b20d0d2eb5cfd2d647b76f42701f06dd34924c61a9e9c581f82078caffb90d7",
+          "size": 249,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles include entry_amd64.s",
+          "verification": "nm/objdump standalone.secretEraseRegisters.abi0"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/entry_arm64.s",
+          "purpose": "Isolated entry: #include \"_body_arm64.s\".",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/entry_arm64.s",
+          "sha256": "e6d2a6f6a4387271e5891fb06ec234da7f088849152c046be60fb11f04713628",
+          "size": 161,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled .s; SFiles include entry_arm64.s",
+          "verification": "nm/objdump standalone.secretEraseRegisters.abi0"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/support_mcall_amd64.s",
+          "purpose": "Companion ·secretEraseRegistersMcall(SB) restored verbatim from upstream bytedance/tango src/runtime/secret_amd64.s (instructions unchanged; header includes added). References internal/cpu.X86 via go_asm.h constants.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/support_mcall_amd64.s",
+          "sha256": "3b16d2d02f25cde53bf85d3fcda30bd34fb423b6d352b6487c25f7773ba179eb",
+          "size": 2050,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles include support_mcall_amd64.s",
+          "verification": "go_asm.h constants offsetX86HasAVX/AVX512; nm/objdump standalone.secretEraseRegistersMcall.abi0"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/support_mcall_arm64.s",
+          "purpose": "Companion ·secretEraseRegistersMcall(SB) restored verbatim from upstream bytedance/tango src/runtime/secret_arm64.s.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/support_mcall_arm64.s",
+          "sha256": "4e5597ba0c87cac4386820338838dc93ca7e426b1204d190c3b570cbd99c301c",
+          "size": 1885,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled .s; SFiles include support_mcall_arm64.s",
+          "verification": "nm/objdump standalone.secretEraseRegistersMcall.abi0"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/probe_amd64.s",
+          "purpose": "Test trampoline probeErase(out *uint64): sets non-zero sentinels in caller-saved GP and XMM0..XMM15, CALLs secretEraseRegisters, records post-call registers plus BP/SP/g before/after.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/probe_amd64.s",
+          "sha256": "ef9dec6f8fff242f9c0d6c6c48fe39ed5d16ab4815eabdf4411d83de40eb4965",
+          "size": 4059,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled test support .s; SFiles include probe_amd64.s",
+          "verification": "probe assertions in probe_amd64_test.go"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/probe_arm64.s",
+          "purpose": "Test trampoline probeErase(out *uint64): sets non-zero sentinels in R0-R17,R19-R27 and V0..V31, CALLs secretEraseRegisters, records post-call registers plus g/BP/SP before/after.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/probe_arm64.s",
+          "sha256": "d17d8f6fb40dfde0a7d150fb0b45701ccf3f33611111d5d810768e9fc511fc36",
+          "size": 9189,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled test support .s; SFiles include probe_arm64.s",
+          "verification": "probe assertions in probe_arm64_test.go"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/cpuflag_amd64.s",
+          "purpose": "Test helper reading internal/cpu.X86+const_offsetX86HasAVX/AVX512 bytes so TestCPUFlagOffset can validate the go_asm.h offsets against Linux cpuinfo.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/cpuflag_amd64.s",
+          "sha256": "81390fa4b2927f65047d1f43b2596bfa45b2e7952720651237e2a80a48e8fa3c",
+          "size": 523,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled test support .s; SFiles include cpuflag_amd64.s",
+          "verification": "TestCPUFlagOffset"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/support_amd64.go",
+          "purpose": "Declares offsetX86HasAVX=66 and offsetX86HasAVX512=69 (Go 1.26.10 internal/cpu.X86 layout), plus cpuAVXFlag/cpuAVX512Flag declarations.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/support_amd64.go",
+          "sha256": "8abe7d77c3044f2438cd02d4aa25b9967d7c645258006e53981d9581aed86157",
+          "size": 402,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "amd64",
+          "execution_path": "package rtsecret in standalone module",
+          "verification": "go_asm.h const_offsetX86HasAVX/AVX512; TestCPUFlagOffset cross-check"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/interface.go",
+          "purpose": "Test-package declarations: func secretEraseRegisters() and func probeErase(out *uint64).",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/interface.go",
+          "sha256": "9ca5f3d15295b0f715dae74f0caf11776ae3c82de35a37c836267d1bccc34d51",
+          "size": 378,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package rtsecret in standalone module",
+          "verification": "linked calls from tests/benchmark"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/secretEraseRegisters_test.go",
+          "purpose": "Functional test invoking probeErase and asserting all cleared registers plus preserved BP/SP/g; benchmark loops secretEraseRegisters directly.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/secretEraseRegisters_test.go",
+          "sha256": "7fde0b09387616326d887ff3e840c0cbbfc4ccadfc8221ca1c47acc2d0089eb2",
+          "size": 247,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "go test in isolated/standalone; BenchmarkSecretEraseRegisters",
+          "verification": "TestSecretEraseRegisters and BenchmarkSecretEraseRegisters"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/probe_amd64_test.go",
+          "purpose": "amd64 assertions: AX..R15 and XMM0..XMM15 zero; BP/SP/g(R14) unchanged.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/probe_amd64_test.go",
+          "sha256": "663cfe86f0101b89778c95b4b9b2dfb49283a28624bb68deba3ffd790e9af194",
+          "size": 1498,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file; amd64",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "TestSecretEraseRegisters"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/probe_arm64_test.go",
+          "purpose": "arm64 assertions: R0-R17,R19-R27 and V0..V31 zero; g(R28)/BP(R29)/SP(R31) unchanged.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/probe_arm64_test.go",
+          "sha256": "ced65dd978c92cc65ec47cb2b2a8c48250889994215b3201b25185bad780e05d",
+          "size": 1583,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file; arm64",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "TestSecretEraseRegisters"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/cpuflag_amd64_test.go",
+          "purpose": "Cross-checks internal/cpu.X86 HasAVX/HasAVX512 bytes against Linux /proc/cpuinfo flags.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/cpuflag_amd64_test.go",
+          "sha256": "f94050296709baa255adee98d651ed255a24ae3078e7009bba1a756d63b7ff71",
+          "size": 1156,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file; amd64",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "TestCPUFlagOffset"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/go.mod",
+          "purpose": "Standalone module for the test package (no external dependencies).",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/isolated/standalone/go.mod",
+          "sha256": "077cfb5d959360c4cb842744805c166231f5f901ec5527145eb64126aadbb770",
+          "size": 93,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.24",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "corpus/secreteraseregisters/tango/upstream/linux_tango/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64 and arm64 in isolated/standalone.",
+          "target": "corpus/secreteraseregisters/tango/upstream/linux_tango/run_test.go",
+          "sha256": "7a1bf77264ac0385702d9d8d9d8ba1ea58ef87375b7a473cdda2d448fed30afb",
+          "size": 9364,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/secreteraseregisters/tango/upstream/linux_tango/secretEraseRegisters_amd64.s",
+          "sha256": "7c1d8f23df2faa9acdd24ba79a6f9c8a0a6715553c0841c79399abe390e2d896",
+          "size": 781
+        },
+        {
+          "path": "corpus/secreteraseregisters/tango/upstream/linux_tango/secretEraseRegisters_arm64.s",
+          "sha256": "498022b649d3d71c6e937873613fa6cdb79824cfbe101cc257ee382666bab2cc",
+          "size": 323
+        },
+        {
+          "path": "corpus/secreteraseregisters/tango/upstream/linux_tango/interface.go",
+          "sha256": "a946d8499d78b76ae8ebe3e7082c511602518501bddf924449ab8889c8c8276e",
+          "size": 232
+        },
+        {
+          "path": "corpus/secreteraseregisters/tango/upstream/linux_tango/go.mod",
+          "sha256": "88817a207387412cf5e8c3df4f36b149db3d3bc666552d15e88fb16fa565a5b6",
+          "size": 73
+        }
+      ],
+      "notes": "Original secretEraseRegisters_{amd64,arm64}.s and interface.go are untouched. Upstream companion secretEraseRegistersMcall is restored in support_mcall_{amd64,arm64}.s; amd64 validates internal/cpu.X86 AVX/AVX512 offsets with go_asm.h constants and TestCPUFlagOffset."
+    }
+  ],
+  "notes": "Batch 2 (Step 2.2) covers the linux_tango implementation on amd64 and arm64."
+}

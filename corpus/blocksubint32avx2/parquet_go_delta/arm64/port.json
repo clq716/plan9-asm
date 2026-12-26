@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_17a4960939ed5bf0"
+ ],
+ "core": "vec.sub_scalar.i32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "In place on 128 int32: block[i] = block[i] - value with wrap-around; writes exactly 512 bytes.",
+ "notes": "函数名中的 AVX2 改为 NEON。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/sub32.c",
+   "func": "sub32_neon",
+   "sig": "func blockSubInt32NEON(block *[blockSize]int32, value int32)",
+   "march": "armv8.2-a",
+   "out": "blockSubInt32NEON_arm64.s"
+  }
+ ]
+}

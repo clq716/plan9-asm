@@ -1,0 +1,68 @@
+{
+  "group": "fp384add",
+  "logical": "fp384Add",
+  "variants": [
+    {
+      "id": "v_bcf7966b8d0dde2d",
+      "function": "fp384Add",
+      "go_package": "p384",
+      "projects": [
+        "cloudflare/circl",
+        "cloudflare/go",
+        "qtgolang/SunnyNet"
+      ],
+      "path": "corpus/fp384add/circl_and_cloudflare_go/upstream/linux_circl_and_cloudflare_go",
+      "test_path": "corpus/fp384add/circl_and_cloudflare_go/upstream/linux_circl_and_cloudflare_go",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/fp384add/circl_and_cloudflare_go/upstream/linux_circl_and_cloudflare_go/fp384Add_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "cloudflare/circl",
+          "commit": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+          "package_dir": "ecc/p384",
+          "amd64_files": [
+            "ecc/p384/arith_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "ecc/p384/arith_arm64.s"
+          ]
+        },
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/vendor/github.com/cloudflare/circl/ecc/p384",
+          "amd64_files": [
+            "src/vendor/github.com/cloudflare/circl/ecc/p384/arith_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/vendor/github.com/cloudflare/circl/ecc/p384/arith_arm64.s"
+          ]
+        },
+        {
+          "project": "qtgolang/SunnyNet",
+          "commit": "c17568ae9e0d78fd2a9c6a13664cd9960ae94839",
+          "package_dir": "src/tlsClient/circl/ecc/p384",
+          "amd64_files": [
+            "src/tlsClient/circl/ecc/p384/arith_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/tlsClient/circl/ecc/p384/arith_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/fp384add/circl_and_cloudflare_go/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/fp384add/circl_and_cloudflare_go/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

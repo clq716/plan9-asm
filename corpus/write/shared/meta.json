@@ -1,0 +1,74 @@
+{
+  "group": "write",
+  "logical": "Write",
+  "variants": [
+    {
+      "id": "v_95cffde3a27a6cab",
+      "function": "Write",
+      "go_package": "barrier",
+      "projects": [
+        "hanwen/go-fuse"
+      ],
+      "path": "corpus/write/shared/upstream/linux_go_fuse_barrier",
+      "test_path": "corpus/write/shared/upstream/linux_go_fuse_barrier",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/write/shared/upstream/linux_go_fuse_barrier/Write_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "hanwen/go-fuse",
+          "commit": "26d941ecd30ed941b0898e781bb04b7318f242fc",
+          "package_dir": "internal/barrier",
+          "amd64_files": [
+            "internal/barrier/barrier_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/barrier/barrier_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/write/shared/arm64/go_fuse_barrier",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/write/shared/arm64/go_fuse_barrier/opt.json",
+      "baseline": null,
+      "benchmark": null
+    },
+    {
+      "id": "v_c2d12693a3fe9125",
+      "function": "Write",
+      "go_package": "reg",
+      "projects": [
+        "usbarmory/tamago"
+      ],
+      "path": "corpus/write/shared/upstream/linux_tamago_reg",
+      "test_path": "corpus/write/shared/upstream/linux_tamago_reg",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/write/shared/upstream/linux_tamago_reg/Write_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "usbarmory/tamago",
+          "commit": "2c54d231b125835816e567649882686739ebf982",
+          "package_dir": "internal/reg",
+          "amd64_files": [
+            "internal/reg/reg_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/reg/reg_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/write/shared/arm64/tamago_reg",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/write/shared/arm64/tamago_reg/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

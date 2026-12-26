@@ -1,0 +1,46 @@
+{
+  "group": "encodesnappybetterblockasm8b",
+  "logical": "encodeSnappyBetterBlockAsm8B",
+  "variants": [
+    {
+      "id": "v_b949a0961a8d6469",
+      "function": "encodeSnappyBetterBlockAsm8B",
+      "go_package": "s2",
+      "projects": [
+        "klauspost/compress"
+      ],
+      "path": "corpus/encodesnappybetterblockasm8b/compress_s2/upstream",
+      "test_path": "corpus/encodesnappybetterblockasm8b/compress_s2/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/encodesnappybetterblockasm8b/compress_s2/upstream/encodeSnappyBetterBlockAsm8B_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "klauspost/compress",
+          "commit": "47aca017e71425e6c528438d41a755926da2198f",
+          "package_dir": "s2",
+          "amd64_files": [
+            "s2/encodeblock_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "s2/encodeblock_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/encodesnappybetterblockasm8b/compress_s2/arm64",
+      "status": "optimized",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/encodesnappybetterblockasm8b/compress_s2/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/encodesnappybetterblockasm8b/compress_s2/arm64",
+        "inputs": 12
+      }
+    }
+  ]
+}

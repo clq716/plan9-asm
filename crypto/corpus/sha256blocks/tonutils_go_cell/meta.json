@@ -1,0 +1,47 @@
+{
+  "group": "sha256blocks",
+  "logical": "sha256Blocks",
+  "variants": [
+    {
+      "id": "v_dc5ae0c282fc5d84",
+      "function": "sha256Blocks",
+      "go_package": "cell",
+      "projects": [
+        "xssnick/tonutils-go"
+      ],
+      "path": "corpus/sha256blocks/tonutils_go_cell/upstream",
+      "test_path": "corpus/sha256blocks/tonutils_go_cell/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sha256blocks/tonutils_go_cell/upstream/sha256Blocks_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "xssnick/tonutils-go",
+          "commit": "b4dc4a3234723f3ae8618baa25402e4882c470f5",
+          "package_dir": "tvm/cell",
+          "amd64_files": [
+            "tvm/cell/cell_sha256_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "tvm/cell/cell_sha256_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sha256blocks/tonutils_go_cell/arm64",
+      "status": "optimized",
+      "cpu": [
+        "sha1",
+        "sha2"
+      ],
+      "metadata": "corpus/sha256blocks/tonutils_go_cell/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sha256blocks/tonutils_go_cell/arm64",
+        "inputs": 15
+      }
+    }
+  ]
+}

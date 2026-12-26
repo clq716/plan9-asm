@@ -1,0 +1,40 @@
+{
+  "group": "write8",
+  "logical": "Write8",
+  "variants": [
+    {
+      "id": "v_9cec66ea08b1a80f",
+      "function": "Write8",
+      "go_package": "reg",
+      "projects": [
+        "usbarmory/tamago"
+      ],
+      "path": "corpus/write8/tamago_reg/upstream",
+      "test_path": "corpus/write8/tamago_reg/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/write8/tamago_reg/upstream/Write8_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "usbarmory/tamago",
+          "commit": "2c54d231b125835816e567649882686739ebf982",
+          "package_dir": "internal/reg",
+          "amd64_files": [
+            "internal/reg/reg_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/reg/reg_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/write8/tamago_reg/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/write8/tamago_reg/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

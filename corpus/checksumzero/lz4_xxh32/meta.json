@@ -1,0 +1,44 @@
+{
+  "group": "checksumzero",
+  "logical": "ChecksumZero",
+  "variants": [
+    {
+      "id": "v_dc482fc5a4ae8260",
+      "function": "ChecksumZero",
+      "go_package": "xxh32",
+      "projects": [
+        "pierrec/lz4"
+      ],
+      "path": "corpus/checksumzero/lz4_xxh32/upstream",
+      "test_path": "corpus/checksumzero/lz4_xxh32/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/checksumzero/lz4_xxh32/upstream/ChecksumZero_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "pierrec/lz4",
+          "commit": "ef1400d4a4562151776559ee47da90e4c0253135",
+          "package_dir": "internal/xxh32",
+          "amd64_files": [
+            "internal/xxh32/xxh32zero_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/xxh32/xxh32zero_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/checksumzero/lz4_xxh32/arm64",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/checksumzero/lz4_xxh32/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/checksumzero/lz4_xxh32/arm64",
+        "inputs": 28
+      }
+    }
+  ]
+}

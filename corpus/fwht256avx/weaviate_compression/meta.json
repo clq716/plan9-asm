@@ -1,0 +1,49 @@
+{
+  "group": "fwht256avx",
+  "logical": "fwht256AVX",
+  "variants": [
+    {
+      "id": "v_2867f1f3dad3be4b",
+      "function": "fwht256AVX",
+      "go_package": "compression",
+      "projects": [
+        "weaviate/weaviate"
+      ],
+      "path": "corpus/fwht256avx/weaviate_compression/upstream",
+      "test_path": "corpus/fwht256avx/weaviate_compression/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/fwht256avx/weaviate_compression/arm64/upstream/fwht_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "weaviate/weaviate",
+          "commit": "ecb637e4761fc935b77d83b1c1f3e2f06fb1202c",
+          "package_dir": "entities/vectorindex/compression",
+          "amd64_files": [
+            "entities/vectorindex/compression/fast_rotation_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "entities/vectorindex/compression/fast_rotation_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "weaviate/weaviate",
+        "path": "corpus/fwht256avx/weaviate_compression/arm64/upstream/fwht_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/fwht256avx/weaviate_compression/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/fwht256avx/weaviate_compression/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/fwht256avx/weaviate_compression/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

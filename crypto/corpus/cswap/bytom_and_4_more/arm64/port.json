@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_642ec5f060cbf99d"
+ ],
+ "core": "limbs.cswap",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Exchange the bits selected by -v between bytes 0..79 and 80..159 at inout (all of them for v == 1, none for v == 0); constant time, always writes 160 bytes.",
+ "notes": "参数声明为 *[5]uint64，实际读写 160 字节（[4][5]uint64），与 amd64 相同。v 为 0、1 以外的值时按 -v 的位交换，与 amd64 的掩码 ^(v-1) 相同，这些输入也进录制。",
+ "survivors": {},
+ "gen": []
+}

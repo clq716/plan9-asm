@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_1901950bf3bc7a1b"
+ ],
+ "core": "poly1305.sum",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; goBlocks in port_test.go and the declaration in decl_arm64.go from golang/crypto (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "One-shot Poly1305: clamps r from key[0:16], absorbs m, fully reduces, adds key[16:32], writes the 16-byte tag.",
+ "notes": "短输入用 64 位乘法逐个分组计算，依赖链决定了速度；不小于 256 字节时改用 NEON，26 位分段，乘以 r 的四次方和八次方，每轮 128 字节只约减一次，下一轮前四个分组的乘积提前到本轮约减期间计算。循环的指令顺序和寄存器由 csrc/sched.py 排好（结果固定，写入 csrc/loop.h，修改算法后要重新运行）。没有依赖密钥或数据的分支和查表；r 的各次方会留在栈上。内核与 corpus/update/crypto_and_7_more/arm64 相同。标签完全约减，与 amd64 逐位相同。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/sum.c",
+   "func": "poly1305_sum",
+   "sig": "func poly1305(out *[16]byte, m *byte, mlen uint64, key *[32]byte)",
+   "march": "armv8.2-a",
+   "out": "poly1305_arm64.s"
+  }
+ ]
+}

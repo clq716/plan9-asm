@@ -1,0 +1,3 @@
+module plan9asm/corpus/fn__init_odd_backslash_sequences_avx512/simdjson_go_simdjson/upstream
+
+go 1.24

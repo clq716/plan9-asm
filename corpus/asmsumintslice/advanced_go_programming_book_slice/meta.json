@@ -1,0 +1,43 @@
+{
+  "group": "asmsumintslice",
+  "logical": "AsmSumIntSlice",
+  "variants": [
+    {
+      "id": "v_902467b073eaf95c",
+      "function": "AsmSumIntSlice",
+      "go_package": "slice",
+      "projects": [
+        "chai2010/advanced-go-programming-book"
+      ],
+      "path": "corpus/asmsumintslice/advanced_go_programming_book_slice/upstream",
+      "test_path": "corpus/asmsumintslice/advanced_go_programming_book_slice/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "chai2010/advanced-go-programming-book",
+          "commit": "4447d098a22be363b6d3f1c202b6f887982962dd",
+          "package_dir": "examples/ch3.x/slice",
+          "amd64_files": [
+            "examples/ch3.x/slice/slice_asm_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/asmsumintslice/advanced_go_programming_book_slice/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/asmsumintslice/advanced_go_programming_book_slice/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/asmsumintslice/advanced_go_programming_book_slice/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

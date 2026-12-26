@@ -1,0 +1,41 @@
+{
+  "group": "decompress4x_8b_main_loop_amd64",
+  "logical": "decompress4x_8b_main_loop_amd64",
+  "variants": [
+    {
+      "id": "v_c65339d1eef6033b",
+      "function": "decompress4x_8b_main_loop_amd64",
+      "go_package": "huff0",
+      "projects": [
+        "ccfos/huatuo"
+      ],
+      "path": "corpus/decompress4x_8b_main_loop_amd64/huatuo_huff0/upstream",
+      "test_path": "corpus/decompress4x_8b_main_loop_amd64/huatuo_huff0/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "ccfos/huatuo",
+          "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/decompress4x_8b_main_loop_amd64/huatuo_huff0/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/decompress4x_8b_main_loop_amd64/huatuo_huff0/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/decompress4x_8b_main_loop_amd64/huatuo_huff0/arm64",
+        "inputs": 3
+      }
+    }
+  ]
+}

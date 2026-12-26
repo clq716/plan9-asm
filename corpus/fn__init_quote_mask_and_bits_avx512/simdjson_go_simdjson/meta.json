@@ -1,0 +1,43 @@
+{
+  "group": "fn__init_quote_mask_and_bits_avx512",
+  "logical": "__init_quote_mask_and_bits_avx512",
+  "variants": [
+    {
+      "id": "v_4cfb9dafb9ebc621",
+      "function": "__init_quote_mask_and_bits_avx512",
+      "go_package": "simdjson",
+      "projects": [
+        "minio/simdjson-go"
+      ],
+      "path": "corpus/fn__init_quote_mask_and_bits_avx512/simdjson_go_simdjson/upstream",
+      "test_path": "corpus/fn__init_quote_mask_and_bits_avx512/simdjson_go_simdjson/upstream/isolated",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "minio/simdjson-go",
+          "commit": "20f0d8f7fb4b83073553b8e6ae82e3cb9700c92b",
+          "package_dir": ".",
+          "amd64_files": [
+            "find_quote_mask_and_bits_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/fn__init_quote_mask_and_bits_avx512/simdjson_go_simdjson/arm64",
+      "status": "ported",
+      "cpu": [
+        "pmull"
+      ],
+      "metadata": "corpus/fn__init_quote_mask_and_bits_avx512/simdjson_go_simdjson/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/fn__init_quote_mask_and_bits_avx512/simdjson_go_simdjson/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

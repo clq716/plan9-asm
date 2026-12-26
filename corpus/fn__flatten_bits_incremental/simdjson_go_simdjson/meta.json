@@ -1,0 +1,44 @@
+{
+  "group": "fn__flatten_bits_incremental",
+  "logical": "__flatten_bits_incremental",
+  "variants": [
+    {
+      "id": "v_e2b00f7ff9842dd7",
+      "function": "__flatten_bits_incremental",
+      "go_package": "simdjson",
+      "projects": [
+        "minio/simdjson-go"
+      ],
+      "path": "corpus/fn__flatten_bits_incremental/simdjson_go_simdjson/upstream",
+      "test_path": "corpus/fn__flatten_bits_incremental/simdjson_go_simdjson/upstream/isolated",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "minio/simdjson-go",
+          "commit": "20f0d8f7fb4b83073553b8e6ae82e3cb9700c92b",
+          "package_dir": ".",
+          "amd64_files": [
+            "flatten_bits_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/fn__flatten_bits_incremental/simdjson_go_simdjson/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve",
+        "pmull"
+      ],
+      "metadata": "corpus/fn__flatten_bits_incremental/simdjson_go_simdjson/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/fn__flatten_bits_incremental/simdjson_go_simdjson/arm64",
+        "inputs": 12
+      }
+    }
+  ]
+}

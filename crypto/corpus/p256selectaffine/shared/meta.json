@@ -1,0 +1,140 @@
+{
+  "group": "p256selectaffine",
+  "logical": "p256SelectAffine",
+  "variants": [
+    {
+      "id": "v_fd53936503ed0755",
+      "function": "p256SelectAffine",
+      "go_package": "nistec",
+      "projects": [
+        "cloudflare/go"
+      ],
+      "path": "corpus/p256selectaffine/shared/upstream/linux_cloudflare_go_nistec",
+      "test_path": "corpus/p256selectaffine/shared/upstream/linux_cloudflare_go_nistec",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/p256selectaffine/shared/upstream/linux_tango_nistec/body/p256SelectAffine_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/crypto/internal/nistec",
+          "amd64_files": [
+            "src/crypto/internal/nistec/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/internal/nistec/p256_asm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/p256selectaffine/shared/arm64/cloudflare_go_nistec",
+      "status": "optimized",
+      "cpu": [
+        "sha3"
+      ],
+      "metadata": "corpus/p256selectaffine/shared/arm64/cloudflare_go_nistec/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/p256selectaffine/shared/arm64/cloudflare_go_nistec",
+        "inputs": 2
+      }
+    },
+    {
+      "id": "v_1317131e3d68152a",
+      "function": "p256SelectAffine",
+      "go_package": "sm2ec",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/p256selectaffine/shared/upstream/linux_gmsm_sm2ec",
+      "test_path": "corpus/p256selectaffine/shared/upstream/linux_gmsm_sm2ec",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/p256selectaffine/shared/upstream/linux_gmsm_sm2ec/p256SelectAffine_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/sm2ec",
+          "amd64_files": [
+            "internal/sm2ec/p256_common_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/sm2ec/p256_asm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/p256selectaffine/shared/arm64/gmsm_sm2ec",
+      "status": "optimized",
+      "cpu": [
+        "sha3"
+      ],
+      "metadata": "corpus/p256selectaffine/shared/arm64/gmsm_sm2ec/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/p256selectaffine/shared/arm64/gmsm_sm2ec",
+        "inputs": 2
+      }
+    },
+    {
+      "id": "v_e3d7cd32d8da496c",
+      "function": "p256SelectAffine",
+      "go_package": "nistec",
+      "projects": [
+        "bytedance/tango",
+        "golang/go"
+      ],
+      "path": "corpus/p256selectaffine/shared/upstream/linux_tango_nistec",
+      "test_path": "corpus/p256selectaffine/shared/upstream/linux_tango_nistec",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/p256selectaffine/shared/upstream/linux_tango_nistec/body/p256SelectAffine_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/crypto/internal/fips140/nistec",
+          "amd64_files": [
+            "src/crypto/internal/fips140/nistec/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/internal/fips140/nistec/p256_asm_arm64.s"
+          ]
+        },
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/crypto/internal/fips140/nistec",
+          "amd64_files": [
+            "src/crypto/internal/fips140/nistec/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/internal/fips140/nistec/p256_asm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/p256selectaffine/shared/arm64/tango_nistec",
+      "status": "optimized",
+      "cpu": [
+        "sha3"
+      ],
+      "metadata": "corpus/p256selectaffine/shared/arm64/tango_nistec/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/p256selectaffine/shared/arm64/tango_nistec",
+        "inputs": 2
+      }
+    }
+  ]
+}

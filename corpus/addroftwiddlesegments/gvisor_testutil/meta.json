@@ -1,0 +1,48 @@
+{
+  "group": "addroftwiddlesegments",
+  "logical": "AddrOfTwiddleSegments",
+  "variants": [
+    {
+      "id": "v_b62a6993cfc54724",
+      "function": "AddrOfTwiddleSegments",
+      "go_package": "testutil",
+      "projects": [
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/addroftwiddlesegments/gvisor_testutil/upstream",
+      "test_path": "corpus/addroftwiddlesegments/gvisor_testutil/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/sentry/platform/kvm/testutil",
+          "amd64_files": [
+            "pkg/sentry/platform/kvm/testutil/testutil_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/sentry/platform/slimvm/testutil",
+          "amd64_files": [
+            "pkg/sentry/platform/slimvm/testutil/testutil_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "目标函数读取 FS 和 GS 段基址，它们只有 x86 有。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

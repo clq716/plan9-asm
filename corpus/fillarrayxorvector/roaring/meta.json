@@ -1,0 +1,43 @@
+{
+  "group": "fillarrayxorvector",
+  "logical": "fillArrayXORVector",
+  "variants": [
+    {
+      "id": "v_a507b445a48c4363",
+      "function": "fillArrayXORVector",
+      "go_package": "roaring",
+      "projects": [
+        "RoaringBitmap/roaring"
+      ],
+      "path": "corpus/fillarrayxorvector/roaring/upstream",
+      "test_path": "corpus/fillarrayxorvector/roaring/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "RoaringBitmap/roaring",
+          "commit": "ac94a9f6742f1f546b5363d0fdd8ad81e66d78bd",
+          "package_dir": ".",
+          "amd64_files": [
+            "fillarray_vbmi2_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/fillarrayxorvector/roaring/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/fillarrayxorvector/roaring/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/fillarrayxorvector/roaring/arm64",
+        "inputs": 7
+      }
+    }
+  ]
+}

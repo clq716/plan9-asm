@@ -1,0 +1,41 @@
+{
+  "group": "copyresultsby8",
+  "logical": "copyResultsBy8",
+  "variants": [
+    {
+      "id": "v_6af51f2ace3b4a66",
+      "function": "copyResultsBy8",
+      "go_package": "sm3",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/copyresultsby8/gmsm_sm3/upstream",
+      "test_path": "corpus/copyresultsby8/gmsm_sm3/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/sm3",
+          "amd64_files": [
+            "internal/sm3/sm3blocks_avx2_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/copyresultsby8/gmsm_sm3/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/copyresultsby8/gmsm_sm3/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/copyresultsby8/gmsm_sm3/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

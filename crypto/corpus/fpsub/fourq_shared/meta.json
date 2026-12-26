@@ -1,0 +1,52 @@
+{
+  "group": "fpsub",
+  "logical": "fpSub",
+  "variants": [
+    {
+      "id": "v_1e7c2fdfb1f117fb",
+      "function": "fpSub",
+      "go_package": "fourq",
+      "projects": [
+        "cloudflare/circl",
+        "qtgolang/SunnyNet"
+      ],
+      "path": "corpus/fpsub/fourq_shared/upstream",
+      "test_path": "corpus/fpsub/fourq_shared/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/circl",
+          "commit": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+          "package_dir": "ecc/fourq",
+          "amd64_files": [
+            "ecc/fourq/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "qtgolang/SunnyNet",
+          "commit": "c17568ae9e0d78fd2a9c6a13664cd9960ae94839",
+          "package_dir": "src/tlsClient/circl/ecc/fourq",
+          "amd64_files": [
+            "src/tlsClient/circl/ecc/fourq/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/fpsub/fourq_shared/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/fpsub/fourq_shared/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/fpsub/fourq_shared/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

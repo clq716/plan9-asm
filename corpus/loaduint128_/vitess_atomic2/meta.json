@@ -1,0 +1,46 @@
+{
+  "group": "loaduint128_",
+  "logical": "loadUint128_",
+  "variants": [
+    {
+      "id": "v_42fc77ebcfc8f039",
+      "function": "loadUint128_",
+      "go_package": "atomic2",
+      "projects": [
+        "vitessio/vitess"
+      ],
+      "path": "corpus/loaduint128_/vitess_atomic2/upstream",
+      "test_path": "corpus/loaduint128_/vitess_atomic2/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/loaduint128_/vitess_atomic2/upstream/loadUint128__arm64.s",
+      "origins_by_package": [
+        {
+          "project": "vitessio/vitess",
+          "commit": "6813f0b22a709b9e03b79b5996b16823371d396b",
+          "package_dir": "go/atomic2",
+          "amd64_files": [
+            "go/atomic2/atomic128_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "go/atomic2/atomic128_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/loaduint128_/vitess_atomic2/arm64",
+      "status": "optimized",
+      "cpu": [
+        "uscat"
+      ],
+      "metadata": "corpus/loaduint128_/vitess_atomic2/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/loaduint128_/vitess_atomic2/arm64",
+        "inputs": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "group": "blocksamd64sse2",
+  "logical": "blocksAmd64SSE2",
+  "variants": [
+    {
+      "id": "v_81246739424a5016",
+      "function": "blocksAmd64SSE2",
+      "go_package": "chacha20",
+      "projects": [
+        "Golangltd/codeclass"
+      ],
+      "path": "corpus/blocksamd64sse2/chacha20_shared/upstream/linux_codeclass",
+      "test_path": "corpus/blocksamd64sse2/chacha20_shared/upstream/linux_codeclass",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "interface{}/src/github.com/Yawning/chacha20",
+          "amd64_files": [
+            "interface{}/src/github.com/Yawning/chacha20/chacha20_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "golang/crypto",
+        "path": "corpus/blocksamd64sse2/chacha20_shared/arm64/codeclass/upstream/chacha_arm64.s",
+        "same_project": false
+      },
+      "arm64_path": "corpus/blocksamd64sse2/chacha20_shared/arm64/codeclass",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/blocksamd64sse2/chacha20_shared/arm64/codeclass/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/blocksamd64sse2/chacha20_shared/arm64/codeclass",
+        "inputs": 8
+      }
+    },
+    {
+      "id": "v_ffd433f54f972c4a",
+      "function": "blocksAmd64SSE2",
+      "go_package": "chacha20",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core"
+      ],
+      "path": "corpus/blocksamd64sse2/chacha20_shared/upstream/linux_psiphon_tunnel_core",
+      "test_path": "corpus/blocksamd64sse2/chacha20_shared/upstream/linux_psiphon_tunnel_core",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "psiphon/common/crypto/Yawning/chacha20",
+          "amd64_files": [
+            "psiphon/common/crypto/Yawning/chacha20/chacha20_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "golang/crypto",
+        "path": "corpus/blocksamd64sse2/chacha20_shared/arm64/psiphon_tunnel_core/upstream/chacha_arm64.s",
+        "same_project": false
+      },
+      "arm64_path": "corpus/blocksamd64sse2/chacha20_shared/arm64/psiphon_tunnel_core",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/blocksamd64sse2/chacha20_shared/arm64/psiphon_tunnel_core/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/blocksamd64sse2/chacha20_shared/arm64/psiphon_tunnel_core",
+        "inputs": 8
+      }
+    }
+  ]
+}

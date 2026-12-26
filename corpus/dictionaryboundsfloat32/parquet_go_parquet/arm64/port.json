@@ -1,0 +1,31 @@
+{
+ "amd64": [
+  "v_5142eee099818a13"
+ ],
+ "core": "dict.minmax.f32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "fp_reduction_order",
+ "semantics": "Returns min and max of dict[indexes[i]] ignoring NaN values and err = 0; if every selected value is NaN returns the first one for both; (0,0,0) for no indexes; err = 1 when an index is >= len(dict) (min/max then unspecified).",
+ "notes": "汇编只返回两个结果，用 min > max 表示下标越界，由 Go 包装函数换成 err。出错时 amd64 返回与路径有关的部分结果，本实现返回 0、0，测试只比较 err。amd64 用 len(dict) 的低 32 位检查下标，本实现用完整长度。每 16 个下标先用一次 umaxv 检查，再逐个标量加载；最后一组与前一组重叠，结果不受影响。NaN（含 signalling NaN）按“小于则替换”的比较跳过，不用 fminnm，因为它会把 signalling NaN 变成结果；全为 NaN 时返回第一个。结果为零时符号与 amd64 一样取决于分组，测试不比较。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/dict.c",
+   "func": "dict_bounds",
+   "sig": "func dictionaryMinMaxFloat32(dict []float32, indexes []int32) (min, max float32)",
+   "march": "armv8.2-a",
+   "out": "dictionaryBoundsFloat32_arm64.s",
+   "cflags": [
+    "-DT=float",
+    "-DE=f32",
+    "-DBITS=32",
+    "-DV=float32x4_t",
+    "-DMINV=(-__builtin_inf())",
+    "-DMAXV=__builtin_inf()",
+    "-DFLOAT"
+   ]
+  }
+ ]
+}

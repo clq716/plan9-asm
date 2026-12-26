@@ -1,0 +1,622 @@
+{
+  "directory": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+  "implementations": [
+    {
+      "implementation_id": "v_78e8b58906b74290",
+      "arch": "amd64",
+      "version_path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+      "symbol": "decompress4x_4b_main_loop_amd64",
+      "signature": "func(*decompress4xContext)",
+      "source": {
+        "project": "moby/buildkit (merged origins neuvector, u-root)",
+        "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+        "upstream_file": "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s and decompress_arm64.s",
+        "caller": "vendor/github.com/klauspost/compress/huff0/decompress_asm.go, decompress_amd64.go, decompress_arm64.go (context offsets: pbr0 peek8 out16 dstEvery24 tbl32 decoded40 limit48 ilowest56 ip64 inner96; sizeof 104; prepareForAsm/restoreFromAsm)"
+      },
+      "test": "TestDecompress4x4bAmd64",
+      "benchmark": "BenchmarkDecompress4x4bAmd64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_amd64_test.go",
+          "sha256": "6fbdad7bd0ec3d33796ca4a88a423d43f97429344fbfc0341cc34b32bc129fea",
+          "size": 775,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_arm64_test.go",
+          "sha256": "ee4ef331ca3b23a797f7ec027f870f5d8597623f59c76cfbc8b0df50b95941e7",
+          "size": 431,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "sha256": "548f3a57f68e249be55d7644e4d2b618d92e12f604992a370d313ce725a7b3fc",
+          "size": 92,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/kernel_4x_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/kernel_4x_test.go",
+          "sha256": "f9502289748a04085a68f672b104e59f537dec9cf3a2267fd993acd604903558",
+          "size": 8514,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "sha256": "b4f2476acfa8cabf1a2592025cd7b07398ee988f9bfba8027d18ec540413ce06",
+          "size": 9980,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/support_huff0.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/support_huff0.go",
+          "sha256": "3bbf2597cb0ef80fdc9574d2dcc65dc6afd63ff33d526163718e7991b285c5e7",
+          "size": 6296,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package huff0",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.bin",
+          "purpose": "Valid huff0 compressed sample (raw weight table) generated offline with upstream huff0 Compress1X/Compress4X; static read-only sample used by functional test and benchmark.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.bin",
+          "sha256": "5dbb86d8c3df99e979e99aa539016114d9714efa12fa5f9b63751fd043fa9672",
+          "size": 1043,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 5dbb86d8c3df99e979e99aa539016114d9714efa12fa5f9b63751fd043fa9672"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.plain",
+          "purpose": "Original plaintext matching the compressed sample.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.plain",
+          "sha256": "79f15fac62b28961711653fba642b597bfb308b0be7b751f78092a3f18d5fdcb",
+          "size": 2048,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 79f15fac62b28961711653fba642b597bfb308b0be7b751f78092a3f18d5fdcb"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.bin",
+          "purpose": "Valid huff0 compressed sample (raw weight table) generated offline with upstream huff0 Compress1X/Compress4X; static read-only sample used by functional test and benchmark.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.bin",
+          "sha256": "7d604a25eafdee30bcbda57bb6493247bf4ab49571d7e76433ee2346f163a3e2",
+          "size": 2067,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 7d604a25eafdee30bcbda57bb6493247bf4ab49571d7e76433ee2346f163a3e2"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.plain",
+          "purpose": "Original plaintext matching the compressed sample.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.plain",
+          "sha256": "677418d18dcad4430261b36e408197eed102f7cbca8cc350f71dc8a26055f4ff",
+          "size": 4096,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 677418d18dcad4430261b36e408197eed102f7cbca8cc350f71dc8a26055f4ff"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_amd64.s",
+          "sha256": "15afedb18693d9c49aa0448059b6e5d7d40f4ec09c23541595325cf1f4ed5cb8"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_arm64.s",
+          "sha256": "60a01706cee71458435a0818f5d3316e5a9248e45548d25105d7a03b0eadd60a"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_bmi2_amd64.s",
+          "sha256": "fa3f5a1891e6e96404ead374fdcda434fc165ab4e2a1b7edf49345d221e3a516"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_amd64.go",
+          "sha256": "6c220980bcf00a218e106f3ad463cef54367e6debe49a94d78eb3c6d149f0eca"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_arm64.go",
+          "sha256": "412311b1847dd0496a320f11b6fcb016aba96238c73eea720204ecfd64b34fad"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_bmi2_amd64.go",
+          "sha256": "50ef737b76746bfe052022d43aef180240b2d68f53e5dbb030c1b9c1d857cbfe"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_78e8b58906b74290",
+      "arch": "arm64",
+      "version_path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+      "symbol": "decompress4x_4b_main_loop_arm64",
+      "signature": "func(*decompress4xContext)",
+      "source": {
+        "project": "moby/buildkit (merged origins neuvector, u-root)",
+        "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+        "upstream_file": "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s and decompress_arm64.s",
+        "caller": "vendor/github.com/klauspost/compress/huff0/decompress_asm.go, decompress_amd64.go, decompress_arm64.go (context offsets: pbr0 peek8 out16 dstEvery24 tbl32 decoded40 limit48 ilowest56 ip64 inner96; sizeof 104; prepareForAsm/restoreFromAsm)"
+      },
+      "test": "TestDecompress4x4bArm64",
+      "benchmark": "BenchmarkDecompress4x4bArm64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_amd64_test.go",
+          "sha256": "6fbdad7bd0ec3d33796ca4a88a423d43f97429344fbfc0341cc34b32bc129fea",
+          "size": 775,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_arm64_test.go",
+          "sha256": "ee4ef331ca3b23a797f7ec027f870f5d8597623f59c76cfbc8b0df50b95941e7",
+          "size": 431,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "sha256": "548f3a57f68e249be55d7644e4d2b618d92e12f604992a370d313ce725a7b3fc",
+          "size": 92,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/kernel_4x_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/kernel_4x_test.go",
+          "sha256": "f9502289748a04085a68f672b104e59f537dec9cf3a2267fd993acd604903558",
+          "size": 8514,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "sha256": "b4f2476acfa8cabf1a2592025cd7b07398ee988f9bfba8027d18ec540413ce06",
+          "size": 9980,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/support_huff0.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/support_huff0.go",
+          "sha256": "3bbf2597cb0ef80fdc9574d2dcc65dc6afd63ff33d526163718e7991b285c5e7",
+          "size": 6296,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package huff0",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.bin",
+          "purpose": "Valid huff0 compressed sample (raw weight table) generated offline with upstream huff0 Compress1X/Compress4X; static read-only sample used by functional test and benchmark.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.bin",
+          "sha256": "5dbb86d8c3df99e979e99aa539016114d9714efa12fa5f9b63751fd043fa9672",
+          "size": 1043,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 5dbb86d8c3df99e979e99aa539016114d9714efa12fa5f9b63751fd043fa9672"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.plain",
+          "purpose": "Original plaintext matching the compressed sample.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.plain",
+          "sha256": "79f15fac62b28961711653fba642b597bfb308b0be7b751f78092a3f18d5fdcb",
+          "size": 2048,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 79f15fac62b28961711653fba642b597bfb308b0be7b751f78092a3f18d5fdcb"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.bin",
+          "purpose": "Valid huff0 compressed sample (raw weight table) generated offline with upstream huff0 Compress1X/Compress4X; static read-only sample used by functional test and benchmark.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.bin",
+          "sha256": "7d604a25eafdee30bcbda57bb6493247bf4ab49571d7e76433ee2346f163a3e2",
+          "size": 2067,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 7d604a25eafdee30bcbda57bb6493247bf4ab49571d7e76433ee2346f163a3e2"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.plain",
+          "purpose": "Original plaintext matching the compressed sample.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.plain",
+          "sha256": "677418d18dcad4430261b36e408197eed102f7cbca8cc350f71dc8a26055f4ff",
+          "size": 4096,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 677418d18dcad4430261b36e408197eed102f7cbca8cc350f71dc8a26055f4ff"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_amd64.s",
+          "sha256": "15afedb18693d9c49aa0448059b6e5d7d40f4ec09c23541595325cf1f4ed5cb8"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_arm64.s",
+          "sha256": "60a01706cee71458435a0818f5d3316e5a9248e45548d25105d7a03b0eadd60a"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_bmi2_amd64.s",
+          "sha256": "fa3f5a1891e6e96404ead374fdcda434fc165ab4e2a1b7edf49345d221e3a516"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_amd64.go",
+          "sha256": "6c220980bcf00a218e106f3ad463cef54367e6debe49a94d78eb3c6d149f0eca"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_arm64.go",
+          "sha256": "412311b1847dd0496a320f11b6fcb016aba96238c73eea720204ecfd64b34fad"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_bmi2_amd64.go",
+          "sha256": "50ef737b76746bfe052022d43aef180240b2d68f53e5dbb030c1b9c1d857cbfe"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_f02dc0a3c3ed15c2",
+      "arch": "amd64",
+      "version_path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+      "symbol": "decompress4x_4b_main_loop_bmi2",
+      "signature": "func(*decompress4xContext)",
+      "source": {
+        "project": "moby/buildkit (merged origins neuvector, u-root)",
+        "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+        "upstream_file": "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s and decompress_arm64.s",
+        "caller": "vendor/github.com/klauspost/compress/huff0/decompress_asm.go, decompress_amd64.go, decompress_arm64.go (context offsets: pbr0 peek8 out16 dstEvery24 tbl32 decoded40 limit48 ilowest56 ip64 inner96; sizeof 104; prepareForAsm/restoreFromAsm)"
+      },
+      "test": "TestDecompress4x4bBmi2",
+      "benchmark": "BenchmarkDecompress4x4bBmi2",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_amd64_test.go",
+          "sha256": "6fbdad7bd0ec3d33796ca4a88a423d43f97429344fbfc0341cc34b32bc129fea",
+          "size": 775,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_arm64_test.go",
+          "sha256": "ee4ef331ca3b23a797f7ec027f870f5d8597623f59c76cfbc8b0df50b95941e7",
+          "size": 431,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "sha256": "548f3a57f68e249be55d7644e4d2b618d92e12f604992a370d313ce725a7b3fc",
+          "size": 92,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/kernel_4x_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/kernel_4x_test.go",
+          "sha256": "f9502289748a04085a68f672b104e59f537dec9cf3a2267fd993acd604903558",
+          "size": 8514,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "sha256": "b4f2476acfa8cabf1a2592025cd7b07398ee988f9bfba8027d18ec540413ce06",
+          "size": 9980,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/support_huff0.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/support_huff0.go",
+          "sha256": "3bbf2597cb0ef80fdc9574d2dcc65dc6afd63ff33d526163718e7991b285c5e7",
+          "size": 6296,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package huff0",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.bin",
+          "purpose": "Valid huff0 compressed sample (raw weight table) generated offline with upstream huff0 Compress1X/Compress4X; static read-only sample used by functional test and benchmark.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.bin",
+          "sha256": "5dbb86d8c3df99e979e99aa539016114d9714efa12fa5f9b63751fd043fa9672",
+          "size": 1043,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 5dbb86d8c3df99e979e99aa539016114d9714efa12fa5f9b63751fd043fa9672"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.plain",
+          "purpose": "Original plaintext matching the compressed sample.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.plain",
+          "sha256": "79f15fac62b28961711653fba642b597bfb308b0be7b751f78092a3f18d5fdcb",
+          "size": 2048,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 79f15fac62b28961711653fba642b597bfb308b0be7b751f78092a3f18d5fdcb"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.bin",
+          "purpose": "Valid huff0 compressed sample (raw weight table) generated offline with upstream huff0 Compress1X/Compress4X; static read-only sample used by functional test and benchmark.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.bin",
+          "sha256": "7d604a25eafdee30bcbda57bb6493247bf4ab49571d7e76433ee2346f163a3e2",
+          "size": 2067,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 7d604a25eafdee30bcbda57bb6493247bf4ab49571d7e76433ee2346f163a3e2"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.plain",
+          "purpose": "Original plaintext matching the compressed sample.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.plain",
+          "sha256": "677418d18dcad4430261b36e408197eed102f7cbca8cc350f71dc8a26055f4ff",
+          "size": 4096,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 677418d18dcad4430261b36e408197eed102f7cbca8cc350f71dc8a26055f4ff"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_amd64.s",
+          "sha256": "15afedb18693d9c49aa0448059b6e5d7d40f4ec09c23541595325cf1f4ed5cb8"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_arm64.s",
+          "sha256": "60a01706cee71458435a0818f5d3316e5a9248e45548d25105d7a03b0eadd60a"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_bmi2_amd64.s",
+          "sha256": "fa3f5a1891e6e96404ead374fdcda434fc165ab4e2a1b7edf49345d221e3a516"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_amd64.go",
+          "sha256": "6c220980bcf00a218e106f3ad463cef54367e6debe49a94d78eb3c6d149f0eca"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_arm64.go",
+          "sha256": "412311b1847dd0496a320f11b6fcb016aba96238c73eea720204ecfd64b34fad"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_bmi2_amd64.go",
+          "sha256": "50ef737b76746bfe052022d43aef180240b2d68f53e5dbb030c1b9c1d857cbfe"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_f02dc0a3c3ed15c2",
+      "arch": "arm64",
+      "version_path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+      "symbol": "decompress4x_4b_main_loop_arm64",
+      "signature": "func(*decompress4xContext)",
+      "source": {
+        "project": "moby/buildkit (merged origins neuvector, u-root)",
+        "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+        "upstream_file": "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s and decompress_arm64.s",
+        "caller": "vendor/github.com/klauspost/compress/huff0/decompress_asm.go, decompress_amd64.go, decompress_arm64.go (context offsets: pbr0 peek8 out16 dstEvery24 tbl32 decoded40 limit48 ilowest56 ip64 inner96; sizeof 104; prepareForAsm/restoreFromAsm)"
+      },
+      "test": "TestDecompress4x4bArm64",
+      "benchmark": "BenchmarkDecompress4x4bArm64",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_amd64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_amd64_test.go",
+          "sha256": "6fbdad7bd0ec3d33796ca4a88a423d43f97429344fbfc0341cc34b32bc129fea",
+          "size": 775,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_arm64_test.go",
+          "purpose": "Per-architecture test/benchmark wrappers calling the exact target symbols for this version and arch.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/4b_arm64_test.go",
+          "sha256": "ee4ef331ca3b23a797f7ec027f870f5d8597623f59c76cfbc8b0df50b95941e7",
+          "size": 431,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "arch-specific target test/benchmark"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "purpose": "Module definition for the self-contained test package (no external dependencies, offline build).",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "sha256": "548f3a57f68e249be55d7644e4d2b618d92e12f604992a370d313ce725a7b3fc",
+          "size": 92,
+          "license": "n/a (test module)",
+          "build_conditions": "Go module file",
+          "execution_path": "module in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "go list/go test with GONOSUMDB=off) offline; no replace/absolute path/go.work"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/kernel_4x_test.go",
+          "purpose": "Functional tests and benchmarks: constructs the exact upstream caller context/layout, feeds real valid upstream-generated streams, verifies target output/return values/consumed position/error codes and boundary cases; resets state outside timed region.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/kernel_4x_test.go",
+          "sha256": "f9502289748a04085a68f672b104e59f537dec9cf3a2267fd993acd604903558",
+          "size": 8514,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test file (arch per build tag)",
+          "execution_path": "go test in corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "test and benchmark functions"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "purpose": "Unified root/version entry point: dispatches standard go test subprocesses, verifies go list SFiles/GoFiles, checks selected test/benchmark results, exits non-zero on failure/timeout/empty selection.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "sha256": "b4f2476acfa8cabf1a2592025cd7b07398ee988f9bfba8027d18ec540413ce06",
+          "size": 9980,
+          "license": "n/a (template entry point)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go (and -run '^$' -bench=. -benchmem run_test.go)",
+          "verification": "TestMain dispatch; target manifest verified by go list and go test -json"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/support_huff0.go",
+          "purpose": "Test-support definitions ported from the recorded upstream version (types/bit-reader/table builder/context structs/RFC table); no algorithm of the target is changed and no reference implementation takes over the target call.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/support_huff0.go",
+          "sha256": "3bbf2597cb0ef80fdc9574d2dcc65dc6afd63ff33d526163718e7991b285c5e7",
+          "size": 6296,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "test support file",
+          "execution_path": "package huff0",
+          "verification": "layout assertions in tests"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.bin",
+          "purpose": "Valid huff0 compressed sample (raw weight table) generated offline with upstream huff0 Compress1X/Compress4X; static read-only sample used by functional test and benchmark.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.bin",
+          "sha256": "5dbb86d8c3df99e979e99aa539016114d9714efa12fa5f9b63751fd043fa9672",
+          "size": 1043,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 5dbb86d8c3df99e979e99aa539016114d9714efa12fa5f9b63751fd043fa9672"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.plain",
+          "purpose": "Original plaintext matching the compressed sample.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_2048.plain",
+          "sha256": "79f15fac62b28961711653fba642b597bfb308b0be7b751f78092a3f18d5fdcb",
+          "size": 2048,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 79f15fac62b28961711653fba642b597bfb308b0be7b751f78092a3f18d5fdcb"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.bin",
+          "purpose": "Valid huff0 compressed sample (raw weight table) generated offline with upstream huff0 Compress1X/Compress4X; static read-only sample used by functional test and benchmark.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.bin",
+          "sha256": "7d604a25eafdee30bcbda57bb6493247bf4ab49571d7e76433ee2346f163a3e2",
+          "size": 2067,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 7d604a25eafdee30bcbda57bb6493247bf4ab49571d7e76433ee2346f163a3e2"
+        },
+        {
+          "artifact": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.plain",
+          "purpose": "Original plaintext matching the compressed sample.",
+          "target": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/testdata/u16_4096.plain",
+          "sha256": "677418d18dcad4430261b36e408197eed102f7cbca8cc350f71dc8a26055f4ff",
+          "size": 4096,
+          "license": "BSD-3-Clause (klauspost/compress huff0 files / target slice headers)",
+          "build_conditions": "testdata read-only",
+          "execution_path": "testdata",
+          "verification": "sha256 677418d18dcad4430261b36e408197eed102f7cbca8cc350f71dc8a26055f4ff"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_amd64.s",
+          "sha256": "15afedb18693d9c49aa0448059b6e5d7d40f4ec09c23541595325cf1f4ed5cb8"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_arm64.s",
+          "sha256": "60a01706cee71458435a0818f5d3316e5a9248e45548d25105d7a03b0eadd60a"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress4x_4b_main_loop_bmi2_amd64.s",
+          "sha256": "fa3f5a1891e6e96404ead374fdcda434fc165ab4e2a1b7edf49345d221e3a516"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_amd64.go",
+          "sha256": "6c220980bcf00a218e106f3ad463cef54367e6debe49a94d78eb3c6d149f0eca"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_arm64.go",
+          "sha256": "412311b1847dd0496a320f11b6fcb016aba96238c73eea720204ecfd64b34fad"
+        },
+        {
+          "path": "corpus/decompress4x_4b_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/interface_decompress4x_4b_main_loop_bmi2_amd64.go",
+          "sha256": "50ef737b76746bfe052022d43aef180240b2d68f53e5dbb030c1b9c1d857cbfe"
+        }
+      ]
+    }
+  ],
+  "notes": "Version-specific package; records relative to this version directory. Huff0 samples were generated offline with an upstream huff0 compressor copy. The tableLog-4 samples (x16_4096, u16_4096, u16_2048) and the tableLog-9 raw-header sample (x100_4096) required generator-only overrides (allow TableLog 4; force the raw-weight header) because the stock huff0 compressor clamps minimum tableLog to 5 and FSE-compresses weights; every generated sample round-trips with upstream ReadTable+Decompress1X/4X."
+}

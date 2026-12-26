@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_18e6fa15ec442960"
+ ],
+ "core": "global.load_i64",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the current value of the package variable gopkgValue.",
+ "notes": "ADRP 加带偏移的 LDR 读包变量 gopkgValue，变量在 decl_arm64.go 中定义（原目录只在测试里定义）。普通读，不保证与其他 goroutine 的次序。纯 Go 直接读变量可内联；基准里两者都受累加变量的依赖限制，耗时相同。",
+ "survivors": {},
+ "gen": []
+}

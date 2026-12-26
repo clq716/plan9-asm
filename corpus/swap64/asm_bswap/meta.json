@@ -1,0 +1,43 @@
+{
+  "group": "swap64",
+  "logical": "swap64",
+  "variants": [
+    {
+      "id": "v_f4976bc5e05d856a",
+      "function": "swap64",
+      "go_package": "bswap",
+      "projects": [
+        "segmentio/asm"
+      ],
+      "path": "corpus/swap64/asm_bswap/upstream",
+      "test_path": "corpus/swap64/asm_bswap/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "segmentio/asm",
+          "commit": "1cfacc81a878d4a07b13f51f2368cd86893d23fa",
+          "package_dir": "bswap",
+          "amd64_files": [
+            "bswap/swap64_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/swap64/asm_bswap/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/swap64/asm_bswap/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/swap64/asm_bswap/arm64",
+        "inputs": 6
+      }
+    }
+  ]
+}

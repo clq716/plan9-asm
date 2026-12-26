@@ -1,0 +1,43 @@
+{
+  "group": "decodebytesbitpackbmi2",
+  "logical": "decodeBytesBitpackBMI2",
+  "variants": [
+    {
+      "id": "v_e340911abbc648e8",
+      "function": "decodeBytesBitpackBMI2",
+      "go_package": "rle",
+      "projects": [
+        "parquet-go/parquet-go"
+      ],
+      "path": "corpus/decodebytesbitpackbmi2/parquet_go_rle/upstream",
+      "test_path": "corpus/decodebytesbitpackbmi2/parquet_go_rle/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "parquet-go/parquet-go",
+          "commit": "047e1ba3dbbe977476f8aaad7dbed3c0ca5ec374",
+          "package_dir": "encoding/rle",
+          "amd64_files": [
+            "encoding/rle/rle_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/decodebytesbitpackbmi2/parquet_go_rle/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/decodebytesbitpackbmi2/parquet_go_rle/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/decodebytesbitpackbmi2/parquet_go_rle/arm64",
+        "inputs": 7
+      }
+    }
+  ]
+}

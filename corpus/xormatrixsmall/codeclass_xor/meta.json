@@ -1,0 +1,102 @@
+{
+  "group": "xormatrixsmall",
+  "logical": "xorMatrixSmall",
+  "variants": [
+    {
+      "id": "v_f3b02cd157e53d54",
+      "function": "matrixAVX2small",
+      "go_package": "xor",
+      "projects": [
+        "Golangltd/codeclass"
+      ],
+      "path": "corpus/xormatrixsmall/codeclass_xor/upstream",
+      "test_path": "corpus/xormatrixsmall/codeclass_xor/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/templexxx/xor",
+          "amd64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/templexxx/xor/avx2_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/templexxx/xor",
+          "amd64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/templexxx/xor/avx2_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/xormatrixsmall/codeclass_xor/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve",
+        "sha3"
+      ],
+      "metadata": "corpus/xormatrixsmall/codeclass_xor/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/xormatrixsmall/codeclass_xor/arm64",
+        "inputs": 6
+      }
+    },
+    {
+      "id": "v_f496dec19f2c8e35",
+      "function": "matrixSSE2small",
+      "go_package": "xor",
+      "projects": [
+        "Golangltd/codeclass"
+      ],
+      "path": "corpus/xormatrixsmall/codeclass_xor/upstream",
+      "test_path": "corpus/xormatrixsmall/codeclass_xor/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/templexxx/xor",
+          "amd64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/templexxx/xor/sse2_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/templexxx/xor",
+          "amd64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/templexxx/xor/sse2_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/xormatrixsmall/codeclass_xor/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve",
+        "sha3"
+      ],
+      "metadata": "corpus/xormatrixsmall/codeclass_xor/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/xormatrixsmall/codeclass_xor/arm64",
+        "inputs": 6
+      }
+    }
+  ]
+}

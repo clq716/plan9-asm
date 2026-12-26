@@ -1,0 +1,38 @@
+{
+  "group": "addrofloadsssyscall",
+  "logical": "AddrOfLoadSSSyscall",
+  "variants": [
+    {
+      "id": "v_37a84e66e8f3777b",
+      "function": "AddrOfLoadSSSyscall",
+      "go_package": "testutil",
+      "projects": [
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/addrofloadsssyscall/gvisor_testutil/upstream",
+      "test_path": "corpus/addrofloadsssyscall/gvisor_testutil/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/sentry/platform/kvm/testutil",
+          "amd64_files": [
+            "pkg/sentry/platform/kvm/testutil/testutil_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "目标函数为 gVisor 的 KVM 测试加载 SS 段寄存器并执行 SYSCALL，SS 只有 x86 有。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

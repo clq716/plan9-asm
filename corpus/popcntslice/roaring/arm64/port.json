@@ -1,0 +1,31 @@
+{
+ "amd64": [
+  "v_7ba3991c6970f9d7",
+  "v_a4563eb612dcdddb"
+ ],
+ "core": "popcount.sum.u64",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the sum over i < len(s) of the number of set bits of s[i]; writes only the return value.",
+ "notes": "AVX2 与 AVX-512 两个版本合为一个函数。主循环用 NEON，尾部用 SVE 谓词。1 个和 4 个字的输入实测慢于纯 Go。内核与 corpus/popcntandslice/roaring/arm64 相同，csrc/popcnt.c 用宏选择运算。",
+ "survivors": {
+  "cmp x1, #0xf": "去掉后沿用 subs 的标志，主循环提前结束，剩余部分由尾部循环算完",
+  "cmp x9, x1": "去掉后沿用 whilelt 的标志，只多跑一轮谓词全空的循环"
+ },
+ "gen": [
+  {
+   "c": "csrc/popcnt.c",
+   "func": "popcnt",
+   "sig": "func popcntSliceSVE(s []uint64) uint64",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DONE"
+   ],
+   "out": "popcntSliceSVE_arm64.s"
+  }
+ ]
+}

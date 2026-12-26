@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_6b3e68dce74cdd6a"
+ ],
+ "functions": [
+  "block"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "corpus/block/shared/arm64/biscuit_and_golang_runtime_reading_md5 of this repository, adapted from Go 1.26 crypto/md5/md5block_arm64.s (BSD-3-Clause)",
+ "how": "每轮只把依赖 b 的运算留在关键链上：常数、消息字和只含 c、d 的部分先加到 a；第 17–32 轮把 (b&d) 和 (c&^d) 分两次相加，第 33–48 轮先算 c^d；关键链每轮 4–5 个单周期运算，每块约 292 周期，界是 288。",
+ "notes": "长度截断为整块，长度为 0 直接返回。",
+ "gen": []
+}

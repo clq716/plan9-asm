@@ -1,0 +1,49 @@
+{
+  "group": "cpuid_low",
+  "logical": "cpuid_low",
+  "variants": [
+    {
+      "id": "v_7c491ce882bd4eab",
+      "function": "cpuid_low",
+      "go_package": "cpuid",
+      "projects": [
+        "intel/cpuid",
+        "u-root/u-root"
+      ],
+      "path": "corpus/cpuid_low/u_root/upstream/linux_u_root",
+      "test_path": "corpus/cpuid_low/u_root/upstream/linux_u_root",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "intel/cpuid",
+          "commit": "96de68d22bf5c01045c62e60f29471e4f05aacbb",
+          "package_dir": ".",
+          "amd64_files": [
+            "cpuidlow_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "u-root/u-root",
+          "commit": "b42b8ab77e5108143327530677cd940cf8d0f5fa",
+          "package_dir": "vendor/github.com/u-root/cpuid",
+          "amd64_files": [
+            "vendor/github.com/u-root/cpuid/cpuidlow_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

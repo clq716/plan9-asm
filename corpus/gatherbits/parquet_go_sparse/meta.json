@@ -1,0 +1,80 @@
+{
+  "group": "gatherbits",
+  "logical": "gatherBits",
+  "variants": [
+    {
+      "id": "v_d0bfbba63b71fa7a",
+      "function": "gatherBitsAVX2",
+      "go_package": "sparse",
+      "projects": [
+        "parquet-go/parquet-go"
+      ],
+      "path": "corpus/gatherbits/parquet_go_sparse/upstream",
+      "test_path": "corpus/gatherbits/parquet_go_sparse/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "parquet-go/parquet-go",
+          "commit": "047e1ba3dbbe977476f8aaad7dbed3c0ca5ec374",
+          "package_dir": "sparse",
+          "amd64_files": [
+            "sparse/gather_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/gatherbits/parquet_go_sparse/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/gatherbits/parquet_go_sparse/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gatherbits/parquet_go_sparse/arm64",
+        "inputs": 12
+      }
+    },
+    {
+      "id": "v_f619f3ae92a7a464",
+      "function": "gatherBitsDefault",
+      "go_package": "sparse",
+      "projects": [
+        "parquet-go/parquet-go"
+      ],
+      "path": "corpus/gatherbits/parquet_go_sparse/upstream",
+      "test_path": "corpus/gatherbits/parquet_go_sparse/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "parquet-go/parquet-go",
+          "commit": "047e1ba3dbbe977476f8aaad7dbed3c0ca5ec374",
+          "package_dir": "sparse",
+          "amd64_files": [
+            "sparse/gather_scalar_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/gatherbits/parquet_go_sparse/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/gatherbits/parquet_go_sparse/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gatherbits/parquet_go_sparse/arm64",
+        "inputs": 12
+      }
+    }
+  ]
+}

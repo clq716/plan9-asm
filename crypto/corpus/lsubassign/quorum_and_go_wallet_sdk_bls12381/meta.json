@@ -1,0 +1,73 @@
+{
+  "group": "lsubassign",
+  "logical": "lsubAssign",
+  "variants": [
+    {
+      "id": "v_464bd87aea40f994",
+      "function": "lsubAssign",
+      "go_package": "bls12381",
+      "projects": [
+        "Consensys-inc-archive/quorum",
+        "celo-org/celo-blockchain",
+        "okx/go-wallet-sdk"
+      ],
+      "path": "corpus/lsubassign/quorum_and_go_wallet_sdk_bls12381/upstream/linux_quorum_and_go_wallet_sdk_bls12381",
+      "test_path": "corpus/lsubassign/quorum_and_go_wallet_sdk_bls12381/upstream/linux_quorum_and_go_wallet_sdk_bls12381",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "celo-org/celo-blockchain",
+          "commit": "b1b88599dae455ccc08a1084acea6ccdcb817612",
+          "package_dir": "crypto/bls12377",
+          "amd64_files": [
+            "crypto/bls12377/arithmetic_x86.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "celo-org/celo-blockchain",
+          "commit": "b1b88599dae455ccc08a1084acea6ccdcb817612",
+          "package_dir": "crypto/bls12381",
+          "amd64_files": [
+            "crypto/bls12381/arithmetic_x86.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Consensys-inc-archive/quorum",
+          "commit": "5ffacc482866197bd500062abfd6dca33262ac67",
+          "package_dir": "crypto/bls12381",
+          "amd64_files": [
+            "crypto/bls12381/arithmetic_x86.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "okx/go-wallet-sdk",
+          "commit": "89c5153f4669b0d81658b37bae902b62d495d574",
+          "package_dir": "crypto/go-ethereum/crypto/bls12381",
+          "amd64_files": [
+            "crypto/go-ethereum/crypto/bls12381/arithmetic_x86.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/lsubassign/quorum_and_go_wallet_sdk_bls12381/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/lsubassign/quorum_and_go_wallet_sdk_bls12381/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/lsubassign/quorum_and_go_wallet_sdk_bls12381/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

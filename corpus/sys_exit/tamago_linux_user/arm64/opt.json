@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_af4d9fb0d0b43596"
+ ],
+ "functions": [
+  "sys_exit"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "结束线程或进程，不返回。",
+ "source": "corpus/sys_exit/tamago_linux_user/upstream"
+}

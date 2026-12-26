@@ -1,0 +1,76 @@
+{
+  "group": "polysubassignavx2",
+  "logical": "polySubAssignAVX2",
+  "variants": [
+    {
+      "id": "v_8415be79c3a96c54",
+      "function": "polySubAssignAVX2",
+      "go_package": "mldsa",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/polysubassignavx2/gmsm/upstream/linux_gmsm_mldsa",
+      "test_path": "corpus/polysubassignavx2/gmsm/upstream/linux_gmsm_mldsa",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "mldsa",
+          "amd64_files": [
+            "mldsa/field_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/polysubassignavx2/gmsm/arm64/gmsm_mldsa",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/polysubassignavx2/gmsm/arm64/gmsm_mldsa/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/polysubassignavx2/gmsm/arm64/gmsm_mldsa",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_1d18519b17ea0a0b",
+      "function": "polySubAssignAVX2",
+      "go_package": "mlkem",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/polysubassignavx2/gmsm/upstream/linux_gmsm_mlkem",
+      "test_path": "corpus/polysubassignavx2/gmsm/upstream/linux_gmsm_mlkem",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "mlkem",
+          "amd64_files": [
+            "mlkem/field_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/polysubassignavx2/gmsm/arm64/gmsm_mlkem",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/polysubassignavx2/gmsm/arm64/gmsm_mlkem/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/polysubassignavx2/gmsm/arm64/gmsm_mlkem",
+        "inputs": 1
+      }
+    }
+  ]
+}

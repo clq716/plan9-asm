@@ -1,0 +1,101 @@
+{
+  "group": "asmcpuidex",
+  "logical": "asmCpuidex",
+  "variants": [
+    {
+      "id": "v_58b9875dbfba994a",
+      "function": "asmCpuidex",
+      "go_package": "cpuid",
+      "projects": [
+        "Golangltd/codeclass",
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "ccfos/huatuo",
+        "klauspost/cpuid"
+      ],
+      "path": "corpus/asmcpuidex/huatuo_and_psiphon_tunnel_core/upstream/linux_huatuo_and_psiphon_tunnel_core",
+      "test_path": "corpus/asmcpuidex/huatuo_and_psiphon_tunnel_core/upstream/linux_huatuo_and_psiphon_tunnel_core",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/cpuid",
+          "amd64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/cpuid/cpuid_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/cpuid/private",
+          "amd64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/cpuid/private/cpuid_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/cpuid",
+          "amd64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/cpuid/cpuid_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/cpuid/private",
+          "amd64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/cpuid/private/cpuid_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/klauspost/cpuid/v2",
+          "amd64_files": [
+            "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "ccfos/huatuo",
+          "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+          "package_dir": "vendor/github.com/klauspost/cpuid/v2",
+          "amd64_files": [
+            "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "klauspost/cpuid",
+          "commit": "6cac0f2146b213dc6ad707fe2cfa1f1d12f2dbc1",
+          "package_dir": ".",
+          "amd64_files": [
+            "cpuid_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

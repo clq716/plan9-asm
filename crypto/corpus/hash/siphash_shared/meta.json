@@ -1,0 +1,76 @@
+{
+  "group": "hash",
+  "logical": "Hash",
+  "variants": [
+    {
+      "id": "v_eb3744f610b8a1ee",
+      "function": "Hash",
+      "go_package": "siphash",
+      "projects": [
+        "piotrnar/gocoin"
+      ],
+      "path": "corpus/hash/siphash_shared/upstream/linux_gocoin",
+      "test_path": "corpus/hash/siphash_shared/upstream/linux_gocoin",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "piotrnar/gocoin",
+          "commit": "af6c90bfdda2bb861574c512118729cd8b1f0a43",
+          "package_dir": "lib/others/siphash",
+          "amd64_files": [
+            "lib/others/siphash/hash_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hash/siphash_shared/arm64/gocoin",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/hash/siphash_shared/arm64/gocoin/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hash/siphash_shared/arm64/gocoin",
+        "inputs": 7
+      }
+    },
+    {
+      "id": "v_07ae73fcb9312b29",
+      "function": "Hash",
+      "go_package": "siphash",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core"
+      ],
+      "path": "corpus/hash/siphash_shared/upstream/linux_psiphon_tunnel_core",
+      "test_path": "corpus/hash/siphash_shared/upstream/linux_psiphon_tunnel_core",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/dchest/siphash",
+          "amd64_files": [
+            "vendor/github.com/dchest/siphash/hash_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hash/siphash_shared/arm64/psiphon_tunnel_core",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/hash/siphash_shared/arm64/psiphon_tunnel_core/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hash/siphash_shared/arm64/psiphon_tunnel_core",
+        "inputs": 7
+      }
+    }
+  ]
+}

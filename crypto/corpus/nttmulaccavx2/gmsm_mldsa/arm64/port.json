@@ -1,0 +1,28 @@
+{
+ "amd64": [
+  "v_07501e38c7c4c0aa"
+ ],
+ "core": "mldsa.poly.mont_mul_acc.reduced.u32",
+ "route": "neon",
+ "cpu": [
+  "asimdrdm"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "acc[i]=(acc[i]+lhs[i]*rhs[i]*2^-32) mod q for 256 uint32, output in [0,q).",
+ "notes": "输入须在 [0,q)。SQRDMULH/SQRDMLSH 做 Montgomery 约减，结果逐位一致；需要 FEAT_RDM。acc 是第三个参数。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/mul.c",
+   "func": "mul",
+   "sig": "func nttMulAccNEON(lhs, rhs, acc *nttElement)",
+   "march": "armv8.2-a+rdm",
+   "out": "nttMulAccNEON_arm64.s",
+   "cflags": [
+    "-DV=4",
+    "-DACC"
+   ]
+  }
+ ]
+}

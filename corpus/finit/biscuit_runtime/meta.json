@@ -1,0 +1,38 @@
+{
+  "group": "finit",
+  "logical": "finit",
+  "variants": [
+    {
+      "id": "v_67ee1163b2fe39af",
+      "function": "finit",
+      "go_package": "runtime",
+      "projects": [
+        "mit-pdos/biscuit"
+      ],
+      "path": "corpus/finit/biscuit_runtime/upstream",
+      "test_path": "corpus/finit/biscuit_runtime/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/asm_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "x87 浮点单元只有 x86 有。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

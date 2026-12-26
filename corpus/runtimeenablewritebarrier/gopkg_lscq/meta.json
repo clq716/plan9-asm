@@ -1,0 +1,40 @@
+{
+  "group": "runtimeenablewritebarrier",
+  "logical": "runtimeEnableWriteBarrier",
+  "variants": [
+    {
+      "id": "v_2514b7198dec5826",
+      "function": "runtimeEnableWriteBarrier",
+      "go_package": "lscq",
+      "projects": [
+        "bytedance/gopkg"
+      ],
+      "path": "corpus/runtimeenablewritebarrier/gopkg_lscq/upstream",
+      "test_path": "corpus/runtimeenablewritebarrier/gopkg_lscq/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/runtimeenablewritebarrier/gopkg_lscq/upstream/runtimeEnableWriteBarrier_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "bytedance/gopkg",
+          "commit": "7d9cd87879e69b77b300ca8c3b7e4edca2dd4cfd",
+          "package_dir": "collection/lscq",
+          "amd64_files": [
+            "collection/lscq/asm.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "collection/lscq/asm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/runtimeenablewritebarrier/gopkg_lscq/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/runtimeenablewritebarrier/gopkg_lscq/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "group": "dotvnni",
+  "logical": "dotVNNI",
+  "variants": [
+    {
+      "id": "v_be934bb98a643558",
+      "function": "dotVNNI",
+      "go_package": "embeddings",
+      "projects": [
+        "sourcegraph/sourcegraph-public-snapshot"
+      ],
+      "path": "corpus/dotvnni/sourcegraph_public_snapshot_embeddings/upstream",
+      "test_path": "corpus/dotvnni/sourcegraph_public_snapshot_embeddings/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "sourcegraph/sourcegraph-public-snapshot",
+          "commit": "c864f15af264f0f456a6d8a83290b5c940715349",
+          "package_dir": "internal/embeddings",
+          "amd64_files": [
+            "internal/embeddings/dot_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/dotvnni/sourcegraph_public_snapshot_embeddings/arm64",
+      "status": "ported",
+      "cpu": [
+        "asimddp"
+      ],
+      "metadata": "corpus/dotvnni/sourcegraph_public_snapshot_embeddings/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/dotvnni/sourcegraph_public_snapshot_embeddings/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

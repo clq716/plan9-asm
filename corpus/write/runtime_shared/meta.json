@@ -1,0 +1,74 @@
+{
+  "group": "write",
+  "logical": "write",
+  "variants": [
+    {
+      "id": "v_09a1fb9f575fd4f9",
+      "function": "write",
+      "go_package": "runtime",
+      "projects": [
+        "mit-pdos/biscuit"
+      ],
+      "path": "corpus/write/runtime_shared/upstream/linux_biscuit",
+      "test_path": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/write/runtime_shared/upstream/linux_biscuit/write_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/sys_linux_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/runtime/sys_linux_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/write/runtime_shared/arm64/biscuit",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/write/runtime_shared/arm64/biscuit/opt.json",
+      "baseline": null,
+      "benchmark": null
+    },
+    {
+      "id": "v_f70c4cb17d6f203a",
+      "function": "write",
+      "go_package": "runtime",
+      "projects": [
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading",
+      "test_path": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/write/runtime_shared/upstream/linux_biscuit/write_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/sys_linux_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/runtime/sys_linux_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/write/runtime_shared/arm64/golang_runtime_reading",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/write/runtime_shared/arm64/golang_runtime_reading/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

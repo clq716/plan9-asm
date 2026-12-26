@@ -1,0 +1,40 @@
+{
+  "group": "sys_clock_gettime",
+  "logical": "sys_clock_gettime",
+  "variants": [
+    {
+      "id": "v_db849a2f0c4a69d0",
+      "function": "sys_clock_gettime",
+      "go_package": "linux_user",
+      "projects": [
+        "usbarmory/tamago"
+      ],
+      "path": "corpus/sys_clock_gettime/tamago_linux_user/upstream",
+      "test_path": "corpus/sys_clock_gettime/tamago_linux_user/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sys_clock_gettime/tamago_linux_user/upstream/sys_clock_gettime_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "usbarmory/tamago",
+          "commit": "2c54d231b125835816e567649882686739ebf982",
+          "package_dir": "user/linux",
+          "amd64_files": [
+            "user/linux/syscall_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "user/linux/syscall_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sys_clock_gettime/tamago_linux_user/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/sys_clock_gettime/tamago_linux_user/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

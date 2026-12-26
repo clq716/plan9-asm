@@ -1,0 +1,28 @@
+{
+ "amd64": [
+  "v_5660732534bfdf4d"
+ ],
+ "core": "mldsa.make_hint.gamma32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; upstream/ holds the NEON version of emmansun/gmsm (MIT) as the benchmark baseline only",
+ "equality": "bit_exact",
+ "semantics": "z=(w-cs2) mod q, r=(z+ct0) mod q; hint[i]=1 if HighBits(r)!=HighBits(z), else 0, for 256 coefficients.",
+ "notes": "桶号之差在字节向量里计算，再用 TBL 扩回 32 位；无分支，也没有依赖数据的内存访问。超出 [0,q) 的输入不在约定范围内，结果与 amd64 可能不同。汇编由 csrc/gen.py 做软件流水并分配寄存器，生成时需要 clang 编码，结果固定。",
+ "survivors": {
+  "rn^1 mov x9, #0xfe00": "变异使常数 -SCALE 的绝对值小 1。用程序对 |x|<=q 的全部整数逐个算过：小 1 到 31 时桶号都不变，没有输入能区分"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "makeHintPoly",
+    "32",
+    "4",
+    "11"
+   ],
+   "out": "makeHintPolyGamma32NEON_arm64.s"
+  }
+ ]
+}

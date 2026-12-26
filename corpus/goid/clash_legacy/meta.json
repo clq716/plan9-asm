@@ -1,0 +1,40 @@
+{
+  "group": "goid",
+  "logical": "goid",
+  "variants": [
+    {
+      "id": "v_a12ab7d477bb6bda",
+      "function": "goid",
+      "go_package": "goid",
+      "projects": [
+        "ProjectClash/Clash-Legacy"
+      ],
+      "path": "corpus/goid/clash_legacy/upstream/linux_clash_legacy",
+      "test_path": "corpus/goid/clash_legacy/upstream/linux_clash_legacy",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/goid/clash_legacy/upstream/linux_clash_legacy/goid_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/gvisor/pkg/goid",
+          "amd64_files": [
+            "third_party/gvisor/pkg/goid/goid_asm_impl_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "third_party/gvisor/pkg/goid/goid_asm_impl_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/goid/clash_legacy/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/goid/clash_legacy/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

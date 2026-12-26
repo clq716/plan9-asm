@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_6d399ef94cc94479"
+ ],
+ "core": "json.index_string_special",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns index = offset of the first of the n bytes at p that is 0x22, 0x5c or <= 0x1f (n if none) and high != 0 exactly when some byte before index is >= 0x80; reads only p[0:n].",
+ "notes": "high 只保证零或非零：amd64 返回各块掩码的或，本版返回 0 或 1，测试只比较是否为零。第一个向量单独判断，之后四向量一组跳过，命中所在的组用 brkpb 无分支定位。amd64 要求 n >= 32，本版接受任意 n，n < 32 只在 arm64 上单独测试。",
+ "survivors": {
+  "nop ptest p0, p1.b": "clang 多余的指令：前一条 cmphi 已设置相同的标志",
+  "nop mov z2.b, #92": "clang 多余的指令：z2 里已是前面加载的同一常数"
+ },
+ "gen": [
+  {
+   "c": "csrc/special.c",
+   "func": "index_special",
+   "sig": "func indexStringSpecialSVE(p unsafe.Pointer, n int) (index int, high uint64)",
+   "march": "armv8.2-a+sve",
+   "out": "indexStringSpecialSVE_arm64.s"
+  }
+ ]
+}

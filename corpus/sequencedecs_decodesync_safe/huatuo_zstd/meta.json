@@ -1,0 +1,90 @@
+{
+  "group": "sequencedecs_decodesync_safe",
+  "logical": "sequenceDecs_decodeSync_safe",
+  "variants": [
+    {
+      "id": "v_3aa1c4da21e6000d",
+      "function": "sequenceDecs_decodeSync_safe_amd64",
+      "go_package": "zstd",
+      "projects": [
+        "ccfos/huatuo"
+      ],
+      "path": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/upstream",
+      "test_path": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "ccfos/huatuo",
+          "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "klauspost/compress",
+        "path": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/arm64/upstream/seqdec_arm64.s",
+        "same_project": false
+      },
+      "arm64_path": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/arm64",
+        "inputs": 6
+      }
+    },
+    {
+      "id": "v_1276c8c557944660",
+      "function": "sequenceDecs_decodeSync_safe_bmi2",
+      "go_package": "zstd",
+      "projects": [
+        "ccfos/huatuo"
+      ],
+      "path": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/upstream",
+      "test_path": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "ccfos/huatuo",
+          "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "klauspost/compress",
+        "path": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/arm64/upstream/seqdec_arm64.s",
+        "same_project": false
+      },
+      "arm64_path": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decodesync_safe/huatuo_zstd/arm64",
+        "inputs": 6
+      }
+    }
+  ]
+}

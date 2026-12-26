@@ -1,0 +1,49 @@
+{
+  "group": "supportssse4",
+  "logical": "supportsSSE4",
+  "variants": [
+    {
+      "id": "v_0cce7f94fc44d1be",
+      "function": "supportsSSE4",
+      "go_package": "blake2b",
+      "projects": [
+        "BytomDAO/bytom",
+        "Golangltd/codeclass"
+      ],
+      "path": "corpus/supportssse4/blake2b_shared/upstream",
+      "test_path": "corpus/supportssse4/blake2b_shared/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "BytomDAO/bytom",
+          "commit": "bbcba3df60758d507405c00a2e85a2b337da092f",
+          "package_dir": "lib/golang.org/x/crypto/blake2b",
+          "amd64_files": [
+            "lib/golang.org/x/crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "interface{}/src/golang.org/x/crypto/blake2b",
+          "amd64_files": [
+            "interface{}/src/golang.org/x/crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "检测 x86 的 CPUID 特性位；arm64 一定有 NEON，SVE 由 HWCAP 报告。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

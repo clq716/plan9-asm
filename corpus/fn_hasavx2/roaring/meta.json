@@ -1,0 +1,38 @@
+{
+  "group": "fn_hasavx2",
+  "logical": "_hasAVX2",
+  "variants": [
+    {
+      "id": "v_cace00d545afea94",
+      "function": "_hasAVX2",
+      "go_package": "roaring",
+      "projects": [
+        "RoaringBitmap/roaring"
+      ],
+      "path": "corpus/fn_hasavx2/roaring/upstream",
+      "test_path": "corpus/fn_hasavx2/roaring/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "RoaringBitmap/roaring",
+          "commit": "ac94a9f6742f1f546b5363d0fdd8ad81e66d78bd",
+          "package_dir": ".",
+          "amd64_files": [
+            "popcnt_avx2_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "用 CPUID 和 XGETBV 检测 AVX2；arm64 一定有 NEON，SVE 通过 HWCAP 检测。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

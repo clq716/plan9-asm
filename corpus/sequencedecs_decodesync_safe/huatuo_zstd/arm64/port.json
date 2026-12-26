@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_3aa1c4da21e6000d",
+  "v_1276c8c557944660"
+ ],
+ "core": "zstd.sequence_decode_sync_safe",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; algorithm, table layout and error codes from klauspost/compress zstd/seqdec_amd64.s and seqdec_generic.go (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Decodes ctx.iteration+1 zstd sequences from the backward bit stream and executes them at once (literal copy, then match copy from output or history); returns 0 or an error code. Errors 1-4 and 6 as in sequence_decode, 3 offset beyond window or history, 5 not enough output space. s.prevOffset, s.seqSize, ctx.iteration and ctx.litRemain are updated in every case, the reader only on success, ctx.outPosition on success and errors 3 and 5.",
+ "notes": "amd64 与 BMI2 两个版本合为一个实现；与非 safe 版共用同一份内核。解码部分来自 corpus/sequencedecs_decode/huatuo_zstd/arm64，复制部分来自 corpus/sequencedecs_executesimple_amd64/huatuo_zstd/arm64（SVE 谓词复制，短周期重叠匹配用 TBL 铺满向量）。检查项合并成一个分支，出错时再按原版顺序（4、2、1、5，最后 3）判断。流越界后两个 amd64 版本得到的垃圾值不同，本实现与 BMI2 版逐位一致，单独记录在 overread_bmi2.golden。前置条件：ctx.iteration>=0；br 由 bitReader.init 得到；FSE 表有效。原版还要求匹配长度不小于 3、前三个偏移不为 0：prevOffset[0]=0 时原版会接受偏移 -1 并越界读历史区，本实现返回错误 3，另测。16 和 32 字节两种向量长度都有测试。只有 1 条序列时比 klauspost/compress 的 arm64 版慢约 20%，其余规模都更快。",
+ "survivors": {
+  "orr x1, xzr, #0x20": "寄存器里的数仍不小于 32，whilelo 给出的全真谓词不变",
+  "and x2, x2, #0xff": "判断剩余位数或本序列所需位数是否超过 56；出错时改走逐步取位的 careful 路径，结果相同，只是变慢",
+  "cmp x2, #0x38": "判断剩余位数或本序列所需位数是否超过 56；出错时改走逐步取位的 careful 路径，结果相同，只是变慢",
+  "cmp x4, #0x38": "判断剩余位数或本序列所需位数是否超过 56；出错时改走逐步取位的 careful 路径，结果相同，只是变慢",
+  "ldr x1, [sp, #40]": "literal 末尾或输出末尾的地址；垃圾值小于真实地址时总是转入 slow 路径，那里重新读取并判断，结果相同",
+  "ldr x22, [sp, #32]": "literal 末尾或输出末尾的地址；垃圾值小于真实地址时总是转入 slow 路径，那里重新读取并判断，结果相同",
+  "ccmp x21, #0x0, #0x2, ls": "匹配长度高位的判断；换源寄存器后总是转入 slow 路径重新判断，结果相同"
+ },
+ "gen": []
+}

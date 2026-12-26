@@ -1,0 +1,52 @@
+{
+  "group": "l2bytevnni512asm",
+  "logical": "l2ByteVNNI512Asm",
+  "variants": [
+    {
+      "id": "v_ca518c6177e10552",
+      "function": "l2ByteVNNI512Asm",
+      "go_package": "asm",
+      "projects": [
+        "weaviate/weaviate"
+      ],
+      "path": "corpus/l2bytevnni512asm/weaviate_asm/upstream",
+      "test_path": "corpus/l2bytevnni512asm/weaviate_asm/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/l2bytevnni512asm/weaviate_asm/arm64/upstream/dot_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "weaviate/weaviate",
+          "commit": "ecb637e4761fc935b77d83b1c1f3e2f06fb1202c",
+          "package_dir": "adapters/repos/db/vector/hnsw/distancer/asm",
+          "amd64_files": [
+            "adapters/repos/db/vector/hnsw/distancer/asm/dot_byte_vnni_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "adapters/repos/db/vector/hnsw/distancer/asm/dot_byte_udot_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "weaviate/weaviate",
+        "path": "corpus/l2bytevnni512asm/weaviate_asm/arm64/upstream/dot_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/l2bytevnni512asm/weaviate_asm/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve",
+        "asimddp"
+      ],
+      "metadata": "corpus/l2bytevnni512asm/weaviate_asm/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/l2bytevnni512asm/weaviate_asm/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

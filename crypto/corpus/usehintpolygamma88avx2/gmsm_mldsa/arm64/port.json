@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_3a8f76c7db90ade8"
+ ],
+ "core": "mldsa.use_hint.gamma88",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; upstream/ holds the NEON version of emmansun/gmsm (MIT) as the benchmark baseline only",
+ "equality": "bit_exact",
+ "semantics": "r1,r0=Decompose(r); out=r1 if h=0, else r1+1 if r0>0, else r1-1, modulo 44; 256 coefficients.",
+ "notes": "把 r 所在的半桶编号与提示位异或后折半，不需要求 r0，也不按提示分支（gmsm 的 arm64 版本有分支）。h 只能是 0 或 1。超出 [0,q) 的输入不在约定范围内，结果与 amd64 可能不同。汇编由 csrc/gen.py 做软件流水并分配寄存器，生成时需要 clang 编码，结果固定。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "useHintPoly",
+    "88",
+    "4",
+    "6"
+   ],
+   "out": "useHintPolyGamma88NEON_arm64.s"
+  }
+ ]
+}

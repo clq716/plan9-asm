@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_8b785becd08c6c83"
+ ],
+ "core": "dilithium.mont_mul.le2q.u32",
+ "route": "neon",
+ "cpu": [
+  "asimdrdm"
+ ],
+ "source": "written for this port (csrc/mulhat.go); scheduler csrc/sched.go from corpus/internalnttavx2/gmsm/arm64/gmsm_mlkem; refOp in port_test.go from cloudflare/circl (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Montgomery product a[i]*b[i]*2^-32 modulo q, output at most 2q.",
+ "notes": "结果不约减到 [0,q)，与原版逐位相同（最大 2q）。高半部分用 SQDMULH/SQRDMLAH 计算，需要 FEAT_RDM（ARMv8.1 起必备）。前提：a、b 各小于 2^31 且乘积不超过 q·2^32；原版对更大的单个输入也成立，但 Dilithium 中不会出现（系数不超过 18q）。汇编由 csrc/mulhat.go 生成（csrc/sched.go 负责排序和寄存器分配，结果固定，需要 clang 编码）。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "go",
+    "run",
+    "csrc/mulhat.go",
+    "csrc/sched.go"
+   ],
+   "out": "mulHatNEON_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+  "group": "decodematmul32",
+  "logical": "decodeMatMul32",
+  "variants": [
+    {
+      "id": "v_30876b68ed4109e1",
+      "function": "decodeMatMul32",
+      "go_package": "base58",
+      "projects": [
+        "solana-foundation/solana-go"
+      ],
+      "path": "corpus/decodematmul32/solana_go_base58/upstream",
+      "test_path": "corpus/decodematmul32/solana_go_base58/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/decodematmul32/solana_go_base58/upstream/decodeMatMul32_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "solana-foundation/solana-go",
+          "commit": "577fe29b6b233c289957e0ae2f27f66f80a4115b",
+          "package_dir": "base58",
+          "amd64_files": [
+            "base58/matmul_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "base58/matmul_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/decodematmul32/solana_go_base58/arm64",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/decodematmul32/solana_go_base58/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/decodematmul32/solana_go_base58/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

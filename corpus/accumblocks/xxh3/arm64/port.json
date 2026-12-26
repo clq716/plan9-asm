@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_b137c33de93076d9",
+  "v_d99183a62b0fe206",
+  "v_62e12d4e281ba041"
+ ],
+ "core": "xxh3.accumulate_blocks",
+ "route": "neon",
+ "cpu": [],
+ "source": "adapted from corpus/accum/shared/arm64/xxh3 of this repository (same block generator); the idea of moving lanes to the integer pipes and of summing the data unswapped comes from accum_vector_neon_arm64.s of zeebo/xxh3 (BSD-2-Clause), which is kept in upstream/ as the benchmark baseline only",
+ "equality": "bit_exact",
+ "semantics": "Repeats the XXH3 1024-byte block step (16 stripes under key+0..120, then one scramble with key[128:192]) for blocks consecutive blocks of data and stores the eight accumulators back to acc once at the end.",
+ "notes": "三个 amd64 版本合为一个 accumBlocksNEON。前提：blocks 不小于 1（与原版相同，0 会越界）。未复现 PREFETCHT0（仅为提示）。每块之后都做一次搅乱（scramble），包括最后一块。汇编由 csrc/gen.py accumBlocks 生成。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "accumBlocks"
+   ],
+   "out": "accumBlocksNEON_arm64.s"
+  }
+ ]
+}

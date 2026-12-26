@@ -1,0 +1,40 @@
+{
+  "group": "store8",
+  "logical": "Store8",
+  "variants": [
+    {
+      "id": "v_ded1a638fe41b88f",
+      "function": "Store8",
+      "go_package": "atomic",
+      "projects": [
+        "seccome/Ehoney"
+      ],
+      "path": "corpus/store8/ehoney/upstream/linux_ehoney",
+      "test_path": "corpus/store8/ehoney/upstream/linux_ehoney",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/store8/ehoney/upstream/linux_ehoney/Store8_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/runtime/internal/atomic",
+          "amd64_files": [
+            "tool/go/src/runtime/internal/atomic/asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "tool/go/src/runtime/internal/atomic/atomic_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/store8/ehoney/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/store8/ehoney/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

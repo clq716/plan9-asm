@@ -1,0 +1,40 @@
+{
+  "group": "addrofstacktop",
+  "logical": "addrOfStackTop",
+  "variants": [
+    {
+      "id": "v_b18bb4bbac54c4a8",
+      "function": "addrOfStackTop",
+      "go_package": "universalpayload",
+      "projects": [
+        "u-root/u-root"
+      ],
+      "path": "corpus/addrofstacktop/u_root_universalpayload/upstream",
+      "test_path": "corpus/addrofstacktop/u_root_universalpayload/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/addrofstacktop/u_root_universalpayload/upstream/addrOfStackTop_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "u-root/u-root",
+          "commit": "b42b8ab77e5108143327530677cd940cf8d0f5fa",
+          "package_dir": "pkg/boot/universalpayload",
+          "amd64_files": [
+            "pkg/boot/universalpayload/trampoline_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "pkg/boot/universalpayload/trampoline_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/addrofstacktop/u_root_universalpayload/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/addrofstacktop/u_root_universalpayload/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

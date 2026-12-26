@@ -1,0 +1,51 @@
+{
+  "group": "blocksimd",
+  "logical": "blockSIMD",
+  "variants": [
+    {
+      "id": "v_0c58c313abd3893b",
+      "function": "blockSIMD",
+      "go_package": "sm3",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/blocksimd/gmsm_sm3/upstream",
+      "test_path": "corpus/blocksimd/gmsm_sm3/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/blocksimd/gmsm_sm3/arm64/upstream/blockSM3NI_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/sm3",
+          "amd64_files": [
+            "internal/sm3/sm3block_simd_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "internal/sm3/sm3blockni_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "emmansun/gmsm",
+        "path": "corpus/blocksimd/gmsm_sm3/arm64/upstream/blockSM3NI_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/blocksimd/gmsm_sm3/arm64",
+      "status": "ported",
+      "cpu": [
+        "sm3"
+      ],
+      "metadata": "corpus/blocksimd/gmsm_sm3/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/blocksimd/gmsm_sm3/arm64",
+        "inputs": 4
+      }
+    }
+  ]
+}

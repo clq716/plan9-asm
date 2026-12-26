@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_48afab931e5a0b7b"
+ ],
+ "core": "vec.minmax.i64",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the signed minimum and maximum of all len(data) int64 values, or (0,0) for an empty slice; only the two results are written.",
+ "notes": "长度 4 实测仍慢于纯 Go，差的是一次汇编调用的开销。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/bounds.c",
+   "func": "bounds",
+   "sig": "func combinedBoundsInt64(data []int64) (min, max int64)",
+   "march": "armv8.2-a+sve",
+   "out": "combinedBoundsInt64_arm64.s",
+   "cflags": [
+    "-DT=long",
+    "-DE=s64",
+    "-DBITS=64"
+   ]
+  }
+ ]
+}

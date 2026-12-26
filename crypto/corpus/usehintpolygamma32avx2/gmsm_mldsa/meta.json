@@ -1,0 +1,49 @@
+{
+  "group": "usehintpolygamma32avx2",
+  "logical": "useHintPolyGamma32AVX2",
+  "variants": [
+    {
+      "id": "v_d420336a385418c7",
+      "function": "useHintPolyGamma32AVX2",
+      "go_package": "mldsa",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/usehintpolygamma32avx2/gmsm_mldsa/upstream",
+      "test_path": "corpus/usehintpolygamma32avx2/gmsm_mldsa/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/usehintpolygamma32avx2/gmsm_mldsa/arm64/upstream/usehint_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "mldsa",
+          "amd64_files": [
+            "mldsa/field_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "mldsa/field_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "emmansun/gmsm",
+        "path": "corpus/usehintpolygamma32avx2/gmsm_mldsa/arm64/upstream/usehint_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/usehintpolygamma32avx2/gmsm_mldsa/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/usehintpolygamma32avx2/gmsm_mldsa/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/usehintpolygamma32avx2/gmsm_mldsa/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

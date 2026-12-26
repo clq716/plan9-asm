@@ -1,0 +1,34 @@
+{
+ "amd64": [
+  "v_db0b0462934258f4"
+ ],
+ "core": "base58.encode32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; the tables and the Go reference follow solana-foundation/solana-go base58 (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "Encodes 32 bytes (big-endian value) as base58 with one leading 1 per leading zero byte; returns the character count.",
+ "notes": "dst 中长度之后的字节会被覆盖成任意值（amd64 也一样，测试只比较前 n 个字节）。进位用 double 估商：先用略小的 1/58^5 估每组的商，再用向上取整的 1/58^5 精确除一次；极少数情况下某个数位组达到 58^5，这时走标量进位。按 45 个数位计，前导零至少 5 个（数值小于 58^40）时走慢一点的计数路径。",
+ "survivors": {
+  "nop fcvtzu v21.2d, v21.2d": "只影响首个向量的 0、1 号通道；这两个通道不存放数位组，输出时不读取，最多多走一次精确的进位慢路径",
+  "rn^1 fcvtzu v21.2d, v21.2d": "只影响首个向量的 0、1 号通道；这两个通道不存放数位组，输出时不读取，最多多走一次精确的进位慢路径",
+  "nop fmul v21.2d, v20.2d, v7.d[1]": "只影响首个向量的 0、1 号通道；这两个通道不存放数位组，输出时不读取，最多多走一次精确的进位慢路径",
+  "rn^1 fmul v21.2d, v20.2d, v7.d[1]": "只影响首个向量的 0、1 号通道；这两个通道不存放数位组，输出时不读取，最多多走一次精确的进位慢路径",
+  "uzp1 v21.4s, v21.4s, v22.4s": "首个向量的商恒为 0：0 至 2 号通道为空，3 号通道是最高的数位组，小于 2^22，不到 58^5；改动后读到的也是 0",
+  "nop mls v6.4s, v21.4s, v2.s[1]": "首个向量的商恒为 0：0 至 2 号通道为空，3 号通道是最高的数位组，小于 2^22，不到 58^5；改动后读到的也是 0",
+  "rn^1 ext v6.16b, v20.16b, v17.16b, #8": "首个向量的商恒为 0：0 至 2 号通道为空，3 号通道是最高的数位组，小于 2^22，不到 58^5；改动后读到的也是 0",
+  "rn^1 uzp1 v6.4s, v20.4s, v6.4s": "首个向量的商恒为 0：0 至 2 号通道为空，3 号通道是最高的数位组，小于 2^22，不到 58^5；改动后读到的也是 0",
+  "rn^1 ext v4.16b, v21.16b, v18.16b, #4": "首个向量的商恒为 0：0 至 2 号通道为空，3 号通道是最高的数位组，小于 2^22，不到 58^5；改动后读到的也是 0",
+  "nop umax v7.4s, v7.4s, v4.4s": "v4 是首个向量，只有最高的数位组，小于 2^22，加上进位也到不了 58^5，不需要检查",
+  "nop cmhs v5.4s, v7.4s, v5.4s": "只让检查恒为真：每次都走精确的进位慢路径，结果相同（v5 仍是 58^5，非零）"
+ },
+ "gen": [
+  {
+   "c": "csrc/encode32.c",
+   "func": "encode32_neon",
+   "sig": "func encode32NEON(src *[32]byte, dst *[48]byte) int",
+   "march": "armv8.2-a",
+   "out": "encode32NEON_arm64.s"
+  }
+ ]
+}

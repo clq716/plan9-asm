@@ -1,0 +1,41 @@
+{
+  "group": "asmadd",
+  "logical": "AsmAdd",
+  "variants": [
+    {
+      "id": "v_da59382dcbb214d4",
+      "function": "AsmAdd",
+      "go_package": "add",
+      "projects": [
+        "chai2010/advanced-go-programming-book"
+      ],
+      "path": "corpus/asmadd/advanced_go_programming_book_add/upstream",
+      "test_path": "corpus/asmadd/advanced_go_programming_book_add/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "chai2010/advanced-go-programming-book",
+          "commit": "4447d098a22be363b6d3f1c202b6f887982962dd",
+          "package_dir": "examples/ch3.x/add",
+          "amd64_files": [
+            "examples/ch3.x/add/add_asm_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/asmadd/advanced_go_programming_book_add/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/asmadd/advanced_go_programming_book_add/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/asmadd/advanced_go_programming_book_add/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

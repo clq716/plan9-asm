@@ -1,0 +1,46 @@
+{
+  "group": "p256selectbase",
+  "logical": "p256SelectBase",
+  "variants": [
+    {
+      "id": "v_087d4e91652682a8",
+      "function": "p256SelectBase",
+      "go_package": "elliptic",
+      "projects": [
+        "seccome/Ehoney"
+      ],
+      "path": "corpus/p256selectbase/ehoney/upstream/linux_ehoney",
+      "test_path": "corpus/p256selectbase/ehoney/upstream/linux_ehoney",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/p256selectbase/ehoney/upstream/linux_ehoney/p256SelectBase_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/crypto/elliptic",
+          "amd64_files": [
+            "tool/go/src/crypto/elliptic/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "tool/go/src/crypto/elliptic/p256_asm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/p256selectbase/ehoney/arm64",
+      "status": "optimized",
+      "cpu": [
+        "sha3"
+      ],
+      "metadata": "corpus/p256selectbase/ehoney/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/p256selectbase/ehoney/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

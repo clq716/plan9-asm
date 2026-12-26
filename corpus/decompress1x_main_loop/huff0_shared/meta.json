@@ -1,0 +1,298 @@
+{
+  "group": "decompress1x_main_loop",
+  "logical": "decompress1x_main_loop",
+  "variants": [
+    {
+      "id": "v_61934905901f1fd4",
+      "function": "decompress1x_main_loop_amd64",
+      "go_package": "huff0",
+      "projects": [
+        "moby/buildkit",
+        "neuvector/neuvector",
+        "u-root/u-root"
+      ],
+      "path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+      "test_path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress1x_main_loop_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        },
+        {
+          "project": "neuvector/neuvector",
+          "commit": "9d4edc55c0d22530123c027f54ebf13db07ed79b",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        },
+        {
+          "project": "u-root/u-root",
+          "commit": "b42b8ab77e5108143327530677cd940cf8d0f5fa",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/decompress1x_main_loop/huff0_shared/arm64/buildkit_and_2_more",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/decompress1x_main_loop/huff0_shared/arm64/buildkit_and_2_more/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/decompress1x_main_loop/huff0_shared/arm64/buildkit_and_2_more",
+        "inputs": 7
+      }
+    },
+    {
+      "id": "v_d55bb873e3701b2c",
+      "function": "decompress1x_main_loop_bmi2",
+      "go_package": "huff0",
+      "projects": [
+        "moby/buildkit",
+        "neuvector/neuvector",
+        "u-root/u-root"
+      ],
+      "path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+      "test_path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_buildkit_and_2_more/decompress1x_main_loop_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        },
+        {
+          "project": "neuvector/neuvector",
+          "commit": "9d4edc55c0d22530123c027f54ebf13db07ed79b",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        },
+        {
+          "project": "u-root/u-root",
+          "commit": "b42b8ab77e5108143327530677cd940cf8d0f5fa",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/decompress1x_main_loop/huff0_shared/arm64/buildkit_and_2_more",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/decompress1x_main_loop/huff0_shared/arm64/buildkit_and_2_more/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/decompress1x_main_loop/huff0_shared/arm64/buildkit_and_2_more",
+        "inputs": 7
+      }
+    },
+    {
+      "id": "v_70a03db69e4dc808",
+      "function": "decompress1x_main_loop_amd64",
+      "go_package": "huff0",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "klauspost/compress",
+        "podman-container-tools/buildah",
+        "skycoin/skycoin"
+      ],
+      "path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_compress_and_3_more",
+      "test_path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_compress_and_3_more",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_compress_and_3_more/decompress1x_main_loop_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        },
+        {
+          "project": "klauspost/compress",
+          "commit": "47aca017e71425e6c528438d41a755926da2198f",
+          "package_dir": "huff0",
+          "amd64_files": [
+            "huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "huff0/decompress_arm64.s"
+          ]
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        },
+        {
+          "project": "skycoin/skycoin",
+          "commit": "f42973179f1edcda35aa1f90b631049a4f29eae4",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/decompress1x_main_loop/huff0_shared/arm64/compress_and_3_more",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/decompress1x_main_loop/huff0_shared/arm64/compress_and_3_more/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/decompress1x_main_loop/huff0_shared/arm64/compress_and_3_more",
+        "inputs": 7
+      }
+    },
+    {
+      "id": "v_099044cf98dcd99b",
+      "function": "decompress1x_main_loop_bmi2",
+      "go_package": "huff0",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "klauspost/compress",
+        "podman-container-tools/buildah",
+        "skycoin/skycoin"
+      ],
+      "path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_compress_and_3_more",
+      "test_path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_compress_and_3_more",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/decompress1x_main_loop/huff0_shared/upstream/linux_compress_and_3_more/decompress1x_main_loop_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        },
+        {
+          "project": "klauspost/compress",
+          "commit": "47aca017e71425e6c528438d41a755926da2198f",
+          "package_dir": "huff0",
+          "amd64_files": [
+            "huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "huff0/decompress_arm64.s"
+          ]
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        },
+        {
+          "project": "skycoin/skycoin",
+          "commit": "f42973179f1edcda35aa1f90b631049a4f29eae4",
+          "package_dir": "vendor/github.com/klauspost/compress/huff0",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/huff0/decompress_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/decompress1x_main_loop/huff0_shared/arm64/compress_and_3_more",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/decompress1x_main_loop/huff0_shared/arm64/compress_and_3_more/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/decompress1x_main_loop/huff0_shared/arm64/compress_and_3_more",
+        "inputs": 7
+      }
+    }
+  ]
+}

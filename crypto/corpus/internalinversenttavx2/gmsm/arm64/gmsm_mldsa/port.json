@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_2989d72b4f20964c"
+ ],
+ "core": "mldsa.ntt.inv.reduced",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "In-place inverse NTT, scaled by 41978=256^-1*R^2, so the result carries an extra factor R; outputs in [0,q).",
+ "notes": "函数名中的 AVX2 改为 NEON。汇编由 python3 csrc/gen.py 生成（结果固定，需要 clang 编码指令）。用带预计算商的 Barrett 乘法（sqrdmulh），中间和不约减，最后一次性约减到 [0,q)。前提：系数在 [0,q)，与原版相同。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "internalInverseNTTNEON_arm64.s"
+  }
+ ]
+}

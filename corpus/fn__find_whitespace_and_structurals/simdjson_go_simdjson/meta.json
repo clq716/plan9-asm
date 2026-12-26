@@ -1,0 +1,76 @@
+{
+  "group": "fn__find_whitespace_and_structurals",
+  "logical": "__find_whitespace_and_structurals",
+  "variants": [
+    {
+      "id": "v_3026ba239eb8f6d3",
+      "function": "__find_whitespace_and_structurals",
+      "go_package": "simdjson",
+      "projects": [
+        "minio/simdjson-go"
+      ],
+      "path": "corpus/fn__find_whitespace_and_structurals/simdjson_go_simdjson/upstream",
+      "test_path": "corpus/fn__find_whitespace_and_structurals/simdjson_go_simdjson/upstream/isolated",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "minio/simdjson-go",
+          "commit": "20f0d8f7fb4b83073553b8e6ae82e3cb9700c92b",
+          "package_dir": ".",
+          "amd64_files": [
+            "find_whitespace_and_structurals_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/fn__find_whitespace_and_structurals/simdjson_go_simdjson/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/fn__find_whitespace_and_structurals/simdjson_go_simdjson/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/fn__find_whitespace_and_structurals/simdjson_go_simdjson/arm64",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_83f6577670650419",
+      "function": "__find_whitespace_and_structurals_avx512",
+      "go_package": "simdjson",
+      "projects": [
+        "minio/simdjson-go"
+      ],
+      "path": "corpus/fn__find_whitespace_and_structurals/simdjson_go_simdjson/upstream",
+      "test_path": "corpus/fn__find_whitespace_and_structurals/simdjson_go_simdjson/upstream/isolated",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "minio/simdjson-go",
+          "commit": "20f0d8f7fb4b83073553b8e6ae82e3cb9700c92b",
+          "package_dir": ".",
+          "amd64_files": [
+            "find_whitespace_and_structurals_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/fn__find_whitespace_and_structurals/simdjson_go_simdjson/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/fn__find_whitespace_and_structurals/simdjson_go_simdjson/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/fn__find_whitespace_and_structurals/simdjson_go_simdjson/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

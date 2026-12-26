@@ -1,0 +1,46 @@
+{
+  "group": "aesbytesbatchgenhashstates",
+  "logical": "aesBytesBatchGenHashStates",
+  "variants": [
+    {
+      "id": "v_ea560c4ee8ed76d3",
+      "function": "aesBytesBatchGenHashStates",
+      "go_package": "hashtable",
+      "projects": [
+        "matrixorigin/matrixone"
+      ],
+      "path": "corpus/aesbytesbatchgenhashstates/matrixone_hashtable/upstream",
+      "test_path": "corpus/aesbytesbatchgenhashstates/matrixone_hashtable/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/aesbytesbatchgenhashstates/matrixone_hashtable/upstream/aesBytesBatchGenHashStates_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "matrixorigin/matrixone",
+          "commit": "9b993d652c7b5c697431445c92e4472c85978a53",
+          "package_dir": "pkg/container/hashtable",
+          "amd64_files": [
+            "pkg/container/hashtable/hash_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "pkg/container/hashtable/hash_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/aesbytesbatchgenhashstates/matrixone_hashtable/arm64",
+      "status": "optimized",
+      "cpu": [
+        "aes"
+      ],
+      "metadata": "corpus/aesbytesbatchgenhashstates/matrixone_hashtable/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/aesbytesbatchgenhashstates/matrixone_hashtable/arm64",
+        "inputs": 13
+      }
+    }
+  ]
+}

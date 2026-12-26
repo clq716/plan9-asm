@@ -1,0 +1,38 @@
+{
+  "group": "xgetbv",
+  "logical": "xgetbv",
+  "variants": [
+    {
+      "id": "v_f649eae82c68993c",
+      "function": "xgetbv",
+      "go_package": "compress",
+      "projects": [
+        "decred/dcrd"
+      ],
+      "path": "corpus/xgetbv/dcrd_compress/upstream/linux_dcrd_compress",
+      "test_path": "corpus/xgetbv/dcrd_compress/upstream/linux_dcrd_compress",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "decred/dcrd",
+          "commit": "1468d0bc71add1bd1bb4c3c384336a360821a8d5",
+          "package_dir": "crypto/blake256/internal/compress",
+          "amd64_files": [
+            "crypto/blake256/internal/compress/cpu_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "读取 x86 的扩展控制寄存器，判断系统保存哪些向量状态；arm64 上 HWCAP 已经包含这个信息。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

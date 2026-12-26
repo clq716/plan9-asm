@@ -1,0 +1,38 @@
+{
+  "group": "readx15",
+  "logical": "ReadX15",
+  "variants": [
+    {
+      "id": "v_7471c1032a6509a3",
+      "function": "ReadX15",
+      "go_package": "goasm",
+      "projects": [
+        "golang/go"
+      ],
+      "path": "corpus/readx15/go_goasm/upstream",
+      "test_path": "corpus/readx15/go_goasm/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/runtime/testdata/testprogcgo/goasm",
+          "amd64_files": [
+            "src/runtime/testdata/testprogcgo/goasm/x15_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "X15 是 amd64 Go ABIInternal 固定的零寄存器；arm64 没有保留的零向量寄存器。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

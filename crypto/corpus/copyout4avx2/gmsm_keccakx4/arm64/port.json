@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_ab1601fa176581c4"
+ ],
+ "core": "keccak.x4.copy_out",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Writes state[4*i+s] as little-endian uint64 to out_s[8*i], for i<lanes and s=0..3.",
+ "notes": "每次处理四条道：八个向量用 ZIP1/ZIP2 转置，成对写出；剩余部分按 lanes 的低两位处理，不越界写。lanes 小于等于 0 时与 amd64 一样什么也不做。clang 会把装入加 ZIP 合并成 LD4，单条 LD4 实测略慢，用空 asm 阻止。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/copyout4.c",
+   "func": "copyout4_neon",
+   "sig": "func copyOut4NEON(state *State4, out0, out1, out2, out3 *byte, lanes int)",
+   "march": "armv8-a",
+   "out": "copyOut4NEON_arm64.s"
+  }
+ ]
+}

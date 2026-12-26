@@ -1,0 +1,186 @@
+{
+  "group": "mulamd64",
+  "logical": "mulAmd64",
+  "variants": [
+    {
+      "id": "v_065c431da20d17e5",
+      "function": "mulAmd64",
+      "go_package": "fp25519",
+      "projects": [
+        "cloudflare/circl",
+        "cloudflare/go",
+        "moby/buildkit",
+        "podman-container-tools/buildah",
+        "qtgolang/SunnyNet",
+        "u-root/u-root"
+      ],
+      "path": "corpus/mulamd64/shared/upstream/linux_circl_and_3_more_fp25519",
+      "test_path": "corpus/mulamd64/shared/upstream/linux_circl_and_3_more_fp25519",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/circl",
+          "commit": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+          "package_dir": "math/fp25519",
+          "amd64_files": [
+            "math/fp25519/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/github.com/cloudflare/circl/math/fp25519",
+          "amd64_files": [
+            "vendor/github.com/cloudflare/circl/math/fp25519/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/github.com/cloudflare/circl/math/fp25519",
+          "amd64_files": [
+            "vendor/github.com/cloudflare/circl/math/fp25519/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "u-root/u-root",
+          "commit": "b42b8ab77e5108143327530677cd940cf8d0f5fa",
+          "package_dir": "vendor/github.com/cloudflare/circl/math/fp25519",
+          "amd64_files": [
+            "vendor/github.com/cloudflare/circl/math/fp25519/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/vendor/github.com/cloudflare/circl/math/fp25519",
+          "amd64_files": [
+            "src/vendor/github.com/cloudflare/circl/math/fp25519/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "qtgolang/SunnyNet",
+          "commit": "c17568ae9e0d78fd2a9c6a13664cd9960ae94839",
+          "package_dir": "src/tlsClient/circl/math/fp25519",
+          "amd64_files": [
+            "src/tlsClient/circl/math/fp25519/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/mulamd64/shared/arm64/circl_and_3_more_fp25519",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/mulamd64/shared/arm64/circl_and_3_more_fp25519/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/mulamd64/shared/arm64/circl_and_3_more_fp25519",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_a9a03fcbef81975b",
+      "function": "mulAmd64",
+      "go_package": "fp448",
+      "projects": [
+        "cloudflare/circl",
+        "cloudflare/go",
+        "moby/buildkit",
+        "podman-container-tools/buildah",
+        "qtgolang/SunnyNet",
+        "u-root/u-root"
+      ],
+      "path": "corpus/mulamd64/shared/upstream/linux_circl_and_3_more_fp448",
+      "test_path": "corpus/mulamd64/shared/upstream/linux_circl_and_3_more_fp448",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/circl",
+          "commit": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+          "package_dir": "math/fp448",
+          "amd64_files": [
+            "math/fp448/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/github.com/cloudflare/circl/math/fp448",
+          "amd64_files": [
+            "vendor/github.com/cloudflare/circl/math/fp448/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/github.com/cloudflare/circl/math/fp448",
+          "amd64_files": [
+            "vendor/github.com/cloudflare/circl/math/fp448/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "u-root/u-root",
+          "commit": "b42b8ab77e5108143327530677cd940cf8d0f5fa",
+          "package_dir": "vendor/github.com/cloudflare/circl/math/fp448",
+          "amd64_files": [
+            "vendor/github.com/cloudflare/circl/math/fp448/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/vendor/github.com/cloudflare/circl/math/fp448",
+          "amd64_files": [
+            "src/vendor/github.com/cloudflare/circl/math/fp448/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "qtgolang/SunnyNet",
+          "commit": "c17568ae9e0d78fd2a9c6a13664cd9960ae94839",
+          "package_dir": "src/tlsClient/circl/math/fp448",
+          "amd64_files": [
+            "src/tlsClient/circl/math/fp448/fp_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/mulamd64/shared/arm64/circl_and_3_more_fp448",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/mulamd64/shared/arm64/circl_and_3_more_fp448/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/mulamd64/shared/arm64/circl_and_3_more_fp448",
+        "inputs": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "group": "bgra4",
+  "logical": "bgra4",
+  "variants": [
+    {
+      "id": "v_2a0c9746809bbef5",
+      "function": "bgra4",
+      "go_package": "swizzle",
+      "projects": [
+        "diamondburned/gotk4",
+        "golang/exp",
+        "oakmound/oak"
+      ],
+      "path": "corpus/bgra4/swizzle_shared/upstream",
+      "test_path": "corpus/bgra4/swizzle_shared/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "diamondburned/gotk4",
+          "commit": "9eed049e9141d9098f25056e42e28be846d10e1f",
+          "package_dir": "pkg/cairo/swizzle",
+          "amd64_files": [
+            "pkg/cairo/swizzle/swizzle_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "golang/exp",
+          "commit": "7640f1e0f9bfb5400d6448047c492fda17cdb0d8",
+          "package_dir": "shiny/driver/internal/swizzle",
+          "amd64_files": [
+            "shiny/driver/internal/swizzle/swizzle_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "oakmound/oak",
+          "commit": "ae327857d9b97c90bf0e133db5b91616baae9527",
+          "package_dir": "shiny/driver/internal/swizzle",
+          "amd64_files": [
+            "shiny/driver/internal/swizzle/swizzle_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/bgra4/swizzle_shared/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/bgra4/swizzle_shared/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/bgra4/swizzle_shared/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

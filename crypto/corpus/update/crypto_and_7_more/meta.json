@@ -1,0 +1,183 @@
+{
+  "group": "update",
+  "logical": "update",
+  "variants": [
+    {
+      "id": "v_e950cbad1e3d444e",
+      "function": "update",
+      "go_package": "poly1305",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "akira-init1/ChannelTerm",
+        "bytedance/tango",
+        "cloudflare/cfssl",
+        "cloudflare/go",
+        "eolinker/goku_lite",
+        "golang/crypto",
+        "golang/go",
+        "moby/buildkit",
+        "podman-container-tools/buildah",
+        "seccome/Ehoney",
+        "t8y2/motty",
+        "u-root/u-root"
+      ],
+      "path": "corpus/update/crypto_and_7_more/upstream/linux_crypto_and_7_more",
+      "test_path": "corpus/update/crypto_and_7_more/upstream/linux_crypto_and_7_more",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/cfssl",
+          "commit": "e67926cc38c87f38a7c11a2d77d6d46b72163b3b",
+          "package_dir": "vendor/golang.org/x/crypto/internal/poly1305",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/vendor/golang.org/x/crypto/internal/poly1305",
+          "amd64_files": [
+            "src/vendor/golang.org/x/crypto/internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/golang.org/x/crypto/internal/poly1305",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "akira-init1/ChannelTerm",
+          "commit": "e1de51173eeb7830832d96f6beff8ecf1a813fcf",
+          "package_dir": "third_party/xcrypto/internal/poly1305",
+          "amd64_files": [
+            "third_party/xcrypto/internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "golang/crypto",
+          "commit": "988db5b9fb6ef97414c924ef49936378bcf0ca9c",
+          "package_dir": "internal/poly1305",
+          "amd64_files": [
+            "internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/vendor/golang.org/x/crypto/internal/poly1305",
+          "amd64_files": [
+            "src/vendor/golang.org/x/crypto/internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/golang.org/x/crypto/internal/poly1305",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/golang.org/x/crypto/internal/poly1305",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "t8y2/motty",
+          "commit": "79ee0c364ce2a5ace22179a2e2ad0ea2a36a6f85",
+          "package_dir": "third_party/golang.org/x/crypto/internal/poly1305",
+          "amd64_files": [
+            "third_party/golang.org/x/crypto/internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "u-root/u-root",
+          "commit": "b42b8ab77e5108143327530677cd940cf8d0f5fa",
+          "package_dir": "vendor/golang.org/x/crypto/internal/poly1305",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "eolinker/goku_lite",
+          "commit": "553e6cf2b22a981c8eb9203304aff8acee159dc2",
+          "package_dir": "pkg/mod/golang.org/x/crypto@v0.0.0-20200221231518-2aa609cf4a9d/poly1305",
+          "amd64_files": [
+            "pkg/mod/golang.org/x/crypto@v0.0.0-20200221231518-2aa609cf4a9d/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/vendor/golang.org/x/crypto/poly1305",
+          "amd64_files": [
+            "tool/go/src/vendor/golang.org/x/crypto/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "psiphon/common/crypto/internal/poly1305",
+          "amd64_files": [
+            "psiphon/common/crypto/internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/vendor/golang.org/x/crypto/internal/poly1305",
+          "amd64_files": [
+            "src/vendor/golang.org/x/crypto/internal/poly1305/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/update/crypto_and_7_more/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/update/crypto_and_7_more/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/update/crypto_and_7_more/arm64",
+        "inputs": 7
+      }
+    }
+  ]
+}

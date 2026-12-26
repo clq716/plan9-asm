@@ -1,0 +1,52 @@
+{
+  "group": "once",
+  "logical": "once",
+  "variants": [
+    {
+      "id": "v_dade136163db5186",
+      "function": "once",
+      "go_package": "siphash",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "piotrnar/gocoin"
+      ],
+      "path": "corpus/once/psiphon_tunnel_core/upstream/linux_psiphon_tunnel_core",
+      "test_path": "corpus/once/psiphon_tunnel_core/upstream/linux_psiphon_tunnel_core",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "piotrnar/gocoin",
+          "commit": "af6c90bfdda2bb861574c512118729cd8b1f0a43",
+          "package_dir": "lib/others/siphash",
+          "amd64_files": [
+            "lib/others/siphash/blocks_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/dchest/siphash",
+          "amd64_files": [
+            "vendor/github.com/dchest/siphash/blocks_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/once/psiphon_tunnel_core/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/once/psiphon_tunnel_core/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/once/psiphon_tunnel_core/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

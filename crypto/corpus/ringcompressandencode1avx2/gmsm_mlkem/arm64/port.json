@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_d4611d1c582af2d7"
+ ],
+ "core": "mlkem.compress_encode.d1",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; upstream/ holds the NEON version of emmansun/gmsm (MIT) as the benchmark baseline only",
+ "equality": "bit_exact",
+ "semantics": "round(2^1*f[i]/3329) mod 2^1, packed little-endian at 1 bits; writes 32 bytes.",
+ "notes": "函数名中的 AVX2 改为 NEON。系数须在 [0,3329) 内，与原版相同；范围外的输入两边都不保证结果。只写 32 字节，不越界。执行的分支和访问的地址与数据无关。汇编由 csrc/pack.py 做软件流水并分配寄存器（csrc/sched.py 由 corpus/makehintpolygamma88avx2/gmsm_mldsa/arm64 的同名文件扩充而来），生成时需要 clang 编码，结果固定。每个环元素实测 16.5 ns，上游 gmsm 的 NEON 版本 33 ns。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/pack.py",
+    "enc",
+    "1",
+    "9"
+   ],
+   "out": "ringCompressAndEncode1NEON_arm64.s"
+  }
+ ]
+}

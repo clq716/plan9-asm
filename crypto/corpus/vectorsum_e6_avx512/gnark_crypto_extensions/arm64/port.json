@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_cb2c9c8aa4c1840f"
+ ],
+ "core": "vec.sum_lanes24.u32_to_u64",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; the declaration in decl_arm64.go after Consensys-Incorporated/gnark-crypto (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "For N>>3 blocks of 48 uint32, res[j]=sum over blocks of w[j]+w[j+24], j=0..23, zero-extended.",
+ "notes": "函数名中的 avx512 去掉，改为 NEON 后缀。N 除以 8 的余数个元素被忽略，N 小于 8 时结果清零，与原版相同。任意 uint32 都直接加宽到 64 位。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/vectorsum_e6.c",
+   "func": "vectorsum_e6_neon",
+   "sig": "func vectorSum_E6NEON(res *[24]uint64, a *E6, N uint64)",
+   "march": "armv8.2-a",
+   "out": "vectorSum_E6NEON_arm64.s"
+  }
+ ]
+}

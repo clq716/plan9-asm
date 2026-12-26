@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_981a1283ecdde5ce"
+ ],
+ "core": "bytes.index_pair",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the smallest byte offset i, a multiple of 2, with b[i:i+2] == b[i+2:i+4] (two equal adjacent 2-byte items), or -1 if there is none; writes only the return value.",
+ "notes": "1 KB 以上时 SVE 比 NEON（ext 拼接或错位读取）快，所以只用 SVE。尾部和命中位置由同一段代码处理。csrc/indexpair.c 用 -DW=1、2、4、8、16、32 生成同族函数。",
+ "survivors": {
+  "nop ptest p0, p1.b": "前面的 cmpeq 已按同样的条件设置标志"
+ },
+ "gen": [
+  {
+   "c": "csrc/indexpair.c",
+   "func": "index_pair",
+   "sig": "func indexPair2(b []byte) int",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DW=2"
+   ],
+   "out": "indexPair2_arm64.s"
+  }
+ ]
+}

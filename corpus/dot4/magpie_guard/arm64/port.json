@@ -1,0 +1,31 @@
+{
+ "amd64": [
+  "v_7a3743692e5f0d51",
+  "v_1c3ab931c055333e"
+ ],
+ "core": "vec.dot4.i8",
+ "route": "neon",
+ "cpu": [
+  "asimddp"
+ ],
+ "source": "written for this port; upstream/ (benchmark baseline only) from yetone/magpie (MIT)",
+ "equality": "bit_exact",
+ "semantics": "out[j] = sum over i < k of int8 a[i]*b[j*k+i] as wrapping int32 for j = 0..3; writes 16 bytes at out, zeros when k == 0.",
+ "notes": "一个函数代替两个 amd64 版本：k 是 16 的倍数即可（AVX2 版本要求 32 的倍数，只有 SSE2 版本能录制 k mod 32 = 16 的输入，单独存为 step16）。k 不是 16 的倍数时 amd64 会读到行外，本版本忽略余下的列。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/dot4.c",
+   "func": "dot4",
+   "sig": "func dot4NEON(a, b *int8, k int, out *[4]int32)",
+   "march": "armv8.2-a+dotprod",
+   "out": "dot4NEON_arm64.s",
+   "cflags": [
+    "-mllvm",
+    "-enable-misched=0",
+    "-mllvm",
+    "-enable-post-misched=0"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_dade136163db5186"
+ ],
+ "core": "siphash24.compress",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; round macro shared with corpus/blocks/shared/arm64/psiphon_tunnel_core_siphash; digest in decl_arm64.go and refFast in port_test.go from dchest/siphash (CC0-1.0)",
+ "equality": "bit_exact",
+ "semantics": "Applies one SipHash-2-4 compression (v3 ^= m, two SipRounds, v0 ^= m) with m taken from the 8-byte buffer digest.x and stores v0..v3 back.",
+ "notes": "只写 v0 到 v3。旋转与异或分成两条指令，因为带旋转操作数的 EOR 延迟为 2。对照的纯 Go 版禁止内联。",
+ "survivors": {},
+ "gen": []
+}

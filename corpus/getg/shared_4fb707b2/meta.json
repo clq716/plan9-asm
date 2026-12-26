@@ -1,0 +1,74 @@
+{
+  "group": "getg",
+  "logical": "getg",
+  "variants": [
+    {
+      "id": "v_74469501424a8112",
+      "function": "getg",
+      "go_package": "hookpaths",
+      "projects": [
+        "cisco-ai-defense/defenseclaw"
+      ],
+      "path": "corpus/getg/shared_4fb707b2/upstream/linux_defenseclaw_hookpaths",
+      "test_path": "corpus/getg/shared_4fb707b2/upstream/linux_defenseclaw_hookpaths",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/getg/shared_4fb707b2/upstream/linux_defenseclaw_hookpaths/getg_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "cisco-ai-defense/defenseclaw",
+          "commit": "b27e7c6619263565c89f69eacba92f8ba271cd70",
+          "package_dir": "internal/hookpaths",
+          "amd64_files": [
+            "internal/hookpaths/goroutine_key_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/hookpaths/goroutine_key_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/getg/shared_4fb707b2/arm64/defenseclaw_hookpaths",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/getg/shared_4fb707b2/arm64/defenseclaw_hookpaths/opt.json",
+      "baseline": null,
+      "benchmark": null
+    },
+    {
+      "id": "v_4fb707b2286d192a",
+      "function": "getg",
+      "go_package": "goid",
+      "projects": [
+        "glojurelang/glojure"
+      ],
+      "path": "corpus/getg/shared_4fb707b2/upstream/linux_glojure_goid",
+      "test_path": "corpus/getg/shared_4fb707b2/upstream/linux_glojure_goid",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/getg/shared_4fb707b2/upstream/linux_glojure_goid/getg_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "glojurelang/glojure",
+          "commit": "91d62c26dd2ff5299a631fb3ba255ee7e4e9f9df",
+          "package_dir": "internal/goid",
+          "amd64_files": [
+            "internal/goid/goid_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/goid/goid_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/getg/shared_4fb707b2/arm64/glojure_goid",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/getg/shared_4fb707b2/arm64/glojure_goid/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

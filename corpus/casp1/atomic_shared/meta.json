@@ -1,0 +1,114 @@
+{
+  "group": "casp1",
+  "logical": "Casp1",
+  "variants": [
+    {
+      "id": "v_dc1c8a8e32017c27",
+      "function": "Casp1",
+      "go_package": "atomic",
+      "projects": [
+        "mit-pdos/biscuit",
+        "seccome/Ehoney",
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/casp1/atomic_shared/upstream/linux_biscuit_and_golang_runtime_reading",
+      "test_path": "corpus/casp1/atomic_shared/upstream/linux_biscuit_and_golang_runtime_reading/isolated",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/casp1/atomic_shared/upstream/linux_biscuit_and_golang_runtime_reading/Casp1_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/runtime/internal/atomic",
+          "amd64_files": [
+            "src/runtime/internal/atomic/asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/runtime/internal/atomic/asm_arm64.s"
+          ]
+        },
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/runtime/internal/atomic",
+          "amd64_files": [
+            "src/runtime/internal/atomic/asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/runtime/internal/atomic/asm_arm64.s"
+          ]
+        },
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/runtime/internal/atomic",
+          "amd64_files": [
+            "tool/go/src/runtime/internal/atomic/asm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "tool/go/src/runtime/internal/atomic/asm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/casp1/atomic_shared/arm64/biscuit_and_golang_runtime_reading",
+      "status": "optimized",
+      "cpu": [
+        "atomics"
+      ],
+      "metadata": "corpus/casp1/atomic_shared/arm64/biscuit_and_golang_runtime_reading/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/casp1/atomic_shared/arm64/biscuit_and_golang_runtime_reading",
+        "inputs": 3
+      }
+    },
+    {
+      "id": "v_15e1c41caed7ed3f",
+      "function": "Casp1",
+      "go_package": "atomic",
+      "projects": [
+        "golang/go"
+      ],
+      "path": "corpus/casp1/atomic_shared/upstream/linux_golang_go",
+      "test_path": "corpus/casp1/atomic_shared/upstream/linux_golang_go",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/casp1/atomic_shared/upstream/linux_golang_go/Casp1_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/internal/runtime/atomic",
+          "amd64_files": [
+            "src/internal/runtime/atomic/atomic_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/internal/runtime/atomic/atomic_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/casp1/atomic_shared/arm64/golang_go",
+      "status": "optimized",
+      "cpu": [
+        "atomics"
+      ],
+      "metadata": "corpus/casp1/atomic_shared/arm64/golang_go/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/casp1/atomic_shared/arm64/golang_go",
+        "inputs": 3
+      }
+    }
+  ]
+}

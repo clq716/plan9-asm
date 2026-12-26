@@ -1,0 +1,41 @@
+{
+  "group": "storerelease",
+  "logical": "storeRelease",
+  "variants": [
+    {
+      "id": "v_84a99561099e5dfd",
+      "function": "storeRelease",
+      "go_package": "disruptor",
+      "projects": [
+        "smarty/go-disruptor"
+      ],
+      "path": "corpus/storerelease/go_disruptor_disruptor/upstream",
+      "test_path": "corpus/storerelease/go_disruptor_disruptor/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "smarty/go-disruptor",
+          "commit": "ef0337c72db6869d7480c67c955abf1ee8b3c9c7",
+          "package_dir": ".",
+          "amd64_files": [
+            "store_release_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/storerelease/go_disruptor_disruptor/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/storerelease/go_disruptor_disruptor/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/storerelease/go_disruptor_disruptor/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

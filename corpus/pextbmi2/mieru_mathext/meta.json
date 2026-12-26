@@ -1,0 +1,41 @@
+{
+  "group": "pextbmi2",
+  "logical": "pextBMI2",
+  "variants": [
+    {
+      "id": "v_1552d3da81364f9e",
+      "function": "pextBMI2",
+      "go_package": "mathext",
+      "projects": [
+        "enfein/mieru"
+      ],
+      "path": "corpus/pextbmi2/mieru_mathext/upstream",
+      "test_path": "corpus/pextbmi2/mieru_mathext/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "enfein/mieru",
+          "commit": "4ebaaae1e627c52c4433f3153ae85c2cb5eaa496",
+          "package_dir": "pkg/mathext",
+          "amd64_files": [
+            "pkg/mathext/bit_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/pextbmi2/mieru_mathext/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/pextbmi2/mieru_mathext/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/pextbmi2/mieru_mathext/arm64",
+        "inputs": 4
+      }
+    }
+  ]
+}

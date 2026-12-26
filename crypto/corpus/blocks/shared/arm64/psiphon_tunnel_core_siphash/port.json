@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_32bf4ee23f301bda"
+ ],
+ "core": "siphash24.compress",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; digest in decl_arm64.go and refFast in port_test.go from dchest/siphash (CC0-1.0)",
+ "equality": "bit_exact",
+ "semantics": "For each of the len(p)/8 complete little-endian 8-byte words m of p does v3 ^= m, two SipRounds, v0 ^= m on the digest state and stores v0..v3 back.",
+ "notes": "SipRound 是四拍的依赖链，每个字另有一次异或，每 8 字节 9 周期（按实测约 2.9 GHz 换算），已到延迟下限，单条消息无法向量化。旋转与异或分成两条指令：合成带旋转操作数的 EOR（Go 编译器的写法）延迟为 2，会拉长依赖链；64 KiB 时纯 Go 约 37400 ns，本版约 25600 ns。把下一个字提前并入轮函数，实测没有更快，没有采用。循环计数的 SUBS 放在循环末尾，实测放在开头更慢。",
+ "survivors": {},
+ "gen": []
+}

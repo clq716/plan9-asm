@@ -1,0 +1,51 @@
+{
+  "group": "sse2xorslice",
+  "logical": "sSE2XorSlice",
+  "variants": [
+    {
+      "id": "v_8369503c91e85f40",
+      "function": "sSE2XorSlice",
+      "go_package": "reedsolomon",
+      "projects": [
+        "Golangltd/codeclass"
+      ],
+      "path": "corpus/sse2xorslice/codeclass_reedsolomon/upstream",
+      "test_path": "corpus/sse2xorslice/codeclass_reedsolomon/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon",
+          "amd64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon",
+          "amd64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/sse2xorslice/codeclass_reedsolomon/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/sse2xorslice/codeclass_reedsolomon/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sse2xorslice/codeclass_reedsolomon/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

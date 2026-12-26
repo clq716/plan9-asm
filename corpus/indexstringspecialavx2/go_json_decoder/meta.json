@@ -1,0 +1,43 @@
+{
+  "group": "indexstringspecialavx2",
+  "logical": "indexStringSpecialAVX2",
+  "variants": [
+    {
+      "id": "v_6d399ef94cc94479",
+      "function": "indexStringSpecialAVX2",
+      "go_package": "decoder",
+      "projects": [
+        "goccy/go-json"
+      ],
+      "path": "corpus/indexstringspecialavx2/go_json_decoder/upstream",
+      "test_path": "corpus/indexstringspecialavx2/go_json_decoder/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "goccy/go-json",
+          "commit": "476d0bbccc7a8dc020c0b48352559fcad55549ab",
+          "package_dir": "internal/decoder",
+          "amd64_files": [
+            "internal/decoder/string_scan_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/indexstringspecialavx2/go_json_decoder/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/indexstringspecialavx2/go_json_decoder/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/indexstringspecialavx2/go_json_decoder/arm64",
+        "inputs": 6
+      }
+    }
+  ]
+}

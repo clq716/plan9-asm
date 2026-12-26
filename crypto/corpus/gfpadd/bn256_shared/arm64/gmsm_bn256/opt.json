@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_12e761a57c71a5c7"
+ ],
+ "functions": [
+  "gfpAdd"
+ ],
+ "verdict": "keep",
+ "class": "estimate",
+ "why": "没有写候选，先用官方代码。只量了官方的耗时：4.6 ns，其中空调用约 2.4 ns；按指令数估计余地不大，但没有证实。",
+ "source": "corpus/gfpadd/bn256_shared/upstream/linux_gmsm_bn256"
+}

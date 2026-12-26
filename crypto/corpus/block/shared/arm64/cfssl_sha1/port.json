@@ -1,0 +1,16 @@
+{
+ "amd64": [
+  "v_90aa0301e5be467a"
+ ],
+ "core": "sha1.blocks",
+ "route": "crypto",
+ "cpu": [
+  "sha1"
+ ],
+ "source": "Go 1.26 standard library crypto/sha1/sha1block_arm64.s (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Runs the SHA-1 compression function over the 64-byte blocks of p (big-endian words) and adds the result into dig.h[0..4]; only those 20 bytes are written.",
+ "notes": "需要 CPU 支持 SHA1 指令，函数内不做检测。与标准库版本的差别：长度截断为整块，长度为 0 直接返回，常量表放在本文件，每轮不再搬移状态寄存器，每个轮常量各占一个寄存器。amd64 版在没有整块时会把原状态写回一遍，这里不写，结果相同。",
+ "survivors": {},
+ "gen": []
+}

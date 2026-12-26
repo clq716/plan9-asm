@@ -1,0 +1,129 @@
+{
+  "group": "checksum",
+  "logical": "Checksum",
+  "variants": [
+    {
+      "id": "v_2a38d5eabfb078de",
+      "function": "checksumAMD64",
+      "go_package": "tschecksum",
+      "projects": [
+        "ProjectClash/Clash-Legacy"
+      ],
+      "path": "corpus/checksum/clash_legacy_tschecksum/upstream",
+      "test_path": "corpus/checksum/clash_legacy_tschecksum/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/sing-tun/internal/tschecksum",
+          "amd64_files": [
+            "third_party/sing-tun/internal/tschecksum/checksum_generated_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "go_fallback",
+          "fallback_file": "third_party/sing-tun/internal/tschecksum/checksum_generic.go"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "slackhq/nebula",
+        "path": "corpus/checksum/clash_legacy_tschecksum/arm64/upstream/checksum_arm64.s",
+        "same_project": false
+      },
+      "arm64_path": "corpus/checksum/clash_legacy_tschecksum/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/checksum/clash_legacy_tschecksum/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/checksum/clash_legacy_tschecksum/arm64",
+        "inputs": 10
+      }
+    },
+    {
+      "id": "v_ad068cd408de9ea8",
+      "function": "checksumAVX2",
+      "go_package": "tschecksum",
+      "projects": [
+        "ProjectClash/Clash-Legacy"
+      ],
+      "path": "corpus/checksum/clash_legacy_tschecksum/upstream",
+      "test_path": "corpus/checksum/clash_legacy_tschecksum/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/sing-tun/internal/tschecksum",
+          "amd64_files": [
+            "third_party/sing-tun/internal/tschecksum/checksum_generated_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "go_fallback",
+          "fallback_file": "third_party/sing-tun/internal/tschecksum/checksum_generic.go"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "slackhq/nebula",
+        "path": "corpus/checksum/clash_legacy_tschecksum/arm64/upstream/checksum_arm64.s",
+        "same_project": false
+      },
+      "arm64_path": "corpus/checksum/clash_legacy_tschecksum/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/checksum/clash_legacy_tschecksum/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/checksum/clash_legacy_tschecksum/arm64",
+        "inputs": 10
+      }
+    },
+    {
+      "id": "v_2ece1220ead26d48",
+      "function": "checksumSSE2",
+      "go_package": "tschecksum",
+      "projects": [
+        "ProjectClash/Clash-Legacy"
+      ],
+      "path": "corpus/checksum/clash_legacy_tschecksum/upstream",
+      "test_path": "corpus/checksum/clash_legacy_tschecksum/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/sing-tun/internal/tschecksum",
+          "amd64_files": [
+            "third_party/sing-tun/internal/tschecksum/checksum_generated_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "go_fallback",
+          "fallback_file": "third_party/sing-tun/internal/tschecksum/checksum_generic.go"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "slackhq/nebula",
+        "path": "corpus/checksum/clash_legacy_tschecksum/arm64/upstream/checksum_arm64.s",
+        "same_project": false
+      },
+      "arm64_path": "corpus/checksum/clash_legacy_tschecksum/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/checksum/clash_legacy_tschecksum/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/checksum/clash_legacy_tschecksum/arm64",
+        "inputs": 10
+      }
+    }
+  ]
+}

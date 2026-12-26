@@ -1,0 +1,44 @@
+{
+  "group": "decodeblocks",
+  "logical": "decodeBlocks",
+  "variants": [
+    {
+      "id": "v_55f6eb7d45a6e100",
+      "function": "decodeBlocks",
+      "go_package": "hexutil",
+      "projects": [
+        "erigontech/erigon"
+      ],
+      "path": "corpus/decodeblocks/erigon_hexutil/upstream",
+      "test_path": "corpus/decodeblocks/erigon_hexutil/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/decodeblocks/erigon_hexutil/upstream/decodeBlocks_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "erigontech/erigon",
+          "commit": "cec3cf6a85b4bbf2ae2ecb45577d9d8ee9acf901",
+          "package_dir": "common/hexutil",
+          "amd64_files": [
+            "common/hexutil/hex_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "common/hexutil/hex_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/decodeblocks/erigon_hexutil/arm64",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/decodeblocks/erigon_hexutil/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/decodeblocks/erigon_hexutil/arm64",
+        "inputs": 16
+      }
+    }
+  ]
+}

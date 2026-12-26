@@ -1,0 +1,43 @@
+{
+  "group": "countpair4",
+  "logical": "countPair4",
+  "variants": [
+    {
+      "id": "v_fc6da83b8a2af740",
+      "function": "countPair4",
+      "go_package": "mem",
+      "projects": [
+        "segmentio/asm"
+      ],
+      "path": "corpus/countpair4/asm_mem/upstream",
+      "test_path": "corpus/countpair4/asm_mem/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "segmentio/asm",
+          "commit": "1cfacc81a878d4a07b13f51f2368cd86893d23fa",
+          "package_dir": "mem",
+          "amd64_files": [
+            "mem/count_pair_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/countpair4/asm_mem/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/countpair4/asm_mem/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/countpair4/asm_mem/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

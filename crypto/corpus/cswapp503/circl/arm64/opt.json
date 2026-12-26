@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_61be974f973f8825"
+ ],
+ "functions": [
+  "cswapP503"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py) from the semantics of cloudflare/circl (BSD-3-Clause); pattern of the P434 port in corpus/cswapp434/circl/arm64 of this repository",
+ "how": "用 NEON q 寄存器：t=x^y，BIT 按掩码把 y 插入 x，y=t^x，每 16 字节 3 条向量指令，比官方每 16 字节 4 条 CSEL 少；掩码由 CSETM 生成。",
+ "notes": "任何非零 choice 都交换，与官方一致；x、y 可为同一地址；只读写前 8 个字；无数据相关分支和地址。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "cswapP503",
+    "--var",
+    "d"
+   ],
+   "out": "cswapP503_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_13f3ed71d4aaf330"
+ ],
+ "core": "mlkem.cbd2",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "FIPS 203 centred binomial sampling, eta=2: 128 bytes to 256 coefficients in [0,q).",
+ "notes": "函数名中的 AVX2 改为 NEON。4 位一组直接查 16 项表得到系数的低、高字节。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/cbd2.c",
+   "func": "cbd2_neon",
+   "sig": "func samplePolyCBD2NEON(f *ringElement, buf *[128]byte)",
+   "march": "armv8.2-a",
+   "out": "samplePolyCBD2NEON_arm64.s"
+  }
+ ]
+}

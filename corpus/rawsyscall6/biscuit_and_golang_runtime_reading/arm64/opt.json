@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_d08a44dd6d785776"
+ ],
+ "functions": [
+  "RawSyscall6"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "系统调用封装：用户态只有取参数、一条 SVC 和返回值处理，耗时在内核里，指令选择没有可优化的余地。",
+ "source": "corpus/rawsyscall6/biscuit_and_golang_runtime_reading/upstream/linux_biscuit_and_golang_runtime_reading"
+}

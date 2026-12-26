@@ -1,0 +1,57 @@
+{
+  "group": "p256selectbase",
+  "logical": "p256SelectBase",
+  "variants": [
+    {
+      "id": "v_c655e8e58deb6bcb",
+      "function": "p256SelectBase",
+      "go_package": "elliptic",
+      "projects": [
+        "mit-pdos/biscuit",
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/p256selectbase/elliptic_shared/upstream",
+      "test_path": "corpus/p256selectbase/elliptic_shared/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/crypto/elliptic",
+          "amd64_files": [
+            "src/crypto/elliptic/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/crypto/elliptic",
+          "amd64_files": [
+            "src/crypto/elliptic/p256_asm_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "golang/go",
+        "path": "corpus/p256selectbase/elliptic_shared/arm64/upstream/p256_arm64.s",
+        "same_project": false
+      },
+      "arm64_path": "corpus/p256selectbase/elliptic_shared/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/p256selectbase/elliptic_shared/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/p256selectbase/elliptic_shared/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_03e3f540abb7f351"
+ ],
+ "core": "xxh64.multi.u128",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "For i < n = min(len(h), len(v)) stores h[i] = XXH64 with seed 0 of the little-endian bytes of v[i] (two 8-byte steps, low qword first plus avalanche) and returns n.",
+ "notes": "主循环同时用 SVE 与通用寄存器计算：每轮 1 个 SVE 向量加 4 个标量元素，软件流水排布由 csrc/gen.py 生成；在 8 字节版本上实测比单独用任一种都快。旋转后相乘改写为两次乘法之和，省去移位和或运算。向量长度不限。h 可与 v 重叠，只要起点不在 v 之后。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "16"
+   ],
+   "out": "MultiSum64Uint128_arm64.s"
+  }
+ ]
+}

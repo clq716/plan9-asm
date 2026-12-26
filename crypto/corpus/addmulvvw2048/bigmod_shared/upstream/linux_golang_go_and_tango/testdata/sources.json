@@ -1,0 +1,166 @@
+{
+  "directory": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango",
+  "implementations": [
+    {
+      "implementation_id": "v_3e86b9b40860ec3e",
+      "arch": "arm64 record + amd64 regression",
+      "version_path": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango",
+      "symbol": "addMulVVW2048",
+      "signature": "func(*uint,*uint,uint)(uint)",
+      "source": {
+        "project": "bytedance/tango, cloudflare/go, dedis/kyber, golang/go",
+        "commit": "0651925c427ca1066c6777eb9a484015f027d697 (tango); golang/go 1192fc9be83423b42cc25e60aa37fda88d95521a; cloudflare/go 37bc41c6ff79507200a315b72834fce6ca427a7e; dedis/kyber 3194be036a906ef79fa0e87d439bfd7d6e4e0afe",
+        "upstream_files": [
+          "compatible/bigmod/nat_amd64.s",
+          "src/crypto/internal/fips140/bigmod/nat_amd64.s",
+          "compatible/bigmod/nat_arm64.s",
+          "src/crypto/internal/fips140/bigmod/nat_arm64.s"
+        ]
+      },
+      "test": "TestAddMulVVW2048",
+      "benchmark": "BenchmarkAddMulVVW2048",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/addmulvvw2048/bigmod_shared/upstream/run_test.go",
+          "purpose": "Unified explicit-file-list entry point (//go:build ignore): TestMain dispatches standard go test subprocesses, checks go list SFiles/GoFiles, target test pass and benchmark ns/op+B/op+allocs/op; exits non-zero on missing target, SKIP, failure or empty selection.",
+          "target": "corpus/addmulvvw2048/bigmod_shared/upstream/run_test.go",
+          "sha256": "371d3e6b5a2fdbe00dbf602e6e34b8c495d5229a758243b02a1f48f60158213e",
+          "size": 10309,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "go test -count=1 -v run_test.go and go test -count=1 -run '^$' -bench=. -benchmem run_test.go from function root; targets listed in manifest"
+        },
+        {
+          "artifact": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/addMulVVW2048_test.go",
+          "purpose": "Functional tests and benchmark for addMulVVW2048: independent oracle, legal/boundary inputs, branch/CPU-offset assertions where applicable; TestaddMulVVW2048 / BenchmarkaddMulVVW2048.",
+          "target": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/addMulVVW2048_test.go",
+          "sha256": "118f6d4ab56b57aeace7a04b1cd6e6de8390742a85b39fac0bef3b4194c53d5c",
+          "size": 4214,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "TestAddMulVVW2048 and BenchmarkAddMulVVW2048 run in package bigmod (module plan9.local/amd64_arm64/addMulVVW2048/linux_golang_go_and_tango/isolated)"
+        },
+        {
+          "artifact": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/go.mod",
+          "purpose": "Module definition for the self-contained test package; no external dependencies or replace directives.",
+          "target": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/go.mod",
+          "sha256": "78777d618e5a2be1ebff30c1fe407dce5114cbc7743a0267877fcb72d2a37095",
+          "size": 80,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "n/a",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "go test runs offline with GOPROXY=off and empty GOMODCACHE"
+        },
+        {
+          "artifact": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/run_test.go",
+          "purpose": "Unified explicit-file-list entry point (//go:build ignore): TestMain dispatches standard go test subprocesses, checks go list SFiles/GoFiles, target test pass and benchmark ns/op+B/op+allocs/op; exits non-zero on missing target, SKIP, failure or empty selection.",
+          "target": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/run_test.go",
+          "sha256": "e80f1589d507ff3be3cb5118e2ca77f4b3cd669f32042942315c5dc974b642d2",
+          "size": 9101,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "go test -count=1 -v run_test.go and go test -count=1 -run '^$' -bench=. -benchmem run_test.go from function root; targets listed in manifest"
+        },
+        {
+          "artifact": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/support_unsafe.go",
+          "purpose": "Small helper exposing []uint as bytes for deterministic random filling in tests.",
+          "target": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/support_unsafe.go",
+          "sha256": "863396e68e66a801421964b33d2aa0e63fc8873e6e35fcb1fec6540349469824",
+          "size": 157,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "compiles in package bigmod and used by Test*"
+        },
+        {
+          "artifact": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/addMulVVW2048_arm64.s",
+          "purpose": "Byte-identical copy of the original arm64 dispatcher entry (original JMP preserved) for the isolated arm64 test package.",
+          "target": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/addMulVVW2048_arm64.s",
+          "sha256": "7993ac28e6bc2f2167c1a9adafa90fe82e978d78c0f10ffe8bc03303e1d97559",
+          "size": 321,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "sha256 equals original (7993ac28e6bc2f2167c1a9adafa90fe82e978d78c0f10ffe8bc03303e1d97559); go list SFiles includes it"
+        },
+        {
+          "artifact": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/addMulVVW_test.go",
+          "purpose": "Functional tests and benchmark for addMulVVW2048: independent oracle, legal/boundary inputs, branch/CPU-offset assertions where applicable; TestaddMulVVW2048 / BenchmarkaddMulVVW2048.",
+          "target": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/addMulVVW_test.go",
+          "sha256": "118f6d4ab56b57aeace7a04b1cd6e6de8390742a85b39fac0bef3b4194c53d5c",
+          "size": 4214,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "TestAddMulVVW2048 and BenchmarkAddMulVVW2048 run in package bigmod (module plan9.local/amd64_arm64/addMulVVW2048/linux_golang_go_and_tango/isolated)"
+        },
+        {
+          "artifact": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/go.mod",
+          "purpose": "Module definition for the self-contained test package; no external dependencies or replace directives.",
+          "target": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/go.mod",
+          "sha256": "8d9e9cdaa4b9c02c7eed69f8eb1ace686900e1d31f0443e35d9ac2f8f89fec74",
+          "size": 89,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "n/a",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "go test runs offline with GOPROXY=off and empty GOMODCACHE"
+        },
+        {
+          "artifact": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/interface.go",
+          "purpose": "Byte-identical copy of the original interface declaration for the isolated test package.",
+          "target": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/interface.go",
+          "sha256": "1607b81b1110b5f7d54643f6c38af007c2fed9da1221c32c6373633594c7c689",
+          "size": 343,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "sha256 equals original interface.go (1607b81b1110b5f7d54643f6c38af007c2fed9da1221c32c6373633594c7c689)"
+        },
+        {
+          "artifact": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/nat_arm64_helper_arm64.s",
+          "purpose": "Verbatim fragment of the matching upstream nat_arm64.s addMulVVWx helper (from its TEXT line through RET) with only //go:build !purego and #include textflag.h prepended; resolves the original arm64 entry's JMP target without changing entry bytes or algorithm.",
+          "target": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/nat_arm64_helper_arm64.s",
+          "sha256": "f4d1693d519f3c63bfb0b6c1a91d056dd98ef3fee878a8de186ffcd4f75fc42e",
+          "size": 1081,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "fragment sha256 f4d1693d519f3c63bfb0b6c1a91d056dd98ef3fee878a8de186ffcd4f75fc42e; go list SFiles includes it; arm64 TestAddMulVVW tests all output words/carry/full 64-bit y vs math/big"
+        },
+        {
+          "artifact": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/support_unsafe.go",
+          "purpose": "Small helper exposing []uint as bytes for deterministic random filling in tests.",
+          "target": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/isolated/support_unsafe.go",
+          "sha256": "863396e68e66a801421964b33d2aa0e63fc8873e6e35fcb1fec6540349469824",
+          "size": 157,
+          "license": "BSD-3-Clause (Go Authors / bigmod nat_*.s headers)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "compiles in package bigmod and used by Test*"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/addMulVVW2048_amd64.s",
+          "sha256": "a908005d40bcaca52da3efeff88d51b68e48f9b796b9b53d265ec883f5355762"
+        },
+        {
+          "path": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/addMulVVW2048_arm64.s",
+          "sha256": "7993ac28e6bc2f2167c1a9adafa90fe82e978d78c0f10ffe8bc03303e1d97559"
+        },
+        {
+          "path": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/interface.go",
+          "sha256": "1607b81b1110b5f7d54643f6c38af007c2fed9da1221c32c6373633594c7c689"
+        },
+        {
+          "path": "corpus/addmulvvw2048/bigmod_shared/upstream/linux_golang_go_and_tango/body/addMulVVW2048_amd64.s",
+          "sha256": "8a6e863a49f2459ccaa384cb6b86a6ca270f25a0776b98a135ecd54c38457145"
+        }
+      ]
+    }
+  ]
+}

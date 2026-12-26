@@ -1,0 +1,30 @@
+{
+ "amd64": [
+  "v_709e5cca14c30915"
+ ],
+ "core": "mem.count_adjacent_equal",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port, after corpus/countpair1/asm_mem/arm64",
+ "equality": "bit_exact",
+ "semantics": "Returns the number of i with item i equal to item i+1, where b is a sequence of 8-byte items; overlapping runs count every adjacent pair.",
+ "notes": "主循环用 NEON，尾部用 SVE 谓词。csrc/countpair.c 用 -DW=2、4、8、16、32 生成同族函数。16 字节（一对条目）实测慢于纯 Go。",
+ "survivors": {
+  "ext v4.16b, v0.16b, v0.16b, #8": "第一个源寄存器只影响结果的低位字节，后面只用最后一个条目",
+  "nop cmp x9, #0x1": "沿用 subs 的标志（结果为 0），总是进入尾部循环；没有剩余时 whilelt 给出空谓词，计数加 0"
+ },
+ "gen": [
+  {
+   "c": "csrc/countpair.c",
+   "func": "count_pair",
+   "sig": "func countPair8(b []byte) int",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DW=8"
+   ],
+   "out": "countPair8_arm64.s"
+  }
+ ]
+}

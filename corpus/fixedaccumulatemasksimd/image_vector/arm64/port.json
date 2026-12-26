@@ -1,0 +1,27 @@
+{
+ "amd64": [
+  "v_892a9e04f077d7b2"
+ ],
+ "core": "raster.accumulate.fx.mask.u32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; prefix-sum scheme from corpus/decodeblockint32/parquet_go_delta/arm64; refPlain in port_test.go from golang/image (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "In place over buf: acc = int32 wrapping prefix sum of buf[0..i]; buf[i] = min(uint32(|acc|)>>2, 0xffff) for all i < len(buf).",
+ "notes": "整数回绕加法，分组不影响结果；|INT_MIN| 按 0x80000000 逻辑右移后截到 0xffff，与 amd64 一致，与上游 Go 回退代码（算术右移）不同。n=3 时调用开销使其实测仍慢于纯 Go。",
+ "survivors": {
+  "nop cmp x8, #0x4": "标志仍是主循环末尾比较的结果，于是跳过四个一组的循环，把剩余不足 16 项逐项处理；整数求和与分组无关，结果相同，只是更慢"
+ },
+ "gen": [
+  {
+   "c": "csrc/accum.c",
+   "func": "accum",
+   "sig": "func fixedAccumulateMaskSIMD(buf []uint32)",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-DMASK"
+   ],
+   "out": "fixedAccumulateMaskSIMD_arm64.s"
+  }
+ ]
+}

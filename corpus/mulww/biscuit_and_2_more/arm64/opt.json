@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_90ded5a2297759fc"
+ ],
+ "functions": [
+  "mulWW"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "MUL 与 UMULH 各一条，已无可省的运算。官方 2.53 ns，空调用 2.4 ns；换成 LDP/STP 存取参数，独立调用只少 0.4 个周期，前后相关的调用反而慢 0.5 个周期。",
+ "source": "corpus/mulww/biscuit_and_2_more/upstream/linux_biscuit_and_2_more"
+}

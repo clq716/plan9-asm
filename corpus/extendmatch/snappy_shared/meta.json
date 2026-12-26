@@ -1,0 +1,92 @@
+{
+  "group": "extendmatch",
+  "logical": "extendMatch",
+  "variants": [
+    {
+      "id": "v_e4b21ce970881a36",
+      "function": "extendMatch",
+      "go_package": "snappy",
+      "projects": [
+        "Golangltd/codeclass",
+        "ccfos/huatuo",
+        "golang/snappy",
+        "piotrnar/gocoin"
+      ],
+      "path": "corpus/extendmatch/snappy_shared/upstream",
+      "test_path": "corpus/extendmatch/snappy_shared/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "partial",
+      "upstream_arm64_path": "corpus/extendmatch/snappy_shared/upstream/extendMatch_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/golang/snappy",
+          "amd64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/golang/snappy/encode_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/golang/snappy",
+          "amd64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/golang/snappy/encode_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "piotrnar/gocoin",
+          "commit": "af6c90bfdda2bb861574c512118729cd8b1f0a43",
+          "package_dir": "lib/others/snappy",
+          "amd64_files": [
+            "lib/others/snappy/encode_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "ccfos/huatuo",
+          "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+          "package_dir": "vendor/github.com/golang/snappy",
+          "amd64_files": [
+            "vendor/github.com/golang/snappy/encode_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/golang/snappy/encode_arm64.s"
+          ]
+        },
+        {
+          "project": "golang/snappy",
+          "commit": "9ae09f520e93143c782aa6088d18a5e300c69dd0",
+          "package_dir": ".",
+          "amd64_files": [
+            "encode_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "encode_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/extendmatch/snappy_shared/arm64",
+      "status": "optimized",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/extendmatch/snappy_shared/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/extendmatch/snappy_shared/arm64",
+        "inputs": 12
+      }
+    }
+  ]
+}

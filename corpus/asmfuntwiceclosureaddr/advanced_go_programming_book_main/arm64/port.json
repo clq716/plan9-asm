@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_3a1166325622fbdc"
+ ],
+ "core": "addrof.func",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the ABI0 entry address of asmFunTwiceClosureBody.",
+ "notes": "ADRP 加 ADD 取地址，返回 asmFunTwiceClosureBody 的 ABI0 入口。目录内的 asmFunTwiceClosureBody 是 Go 占位函数，对应原目录测试里的占位；真正的移植在 corpus/asmfuntwiceclosurebody/advanced_go_programming_book_main/arm64，合用时须删去占位。纯 Go 没有取 ABI0 入口的写法，故无 go 基准。",
+ "survivors": {},
+ "gen": []
+}

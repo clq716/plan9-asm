@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_29123b10dd1af28b"
+ ],
+ "functions": [
+  "usleep"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "为了睡眠而调用 pselect6 或 nanosleep，耗时就是睡眠时间。",
+ "source": "corpus/usleep/runtime_shared/upstream/linux_golang_runtime_reading/isolated"
+}

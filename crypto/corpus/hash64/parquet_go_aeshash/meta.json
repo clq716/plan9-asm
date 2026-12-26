@@ -1,0 +1,43 @@
+{
+  "group": "hash64",
+  "logical": "Hash64",
+  "variants": [
+    {
+      "id": "v_03b9d2e33e8f1073",
+      "function": "Hash64",
+      "go_package": "aeshash",
+      "projects": [
+        "parquet-go/parquet-go"
+      ],
+      "path": "corpus/hash64/parquet_go_aeshash/upstream/linux_parquet_go_aeshash",
+      "test_path": "corpus/hash64/parquet_go_aeshash/upstream/linux_parquet_go_aeshash",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "parquet-go/parquet-go",
+          "commit": "047e1ba3dbbe977476f8aaad7dbed3c0ca5ec374",
+          "package_dir": "hashprobe/aeshash",
+          "amd64_files": [
+            "hashprobe/aeshash/aeshash_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hash64/parquet_go_aeshash/arm64",
+      "status": "ported",
+      "cpu": [
+        "aes"
+      ],
+      "metadata": "corpus/hash64/parquet_go_aeshash/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hash64/parquet_go_aeshash/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

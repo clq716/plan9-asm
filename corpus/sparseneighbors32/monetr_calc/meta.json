@@ -1,0 +1,117 @@
+{
+  "group": "sparseneighbors32",
+  "logical": "SparseNeighbors32",
+  "variants": [
+    {
+      "id": "v_37f4f91f03f2c87c",
+      "function": "__sparseNeighbors32_AVX",
+      "go_package": "calc",
+      "projects": [
+        "monetr/monetr"
+      ],
+      "path": "corpus/sparseneighbors32/monetr_calc/upstream",
+      "test_path": "corpus/sparseneighbors32/monetr_calc/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "monetr/monetr",
+          "commit": "8aadaca31f8da5d8a170700f2080104f7c22a07d",
+          "package_dir": "server/internal/calc",
+          "amd64_files": [
+            "server/internal/calc/sparse_neighbors_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/sparseneighbors32/monetr_calc/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/sparseneighbors32/monetr_calc/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sparseneighbors32/monetr_calc/arm64",
+        "inputs": 5
+      }
+    },
+    {
+      "id": "v_3f5d61cca36c3c46",
+      "function": "__sparseNeighbors32_AVX512",
+      "go_package": "calc",
+      "projects": [
+        "monetr/monetr"
+      ],
+      "path": "corpus/sparseneighbors32/monetr_calc/upstream",
+      "test_path": "corpus/sparseneighbors32/monetr_calc/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "monetr/monetr",
+          "commit": "8aadaca31f8da5d8a170700f2080104f7c22a07d",
+          "package_dir": "server/internal/calc",
+          "amd64_files": [
+            "server/internal/calc/sparse_neighbors_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/sparseneighbors32/monetr_calc/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/sparseneighbors32/monetr_calc/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sparseneighbors32/monetr_calc/arm64",
+        "inputs": 5
+      }
+    },
+    {
+      "id": "v_c9b7041c72a222ac",
+      "function": "__sparseNeighbors32_AVX512VL",
+      "go_package": "calc",
+      "projects": [
+        "monetr/monetr"
+      ],
+      "path": "corpus/sparseneighbors32/monetr_calc/upstream",
+      "test_path": "corpus/sparseneighbors32/monetr_calc/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "monetr/monetr",
+          "commit": "8aadaca31f8da5d8a170700f2080104f7c22a07d",
+          "package_dir": "server/internal/calc",
+          "amd64_files": [
+            "server/internal/calc/sparse_neighbors_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/sparseneighbors32/monetr_calc/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/sparseneighbors32/monetr_calc/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sparseneighbors32/monetr_calc/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

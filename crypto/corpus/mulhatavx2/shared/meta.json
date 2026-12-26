@@ -1,0 +1,144 @@
+{
+  "group": "mulhatavx2",
+  "logical": "mulHatAVX2",
+  "variants": [
+    {
+      "id": "v_64d25b6a25631c5a",
+      "function": "mulHatAVX2",
+      "go_package": "common",
+      "projects": [
+        "cloudflare/circl",
+        "cloudflare/go",
+        "podman-container-tools/buildah",
+        "qtgolang/SunnyNet"
+      ],
+      "path": "corpus/mulhatavx2/shared/upstream/linux_circl_and_2_more_common",
+      "test_path": "corpus/mulhatavx2/shared/upstream/linux_circl_and_2_more_common",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/circl",
+          "commit": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+          "package_dir": "pke/kyber/internal/common",
+          "amd64_files": [
+            "pke/kyber/internal/common/amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/vendor/github.com/cloudflare/circl/pke/kyber/internal/common",
+          "amd64_files": [
+            "src/vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common",
+          "amd64_files": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "qtgolang/SunnyNet",
+          "commit": "c17568ae9e0d78fd2a9c6a13664cd9960ae94839",
+          "package_dir": "src/tlsClient/circl/pke/kyber/internal/common",
+          "amd64_files": [
+            "src/tlsClient/circl/pke/kyber/internal/common/amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/mulhatavx2/shared/arm64/circl_and_2_more_common",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/mulhatavx2/shared/arm64/circl_and_2_more_common/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/mulhatavx2/shared/arm64/circl_and_2_more_common",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_8b785becd08c6c83",
+      "function": "mulHatAVX2",
+      "go_package": "dilithium",
+      "projects": [
+        "cloudflare/circl",
+        "cloudflare/go",
+        "podman-container-tools/buildah",
+        "qtgolang/SunnyNet"
+      ],
+      "path": "corpus/mulhatavx2/shared/upstream/linux_circl_and_buildah_dilithium",
+      "test_path": "corpus/mulhatavx2/shared/upstream/linux_circl_and_buildah_dilithium",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/circl",
+          "commit": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+          "package_dir": "sign/internal/dilithium",
+          "amd64_files": [
+            "sign/internal/dilithium/amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/github.com/cloudflare/circl/sign/internal/dilithium",
+          "amd64_files": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/vendor/github.com/cloudflare/circl/sign/dilithium/internal/common",
+          "amd64_files": [
+            "src/vendor/github.com/cloudflare/circl/sign/dilithium/internal/common/amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "qtgolang/SunnyNet",
+          "commit": "c17568ae9e0d78fd2a9c6a13664cd9960ae94839",
+          "package_dir": "src/tlsClient/circl/sign/dilithium/internal/common",
+          "amd64_files": [
+            "src/tlsClient/circl/sign/dilithium/internal/common/amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/mulhatavx2/shared/arm64/circl_and_buildah_dilithium",
+      "status": "ported",
+      "cpu": [
+        "asimdrdm"
+      ],
+      "metadata": "corpus/mulhatavx2/shared/arm64/circl_and_buildah_dilithium/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/mulhatavx2/shared/arm64/circl_and_buildah_dilithium",
+        "inputs": 1
+      }
+    }
+  ]
+}

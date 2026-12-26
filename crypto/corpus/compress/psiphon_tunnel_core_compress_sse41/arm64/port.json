@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_2a92490ba2a54ee4"
+ ],
+ "core": "blake3.compress",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; the plain Go baseline in ref_test.go is from zeebo/blake3 (CC0-1.0)",
+ "equality": "bit_exact",
+ "semantics": "Runs one BLAKE3 compression (7 rounds) on state chain | IV[0..3] | counter lo, counter hi, blen, flags with the 16 host-order message words at block and writes 16 words to out: out[0..7] = v[0..7]^v[8..15], out[8..15] = v[8..15]^chain.",
+ "notes": "标量实现：16 个状态字和 16 个消息字（两个一组放进 8 个寄存器）全程在寄存器里，轮内不访问内存。与 amd64 一致：输入全部读完才写 out，out 可以与 chain 或 block 重叠。每轮 112 条整数运算，按每周期 4 条算 7 轮下限 196 周期，实测约 222 周期（含调用）。汇编由 csrc/gen.py 生成。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "Compress_arm64.s"
+  }
+ ]
+}

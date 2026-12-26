@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_6c4d35fddbed75e2"
+ ],
+ "core": "func.from_funcval_ptr",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns its pointer argument reinterpreted as a func value.",
+ "notes": "只搬运一个指针。实测仍慢于纯 Go：*(*func() int)(unsafe.Pointer(&p)) 可内联，汇编多出函数调用的开销。返回值就是参数本身，因此声明不带 go:noescape。",
+ "survivors": {},
+ "gen": []
+}

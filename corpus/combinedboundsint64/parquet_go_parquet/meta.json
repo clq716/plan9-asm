@@ -1,0 +1,80 @@
+{
+  "group": "combinedboundsint64",
+  "logical": "combinedBoundsInt64",
+  "variants": [
+    {
+      "id": "v_48afab931e5a0b7b",
+      "function": "combinedBoundsInt64",
+      "go_package": "parquet",
+      "projects": [
+        "parquet-go/parquet-go"
+      ],
+      "path": "corpus/combinedboundsint64/parquet_go_parquet/upstream",
+      "test_path": "corpus/combinedboundsint64/parquet_go_parquet/upstream/isolated/default",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "parquet-go/parquet-go",
+          "commit": "047e1ba3dbbe977476f8aaad7dbed3c0ca5ec374",
+          "package_dir": ".",
+          "amd64_files": [
+            "page_bounds_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/combinedboundsint64/parquet_go_parquet/arm64/default",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/combinedboundsint64/parquet_go_parquet/arm64/default/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/combinedboundsint64/parquet_go_parquet/arm64/default",
+        "inputs": 5
+      }
+    },
+    {
+      "id": "v_d66fc7160b0249a0",
+      "function": "combinedBoundsInt64AVX512",
+      "go_package": "parquet",
+      "projects": [
+        "parquet-go/parquet-go"
+      ],
+      "path": "corpus/combinedboundsint64/parquet_go_parquet/upstream",
+      "test_path": "corpus/combinedboundsint64/parquet_go_parquet/upstream/isolated/avx512",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "parquet-go/parquet-go",
+          "commit": "047e1ba3dbbe977476f8aaad7dbed3c0ca5ec374",
+          "package_dir": ".",
+          "amd64_files": [
+            "page_bounds_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/combinedboundsint64/parquet_go_parquet/arm64/avx512",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/combinedboundsint64/parquet_go_parquet/arm64/avx512/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/combinedboundsint64/parquet_go_parquet/arm64/avx512",
+        "inputs": 5
+      }
+    }
+  ]
+}

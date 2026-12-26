@@ -1,0 +1,135 @@
+{
+  "group": "accumblock",
+  "logical": "accumBlock",
+  "variants": [
+    {
+      "id": "v_7fb30cf51463739d",
+      "function": "accumBlockAVX2",
+      "go_package": "xxh3",
+      "projects": [
+        "zeebo/xxh3"
+      ],
+      "path": "corpus/accumblock/xxh3/upstream",
+      "test_path": "corpus/accumblock/xxh3/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/accumblock/xxh3/arm64/upstream/accum_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "zeebo/xxh3",
+          "commit": "3cb739cd10fe45c727b4f13974fb07808762baa1",
+          "package_dir": ".",
+          "amd64_files": [
+            "accum_vector_avx_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "accum_vector_neon_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "zeebo/xxh3",
+        "path": "corpus/accumblock/xxh3/arm64/upstream/accum_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/accumblock/xxh3/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/accumblock/xxh3/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/accumblock/xxh3/arm64",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_b9f5cc6ebe365d07",
+      "function": "accumBlockAVX512",
+      "go_package": "xxh3",
+      "projects": [
+        "zeebo/xxh3"
+      ],
+      "path": "corpus/accumblock/xxh3/upstream",
+      "test_path": "corpus/accumblock/xxh3/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/accumblock/xxh3/arm64/upstream/accum_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "zeebo/xxh3",
+          "commit": "3cb739cd10fe45c727b4f13974fb07808762baa1",
+          "package_dir": ".",
+          "amd64_files": [
+            "accum_vector_avx512_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "accum_vector_neon_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "zeebo/xxh3",
+        "path": "corpus/accumblock/xxh3/arm64/upstream/accum_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/accumblock/xxh3/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/accumblock/xxh3/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/accumblock/xxh3/arm64",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_30dfc9f2761723c3",
+      "function": "accumBlockSSE",
+      "go_package": "xxh3",
+      "projects": [
+        "zeebo/xxh3"
+      ],
+      "path": "corpus/accumblock/xxh3/upstream",
+      "test_path": "corpus/accumblock/xxh3/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/accumblock/xxh3/arm64/upstream/accum_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "zeebo/xxh3",
+          "commit": "3cb739cd10fe45c727b4f13974fb07808762baa1",
+          "package_dir": ".",
+          "amd64_files": [
+            "accum_vector_sse_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "accum_vector_neon_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "zeebo/xxh3",
+        "path": "corpus/accumblock/xxh3/arm64/upstream/accum_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/accumblock/xxh3/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/accumblock/xxh3/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/accumblock/xxh3/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

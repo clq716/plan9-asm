@@ -1,0 +1,129 @@
+{
+  "group": "fsse4",
+  "logical": "fSSE4",
+  "variants": [
+    {
+      "id": "v_f7c9dac32557c149",
+      "function": "fSSE4",
+      "go_package": "blake2b",
+      "projects": [
+        "0xPolygon/bor",
+        "Consensys-inc-archive/quorum",
+        "bnb-chain/bsc",
+        "celo-org/celo-blockchain",
+        "dominant-strategies/go-quai",
+        "erigontech/erigon",
+        "ethereum/go-ethereum",
+        "microsoft/Forerunner",
+        "okx/go-wallet-sdk"
+      ],
+      "path": "corpus/fsse4/bor_and_4_more/upstream/linux_bor_and_4_more",
+      "test_path": "corpus/fsse4/bor_and_4_more/upstream/linux_bor_and_4_more",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "0xPolygon/bor",
+          "commit": "b64ddae6df80708aed1fb4b78792288a0aa0f10a",
+          "package_dir": "crypto/blake2b",
+          "amd64_files": [
+            "crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Consensys-inc-archive/quorum",
+          "commit": "5ffacc482866197bd500062abfd6dca33262ac67",
+          "package_dir": "crypto/blake2b",
+          "amd64_files": [
+            "crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "celo-org/celo-blockchain",
+          "commit": "b1b88599dae455ccc08a1084acea6ccdcb817612",
+          "package_dir": "crypto/blake2b",
+          "amd64_files": [
+            "crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "ethereum/go-ethereum",
+          "commit": "849a9dfaabc9875c506b10bde7d0c64a3bfa26af",
+          "package_dir": "crypto/blake2b",
+          "amd64_files": [
+            "crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "okx/go-wallet-sdk",
+          "commit": "89c5153f4669b0d81658b37bae902b62d495d574",
+          "package_dir": "crypto/go-ethereum/crypto/blake2b",
+          "amd64_files": [
+            "crypto/go-ethereum/crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "bnb-chain/bsc",
+          "commit": "26d60afe34077c39b428c79a51f1e3b4dfb669d7",
+          "package_dir": "crypto/blake2b",
+          "amd64_files": [
+            "crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "erigontech/erigon",
+          "commit": "cec3cf6a85b4bbf2ae2ecb45577d9d8ee9acf901",
+          "package_dir": "common/crypto/blake2b",
+          "amd64_files": [
+            "common/crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "dominant-strategies/go-quai",
+          "commit": "6561a9f89a027fb5b76fbe75ecf48ffe93c8370d",
+          "package_dir": "crypto/blake2b",
+          "amd64_files": [
+            "crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "microsoft/Forerunner",
+          "commit": "81cef6b59086814cfdc0fcbc31f7e5ac492f5f13",
+          "package_dir": "crypto/blake2b",
+          "amd64_files": [
+            "crypto/blake2b/blake2b_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/fsse4/bor_and_4_more/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/fsse4/bor_and_4_more/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/fsse4/bor_and_4_more/arm64",
+        "inputs": 4
+      }
+    }
+  ]
+}

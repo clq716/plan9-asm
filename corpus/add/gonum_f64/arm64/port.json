@@ -1,0 +1,32 @@
+{
+ "amd64": [
+  "v_aeb0d2c08e6b9962"
+ ],
+ "core": "vec.add.f64",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_elementwise_exact",
+ "semantics": "dst[i] = s[i] + dst[i] in f64 for i < min(len(dst), len(s)); writes only those elements of dst.",
+ "notes": "NaN 只保证是 NaN，符号和载荷可能不同。取两个切片中较短的长度。dst 与 s 可以重叠，只要 dst 的起点在 s 之前（含相同），或至少在其后 8 个元素。主循环用 NEON，每轮 8 个向量，尾部用 SVE 谓词。n=8 及更短时实测仍慢于纯 Go。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/elementwise.c",
+   "func": "op_inplace",
+   "sig": "func Add(dst, s []float64)",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-DW=64",
+    "-DOP=add",
+    "-mllvm",
+    "-enable-misched=0",
+    "-mllvm",
+    "-enable-post-misched=0"
+   ],
+   "out": "Add_arm64.s"
+  }
+ ]
+}

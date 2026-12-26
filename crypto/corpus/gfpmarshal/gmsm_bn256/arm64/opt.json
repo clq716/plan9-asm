@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_6a9b7f0dc6ff0db0"
+ ],
+ "functions": [
+  "gfpMarshal"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "官方 2.45 ns，与空调用 2.4 ns 相同（两个 LDP、四个 REV、两个 STP），没有可优化的空间。",
+ "source": "corpus/gfpmarshal/gmsm_bn256/upstream"
+}

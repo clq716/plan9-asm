@@ -1,0 +1,162 @@
+{
+  "group": "addmulvvw1024",
+  "logical": "addMulVVW1024",
+  "variants": [
+    {
+      "id": "v_8713b43b0b595ee6",
+      "function": "addMulVVW1024",
+      "go_package": "bigmod",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_gmsm",
+      "test_path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_gmsm",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_gmsm/addMulVVW1024_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/bigmod",
+          "amd64_files": [
+            "internal/bigmod/nat_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/bigmod/nat_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/addmulvvw1024/bigmod_shared/arm64/gmsm",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/addmulvvw1024/bigmod_shared/arm64/gmsm/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/addmulvvw1024/bigmod_shared/arm64/gmsm",
+        "inputs": 2
+      }
+    },
+    {
+      "id": "v_f196d83b4994a4f5",
+      "function": "addMulVVW1024",
+      "go_package": "bigmod",
+      "projects": [
+        "bytedance/tango",
+        "cloudflare/go",
+        "dedis/kyber",
+        "golang/go"
+      ],
+      "path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango",
+      "test_path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_golang_go_and_tango/addMulVVW1024_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/crypto/internal/bigmod",
+          "amd64_files": [
+            "src/crypto/internal/bigmod/nat_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/internal/bigmod/nat_arm64.s"
+          ]
+        },
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/crypto/internal/fips140/bigmod",
+          "amd64_files": [
+            "src/crypto/internal/fips140/bigmod/nat_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/internal/fips140/bigmod/nat_arm64.s"
+          ]
+        },
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/crypto/internal/fips140/bigmod",
+          "amd64_files": [
+            "src/crypto/internal/fips140/bigmod/nat_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/internal/fips140/bigmod/nat_arm64.s"
+          ]
+        },
+        {
+          "project": "dedis/kyber",
+          "commit": "3194be036a906ef79fa0e87d439bfd7d6e4e0afe",
+          "package_dir": "compatible/bigmod",
+          "amd64_files": [
+            "compatible/bigmod/nat_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "compatible/bigmod/nat_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/addmulvvw1024/bigmod_shared/arm64/golang_go_and_tango",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/addmulvvw1024/bigmod_shared/arm64/golang_go_and_tango/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/addmulvvw1024/bigmod_shared/arm64/golang_go_and_tango",
+        "inputs": 2
+      }
+    },
+    {
+      "id": "v_08f3f86bf297cfac",
+      "function": "addMulVVW1024",
+      "go_package": "bigmod",
+      "projects": [
+        "zsrv/supermicro-product-key"
+      ],
+      "path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_supermicro_product_key",
+      "test_path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_supermicro_product_key",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/addmulvvw1024/bigmod_shared/upstream/linux_supermicro_product_key/addMulVVW1024_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "zsrv/supermicro-product-key",
+          "commit": "bc805c7ff55bc7e6f4b3ec1fda32fe6661b29427",
+          "package_dir": "pkg/crypto/internal/bigmod",
+          "amd64_files": [
+            "pkg/crypto/internal/bigmod/nat_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "pkg/crypto/internal/bigmod/nat_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/addmulvvw1024/bigmod_shared/arm64/supermicro_product_key",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/addmulvvw1024/bigmod_shared/arm64/supermicro_product_key/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/addmulvvw1024/bigmod_shared/arm64/supermicro_product_key",
+        "inputs": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+ "amd64": [
+  "v_ae09ba76aae14dde"
+ ],
+ "core": "linux.mmap",
+ "route": "scalar",
+ "cpu": [],
+ "source": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go (Go runtime, BSD-3-Clause), hackmode branch added, off zero-extended",
+ "equality": "bit_exact",
+ "semantics": "Calls Linux mmap; returns (address, 0) or (nil, errno).",
+ "notes": "svc 是系统调用本身，调用号 222。off 按无符号扩展，与 amd64 一致；参考的 Go arm64 源码用 MOVW 符号扩展，偏移达到 2 GB 时返回 EOVERFLOW，本版改用 MOVWU。hackmode 非零时跳转到 hack_mmap，此时返回值不写入，与原实现相同；变量 hackmode 和函数 hack_mmap 只是占位，代替 biscuit 内核里的同名定义。off 须按系统页大小对齐，arm64 的页可能大于 4096，测试一律用 64 KB 的倍数。没有测试 errno 为 4095（错误码范围的上界）的情况，因为内核不会返回它。",
+ "survivors": {
+  "rn^1 svc #0x0": "Linux 忽略 svc 的立即数"
+ },
+ "gen": []
+}

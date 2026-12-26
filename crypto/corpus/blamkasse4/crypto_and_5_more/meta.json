@@ -1,0 +1,109 @@
+{
+  "group": "blamkasse4",
+  "logical": "blamkaSSE4",
+  "variants": [
+    {
+      "id": "v_9bef046efc77787f",
+      "function": "blamkaSSE4",
+      "go_package": "argon2",
+      "projects": [
+        "eolinker/goku_lite",
+        "golang/crypto",
+        "moby/buildkit",
+        "occupysaas/zeroauthy",
+        "podman-container-tools/buildah",
+        "status-im/status-go",
+        "t8y2/motty"
+      ],
+      "path": "corpus/blamkasse4/crypto_and_5_more/upstream/linux_crypto_and_5_more",
+      "test_path": "corpus/blamkasse4/crypto_and_5_more/upstream/linux_crypto_and_5_more",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "golang/crypto",
+          "commit": "988db5b9fb6ef97414c924ef49936378bcf0ca9c",
+          "package_dir": "argon2",
+          "amd64_files": [
+            "argon2/blamka_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/golang.org/x/crypto/argon2",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/argon2/blamka_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "occupysaas/zeroauthy",
+          "commit": "2be8e5947c14da82b4fa1d32d9f7bc36341545c4",
+          "package_dir": "internal/third_party/argon2",
+          "amd64_files": [
+            "internal/third_party/argon2/blamka_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/golang.org/x/crypto/argon2",
+          "amd64_files": [
+            "vendor/golang.org/x/crypto/argon2/blamka_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "status-im/status-go",
+          "commit": "ab939bc17fe57fa666b77ced661cc05f20cb0c2a",
+          "package_dir": "internal/crypto/argon2",
+          "amd64_files": [
+            "internal/crypto/argon2/blamka_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "t8y2/motty",
+          "commit": "79ee0c364ce2a5ace22179a2e2ad0ea2a36a6f85",
+          "package_dir": "third_party/golang.org/x/crypto/argon2",
+          "amd64_files": [
+            "third_party/golang.org/x/crypto/argon2/blamka_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "eolinker/goku_lite",
+          "commit": "553e6cf2b22a981c8eb9203304aff8acee159dc2",
+          "package_dir": "pkg/mod/golang.org/x/crypto@v0.0.0-20200221231518-2aa609cf4a9d/argon2",
+          "amd64_files": [
+            "pkg/mod/golang.org/x/crypto@v0.0.0-20200221231518-2aa609cf4a9d/argon2/blamka_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/blamkasse4/crypto_and_5_more/arm64",
+      "status": "ported",
+      "cpu": [
+        "sha3"
+      ],
+      "metadata": "corpus/blamkasse4/crypto_and_5_more/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/blamkasse4/crypto_and_5_more/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

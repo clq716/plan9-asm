@@ -1,0 +1,41 @@
+{
+  "group": "nttmatrowvecmulavx2",
+  "logical": "nttMatRowVecMulAVX2",
+  "variants": [
+    {
+      "id": "v_b8cb1376c26d5142",
+      "function": "nttMatRowVecMulAVX2",
+      "go_package": "mldsa",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/nttmatrowvecmulavx2/gmsm_mldsa/upstream",
+      "test_path": "corpus/nttmatrowvecmulavx2/gmsm_mldsa/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "mldsa",
+          "amd64_files": [
+            "mldsa/field_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/nttmatrowvecmulavx2/gmsm_mldsa/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/nttmatrowvecmulavx2/gmsm_mldsa/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/nttmatrowvecmulavx2/gmsm_mldsa/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "group": "doubletweaks",
+  "logical": "doubleTweaks",
+  "variants": [
+    {
+      "id": "v_39c393e59e240393",
+      "function": "doubleTweaks",
+      "go_package": "xts",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/doubletweaks/gmsm_xts/upstream",
+      "test_path": "corpus/doubletweaks/gmsm_xts/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/doubletweaks/gmsm_xts/upstream/doubleTweaks_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/cipher/xts",
+          "amd64_files": [
+            "internal/cipher/xts/xts_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/cipher/xts/xts_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/doubletweaks/gmsm_xts/arm64",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/doubletweaks/gmsm_xts/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/doubletweaks/gmsm_xts/arm64",
+        "inputs": 3
+      }
+    }
+  ]
+}

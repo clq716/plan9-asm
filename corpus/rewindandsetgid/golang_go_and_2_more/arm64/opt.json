@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_f5c84ce832983302"
+ ],
+ "functions": [
+  "RewindAndSetgid"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "只在进程切换用户组时执行一次的线程握手，耗时取决于等待其他线程，不在指令序列上。",
+ "source": "corpus/rewindandsetgid/golang_go_and_2_more/upstream/linux_golang_go_and_2_more"
+}

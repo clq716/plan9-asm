@@ -1,0 +1,394 @@
+{
+  "group": "sequencedecs_decode",
+  "logical": "sequenceDecs_decode",
+  "variants": [
+    {
+      "id": "v_e2c58a88c193e307",
+      "function": "sequenceDecs_decode_amd64",
+      "go_package": "zstd",
+      "projects": [
+        "podman-container-tools/buildah",
+        "skycoin/skycoin"
+      ],
+      "path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildah_and_skycoin",
+      "test_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildah_and_skycoin",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildah_and_skycoin/sequenceDecs_decode_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        },
+        {
+          "project": "skycoin/skycoin",
+          "commit": "f42973179f1edcda35aa1f90b631049a4f29eae4",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sequencedecs_decode/zstd_shared/arm64/buildah_and_skycoin",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/sequencedecs_decode/zstd_shared/arm64/buildah_and_skycoin/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decode/zstd_shared/arm64/buildah_and_skycoin",
+        "inputs": 9
+      }
+    },
+    {
+      "id": "v_576e4fa0d9a1b78f",
+      "function": "sequenceDecs_decode_bmi2",
+      "go_package": "zstd",
+      "projects": [
+        "podman-container-tools/buildah",
+        "skycoin/skycoin"
+      ],
+      "path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildah_and_skycoin",
+      "test_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildah_and_skycoin",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildah_and_skycoin/sequenceDecs_decode_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        },
+        {
+          "project": "skycoin/skycoin",
+          "commit": "f42973179f1edcda35aa1f90b631049a4f29eae4",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sequencedecs_decode/zstd_shared/arm64/buildah_and_skycoin",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/sequencedecs_decode/zstd_shared/arm64/buildah_and_skycoin/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decode/zstd_shared/arm64/buildah_and_skycoin",
+        "inputs": 9
+      }
+    },
+    {
+      "id": "v_61e0379b3106e6d8",
+      "function": "sequenceDecs_decode_amd64",
+      "go_package": "zstd",
+      "projects": [
+        "moby/buildkit",
+        "neuvector/neuvector",
+        "u-root/u-root"
+      ],
+      "path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildkit_and_2_more",
+      "test_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildkit_and_2_more",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decode_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        },
+        {
+          "project": "neuvector/neuvector",
+          "commit": "9d4edc55c0d22530123c027f54ebf13db07ed79b",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        },
+        {
+          "project": "u-root/u-root",
+          "commit": "b42b8ab77e5108143327530677cd940cf8d0f5fa",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sequencedecs_decode/zstd_shared/arm64/buildkit_and_2_more",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/sequencedecs_decode/zstd_shared/arm64/buildkit_and_2_more/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decode/zstd_shared/arm64/buildkit_and_2_more",
+        "inputs": 9
+      }
+    },
+    {
+      "id": "v_6d114367b265afa5",
+      "function": "sequenceDecs_decode_bmi2",
+      "go_package": "zstd",
+      "projects": [
+        "moby/buildkit",
+        "neuvector/neuvector",
+        "u-root/u-root"
+      ],
+      "path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildkit_and_2_more",
+      "test_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildkit_and_2_more",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decode_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "moby/buildkit",
+          "commit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        },
+        {
+          "project": "neuvector/neuvector",
+          "commit": "9d4edc55c0d22530123c027f54ebf13db07ed79b",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        },
+        {
+          "project": "u-root/u-root",
+          "commit": "b42b8ab77e5108143327530677cd940cf8d0f5fa",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sequencedecs_decode/zstd_shared/arm64/buildkit_and_2_more",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/sequencedecs_decode/zstd_shared/arm64/buildkit_and_2_more/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decode/zstd_shared/arm64/buildkit_and_2_more",
+        "inputs": 9
+      }
+    },
+    {
+      "id": "v_78121d29a4cd16f7",
+      "function": "sequenceDecs_decode_amd64",
+      "go_package": "zstd",
+      "projects": [
+        "klauspost/compress"
+      ],
+      "path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_compress",
+      "test_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_compress",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_compress/sequenceDecs_decode_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "klauspost/compress",
+          "commit": "47aca017e71425e6c528438d41a755926da2198f",
+          "package_dir": "zstd",
+          "amd64_files": [
+            "zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "zstd/seqdec_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sequencedecs_decode/zstd_shared/arm64/compress",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/sequencedecs_decode/zstd_shared/arm64/compress/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decode/zstd_shared/arm64/compress",
+        "inputs": 9
+      }
+    },
+    {
+      "id": "v_a04354a25c64a884",
+      "function": "sequenceDecs_decode_bmi2",
+      "go_package": "zstd",
+      "projects": [
+        "klauspost/compress"
+      ],
+      "path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_compress",
+      "test_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_compress",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_compress/sequenceDecs_decode_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "klauspost/compress",
+          "commit": "47aca017e71425e6c528438d41a755926da2198f",
+          "package_dir": "zstd",
+          "amd64_files": [
+            "zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "zstd/seqdec_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sequencedecs_decode/zstd_shared/arm64/compress",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/sequencedecs_decode/zstd_shared/arm64/compress/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decode/zstd_shared/arm64/compress",
+        "inputs": 9
+      }
+    },
+    {
+      "id": "v_c2da9f2a8b201d28",
+      "function": "sequenceDecs_decode_amd64",
+      "go_package": "zstd",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core"
+      ],
+      "path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_psiphon_tunnel_core",
+      "test_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_psiphon_tunnel_core",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decode_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sequencedecs_decode/zstd_shared/arm64/psiphon_tunnel_core",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/sequencedecs_decode/zstd_shared/arm64/psiphon_tunnel_core/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decode/zstd_shared/arm64/psiphon_tunnel_core",
+        "inputs": 9
+      }
+    },
+    {
+      "id": "v_a74b6872dd344b2f",
+      "function": "sequenceDecs_decode_bmi2",
+      "go_package": "zstd",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core"
+      ],
+      "path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_psiphon_tunnel_core",
+      "test_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_psiphon_tunnel_core",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sequencedecs_decode/zstd_shared/upstream/linux_psiphon_tunnel_core/sequenceDecs_decode_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/klauspost/compress/zstd",
+          "amd64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sequencedecs_decode/zstd_shared/arm64/psiphon_tunnel_core",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/sequencedecs_decode/zstd_shared/arm64/psiphon_tunnel_core/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decode/zstd_shared/arm64/psiphon_tunnel_core",
+        "inputs": 9
+      }
+    }
+  ]
+}

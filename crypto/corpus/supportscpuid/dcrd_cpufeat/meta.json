@@ -1,0 +1,38 @@
+{
+  "group": "supportscpuid",
+  "logical": "supportsCPUID",
+  "variants": [
+    {
+      "id": "v_d15f18adbe50799f",
+      "function": "supportsCPUID",
+      "go_package": "cpufeat",
+      "projects": [
+        "decred/dcrd"
+      ],
+      "path": "corpus/supportscpuid/dcrd_cpufeat/upstream",
+      "test_path": "corpus/supportscpuid/dcrd_cpufeat/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "decred/dcrd",
+          "commit": "1468d0bc71add1bd1bb4c3c384336a360821a8d5",
+          "package_dir": "dcrec/secp256k1/internal/cpufeat",
+          "amd64_files": [
+            "dcrec/secp256k1/internal/cpufeat/cpu_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "EFLAGS.ID 位和 CPUID 只有 x86 有。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_2ad0485cc91fcb51"
+ ],
+ "functions": [
+  "sched_getaffinity"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "系统调用封装：用户态只有取参数、一条 SVC 和返回值处理，耗时在内核里，指令选择没有可优化的余地。",
+ "source": "corpus/sched_getaffinity/golang_go/upstream/linux_golang_go/isolated"
+}

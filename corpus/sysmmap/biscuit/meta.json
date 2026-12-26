@@ -1,0 +1,41 @@
+{
+  "group": "sysmmap",
+  "logical": "sysMmap",
+  "variants": [
+    {
+      "id": "v_ae09ba76aae14dde",
+      "function": "sysMmap",
+      "go_package": "runtime",
+      "projects": [
+        "mit-pdos/biscuit"
+      ],
+      "path": "corpus/sysmmap/biscuit/upstream/linux_biscuit",
+      "test_path": "corpus/sysmmap/biscuit/upstream/linux_biscuit/isolated/standalone",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/sys_linux_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/sysmmap/biscuit/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/sysmmap/biscuit/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sysmmap/biscuit/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

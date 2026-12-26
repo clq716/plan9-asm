@@ -1,0 +1,17 @@
+{
+ "amd64": [
+  "v_cfce721ce1067bac",
+  "v_7b3dff4098e307ec"
+ ],
+ "core": "sha1.blocks",
+ "route": "crypto",
+ "cpu": [
+  "sha1"
+ ],
+ "source": "Go 1.26 standard library crypto/sha1/sha1block_arm64.s (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Runs the SHA-1 compression function over the 64-byte blocks of p (big-endian words) and adds the result into dig.h[0..4]; only those 20 bytes are written.",
+ "notes": "需要 CPU 支持 SHA1 指令，函数内不做检测。汇编与 block/linux_cfssl_sha1 相同，blockAVX2 和 blockSHANI 合为一个 block。长度截断为整块，长度为 0 直接返回。amd64 的 blockAVX2 不检查长度，blockSHANI 只检查 0，传入非整块长度会越界读，这里未复现；因此录制只用整块长度，其余长度只在 arm64 上单独测试。实测 blockAVX2 处理 64 字节整块时也会读到 p 之后（p 紧贴不可访问页时崩溃），所以 x86 录制留了 256 字节余量；arm64 只读 p。",
+ "survivors": {},
+ "gen": []
+}

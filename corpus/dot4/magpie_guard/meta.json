@@ -1,0 +1,96 @@
+{
+  "group": "dot4",
+  "logical": "dot4",
+  "variants": [
+    {
+      "id": "v_7a3743692e5f0d51",
+      "function": "dot4avx2",
+      "go_package": "guard",
+      "projects": [
+        "yetone/magpie"
+      ],
+      "path": "corpus/dot4/magpie_guard/upstream",
+      "test_path": "corpus/dot4/magpie_guard/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/dot4/magpie_guard/arm64/upstream/dot4_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "yetone/magpie",
+          "commit": "fae35d5395733be535c41ce92c562049ccb85019",
+          "package_dir": "internal/pii/guard",
+          "amd64_files": [
+            "internal/pii/guard/kernel_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "internal/pii/guard/kernel_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "yetone/magpie",
+        "path": "corpus/dot4/magpie_guard/arm64/upstream/dot4_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/dot4/magpie_guard/arm64",
+      "status": "ported",
+      "cpu": [
+        "asimddp"
+      ],
+      "metadata": "corpus/dot4/magpie_guard/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/dot4/magpie_guard/arm64",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_1c3ab931c055333e",
+      "function": "dot4sse",
+      "go_package": "guard",
+      "projects": [
+        "yetone/magpie"
+      ],
+      "path": "corpus/dot4/magpie_guard/upstream",
+      "test_path": "corpus/dot4/magpie_guard/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/dot4/magpie_guard/arm64/upstream/dot4_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "yetone/magpie",
+          "commit": "fae35d5395733be535c41ce92c562049ccb85019",
+          "package_dir": "internal/pii/guard",
+          "amd64_files": [
+            "internal/pii/guard/kernel_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "internal/pii/guard/kernel_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "yetone/magpie",
+        "path": "corpus/dot4/magpie_guard/arm64/upstream/dot4_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/dot4/magpie_guard/arm64",
+      "status": "ported",
+      "cpu": [
+        "asimddp"
+      ],
+      "metadata": "corpus/dot4/magpie_guard/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/dot4/magpie_guard/arm64",
+        "inputs": 4
+      }
+    }
+  ]
+}

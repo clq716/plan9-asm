@@ -1,0 +1,49 @@
+{
+  "group": "scanblockavx2",
+  "logical": "scanBlockAVX2",
+  "variants": [
+    {
+      "id": "v_2e593d1c05501c7a",
+      "function": "scanBlockAVX2",
+      "go_package": "decoder",
+      "projects": [
+        "goccy/go-json"
+      ],
+      "path": "corpus/scanblockavx2/go_json_decoder/upstream",
+      "test_path": "corpus/scanblockavx2/go_json_decoder/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/scanblockavx2/go_json_decoder/arm64/upstream/scan_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "goccy/go-json",
+          "commit": "476d0bbccc7a8dc020c0b48352559fcad55549ab",
+          "package_dir": "internal/decoder",
+          "amd64_files": [
+            "internal/decoder/scan_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "internal/decoder/scan_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "goccy/go-json",
+        "path": "corpus/scanblockavx2/go_json_decoder/arm64/upstream/scan_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/scanblockavx2/go_json_decoder/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/scanblockavx2/go_json_decoder/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/scanblockavx2/go_json_decoder/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

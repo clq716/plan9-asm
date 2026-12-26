@@ -1,0 +1,44 @@
+{
+  "group": "lz77asm4kl15v3",
+  "logical": "lz77Asm4kL15V3",
+  "variants": [
+    {
+      "id": "v_e4fa3f93a5b5a4b4",
+      "function": "lz77Asm4kL15V3",
+      "go_package": "deflate",
+      "projects": [
+        "intel/fastgo"
+      ],
+      "path": "corpus/lz77asm4kl15v3/fastgo_deflate/upstream",
+      "test_path": "corpus/lz77asm4kl15v3/fastgo_deflate/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "intel/fastgo",
+          "commit": "9dafba17efe288bcf30e19ced1d8ea4e7b77f1ea",
+          "package_dir": "compress/flate/internal/deflate",
+          "amd64_files": [
+            "compress/flate/internal/deflate/lz77_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/lz77asm4kl15v3/fastgo_deflate/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve",
+        "crc32"
+      ],
+      "metadata": "corpus/lz77asm4kl15v3/fastgo_deflate/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/lz77asm4kl15v3/fastgo_deflate/arm64",
+        "inputs": 4
+      }
+    }
+  ]
+}

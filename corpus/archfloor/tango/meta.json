@@ -1,0 +1,54 @@
+{
+  "group": "archfloor",
+  "logical": "archFloor",
+  "variants": [
+    {
+      "id": "v_ce9829a19ccc3257",
+      "function": "archFloor",
+      "go_package": "math",
+      "projects": [
+        "bytedance/tango",
+        "golang/go"
+      ],
+      "path": "corpus/archfloor/tango/upstream/linux_tango",
+      "test_path": "corpus/archfloor/tango/upstream/linux_tango",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/archfloor/tango/upstream/linux_tango/archFloor_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/math",
+          "amd64_files": [
+            "src/math/floor_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/math/floor_arm64.s"
+          ]
+        },
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/math",
+          "amd64_files": [
+            "src/math/floor_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/math/floor_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/archfloor/tango/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/archfloor/tango/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

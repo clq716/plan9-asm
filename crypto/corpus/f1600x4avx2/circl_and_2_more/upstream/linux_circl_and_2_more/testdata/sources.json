@@ -1,0 +1,82 @@
+{
+  "directory": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more",
+  "implementations": [
+    {
+      "implementation_id": "v_be76802aaecf362e",
+      "arch": "amd64",
+      "version_path": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more",
+      "symbol": "f1600x4AVX2",
+      "signature": "func(*uint64,*[24]uint64,bool)()",
+      "source": {
+        "projects": "cloudflare/circl | cloudflare/go | podman-container-tools/buildah | qtgolang/SunnyNet",
+        "commits": {
+          "cloudflare/circl": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+          "cloudflare/go": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "podman-container-tools/buildah": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "qtgolang/SunnyNet": "c17568ae9e0d78fd2a9c6a13664cd9960ae94839"
+        },
+        "upstream_files": [
+          "simd/keccakf1600/f1600x4_amd64.s",
+          "src/tlsClient/circl/simd/keccakf1600/f1600x4_amd64.s",
+          "src/vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s",
+          "vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s"
+        ]
+      },
+      "test": "TestF1600x4AVX2",
+      "benchmark": "BenchmarkF1600x4AVX2",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more/f1600x_test.go",
+          "target": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more/f1600x_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "9fa6411b8f3d56553723e6b7751d01d7b640a5df96bc845606acf3fdf15d2e16",
+          "size": 5487,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more/go.mod",
+          "target": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "2b73ed3143969de97d6b9d96d6559f552eed369a8ef49d09a88f2d6fc35b119b",
+          "size": 69,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more/run_test.go",
+          "target": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "d51919c35aad818522037de66ce96876b1ecee26aeea08d7693d9abedf4bc44f",
+          "size": 8786,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more/f1600x4AVX2_amd64.s",
+          "sha256": "15a49f2a4310a99aec5e04f58d05d4981d152730480710c988b29b29149a7bc5",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more/f1600x_test.go",
+          "sha256": "9fa6411b8f3d56553723e6b7751d01d7b640a5df96bc845606acf3fdf15d2e16",
+          "role": "test entry (current)"
+        },
+        {
+          "path": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more/interface.go",
+          "sha256": "e3e0f5128700924043a924b3b50a75bdcad4812a193907b457deb21fae106aea",
+          "role": "frozen original (unchanged)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_8b02714f958387c1"
+ ],
+ "functions": [
+  "Write64"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "写过去掉栈检查、用零寄存器代替清零的版本，耗时与官方相同（2.5–2.9 ns，几乎全是调用开销）。",
+ "source": "corpus/write64/tamago_reg/upstream"
+}

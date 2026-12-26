@@ -1,0 +1,38 @@
+{
+  "group": "rflags",
+  "logical": "rflags",
+  "variants": [
+    {
+      "id": "v_b78f6ec9221e598e",
+      "function": "rflags",
+      "go_package": "runtime",
+      "projects": [
+        "mit-pdos/biscuit"
+      ],
+      "path": "corpus/rflags/biscuit_runtime/upstream",
+      "test_path": "corpus/rflags/biscuit_runtime/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/asm_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "RFLAGS 是 x86 寄存器；arm64 分成 NZCV 和 DAIF，DAIF 在 EL0 通常读不到。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

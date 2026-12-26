@@ -1,0 +1,58 @@
+{
+  "group": "archexp",
+  "logical": "archExp",
+  "variants": [
+    {
+      "id": "v_cc289fae14468ef0",
+      "function": "archExp",
+      "go_package": "math",
+      "projects": [
+        "bytedance/tango",
+        "golang/go"
+      ],
+      "path": "corpus/archexp/tango/upstream/linux_tango",
+      "test_path": "corpus/archexp/tango/upstream/linux_tango",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/archexp/tango/upstream/linux_tango/archExp_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/math",
+          "amd64_files": [
+            "src/math/exp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/math/exp_arm64.s"
+          ]
+        },
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/math",
+          "amd64_files": [
+            "src/math/exp_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/math/exp_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/archexp/tango/arm64",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/archexp/tango/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/archexp/tango/arm64",
+        "inputs": 3
+      }
+    }
+  ]
+}

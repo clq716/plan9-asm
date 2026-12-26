@@ -1,0 +1,52 @@
+{
+  "group": "decodeavx2",
+  "logical": "decodeAVX2",
+  "variants": [
+    {
+      "id": "v_48c067ca655eaa14",
+      "function": "decodeAVX2",
+      "go_package": "base64",
+      "projects": [
+        "ccfos/huatuo",
+        "segmentio/asm"
+      ],
+      "path": "corpus/decodeavx2/asm/upstream/linux_asm",
+      "test_path": "corpus/decodeavx2/asm/upstream/linux_asm",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "segmentio/asm",
+          "commit": "1cfacc81a878d4a07b13f51f2368cd86893d23fa",
+          "package_dir": "base64",
+          "amd64_files": [
+            "base64/decode_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "ccfos/huatuo",
+          "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+          "package_dir": "vendor/github.com/segmentio/asm/base64",
+          "amd64_files": [
+            "vendor/github.com/segmentio/asm/base64/decode_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/decodeavx2/asm/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/decodeavx2/asm/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/decodeavx2/asm/arm64",
+        "inputs": 6
+      }
+    }
+  ]
+}

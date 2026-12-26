@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_3cf09736ba2fedd3"
+ ],
+ "functions": [
+  "g0LayoutOK"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "只做几次加载和比较，用来判断运行时结构的布局是否符合预期；分支都可预测，没有可省的指令。",
+ "source": "corpus/g0layoutok/log/upstream"
+}

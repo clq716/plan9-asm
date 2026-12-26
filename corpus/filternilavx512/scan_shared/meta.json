@@ -1,0 +1,80 @@
+{
+  "group": "filternilavx512",
+  "logical": "FilterNilAVX512",
+  "variants": [
+    {
+      "id": "v_40020b470a7b76e6",
+      "function": "FilterNilAVX512",
+      "go_package": "scan",
+      "projects": [
+        "golang/go"
+      ],
+      "path": "corpus/filternilavx512/scan_shared/upstream/linux_golang_go",
+      "test_path": "corpus/filternilavx512/scan_shared/upstream/linux_golang_go",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/internal/runtime/gc/scan",
+          "amd64_files": [
+            "src/internal/runtime/gc/scan/filter_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/filternilavx512/scan_shared/arm64/golang_go",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/filternilavx512/scan_shared/arm64/golang_go/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/filternilavx512/scan_shared/arm64/golang_go",
+        "inputs": 6
+      }
+    },
+    {
+      "id": "v_4ce7056488523603",
+      "function": "FilterNilAVX512",
+      "go_package": "scan",
+      "projects": [
+        "bytedance/tango"
+      ],
+      "path": "corpus/filternilavx512/scan_shared/upstream/linux_tango",
+      "test_path": "corpus/filternilavx512/scan_shared/upstream/linux_tango",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/internal/runtime/gc/scan",
+          "amd64_files": [
+            "src/internal/runtime/gc/scan/filter_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/filternilavx512/scan_shared/arm64/tango",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/filternilavx512/scan_shared/arm64/tango/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/filternilavx512/scan_shared/arm64/tango",
+        "inputs": 6
+      }
+    }
+  ]
+}

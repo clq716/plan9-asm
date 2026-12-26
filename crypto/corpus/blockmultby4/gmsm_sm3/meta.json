@@ -1,0 +1,46 @@
+{
+  "group": "blockmultby4",
+  "logical": "blockMultBy4",
+  "variants": [
+    {
+      "id": "v_22ae93bb4f49a4f7",
+      "function": "blockMultBy4",
+      "go_package": "sm3",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/blockmultby4/gmsm_sm3/upstream",
+      "test_path": "corpus/blockmultby4/gmsm_sm3/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/blockmultby4/gmsm_sm3/upstream/blockMultBy4_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/sm3",
+          "amd64_files": [
+            "internal/sm3/sm3blocks_simd_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/sm3/sm3blocks_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/blockmultby4/gmsm_sm3/arm64",
+      "status": "optimized",
+      "cpu": [
+        "sm3"
+      ],
+      "metadata": "corpus/blockmultby4/gmsm_sm3/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/blockmultby4/gmsm_sm3/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "group": "native",
+  "logical": "native",
+  "variants": [
+    {
+      "id": "v_53ea36bee7a732da",
+      "function": "native",
+      "go_package": "cpuid",
+      "projects": [
+        "ProjectClash/Clash-Legacy",
+        "gvisor/gvisor",
+        "yaklang/yaklang"
+      ],
+      "path": "corpus/native/cpuid_shared/upstream",
+      "test_path": "corpus/native/cpuid_shared/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/gvisor/pkg/cpuid",
+          "amd64_files": [
+            "third_party/gvisor/pkg/cpuid/native_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/cpuid",
+          "amd64_files": [
+            "pkg/cpuid/native_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "yaklang/yaklang",
+          "commit": "8bf2ad00455e094eb01e246deadae2e6b3949bcb",
+          "package_dir": "common/lowtun/netstack/gvisor/pkg/cpuid",
+          "amd64_files": [
+            "common/lowtun/netstack/gvisor/pkg/cpuid/native_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

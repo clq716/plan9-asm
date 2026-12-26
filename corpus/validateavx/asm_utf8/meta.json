@@ -1,0 +1,43 @@
+{
+  "group": "validateavx",
+  "logical": "validateAvx",
+  "variants": [
+    {
+      "id": "v_21c946f2eecedb22",
+      "function": "validateAvx",
+      "go_package": "utf8",
+      "projects": [
+        "segmentio/asm"
+      ],
+      "path": "corpus/validateavx/asm_utf8/upstream",
+      "test_path": "corpus/validateavx/asm_utf8/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "segmentio/asm",
+          "commit": "1cfacc81a878d4a07b13f51f2368cd86893d23fa",
+          "package_dir": "utf8",
+          "amd64_files": [
+            "utf8/valid_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/validateavx/asm_utf8/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/validateavx/asm_utf8/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/validateavx/asm_utf8/arm64",
+        "inputs": 12
+      }
+    }
+  ]
+}

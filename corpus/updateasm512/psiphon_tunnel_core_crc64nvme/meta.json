@@ -1,0 +1,48 @@
+{
+  "group": "updateasm512",
+  "logical": "updateAsm512",
+  "variants": [
+    {
+      "id": "v_c0795fc5df19fcf7",
+      "function": "updateAsm512",
+      "go_package": "crc64nvme",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core"
+      ],
+      "path": "corpus/updateasm512/psiphon_tunnel_core_crc64nvme/upstream",
+      "test_path": "corpus/updateasm512/psiphon_tunnel_core_crc64nvme/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/minio/crc64nvme",
+          "amd64_files": [
+            "vendor/github.com/minio/crc64nvme/crc64_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "minio/crc64nvme",
+        "path": "corpus/updateasm512/psiphon_tunnel_core_crc64nvme/arm64/upstream/updateAsm_arm64.s",
+        "same_project": false
+      },
+      "arm64_path": "corpus/updateasm512/psiphon_tunnel_core_crc64nvme/arm64",
+      "status": "ported",
+      "cpu": [
+        "pmull"
+      ],
+      "metadata": "corpus/updateasm512/psiphon_tunnel_core_crc64nvme/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/updateasm512/psiphon_tunnel_core_crc64nvme/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

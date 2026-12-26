@@ -1,0 +1,15 @@
+{
+ "amd64": [
+  "v_31628e7ddc08ad2e"
+ ],
+ "core": "xxh64.sum",
+ "route": "scalar",
+ "cpu": [],
+ "source": "block loop and merge written for this port; tail adapted from xxhash_arm64.s of github.com/cespare/xxhash/v2 (MIT), which is kept in upstream/ as the benchmark baseline",
+ "equality": "bit_exact",
+ "semantics": "Returns XXH64 of b with seed 0; reads only b and the prime constants and writes only the return value.",
+ "notes": "汇编与 corpus/sum64/shared/arm64/goku_lite_and_2_more 相同。块循环保存乘 prime1 之前的值，把这次乘法与下一字的加法合成一条 MADD，每 32 字节约 4.1 周期（按实测约 2.9 GHz 换算），达到每周期两次乘法的上限；上游汇编的 MADD+ROR+MUL 约 6.9 周期。合并阶段用常数 prime1*prime2 省去一次串行乘法。4 字节时因 ABI0 调用开销慢于纯 Go（5.6 对 4.4 ns），16 字节起更快。",
+ "survivors": {},
+ "gen": [],
+ "cloned_from": "corpus/sum64/shared/arm64/goku_lite_and_2_more"
+}

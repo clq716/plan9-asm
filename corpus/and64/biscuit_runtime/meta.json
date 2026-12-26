@@ -1,0 +1,43 @@
+{
+  "group": "and64",
+  "logical": "And64",
+  "variants": [
+    {
+      "id": "v_99af21b8f39478f2",
+      "function": "And64",
+      "go_package": "runtime",
+      "projects": [
+        "mit-pdos/biscuit"
+      ],
+      "path": "corpus/and64/biscuit_runtime/upstream",
+      "test_path": "corpus/and64/biscuit_runtime/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/asm_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/and64/biscuit_runtime/arm64",
+      "status": "ported",
+      "cpu": [
+        "atomics"
+      ],
+      "metadata": "corpus/and64/biscuit_runtime/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/and64/biscuit_runtime/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

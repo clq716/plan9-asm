@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_b21e2398c5f0fdb7"
+ ],
+ "functions": [
+  "p256NegCond"
+ ],
+ "verdict": "keep",
+ "class": "estimate",
+ "why": "没有写候选，先用官方代码。只量了官方的耗时：3.21–3.37 ns，其中空调用约 2.4 ns；按指令数估计余地不大，但没有证实。",
+ "source": "corpus/p256negcond/shared/upstream/linux_gmsm_sm2ec"
+}

@@ -24,7 +24,7 @@
     },
     "removed_groups": 35,
     "retained_mixed_groups": 12,
-    "report": "reports/linux-only-20261222/README.md",
+    "report": "reports/README.md",
     "linux_test_compilations": {
       "amd64": 9,
       "arm64": 9

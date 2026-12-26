@@ -1,0 +1,43 @@
+{
+  "group": "gather64avx2",
+  "logical": "gather64AVX2",
+  "variants": [
+    {
+      "id": "v_c167e38bce66b4eb",
+      "function": "gather64AVX2",
+      "go_package": "sparse",
+      "projects": [
+        "parquet-go/parquet-go"
+      ],
+      "path": "corpus/gather64avx2/parquet_go_sparse/upstream",
+      "test_path": "corpus/gather64avx2/parquet_go_sparse/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "parquet-go/parquet-go",
+          "commit": "047e1ba3dbbe977476f8aaad7dbed3c0ca5ec374",
+          "package_dir": "sparse",
+          "amd64_files": [
+            "sparse/gather_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/gather64avx2/parquet_go_sparse/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/gather64avx2/parquet_go_sparse/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gather64avx2/parquet_go_sparse/arm64",
+        "inputs": 8
+      }
+    }
+  ]
+}

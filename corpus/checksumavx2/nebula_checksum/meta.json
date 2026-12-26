@@ -1,0 +1,49 @@
+{
+  "group": "checksumavx2",
+  "logical": "checksumAVX2",
+  "variants": [
+    {
+      "id": "v_bee6d00320ba5660",
+      "function": "checksumAVX2",
+      "go_package": "checksum",
+      "projects": [
+        "slackhq/nebula"
+      ],
+      "path": "corpus/checksumavx2/nebula_checksum/upstream",
+      "test_path": "corpus/checksumavx2/nebula_checksum/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/checksumavx2/nebula_checksum/arm64/upstream/checksum_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "slackhq/nebula",
+          "commit": "de4321eabc69b0b4a72c750fd76250878425a5f6",
+          "package_dir": "overlay/checksum",
+          "amd64_files": [
+            "overlay/checksum/checksum_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "overlay/checksum/checksum_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "slackhq/nebula",
+        "path": "corpus/checksumavx2/nebula_checksum/arm64/upstream/checksum_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/checksumavx2/nebula_checksum/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/checksumavx2/nebula_checksum/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/checksumavx2/nebula_checksum/arm64",
+        "inputs": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "group": "gcmaesdata",
+  "logical": "gcmAesData",
+  "variants": [
+    {
+      "id": "v_92c22e875a6808bd",
+      "function": "gcmAesData",
+      "go_package": "aes",
+      "projects": [
+        "mit-pdos/biscuit",
+        "seccome/Ehoney",
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/gcmaesdata/shared/upstream/linux_ehoney_aes",
+      "test_path": "corpus/gcmaesdata/shared/upstream/linux_ehoney_aes",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "partial",
+      "upstream_arm64_path": "corpus/gcmaesdata/shared/upstream/linux_ehoney_aes/gcmAesData_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/crypto/aes",
+          "amd64_files": [
+            "src/crypto/aes/gcm_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/crypto/aes",
+          "amd64_files": [
+            "src/crypto/aes/gcm_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/crypto/aes",
+          "amd64_files": [
+            "tool/go/src/crypto/aes/gcm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "tool/go/src/crypto/aes/gcm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/gcmaesdata/shared/arm64/ehoney_aes",
+      "status": "optimized",
+      "cpu": [
+        "sve",
+        "pmull",
+        "sha3"
+      ],
+      "metadata": "corpus/gcmaesdata/shared/arm64/ehoney_aes/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gcmaesdata/shared/arm64/ehoney_aes",
+        "inputs": 6
+      }
+    },
+    {
+      "id": "v_e9ac0567315e5632",
+      "function": "gcmAesData",
+      "go_package": "gcm",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "bytedance/tango",
+        "golang/go"
+      ],
+      "path": "corpus/gcmaesdata/shared/upstream/linux_tango_and_psiphon_tunnel_core_gcm",
+      "test_path": "corpus/gcmaesdata/shared/upstream/linux_tango_and_psiphon_tunnel_core_gcm",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/gcmaesdata/shared/upstream/linux_ehoney_aes/gcmAesData_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/crypto/internal/fips140/aes/gcm",
+          "amd64_files": [
+            "src/crypto/internal/fips140/aes/gcm/gcm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/internal/fips140/aes/gcm/gcm_arm64.s"
+          ]
+        },
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/aes/gcm",
+          "amd64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/aes/gcm/gcm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/aes/gcm/gcm_arm64.s"
+          ]
+        },
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/crypto/internal/fips140/aes/gcm",
+          "amd64_files": [
+            "src/crypto/internal/fips140/aes/gcm/gcm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/internal/fips140/aes/gcm/gcm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/gcmaesdata/shared/arm64/tango_and_psiphon_tunnel_core_gcm",
+      "status": "optimized",
+      "cpu": [
+        "sve",
+        "pmull",
+        "sha3"
+      ],
+      "metadata": "corpus/gcmaesdata/shared/arm64/tango_and_psiphon_tunnel_core_gcm/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gcmaesdata/shared/arm64/tango_and_psiphon_tunnel_core_gcm",
+        "inputs": 6
+      }
+    }
+  ]
+}

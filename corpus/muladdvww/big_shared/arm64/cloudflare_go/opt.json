@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_76e3946dc4d8e579"
+ ],
+ "functions": [
+  "mulAddVWW"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "官方从 32 字到 64 字每字约 1.26 个周期（32 字 18.7 ns，64 字 32.6 ns），已达到乘法器端口的上限：每字两次乘法加半次写入，1.25 个周期。每次循环 8 个字的标量版本在 1 到 64 个字的 18 种长度上只比它快 5% 到慢 2%；让 SVE 乘法器分担一半乘积，循环部分也只从每 8 字 10.1 降到 9.1 个周期，还要检查向量长度并另备标量版本。",
+ "source": "corpus/muladdvww/big_shared/upstream/linux_cloudflare_go"
+}

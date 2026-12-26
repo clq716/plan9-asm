@@ -1,0 +1,76 @@
+{
+  "group": "hchacha",
+  "logical": "hChaCha",
+  "variants": [
+    {
+      "id": "v_85d835309b82b589",
+      "function": "hChaChaAVX2",
+      "go_package": "hardware",
+      "projects": [
+        "EddieIvan01/iox"
+      ],
+      "path": "corpus/hchacha/iox_hardware/upstream",
+      "test_path": "corpus/hchacha/iox_hardware/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "EddieIvan01/iox",
+          "commit": "64235afced91be39c5436aee76271b0fdb725112",
+          "package_dir": "crypto/chacha20/internal/hardware",
+          "amd64_files": [
+            "crypto/chacha20/internal/hardware/impl_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hchacha/iox_hardware/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/hchacha/iox_hardware/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hchacha/iox_hardware/arm64",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_f9f978af18fd1c45",
+      "function": "hChaChaSSSE3",
+      "go_package": "hardware",
+      "projects": [
+        "EddieIvan01/iox"
+      ],
+      "path": "corpus/hchacha/iox_hardware/upstream",
+      "test_path": "corpus/hchacha/iox_hardware/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "EddieIvan01/iox",
+          "commit": "64235afced91be39c5436aee76271b0fdb725112",
+          "package_dir": "crypto/chacha20/internal/hardware",
+          "amd64_files": [
+            "crypto/chacha20/internal/hardware/impl_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/hchacha/iox_hardware/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/hchacha/iox_hardware/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/hchacha/iox_hardware/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

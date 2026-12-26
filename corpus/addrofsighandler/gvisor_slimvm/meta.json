@@ -1,0 +1,38 @@
+{
+  "group": "addrofsighandler",
+  "logical": "addrOfSighandler",
+  "variants": [
+    {
+      "id": "v_6b355b0929c43335",
+      "function": "addrOfSighandler",
+      "go_package": "slimvm",
+      "projects": [
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/addrofsighandler/gvisor_slimvm/upstream",
+      "test_path": "corpus/addrofsighandler/gvisor_slimvm/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/sentry/platform/slimvm",
+          "amd64_files": [
+            "pkg/sentry/platform/slimvm/bluepill_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "目标是 gVisor slimvm 平台的 amd64 信号处理函数，这个平台没有 arm64 文件。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

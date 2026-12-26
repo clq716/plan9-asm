@@ -1,0 +1,63 @@
+{
+  "group": "testspwrite",
+  "logical": "testSPWrite",
+  "variants": [
+    {
+      "id": "v_370462f0da81bf7a",
+      "function": "testSPWrite",
+      "go_package": "runtime",
+      "projects": [
+        "bytedance/tango",
+        "cloudflare/go",
+        "golang/go"
+      ],
+      "path": "corpus/testspwrite/runtime_shared/upstream",
+      "test_path": "corpus/testspwrite/runtime_shared/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/test_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/test_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/test_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/testspwrite/runtime_shared/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/testspwrite/runtime_shared/arm64/port.json",
+      "baseline": "none",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/testspwrite/runtime_shared/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

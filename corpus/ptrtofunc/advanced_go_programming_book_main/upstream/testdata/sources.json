@@ -1,0 +1,76 @@
+{
+  "directory": "corpus/ptrtofunc/advanced_go_programming_book_main/upstream",
+  "implementations": [
+    {
+      "implementation_id": "v_6c4d35fddbed75e2",
+      "arch": "amd64",
+      "version_path": "corpus/ptrtofunc/advanced_go_programming_book_main/upstream",
+      "symbol": "ptrToFunc",
+      "signature": "func(unsafe.Pointer)(func() int) unsafe=unsafe",
+      "source": {
+        "projects": "chai2010/advanced-go-programming-book",
+        "commits": {
+          "chai2010/advanced-go-programming-book": "4447d098a22be363b6d3f1c202b6f887982962dd"
+        },
+        "upstream_files": [
+          "examples/ch3.6/closure-02/main_amd64.s"
+        ]
+      },
+      "test": "TestPtrToFunc",
+      "benchmark": "BenchmarkPtrToFunc",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "corpus/ptrtofunc/advanced_go_programming_book_main/upstream/function_test.go",
+          "target": "corpus/ptrtofunc/advanced_go_programming_book_main/upstream/function_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "3d0259cd496a552df39ab6891649f26d7afedf1ff58520aa6dbda10688ad701e",
+          "size": 2544,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/ptrtofunc/advanced_go_programming_book_main/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/ptrtofunc/advanced_go_programming_book_main/upstream/go.mod",
+          "target": "corpus/ptrtofunc/advanced_go_programming_book_main/upstream/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "54c8df888cbd6f868e228571e2947b58ff0d454269ea9a723b7405fe162b5f8c",
+          "size": 35,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/ptrtofunc/advanced_go_programming_book_main/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/ptrtofunc/advanced_go_programming_book_main/upstream/run_test.go",
+          "target": "corpus/ptrtofunc/advanced_go_programming_book_main/upstream/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "300fd0ef7fa8a81eed225416da90ace20a5b4c731ee771907c6feab0631dd9db",
+          "size": 8780,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in corpus/ptrtofunc/advanced_go_programming_book_main/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/ptrtofunc/advanced_go_programming_book_main/upstream/function_test.go",
+          "sha256": "3d0259cd496a552df39ab6891649f26d7afedf1ff58520aa6dbda10688ad701e",
+          "role": "test entry (current)"
+        },
+        {
+          "path": "corpus/ptrtofunc/advanced_go_programming_book_main/upstream/interface.go",
+          "sha256": "b69da16754f965cae73bd2c5e321766287649a3763500f2c1b11e7f9b48d0528",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/ptrtofunc/advanced_go_programming_book_main/upstream/ptrToFunc_amd64.s",
+          "sha256": "eadcbcab4a49e8754dd5ea37d2f6d98c21f46f7b6abb2963bb9a547468addc54",
+          "role": "frozen original (unchanged)"
+        }
+      ]
+    }
+  ]
+}

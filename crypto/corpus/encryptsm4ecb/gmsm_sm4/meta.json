@@ -1,0 +1,47 @@
+{
+  "group": "encryptsm4ecb",
+  "logical": "encryptSm4Ecb",
+  "variants": [
+    {
+      "id": "v_2f774c5b9e6c64f3",
+      "function": "encryptSm4Ecb",
+      "go_package": "sm4",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/encryptsm4ecb/gmsm_sm4/upstream",
+      "test_path": "corpus/encryptsm4ecb/gmsm_sm4/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/encryptsm4ecb/gmsm_sm4/upstream/encryptSm4Ecb_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/sm4",
+          "amd64_files": [
+            "internal/sm4/ecb_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/sm4/ecb_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/encryptsm4ecb/gmsm_sm4/arm64",
+      "status": "optimized",
+      "cpu": [
+        "aes",
+        "sm4"
+      ],
+      "metadata": "corpus/encryptsm4ecb/gmsm_sm4/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/encryptsm4ecb/gmsm_sm4/arm64",
+        "inputs": 4
+      }
+    }
+  ]
+}

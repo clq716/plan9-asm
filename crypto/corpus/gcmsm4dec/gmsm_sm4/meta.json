@@ -1,0 +1,48 @@
+{
+  "group": "gcmsm4dec",
+  "logical": "gcmSm4Dec",
+  "variants": [
+    {
+      "id": "v_30f0aaa92bb77a9c",
+      "function": "gcmSm4Dec",
+      "go_package": "sm4",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/gcmsm4dec/gmsm_sm4/upstream",
+      "test_path": "corpus/gcmsm4dec/gmsm_sm4/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/gcmsm4dec/gmsm_sm4/upstream/gcmSm4Dec_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/sm4",
+          "amd64_files": [
+            "internal/sm4/gcm_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/sm4/gcm_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/gcmsm4dec/gmsm_sm4/arm64",
+      "status": "optimized",
+      "cpu": [
+        "aes",
+        "pmull",
+        "sm4"
+      ],
+      "metadata": "corpus/gcmsm4dec/gmsm_sm4/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gcmsm4dec/gmsm_sm4/arm64",
+        "inputs": 3
+      }
+    }
+  ]
+}

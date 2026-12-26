@@ -1,0 +1,237 @@
+{
+  "group": "blocks",
+  "logical": "blocks",
+  "variants": [
+    {
+      "id": "v_0b2b669aba9dbb1c",
+      "function": "blocksAVX",
+      "go_package": "compress",
+      "projects": [
+        "decred/dcrd"
+      ],
+      "path": "corpus/blocks/shared/upstream/linux_dcrd_compress",
+      "test_path": "corpus/blocks/shared/upstream/linux_dcrd_compress",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "decred/dcrd",
+          "commit": "1468d0bc71add1bd1bb4c3c384336a360821a8d5",
+          "package_dir": "crypto/blake256/internal/compress",
+          "amd64_files": [
+            "crypto/blake256/internal/compress/blocks_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/blocks/shared/arm64/dcrd_compress",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/blocks/shared/arm64/dcrd_compress/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/blocks/shared/arm64/dcrd_compress",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_e896801ececb1d8a",
+      "function": "blocksSSE2",
+      "go_package": "compress",
+      "projects": [
+        "decred/dcrd"
+      ],
+      "path": "corpus/blocks/shared/upstream/linux_dcrd_compress",
+      "test_path": "corpus/blocks/shared/upstream/linux_dcrd_compress",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "decred/dcrd",
+          "commit": "1468d0bc71add1bd1bb4c3c384336a360821a8d5",
+          "package_dir": "crypto/blake256/internal/compress",
+          "amd64_files": [
+            "crypto/blake256/internal/compress/blocks_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/blocks/shared/arm64/dcrd_compress",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/blocks/shared/arm64/dcrd_compress/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/blocks/shared/arm64/dcrd_compress",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_ad031bb3494687cb",
+      "function": "blocksSSE41",
+      "go_package": "compress",
+      "projects": [
+        "decred/dcrd"
+      ],
+      "path": "corpus/blocks/shared/upstream/linux_dcrd_compress",
+      "test_path": "corpus/blocks/shared/upstream/linux_dcrd_compress",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "decred/dcrd",
+          "commit": "1468d0bc71add1bd1bb4c3c384336a360821a8d5",
+          "package_dir": "crypto/blake256/internal/compress",
+          "amd64_files": [
+            "crypto/blake256/internal/compress/blocks_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/blocks/shared/arm64/dcrd_compress",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/blocks/shared/arm64/dcrd_compress/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/blocks/shared/arm64/dcrd_compress",
+        "inputs": 4
+      }
+    },
+    {
+      "id": "v_e1503fd384ec3c2d",
+      "function": "blocksAVX2",
+      "go_package": "hardware",
+      "projects": [
+        "EddieIvan01/iox"
+      ],
+      "path": "corpus/blocks/shared/upstream/linux_iox_hardware",
+      "test_path": "corpus/blocks/shared/upstream/linux_iox_hardware",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "EddieIvan01/iox",
+          "commit": "64235afced91be39c5436aee76271b0fdb725112",
+          "package_dir": "crypto/chacha20/internal/hardware",
+          "amd64_files": [
+            "crypto/chacha20/internal/hardware/impl_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "golang/crypto",
+        "path": "corpus/blocks/shared/arm64/iox_hardware/upstream/chacha_arm64.s",
+        "same_project": false
+      },
+      "arm64_path": "corpus/blocks/shared/arm64/iox_hardware",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/blocks/shared/arm64/iox_hardware/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/blocks/shared/arm64/iox_hardware",
+        "inputs": 8
+      }
+    },
+    {
+      "id": "v_55e552ff4b7f2a64",
+      "function": "blocksSSSE3",
+      "go_package": "hardware",
+      "projects": [
+        "EddieIvan01/iox"
+      ],
+      "path": "corpus/blocks/shared/upstream/linux_iox_hardware",
+      "test_path": "corpus/blocks/shared/upstream/linux_iox_hardware",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "EddieIvan01/iox",
+          "commit": "64235afced91be39c5436aee76271b0fdb725112",
+          "package_dir": "crypto/chacha20/internal/hardware",
+          "amd64_files": [
+            "crypto/chacha20/internal/hardware/impl_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "comparison_arm64": {
+        "project": "golang/crypto",
+        "path": "corpus/blocks/shared/arm64/iox_hardware/upstream/chacha_arm64.s",
+        "same_project": false
+      },
+      "arm64_path": "corpus/blocks/shared/arm64/iox_hardware",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/blocks/shared/arm64/iox_hardware/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/blocks/shared/arm64/iox_hardware",
+        "inputs": 8
+      }
+    },
+    {
+      "id": "v_32bf4ee23f301bda",
+      "function": "blocks",
+      "go_package": "siphash",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core",
+        "piotrnar/gocoin"
+      ],
+      "path": "corpus/blocks/shared/upstream/linux_psiphon_tunnel_core_siphash",
+      "test_path": "corpus/blocks/shared/upstream/linux_psiphon_tunnel_core_siphash",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "piotrnar/gocoin",
+          "commit": "af6c90bfdda2bb861574c512118729cd8b1f0a43",
+          "package_dir": "lib/others/siphash",
+          "amd64_files": [
+            "lib/others/siphash/blocks_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/dchest/siphash",
+          "amd64_files": [
+            "vendor/github.com/dchest/siphash/blocks_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/blocks/shared/arm64/psiphon_tunnel_core_siphash",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/blocks/shared/arm64/psiphon_tunnel_core_siphash/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/blocks/shared/arm64/psiphon_tunnel_core_siphash",
+        "inputs": 5
+      }
+    }
+  ]
+}

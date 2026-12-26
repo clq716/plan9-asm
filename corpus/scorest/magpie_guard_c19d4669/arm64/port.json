@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_c19d46693309ca27"
+ ],
+ "core": "vecmat.mul32.f32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "fp_elementwise_exact",
+ "semantics": "out[u] = sum over i = 0..31 (in order, starting from +0) of q[i]*kt[i*np+u] for u < np, np a multiple of 16; overwrites out.",
+ "notes": "与 amd64 逐位相同（乘、加分开舍入）。np 必须是 16 的倍数；原版对其他 np 会按 16 列写越界，本实现忽略余下的列。np 为 1024 或不小于 1280 时，32 行同时读会频繁离开 L1，改为每次从头到尾读 4 行、部分和存回 out，加法次序不变。其余长度每次算 32 列（最后可能 16 列），一次加完 32 行。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/scores.c",
+   "func": "scores",
+   "sig": "func scoresNEON(q, kt *float32, np int, out *float32)",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-ffp-contract=off"
+   ],
+   "out": "scoresNEON_arm64.s"
+  }
+ ]
+}

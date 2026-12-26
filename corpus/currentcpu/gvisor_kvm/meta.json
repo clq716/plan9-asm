@@ -1,0 +1,38 @@
+{
+  "group": "currentcpu",
+  "logical": "currentCPU",
+  "variants": [
+    {
+      "id": "v_a32576fb7042f1b4",
+      "function": "currentCPU",
+      "go_package": "kvm",
+      "projects": [
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/currentcpu/gvisor_kvm/upstream",
+      "test_path": "corpus/currentcpu/gvisor_kvm/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/sentry/platform/kvm",
+          "amd64_files": [
+            "pkg/sentry/platform/kvm/bluepill_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "按 amd64 ring0 入口的布局用 GS 相对寻址；arm64 的 KVM 平台在 bluepill 里通过 TPIDR_EL1 识别 vCPU。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

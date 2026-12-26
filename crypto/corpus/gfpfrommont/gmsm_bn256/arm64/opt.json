@@ -1,0 +1,24 @@
+{
+ "variants": [
+  "v_fdf9d70ecfe716ed"
+ ],
+ "functions": [
+  "gfpFromMont"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py)",
+ "how": "Montgomery 约简的商位两位一组算出（m1 = hi(w0*np0)+w0*np1+w1*np0），第二位不必等第一步的乘积和进位链，四步约简的依赖链从四段缩短为两段；最后 SUBS/SBCS+CSEL 条件减 p。直线代码，无数据相关的分支和访存。",
+ "notes": "单次独立调用只快约 3%，结果作为下一次输入的链式调用快约 1.2x。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "frommont",
+    "nosched"
+   ],
+   "out": "gfpFromMont_arm64.s"
+  }
+ ]
+}

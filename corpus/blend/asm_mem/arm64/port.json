@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_6f5457a157083438"
+ ],
+ "core": "bytes.or_into",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "dst[i] |= src[i] for i < n = min(len(dst),len(src)); returns n.",
+ "notes": "小于 16 字节用标量，其余用 NEON，末块重叠且提前读出。8 字节实测慢于纯 Go。dst 可与 src 重叠，只要起点不在 src 之后；amd64 在提前 1 到 61 字节时部分长度的结果错误，所以只在 arm64 上测试。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/merge.c",
+   "func": "merge",
+   "sig": "func Blend(dst []byte, src []byte) int",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-DOP=2"
+   ],
+   "out": "Blend_arm64.s"
+  }
+ ]
+}

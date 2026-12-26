@@ -1,0 +1,38 @@
+{
+  "group": "addrofbluepilluserhandler",
+  "logical": "addrOfBluepillUserHandler",
+  "variants": [
+    {
+      "id": "v_1bd4ec27f873c3be",
+      "function": "addrOfBluepillUserHandler",
+      "go_package": "kvm",
+      "projects": [
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/addrofbluepilluserhandler/gvisor_kvm/upstream",
+      "test_path": "corpus/addrofbluepilluserhandler/gvisor_kvm/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/sentry/platform/kvm",
+          "amd64_files": [
+            "pkg/sentry/platform/kvm/bluepill_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "目标是 gVisor KVM 只用于 amd64 的用户态处理函数（bluepill_amd64_unsafe.go），arm64 平台没有这个函数。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

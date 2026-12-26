@@ -1,0 +1,30 @@
+{
+ "amd64": [
+  "v_3e0139ab5b9aba77"
+ ],
+ "core": "vec.dot.f32.fma4x8_septail",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_reduction_order",
+ "semantics": "Returns the f32 dot product over len(x) elements with free grouping; len(y) is not checked.",
+ "notes": "只使用第一个切片的长度，不检查第二个切片（与 amd64 相同）。求和分组与 amd64 不同，并使用融合乘加，结果可能和 amd64 不同：差值以 Σ|x·y| 的舍入误差为界，正负相消时相对误差可以很大；部分和溢出时，可能一边是 NaN 或 Inf 而另一边有限（见 TestPortOverflow）；测试按误差上界判断。长度 8 以内实测仍慢于纯 Go，差的是一次汇编调用的开销。",
+ "survivors": {
+  "junk ldr x3": "y 的长度不使用，与原版一样只看 x 的长度",
+  "nop movi v0.2d, #0x0": "前面的 movi d0 已经把整个 v0 清零"
+ },
+ "gen": [
+  {
+   "c": "csrc/dot.c",
+   "func": "dot",
+   "sig": "func IP(x []float32, y []float32) float32",
+   "march": "armv8.2-a+sve",
+   "out": "IP_arm64.s",
+   "cflags": [
+    "-DF32"
+   ]
+  }
+ ]
+}

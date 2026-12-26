@@ -1,0 +1,28 @@
+{
+ "amd64": [
+  "v_57399a92aea1d602"
+ ],
+ "core": "ascii.to_lower",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port from the definition of the function; the original (sift, GPL-3.0) was not translated",
+ "equality": "bit_exact",
+ "semantics": "output[i] = input[i] for i < length, with bytes 0x41-0x5a replaced by the byte + 0x20 and every other byte, including 0x80-0xff, copied unchanged.",
+ "notes": "64 字节起先用 NEON：与 0x40 异或后查 32 字节的表，得到要加的 0x20 或 0；尾部和更短的输入用 SVE 谓词。实测 100 字节起比纯 SVE 循环快。按 amd64 的语义不检查切片长度，只看 length。原项目是 GPL-3.0，本版按语义重写。output 可与 input 重叠，只要起点不在 input 之后；amd64 在提前 1 到 14 字节时结果错误，所以只在 arm64 上测试。",
+ "survivors": {
+  "junk ldr x3, [sp, #40]": "output 的长度，与 amd64 一样不使用",
+  "junk ldr x1, [sp, #16]": "input 的长度，与 amd64 一样不使用",
+  "nop cmp x4, #0x20": "去掉后沿用 128 字节循环末尾 cmp #127 的标志：剩余不足 127 字节时跳过 32 字节循环，由 SVE 尾部算出相同结果；恰好剩 127 字节时照常进入，也正确。只影响速度"
+ },
+ "gen": [
+  {
+   "c": "csrc/tolower.c",
+   "func": "lower",
+   "sig": "func bytesToLower(input []byte, output []byte, length int)",
+   "march": "armv8.2-a+sve",
+   "out": "bytesToLower_arm64.s"
+  }
+ ]
+}

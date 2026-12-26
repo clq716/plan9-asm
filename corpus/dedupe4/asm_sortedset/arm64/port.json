@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_9493b2e4b3225e9f"
+ ],
+ "core": "sortedset.dedupe",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port; refDedupe in port_test.go from segmentio/asm (MIT-0)",
+ "equality": "bit_exact",
+ "semantics": "Copies the sequence of 4-byte items in src to dst dropping every item equal to its predecessor in src; returns the number of bytes kept, 0 for empty src.",
+ "notes": "主循环和尾部都用 SVE COMPACT，每次处理一个或两个向量。segmentio/asm 的文档允许 dst 与 src 相同，但 amd64 的 AVX2 路径在这种情况下会漏删向量边界上的重复项；本版结果正确，因此原位调用只在 arm64 上单独测试，不与 amd64 记录比对。返回长度之后、len(src) 之内的 dst 内容不确定。NEON 查表版（对齐或错位读取）实测不比 SVE 快，没有采用。dst 提前一项以上开始并与 src 重叠时，amd64 的结果也正确，这类输入与 amd64 的记录比对。",
+ "survivors": {
+  "ldr x1, [sp, #16]": "dst 的长度不使用，按约定不检查"
+ },
+ "gen": [
+  {
+   "c": "csrc/dedupe.c",
+   "func": "dedupe",
+   "sig": "func dedupe4(dst []byte, src []byte) int",
+   "march": "armv8.2-a+sve",
+   "out": "dedupe4_arm64.s"
+  }
+ ]
+}

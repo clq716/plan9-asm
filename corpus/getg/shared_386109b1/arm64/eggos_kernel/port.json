@@ -1,0 +1,17 @@
+{
+ "amd64": [
+  "v_5b9bea2c391a969b"
+ ],
+ "core": "runtime.getg",
+ "route": "scalar",
+ "cpu": [],
+ "source": "corpus/getg/shared_4fb707b2/upstream/linux_defenseclaw_hookpaths 的做法（读寄存器 g），代码为本移植编写",
+ "equality": "hardware_state",
+ "semantics": "Returns the address of the current goroutine g structure.",
+ "notes": "arm64 的 g 在保留寄存器 R28 中，只读不写；amd64 从线程局部存储读取。测试依据：g 开头两个字是栈的上下界，必须包含该 goroutine 的局部变量。没有等价的纯 Go 写法，故无 go 基准。",
+ "survivors": {},
+ "gen": [],
+ "lint_ok": {
+  "touches R28 (g)": "读取 g 就是这个函数的全部功能，只读不写"
+ }
+}

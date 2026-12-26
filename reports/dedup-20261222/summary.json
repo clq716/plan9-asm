@@ -64,7 +64,7 @@
     "benchmark_run": false,
     "implementations_retested": 0,
     "merged": 321,
-    "report": "reports/dedup-20261222/README.md",
+    "report": "reports/README.md",
     "linux_test_compilations": {
       "amd64": 179,
       "arm64": 65

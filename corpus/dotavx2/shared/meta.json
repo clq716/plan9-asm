@@ -1,0 +1,88 @@
+{
+  "group": "dotavx2",
+  "logical": "dotAVX2",
+  "variants": [
+    {
+      "id": "v_44d1ef64dbd6da31",
+      "function": "dotAVX2",
+      "go_package": "vecmath",
+      "projects": [
+        "vllm-project/semantic-router"
+      ],
+      "path": "corpus/dotavx2/shared/upstream/linux_semantic_router_vecmath",
+      "test_path": "corpus/dotavx2/shared/upstream/linux_semantic_router_vecmath",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/dotavx2/shared/arm64/semantic_router_vecmath/upstream/vecmath_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "vllm-project/semantic-router",
+          "commit": "711452ac8a04f69b0aa073abf5474602cd8ed086",
+          "package_dir": "src/semantic-router/pkg/embedding/vecmath",
+          "amd64_files": [
+            "src/semantic-router/pkg/embedding/vecmath/vecmath_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "src/semantic-router/pkg/embedding/vecmath/vecmath_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "vllm-project/semantic-router",
+        "path": "corpus/dotavx2/shared/arm64/semantic_router_vecmath/upstream/vecmath_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/dotavx2/shared/arm64/semantic_router_vecmath",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/dotavx2/shared/arm64/semantic_router_vecmath/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/dotavx2/shared/arm64/semantic_router_vecmath",
+        "inputs": 7
+      }
+    },
+    {
+      "id": "v_200d7293b3f12cf7",
+      "function": "dotAVX2",
+      "go_package": "embeddings",
+      "projects": [
+        "sourcegraph/sourcegraph-public-snapshot"
+      ],
+      "path": "corpus/dotavx2/shared/upstream/linux_sourcegraph_public_snapshot_embeddings",
+      "test_path": "corpus/dotavx2/shared/upstream/linux_sourcegraph_public_snapshot_embeddings",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "sourcegraph/sourcegraph-public-snapshot",
+          "commit": "c864f15af264f0f456a6d8a83290b5c940715349",
+          "package_dir": "internal/embeddings",
+          "amd64_files": [
+            "internal/embeddings/dot_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/dotavx2/shared/arm64/sourcegraph_public_snapshot_embeddings",
+      "status": "ported",
+      "cpu": [
+        "asimddp"
+      ],
+      "metadata": "corpus/dotavx2/shared/arm64/sourcegraph_public_snapshot_embeddings/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/dotavx2/shared/arm64/sourcegraph_public_snapshot_embeddings",
+        "inputs": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "group": "addconst",
+  "logical": "AddConst",
+  "variants": [
+    {
+      "id": "v_a223d1dde2800732",
+      "function": "AddConst",
+      "go_package": "f64",
+      "projects": [
+        "gonum/gonum",
+        "nlpodyssey/spago"
+      ],
+      "path": "corpus/addconst/gonum_f64/upstream/linux_gonum_f64",
+      "test_path": "corpus/addconst/gonum_f64/upstream/linux_gonum_f64",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "gonum/gonum",
+          "commit": "704eec13148f3e0cdcc530a7b5fda6855a12670c",
+          "package_dir": "internal/asm/f64",
+          "amd64_files": [
+            "internal/asm/f64/addconst_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "nlpodyssey/spago",
+          "commit": "3130dda657565c0b6b8e494070d8c35a037eee4e",
+          "package_dir": "mat/internal/f64/asm64",
+          "amd64_files": [
+            "mat/internal/f64/asm64/addconst_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/addconst/gonum_f64/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/addconst/gonum_f64/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/addconst/gonum_f64/arm64",
+        "inputs": 7
+      }
+    }
+  ]
+}

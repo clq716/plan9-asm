@@ -1,0 +1,80 @@
+{
+  "group": "popcntxorslice",
+  "logical": "popcntXorSlice",
+  "variants": [
+    {
+      "id": "v_976b1849597ce2ad",
+      "function": "_popcntXorSliceAVX2",
+      "go_package": "roaring",
+      "projects": [
+        "RoaringBitmap/roaring"
+      ],
+      "path": "corpus/popcntxorslice/roaring/upstream",
+      "test_path": "corpus/popcntxorslice/roaring/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "RoaringBitmap/roaring",
+          "commit": "ac94a9f6742f1f546b5363d0fdd8ad81e66d78bd",
+          "package_dir": ".",
+          "amd64_files": [
+            "popcnt_avx2_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/popcntxorslice/roaring/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/popcntxorslice/roaring/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/popcntxorslice/roaring/arm64",
+        "inputs": 6
+      }
+    },
+    {
+      "id": "v_60863fc39bfdde76",
+      "function": "popcntXorSliceAVX512",
+      "go_package": "roaring",
+      "projects": [
+        "RoaringBitmap/roaring"
+      ],
+      "path": "corpus/popcntxorslice/roaring/upstream",
+      "test_path": "corpus/popcntxorslice/roaring/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "RoaringBitmap/roaring",
+          "commit": "ac94a9f6742f1f546b5363d0fdd8ad81e66d78bd",
+          "package_dir": ".",
+          "amd64_files": [
+            "popcnt_avx512_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/popcntxorslice/roaring/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/popcntxorslice/roaring/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/popcntxorslice/roaring/arm64",
+        "inputs": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_37f4f91f03f2c87c",
+  "v_3f5d61cca36c3c46",
+  "v_c9b7041c72a222ac"
+ ],
+ "core": "sparse.neighbors.f32",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port from the definition of the search; the original (monetr, FSL) was not translated",
+ "equality": "fp_elementwise_exact",
+ "semantics": "For every i with signature&signatures[i] != 0 computes dist = (norm2+norms[i]) - 2*dot(dense, sparse vector i) and writes i to output, ascending and packed, when dist <= epsilon; returns the count.",
+ "notes": "按定义编写：每 64 个签名先得到一个位掩码，再对其中的每个 1 直接算距离并决定是否写入，不把 output 当草稿。奇偶两路分开求和，乘加不融合，匹配结果与 amd64 逐位一致；NaN 距离不算匹配。output 至少要有 len(signatures) 个元素，返回数量之后的内容不确定（amd64 也是残留数据，内容不同，测试不比较）。每次最多 8 个条目用 SVE 聚集加载，避免每个向量一次分支预测失败；若条目数能被预测准（如全部匹配、反复用同一组数据），标量循环反而更快。SVE 向量长度不限。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/neighbors.c",
+   "func": "neighbors",
+   "sig": "func sparseNeighbors(dense *float32, signatures *uint64, norms *float32, offsets, indices *int32, values *float32, output *int32, n int, signature float64, norm2, epsilon float32) int",
+   "march": "armv8.2-a+sve",
+   "out": "sparseNeighbors_arm64.s",
+   "cflags": [
+    "-ffp-contract=off"
+   ]
+  }
+ ]
+}

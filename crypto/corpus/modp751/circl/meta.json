@@ -1,0 +1,58 @@
+{
+  "group": "modp751",
+  "logical": "modP751",
+  "variants": [
+    {
+      "id": "v_771bbb71e1aec747",
+      "function": "modP751",
+      "go_package": "p751",
+      "projects": [
+        "cloudflare/circl",
+        "qtgolang/SunnyNet"
+      ],
+      "path": "corpus/modp751/circl/upstream/linux_circl",
+      "test_path": "corpus/modp751/circl/upstream/linux_circl",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/modp751/circl/upstream/linux_circl/modP751_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "cloudflare/circl",
+          "commit": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+          "package_dir": "dh/sidh/internal/p751",
+          "amd64_files": [
+            "dh/sidh/internal/p751/arith_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "dh/sidh/internal/p751/arith_arm64.s"
+          ]
+        },
+        {
+          "project": "qtgolang/SunnyNet",
+          "commit": "c17568ae9e0d78fd2a9c6a13664cd9960ae94839",
+          "package_dir": "src/tlsClient/circl/dh/sidh/internal/p751",
+          "amd64_files": [
+            "src/tlsClient/circl/dh/sidh/internal/p751/arith_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/tlsClient/circl/dh/sidh/internal/p751/arith_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/modp751/circl/arm64",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/modp751/circl/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/modp751/circl/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

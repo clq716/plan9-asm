@@ -1,6 +1,6 @@
 {
   "current_actions": {
-    "report": "reports/partial-coverage-20261222/README.md",
+    "report": "reports/README.md",
     "added_implementations": 49,
     "original_functions": 32,
     "new_test_functions": 51,

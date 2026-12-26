@@ -1,0 +1,70 @@
+{
+  "group": "cpuid",
+  "logical": "Cpuid",
+  "variants": [
+    {
+      "id": "v_373ec2e4656a0699",
+      "function": "Cpuid",
+      "go_package": "runtime",
+      "projects": [
+        "mit-pdos/biscuit"
+      ],
+      "path": "corpus/cpuid/shared/upstream/linux_biscuit_runtime",
+      "test_path": "corpus/cpuid/shared/upstream/linux_biscuit_runtime/isolated",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/asm_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    },
+    {
+      "id": "v_ba5d4e0f0eb930fa",
+      "function": "Cpuid",
+      "go_package": "cpuutil",
+      "projects": [
+        "ccfos/huatuo"
+      ],
+      "path": "corpus/cpuid/shared/upstream/linux_huatuo_cpuutil",
+      "test_path": "corpus/cpuid/shared/upstream/linux_huatuo_cpuutil",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "ccfos/huatuo",
+          "commit": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d",
+          "package_dir": "internal/utils/cpuutil",
+          "amd64_files": [
+            "internal/utils/cpuutil/cpuidlow_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

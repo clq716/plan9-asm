@@ -1,0 +1,49 @@
+{
+  "group": "addrofcheckxstate",
+  "logical": "addrOfCheckXstate",
+  "variants": [
+    {
+      "id": "v_df0145177f97ac70",
+      "function": "addrOfCheckXstate",
+      "go_package": "safecopy",
+      "projects": [
+        "ProjectClash/Clash-Legacy",
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/addrofcheckxstate/safecopy_shared/upstream",
+      "test_path": "corpus/addrofcheckxstate/safecopy_shared/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/gvisor/pkg/safecopy",
+          "amd64_files": [
+            "third_party/gvisor/pkg/safecopy/xrstor_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/safecopy",
+          "amd64_files": [
+            "pkg/safecopy/xrstor_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "目标函数校验 XRSTOR 保存区（xrstor_amd64.s），XSAVE 状态只有 x86 有。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_1cc303c6621587f6"
+ ],
+ "core": "mem.copy",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Copies n = min(len(dst),len(src)) bytes from src to dst and returns n.",
+ "notes": "实测各长度都慢于内建 copy，64 KB 时慢不到一成，更短时差得更多，日常应直接用 copy。dst 可与 src 重叠，只要起点不在 src 之后；amd64 的 AVX2 路径在提前 1 至 62 字节时部分长度的结果错误，这些距离不录制。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/merge.c",
+   "func": "merge",
+   "sig": "func Copy(dst []byte, src []byte) int",
+   "march": "armv8.2-a",
+   "cflags": [
+    "-DOP=0"
+   ],
+   "out": "Copy_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_e87bbe79a1852616"
+ ],
+ "functions": [
+  "GetCaller"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "只读当前 goroutine 指针、帧指针或其后的一到两个字段，已是最短的加载序列。",
+ "source": "corpus/getcaller/errtrace_pc/upstream"
+}

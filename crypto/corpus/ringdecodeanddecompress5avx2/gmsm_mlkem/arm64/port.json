@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_da2787e2cdab4907"
+ ],
+ "core": "mlkem.decode_decompress.d5",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; upstream/ holds the NEON version of emmansun/gmsm (MIT) as the benchmark baseline only",
+ "equality": "bit_exact",
+ "semantics": "Reads 256 5-bit fields y and writes (3329*y+16)>>5 as uint16.",
+ "notes": "函数名中的 AVX2 改为 NEON。只读输入的 160 字节，不越界。执行的分支和访问的地址与数据无关。汇编由 csrc/pack.py 做软件流水并分配寄存器（csrc/sched.py 由 corpus/makehintpolygamma88avx2/gmsm_mldsa/arm64 的同名文件扩充而来），生成时需要 clang 编码，结果固定。每个环元素实测 19.0 ns，上游 gmsm 的 NEON 版本 111 ns。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/pack.py",
+    "dec",
+    "5",
+    "9"
+   ],
+   "out": "ringDecodeAndDecompress5NEON_arm64.s"
+  }
+ ]
+}

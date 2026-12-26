@@ -1,0 +1,76 @@
+{
+  "group": "fn__finalize_structurals",
+  "logical": "__finalize_structurals",
+  "variants": [
+    {
+      "id": "v_d87c30dc5a8d4b61",
+      "function": "__finalize_structurals",
+      "go_package": "simdjson",
+      "projects": [
+        "minio/simdjson-go"
+      ],
+      "path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream",
+      "test_path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "minio/simdjson-go",
+          "commit": "20f0d8f7fb4b83073553b8e6ae82e3cb9700c92b",
+          "package_dir": ".",
+          "amd64_files": [
+            "finalize_structurals_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/fn__finalize_structurals/simdjson_go_simdjson/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/fn__finalize_structurals/simdjson_go_simdjson/arm64",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_4ecab2222a712e78",
+      "function": "__finalize_structurals_avx512",
+      "go_package": "simdjson",
+      "projects": [
+        "minio/simdjson-go"
+      ],
+      "path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream",
+      "test_path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/upstream/isolated",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "minio/simdjson-go",
+          "commit": "20f0d8f7fb4b83073553b8e6ae82e3cb9700c92b",
+          "package_dir": ".",
+          "amd64_files": [
+            "finalize_structurals_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/fn__finalize_structurals/simdjson_go_simdjson/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/fn__finalize_structurals/simdjson_go_simdjson/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/fn__finalize_structurals/simdjson_go_simdjson/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

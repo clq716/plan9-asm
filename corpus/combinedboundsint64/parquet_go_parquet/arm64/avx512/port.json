@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_d66fc7160b0249a0"
+ ],
+ "core": "vec.minmax.i64",
+ "route": "sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the signed minimum and maximum of all len(data) int64 values for len(data) >= 32 (precondition); only the two results are written.",
+ "notes": "函数名中的 AVX512 改为 SVE。amd64 原版要求 len>=32 且不检查，短输入会越界读；本实现接受任意长度，空切片返回两个 0，短输入只在 arm64 上单独测试。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/bounds.c",
+   "func": "bounds",
+   "sig": "func combinedBoundsInt64SVE(data []int64) (min, max int64)",
+   "march": "armv8.2-a+sve",
+   "out": "combinedBoundsInt64SVE_arm64.s",
+   "cflags": [
+    "-DT=long",
+    "-DE=s64",
+    "-DBITS=64"
+   ]
+  }
+ ]
+}

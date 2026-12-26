@@ -1,0 +1,76 @@
+{
+  "group": "addrofspinning",
+  "logical": "addrOfSpinning",
+  "variants": [
+    {
+      "id": "v_24511a332d9c723c",
+      "function": "addrOfSpinning",
+      "go_package": "sync",
+      "projects": [
+        "ProjectClash/Clash-Legacy"
+      ],
+      "path": "corpus/addrofspinning/sync_shared/upstream/linux_clash_legacy",
+      "test_path": "corpus/addrofspinning/sync_shared/upstream/linux_clash_legacy",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/gvisor/pkg/sync",
+          "amd64_files": [
+            "third_party/gvisor/pkg/sync/runtime_spinning_asm_impl_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/addrofspinning/sync_shared/arm64/clash_legacy",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/addrofspinning/sync_shared/arm64/clash_legacy/port.json",
+      "baseline": "none",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/addrofspinning/sync_shared/arm64/clash_legacy",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_131c90aa96cde68b",
+      "function": "addrOfSpinning",
+      "go_package": "sync",
+      "projects": [
+        "yaklang/yaklang"
+      ],
+      "path": "corpus/addrofspinning/sync_shared/upstream/linux_yaklang",
+      "test_path": "corpus/addrofspinning/sync_shared/upstream/linux_yaklang",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "yaklang/yaklang",
+          "commit": "8bf2ad00455e094eb01e246deadae2e6b3949bcb",
+          "package_dir": "common/lowtun/netstack/gvisor/pkg/sync",
+          "amd64_files": [
+            "common/lowtun/netstack/gvisor/pkg/sync/runtime_spinning_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/addrofspinning/sync_shared/arm64/yaklang",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/addrofspinning/sync_shared/arm64/yaklang/port.json",
+      "baseline": "none",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/addrofspinning/sync_shared/arm64/yaklang",
+        "inputs": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_b3fbc4678608fadc"
+ ],
+ "core": "huff0.decompress4x_main_loop",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; the Go loop in the benchmark is from klauspost/compress/huff0 (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Interleaved decode of four huff0 streams, two symbols per stream per iteration, to out + k*dstEvery; updates the four readers and decoded.",
+ "notes": "自行设计：每流每次重填解 4 个符号；重填不拼接位，而是从字节位置直接装入新的 8 字节，在查表延迟期间替换旧字。表扩成 32 位表项可省一个周期，最后一流剩余 500 字节以上时使用，8 KB 缓冲来自 sync.Pool；16 项以下的表不扩。距流起点不足 24 字节时，重建 amd64 的读取器状态（off、value、bitsRead 逐位一致），再走与原版同步长的精确循环。读取器状态与输入不符（value 不等于 in[off:] 左移 bitsRead）时全程走精确循环。前提：表项码长至少为 1，表长 2 到 2048 项。快速循环一轮等于原版两轮，上限因此提前 2 字节。",
+ "survivors": {
+  "nop cmp x23, x25": "从第二流起标志沿用递减计数的结果，必为“不相等”，转去逐轮精确循环，结果相同、速度变慢",
+  "nop sub x23, x16, x21": "寄存器里剩下的是刚查到的表项，不是负数；快速循环因此只走一轮，余下的由逐轮精确循环完成，结果相同、速度变慢",
+  "rn^1 bic x24, x23, x24": "换成的 x22 只含 x24 里也有的位，结果恒为零；快速循环因此只走一轮，余下的由逐轮精确循环完成，结果相同、速度变慢",
+  "nop sub x24, x21, #0x2": "x24 里剩下的是第四流的 off，小于任何输出地址，于是判为已到上限，转去逐轮精确循环，结果相同、速度变慢",
+  "nop cmp x16, x24": "标志沿用前面“相等”的比较结果，必然转去逐轮精确循环，结果相同、速度变慢"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "4x"
+   ],
+   "out": "decompress4x_main_loop_arm64.s"
+  }
+ ]
+}

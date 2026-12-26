@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_a445c70b4a3328b2"
+ ],
+ "functions": [
+  "asmFunc"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "只经参数中的指针做一次加载并返回，已是最短序列。",
+ "source": "corpus/asmfunc/delve_main/upstream/isolated"
+}

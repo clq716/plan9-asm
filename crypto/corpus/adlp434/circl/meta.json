@@ -1,0 +1,52 @@
+{
+  "group": "adlp434",
+  "logical": "adlP434",
+  "variants": [
+    {
+      "id": "v_c76648b94e009b77",
+      "function": "adlP434",
+      "go_package": "p434",
+      "projects": [
+        "cloudflare/circl",
+        "qtgolang/SunnyNet"
+      ],
+      "path": "corpus/adlp434/circl/upstream/linux_circl",
+      "test_path": "corpus/adlp434/circl/upstream/linux_circl",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/circl",
+          "commit": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+          "package_dir": "dh/sidh/internal/p434",
+          "amd64_files": [
+            "dh/sidh/internal/p434/arith_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "qtgolang/SunnyNet",
+          "commit": "c17568ae9e0d78fd2a9c6a13664cd9960ae94839",
+          "package_dir": "src/tlsClient/circl/dh/sidh/internal/p434",
+          "amd64_files": [
+            "src/tlsClient/circl/dh/sidh/internal/p434/arith_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/adlp434/circl/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/adlp434/circl/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/adlp434/circl/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

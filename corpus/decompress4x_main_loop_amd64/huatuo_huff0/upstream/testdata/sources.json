@@ -1,0 +1,76 @@
+{
+  "directory": "corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream",
+  "implementations": [
+    {
+      "implementation_id": "v_b3fbc4678608fadc",
+      "arch": "amd64",
+      "version_path": "corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream",
+      "symbol": "decompress4x_main_loop_amd64",
+      "signature": "func(*decompress4xContext)()",
+      "source": {
+        "projects": "ccfos/huatuo",
+        "commits": {
+          "ccfos/huatuo": "ed3a2bc838877c61030a3ac9c4f16ebf097cf16d"
+        },
+        "upstream_files": [
+          "vendor/github.com/klauspost/compress/huff0/decompress_amd64.s"
+        ]
+      },
+      "test": "TestDecompress4xMainLoopAmd64",
+      "benchmark": "BenchmarkDecompress4xMainLoopAmd64",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream/decompress4x_main_loop_test.go",
+          "target": "corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream/decompress4x_main_loop_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "cc333730ed0d0fddc2ff3033f9c0a43afce6475ba7acf638b24057bd2d77263d",
+          "size": 5089,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream/go.mod",
+          "target": "corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "d42ad35b1e85be001b0ee4bddc5e377ecfbd3429aae77f2604b1c8e58a69bcc5",
+          "size": 63,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream/run_test.go",
+          "target": "corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "b6321d488d3a0d94a0988bb5dc513cbf36e709cbe7f02bd6deb7f5541e36e6cc",
+          "size": 8825,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream/decompress4x_main_loop_amd64.s",
+          "sha256": "0f4d7b16f3ef68fb5ae98789460eeedc563a95a057c013b4a6c7867b850ccb0b",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream/decompress4x_main_loop_test.go",
+          "sha256": "cc333730ed0d0fddc2ff3033f9c0a43afce6475ba7acf638b24057bd2d77263d",
+          "role": "test entry (current)"
+        },
+        {
+          "path": "corpus/decompress4x_main_loop_amd64/huatuo_huff0/upstream/interface.go",
+          "sha256": "bd56a11ceae7146c40e13faa61a0fc4df07bf1deccbf59678527564214f451a0",
+          "role": "frozen original (unchanged)"
+        }
+      ]
+    }
+  ]
+}

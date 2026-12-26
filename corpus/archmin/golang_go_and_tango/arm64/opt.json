@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_a7cc3539e11c0688"
+ ],
+ "functions": [
+  "archMin"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "官方先用两次整数比较排除 ±Inf 再做 FMAX/FMIN，独立调用 3.82 ns（其中空调用约 2.4 ns）。候选把参数直接读入浮点寄存器、先 FMAX/FMIN、只在结果为 NaN 时再查 ±Inf：独立调用持平（3.82 ns），结果连成依赖链时 6.79→6.47 ns 只快 5%，收益在调用开销之内，保留官方。",
+ "source": "corpus/archmin/golang_go_and_tango/upstream/linux_golang_go_and_tango"
+}

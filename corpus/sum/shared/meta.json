@@ -1,0 +1,137 @@
+{
+  "group": "sum",
+  "logical": "Sum",
+  "variants": [
+    {
+      "id": "v_0b5a265c9e7eeca0",
+      "function": "Sum",
+      "go_package": "sum",
+      "projects": [
+        "chai2010/advanced-go-programming-book"
+      ],
+      "path": "corpus/sum/shared/upstream/linux_advanced_go_programming_book_sum",
+      "test_path": "corpus/sum/shared/upstream/linux_advanced_go_programming_book_sum",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "chai2010/advanced-go-programming-book",
+          "commit": "4447d098a22be363b6d3f1c202b6f887982962dd",
+          "package_dir": "examples/ch3.x/sum",
+          "amd64_files": [
+            "examples/ch3.x/sum/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/sum/shared/arm64/advanced_go_programming_book_sum",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/sum/shared/arm64/advanced_go_programming_book_sum/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sum/shared/arm64/advanced_go_programming_book_sum",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_44b2e4372eb1505f",
+      "function": "Sum",
+      "go_package": "f32",
+      "projects": [
+        "gonum/gonum",
+        "nlpodyssey/spago"
+      ],
+      "path": "corpus/sum/shared/upstream/linux_gonum_f32",
+      "test_path": "corpus/sum/shared/upstream/linux_gonum_f32",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "gonum/gonum",
+          "commit": "704eec13148f3e0cdcc530a7b5fda6855a12670c",
+          "package_dir": "internal/asm/f32",
+          "amd64_files": [
+            "internal/asm/f32/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "nlpodyssey/spago",
+          "commit": "3130dda657565c0b6b8e494070d8c35a037eee4e",
+          "package_dir": "mat/internal/f32/asm32",
+          "amd64_files": [
+            "mat/internal/f32/asm32/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/sum/shared/arm64/gonum_f32",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/sum/shared/arm64/gonum_f32/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sum/shared/arm64/gonum_f32",
+        "inputs": 6
+      }
+    },
+    {
+      "id": "v_af9c36496d66851f",
+      "function": "Sum",
+      "go_package": "f64",
+      "projects": [
+        "gonum/gonum",
+        "nlpodyssey/spago"
+      ],
+      "path": "corpus/sum/shared/upstream/linux_gonum_f64",
+      "test_path": "corpus/sum/shared/upstream/linux_gonum_f64",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "gonum/gonum",
+          "commit": "704eec13148f3e0cdcc530a7b5fda6855a12670c",
+          "package_dir": "internal/asm/f64",
+          "amd64_files": [
+            "internal/asm/f64/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "nlpodyssey/spago",
+          "commit": "3130dda657565c0b6b8e494070d8c35a037eee4e",
+          "package_dir": "mat/internal/f64/asm64",
+          "amd64_files": [
+            "mat/internal/f64/asm64/sum_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/sum/shared/arm64/gonum_f64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/sum/shared/arm64/gonum_f64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sum/shared/arm64/gonum_f64",
+        "inputs": 6
+      }
+    }
+  ]
+}

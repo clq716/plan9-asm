@@ -1,0 +1,86 @@
+{
+  "group": "sequencedecs_decodesync_56",
+  "logical": "sequenceDecs_decodeSync_56",
+  "variants": [
+    {
+      "id": "v_3e2823dd038a3fb6",
+      "function": "sequenceDecs_decodeSync_56_amd64",
+      "go_package": "zstd",
+      "projects": [
+        "klauspost/compress"
+      ],
+      "path": "corpus/sequencedecs_decodesync_56/compress_zstd/upstream",
+      "test_path": "corpus/sequencedecs_decodesync_56/compress_zstd/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sequencedecs_decodesync_56/compress_zstd/upstream/sequenceDecs_decodeSync_56_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "klauspost/compress",
+          "commit": "47aca017e71425e6c528438d41a755926da2198f",
+          "package_dir": "zstd",
+          "amd64_files": [
+            "zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "zstd/seqdec_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sequencedecs_decodesync_56/compress_zstd/arm64",
+      "status": "optimized",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/sequencedecs_decodesync_56/compress_zstd/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decodesync_56/compress_zstd/arm64",
+        "inputs": 9
+      }
+    },
+    {
+      "id": "v_4e13900f55090485",
+      "function": "sequenceDecs_decodeSync_56_bmi2",
+      "go_package": "zstd",
+      "projects": [
+        "klauspost/compress"
+      ],
+      "path": "corpus/sequencedecs_decodesync_56/compress_zstd/upstream",
+      "test_path": "corpus/sequencedecs_decodesync_56/compress_zstd/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/sequencedecs_decodesync_56/compress_zstd/upstream/sequenceDecs_decodeSync_56_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "klauspost/compress",
+          "commit": "47aca017e71425e6c528438d41a755926da2198f",
+          "package_dir": "zstd",
+          "amd64_files": [
+            "zstd/seqdec_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "zstd/seqdec_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/sequencedecs_decodesync_56/compress_zstd/arm64",
+      "status": "optimized",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/sequencedecs_decodesync_56/compress_zstd/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/sequencedecs_decodesync_56/compress_zstd/arm64",
+        "inputs": 9
+      }
+    }
+  ]
+}

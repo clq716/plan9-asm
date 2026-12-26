@@ -1,0 +1,15 @@
+{
+ "amd64": [
+  "v_72738f38d851f336"
+ ],
+ "core": "simdjson.load_const.newline",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; semantics from minio/simdjson-go (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "Broadcasts 0x0a into all 64 bytes of Z26.",
+ "notes": "原函数只把常量装入 Z26，Go 观察不到；本移植写成汇编宏 INIT_NEWLINE_DELIMITERS，与使用这些常量的 FIND 宏一起由可从 Go 调用的 _find_newline_delimiters 包装并测试，原汇编也只能通过对应的调用者测试，代码与 corpus/fn__find_newline_delimiters/simdjson_go_simdjson/arm64 相同。常量按 NEON 指令的需要选取，与原寄存器内容不逐一对应。输入至少 64 字节，不检查。",
+ "survivors": {},
+ "gen": [],
+ "cloned_from": "corpus/fn__find_newline_delimiters/simdjson_go_simdjson/arm64"
+}

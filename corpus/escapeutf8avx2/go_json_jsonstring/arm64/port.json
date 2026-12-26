@@ -1,0 +1,35 @@
+{
+ "amd64": [
+  "v_c4cb2ddfb408fb6c"
+ ],
+ "core": "json.escape_string_utf8",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; tables_test.go from goccy/go-json (MIT)",
+ "equality": "bit_exact",
+ "semantics": "As json.escape_string, and additionally validates non-ASCII blocks as UTF-8: stops at the start of a character that is invalid, incomplete, or U+2028/U+2029 (or at the first non-ASCII byte of that block) and returns (bytes read, bytes written).",
+ "notes": "返回的两个计数与 amd64 完全一致。written 之后的 dst 内容不属于约定，未比较；写入不超出 6*n+32 字节。验证用 go-json 自己的 utf8 表（tables_test.go，MIT），amd64 目录自带测试中的表与 go-json 不同，没有使用。每次处理 64 字节，错误位置仍按 32 字节块判断，停止位置与 amd64 相同。前提：0x80 以上字节的 seqs 为 0。替换的耗时主要来自分支预测失败。",
+ "survivors": {
+  "mov w17, wzr": "只剩 32 字节块的那一处：处理完这一块后剩余不足 32 字节，标志为 1 时也只是多看一次末尾有没有未完字符，而这一块全是 ASCII，结果相同",
+  "mov v23.16b, v26.16b": "回到 ASCII 循环的路径，那里不再使用前一块；重新进入 UTF-8 循环时会先清零",
+  "mov v21.16b, v24.16b": "回到 ASCII 循环的路径，那里不再使用前一块；重新进入 UTF-8 循环时会先清零",
+  "mov v22.16b, v25.16b": "回到 ASCII 循环的路径，那里不再使用前一块；重新进入 UTF-8 循环时会先清零",
+  "rn^1 orr v14.16b, v27.16b, v24.16b": "只在这一块的前三个向量里漏看非 ASCII 字节，块尾没有未完字符，回到 ASCII 循环结果相同",
+  "rn^1 orr v20.16b, v20.16b, v14.16b": "只在这一块的前三个向量里漏看非 ASCII 字节，块尾没有未完字符，回到 ASCII 循环结果相同",
+  "orr v20.16b, v28.16b, v29.16b": "只影响“这一块有没有非 ASCII 字节”：漏看前两个向量或误报都不改变结果，因为块尾由后面的向量决定",
+  "nop fmov w13, s19": "w13 里残留的是 dst 地址的低 32 位，不为零，只会让没有问题的块也走一遍精确判断，结果相同"
+ },
+ "gen": [
+  {
+   "c": "csrc/escape.c",
+   "func": "escape",
+   "sig": "func escapeUTF8NEON(dst, src unsafe.Pointer, n int, tables *nibbleTables, seqs *[256]uint64, utf8 *utf8Tables) (consumed, written int)",
+   "march": "armv8.2-a",
+   "out": "escapeUTF8NEON_arm64.s",
+   "cflags": [
+    "-DUTF8"
+   ],
+   "opt": "O2"
+  }
+ ]
+}

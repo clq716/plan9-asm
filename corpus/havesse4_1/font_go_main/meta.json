@@ -1,0 +1,38 @@
+{
+  "group": "havesse4_1",
+  "logical": "haveSSE4_1",
+  "variants": [
+    {
+      "id": "v_91e7e18d385acf6e",
+      "function": "haveSSE4_1",
+      "go_package": "main",
+      "projects": [
+        "google/font-go"
+      ],
+      "path": "corpus/havesse4_1/font_go_main/upstream",
+      "test_path": "corpus/havesse4_1/font_go_main/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "google/font-go",
+          "commit": "3ece47074697473bfddaec1b9fffb6b53574a94c",
+          "package_dir": "fixed",
+          "amd64_files": [
+            "fixed/acc_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "检测的是 x86 指令集扩展，在 arm64 上没有意义。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

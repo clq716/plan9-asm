@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_0b2b669aba9dbb1c",
+  "v_e896801ececb1d8a",
+  "v_ad031bb3494687cb"
+ ],
+ "core": "blake256.blocks",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; the plain Go baseline in ref_test.go is from decred/dcrd (ISC)",
+ "equality": "bit_exact",
+ "semantics": "For each whole 64-byte block of msg updates the BLAKE-256 chaining value (14 rounds, SHA-3 finalist BLAKE, not BLAKE2) with the salt and the running bit counter, and writes the 8 chaining words back to state. Whole blocks only; a message without one changes nothing.",
+ "notes": "三个 amd64 版本（SSE2/SSE4.1/AVX）合并为一个函数 blocks。前提：amd64 要求至少一个完整块，长度不足 64 时会越界；arm64 版此时什么也不做，由 TestPortShort 单独测试。14 轮在通用寄存器里算；每轮要加的 16 个“消息字异或常量”由 NEON 查表和异或提前两轮算好放在栈上，实测这部分向量指令不增加时间。920B 上实测约 143 ns/块，与去掉全部取数后的速度相差很小。这些字每四个用一条 64 位 LDP 取出，并提前一步取，实测比用两条 LDPW 快。汇编由 csrc/gen.py 生成。",
+ "survivors": {
+  "nop stp x29, x30, [x20, #-8]": "Go 汇编器自动生成的帧指针保存，只供回溯使用"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "blocks_arm64.s"
+  }
+ ]
+}

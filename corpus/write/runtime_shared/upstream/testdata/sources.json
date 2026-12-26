@@ -1,0 +1,296 @@
+{
+  "directory": "corpus/write/runtime_shared/upstream",
+  "implementations": [
+    {
+      "implementation_id": "v_f70c4cb17d6f203a",
+      "arch": "arm64",
+      "version_path": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading",
+      "symbol": "write",
+      "signature": "func(uintptr,unsafe.Pointer,int32)(int32) unsafe=unsafe",
+      "source": {
+        "project": "zboya/golang_runtime_reading",
+        "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+        "upstream_files": [
+          "src/runtime/sys_linux_amd64.s",
+          "src/runtime/sys_linux_arm64.s"
+        ],
+        "body_owner_arm64": "v_09a1fb9f575fd4f9 (corpus/write/runtime_shared/upstream/linux_biscuit write_arm64.s; mit-pdos/biscuit 70d8496d1d31ec332f09200184229b743d433d45)",
+        "projects": [
+          {
+            "project": "zboya/golang_runtime_reading",
+            "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d"
+          }
+        ]
+      },
+      "test": "TestWrite",
+      "benchmark": "BenchmarkWrite",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/_body_amd64.s",
+          "purpose": "Byte-identical copy of the original amd64 body linux_golang_runtime_reading/write_amd64.s inside the test package.",
+          "target": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/_body_amd64.s",
+          "sha256": "e9aaf93fb6264ca787cbadb7c35d9e34c1805b7141284c8394974d7a6007a0c6",
+          "size": 515,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_amd64.s",
+          "execution_path": "module plan9.local/amd64_arm64/write/linux_golang_runtime_reading/isolated/standalone",
+          "verification": "sha256 equals original write_amd64.s"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/_body_arm64.s",
+          "purpose": "Byte-identical copy of the resolved arm64 body from body owner linux_biscuit/write_arm64.s; removes the cross-directory include shim dependency.",
+          "target": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/_body_arm64.s",
+          "sha256": "a3500ec3f34c62647c02cda96ec86e7b879895b3fcbfdd5b6279c0bc42fe833f",
+          "size": 510,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "underscore-prefixed; included by entry_arm64.s",
+          "execution_path": "standalone module on arm64",
+          "verification": "sha256 equals linux_biscuit/write_arm64.s"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/entry_amd64.s",
+          "purpose": "Namespace wrapper: #define runtime·write ·write + include local body.",
+          "target": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/entry_amd64.s",
+          "sha256": "a700ef157fb98af73f2681f318657f85907d2f34f9b73e822e6f343d52ed3fc2",
+          "size": 306,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && amd64",
+          "execution_path": "compiled .s; SFiles=[entry_amd64.s]",
+          "verification": "nm/objdump standalone.write.abi0; amd64 regression test"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/entry_arm64.s",
+          "purpose": "Namespace wrapper: #define runtime·write ·write + include local body.",
+          "target": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/entry_arm64.s",
+          "sha256": "9ddcfc67c4983123d4bf37e6d8aaf04de8efc453459e11a6fcd78c6a309fd8f4",
+          "size": 306,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "linux && arm64",
+          "execution_path": "compiled .s; SFiles=[entry_arm64.s]",
+          "verification": "nm/objdump standalone.write.abi0; required arm64 record test"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/include/4b3c812cf116780f_go_tls.h",
+          "purpose": "Byte-identical copy of the body header used by both arch bodies.",
+          "target": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by the body copies",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/interface.go",
+          "purpose": "Test-package declaration copy (from previous isolated/interface.go): legacy +build !plan9/!solaris/!windows/!nacl and func write(fd uintptr, p unsafe.Pointer, n int32) int32.",
+          "target": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/interface.go",
+          "sha256": "378e07fba58f053709863d769ae76621da358e99849813dc4b8113410aac4d85",
+          "size": 336,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "legacy +build tags (original)",
+          "execution_path": "package rtwrite in standalone module",
+          "verification": "linked call used by test/bench"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/write_test.go",
+          "purpose": "Functional test and benchmark: pipe round trip, stdlib syscall.Write oracle comparison, zero-length boundary, error paths returning -1 (read end/invalid fd), /dev/null 4096-byte write matching oracle; benchmark writes 64 bytes to /dev/null with SetBytes.",
+          "target": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/write_test.go",
+          "sha256": "38b2b3fa93290e7f6b564e2b8b0dcb12bc857af28a68d69a2f63df430f1df2a7",
+          "size": 2752,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "go test in isolated/standalone; benchmark /dev/null write",
+          "verification": "TestWrite and BenchmarkWrite"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/go.mod",
+          "purpose": "Standalone module for the test package (no external dependencies).",
+          "target": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/isolated/standalone/go.mod",
+          "sha256": "f33a889e31662fd00b69f21bcc243272c068de2aa6cce85ea2a23390f430df35",
+          "size": 95,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.24",
+          "execution_path": "go test in isolated/standalone",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64 (sibling regression) and arm64 (required record) in isolated/standalone.",
+          "target": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/run_test.go",
+          "sha256": "7bf2bf5ed80bc2070a7f372c2d5108c5eed3923ff8b9b6f59db4c6827e3acf53",
+          "size": 9076,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/write_amd64.s",
+          "sha256": "e9aaf93fb6264ca787cbadb7c35d9e34c1805b7141284c8394974d7a6007a0c6",
+          "size": 515
+        },
+        {
+          "path": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/write_arm64.s",
+          "sha256": "78ee78b62a1852052d92ed0a4c2c993d56f723f950a3062afea08015cf8a0e7d",
+          "size": 110
+        },
+        {
+          "path": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/interface.go",
+          "sha256": "93c856c294ae66d815b69302901a0660204e24167e0eb76d30a460b783ae7686",
+          "size": 336
+        },
+        {
+          "path": "corpus/write/runtime_shared/upstream/linux_golang_runtime_reading/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453
+        }
+      ],
+      "notes": "Required record arch is arm64; amd64 sibling body also exercised. Corpus write_arm64.s is an include shim to ../linux_biscuit/write_arm64.s; standalone carries byte-identical local copy of resolved body. Frozen previous-round isolated/* non-test files remain untouched; old isolated/go.mod and test removed."
+    },
+    {
+      "implementation_id": "v_09a1fb9f575fd4f9",
+      "arch": "amd64_arm64",
+      "arches_tested": [
+        "amd64",
+        "arm64"
+      ],
+      "version_path": "corpus/write/runtime_shared/upstream/linux_biscuit",
+      "symbol": "write",
+      "signature": "func(uintptr,unsafe.Pointer,int32)(int32) unsafe=unsafe",
+      "source": {
+        "project": "mit-pdos/biscuit",
+        "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+        "upstream_files": [
+          "src/runtime/sys_linux_amd64.s",
+          "src/runtime/sys_linux_arm64.s"
+        ],
+        "projects": [
+          {
+            "project": "mit-pdos/biscuit",
+            "commit": "70d8496d1d31ec332f09200184229b743d433d45"
+          }
+        ]
+      },
+      "test": "TestWrite",
+      "benchmark": "BenchmarkWrite",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/biwrite_wrap_amd64.s",
+          "purpose": "Isolated wrapper (amd64): #define runtime·write biwrite·write and runtime·hackmode biwrite·hackmode, include ../write_amd64.s, plus unreachable TEXT ·hack_write(SB), NOSPLIT, $0 stub required by the biscuit amd64 body branch.",
+          "target": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/biwrite_wrap_amd64.s",
+          "sha256": "7c32c46b337b96848ab57c1511468bde3acc5e0007b250a93d052bf7610e0598",
+          "size": 418,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "amd64",
+          "execution_path": "compiled .s; SFiles=[biwrite_wrap_amd64.s]",
+          "verification": "go list SFiles; nm/objdump biwrite.write; TestWrite and BenchmarkWrite on amd64"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/biwrite_wrap_arm64.s",
+          "purpose": "Isolated wrapper (arm64): #define runtime·write biwrite·write + include ../write_arm64.s.",
+          "target": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/biwrite_wrap_arm64.s",
+          "sha256": "0e665d209a02c174463cbfbd6703cd7a4ff47cbd31a8f8ded93ce9c1ec3e1918",
+          "size": 254,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "arm64",
+          "execution_path": "compiled .s; SFiles=[biwrite_wrap_arm64.s]",
+          "verification": "go list SFiles; nm/objdump biwrite.write; TestWrite and BenchmarkWrite on arm64"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/include/4b3c812cf116780f_go_tls.h",
+          "purpose": "Byte-identical copy of the version include header 4b3c812cf116780f_go_tls.h.",
+          "target": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "resolved in-package by write_amd64.s / write_arm64.s",
+          "verification": "sha256 equals original include header"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/interface.go",
+          "purpose": "Test-package declaration: func write(fd uintptr, p unsafe.Pointer, n int32) int32.",
+          "target": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/interface.go",
+          "sha256": "52b29477efd3b51c9f3d0c887874ff814e7ad2b2656fdcf6a7e1068d237b761b",
+          "size": 336,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "legacy +build tags (original)",
+          "execution_path": "package biwrite in module biwrite",
+          "verification": "linked call used by test/bench"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/support.go",
+          "purpose": "Zero-valued hackmode placeholder (var hackmode uintptr) for the biscuit amd64 body branch; TestWrite asserts hackmode==0 so the real SYS_write path runs.",
+          "target": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/support.go",
+          "sha256": "378a104ebb02d2bfd136037ee45eb3ad3c62772b1eb820ad814140b5d730cf21",
+          "size": 165,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "none",
+          "execution_path": "package biwrite in module biwrite",
+          "verification": "TestWrite asserts hackmode == 0"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/write_test.go",
+          "purpose": "Functional test and benchmark: TestWrite asserts hackmode==0 and performs a pipe round trip; BenchmarkWrite writes 64 bytes to /dev/null with SetBytes.",
+          "target": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/write_test.go",
+          "sha256": "babc6c3848593f735f624e2a4c0440ef2d09e2420b26524f1dd6b36ddaad5ecf",
+          "size": 1077,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "test file",
+          "execution_path": "go test in isolated",
+          "verification": "TestWrite and BenchmarkWrite pass on shanghai and 920B"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/go.mod",
+          "purpose": "Standalone module biwrite (no external dependencies).",
+          "target": "corpus/write/runtime_shared/upstream/linux_biscuit/isolated/go.mod",
+          "sha256": "fef9e77ea5c7e398d09f2543a1c376b32a2105de8e6db9ec69ddceba066183cb",
+          "size": 24,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "go 1.21",
+          "execution_path": "go test in isolated",
+          "verification": "no network/module deps"
+        },
+        {
+          "artifact": "corpus/write/runtime_shared/upstream/linux_biscuit/run_test.go",
+          "purpose": "Unified dispatcher template targeting amd64 and arm64 in isolated/.",
+          "target": "corpus/write/runtime_shared/upstream/linux_biscuit/run_test.go",
+          "sha256": "67d7bf39bdfd31baf0bc7984f7040c25dd1700789ff0eae2b3caa32b4f2a44c2",
+          "size": 9076,
+          "license": "BSD-3-Clause (Go Authors; upstream runtime file headers)",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test -count=1 -v run_test.go",
+          "verification": "cmd1/cmd2/cmd3 in clean copy on shanghai and 920B"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/write/runtime_shared/upstream/linux_biscuit/write_amd64.s",
+          "sha256": "46c1986b18ba846aa5841a3a5d6480af68f18604217796701e018f20f331d5bb",
+          "size": 610
+        },
+        {
+          "path": "corpus/write/runtime_shared/upstream/linux_biscuit/write_arm64.s",
+          "sha256": "a3500ec3f34c62647c02cda96ec86e7b879895b3fcbfdd5b6279c0bc42fe833f",
+          "size": 510
+        },
+        {
+          "path": "corpus/write/runtime_shared/upstream/linux_biscuit/interface.go",
+          "sha256": "93c856c294ae66d815b69302901a0660204e24167e0eb76d30a460b783ae7686",
+          "size": 336
+        },
+        {
+          "path": "corpus/write/runtime_shared/upstream/linux_biscuit/include/4b3c812cf116780f_go_tls.h",
+          "sha256": "4b3c812cf116780fd4ac5908cb4eeb579cc4985f23bf2c2d822aed5dcfa8ccdd",
+          "size": 453
+        }
+      ],
+      "notes": "Batch B repair: added hackmode placeholder and hack_write stub in isolated/ so the biscuit amd64 body links standalone; TestWrite asserts hackmode==0. Originals are byte-frozen."
+    }
+  ],
+  "notes": "Batch A/B scope covers the listed implementations."
+}

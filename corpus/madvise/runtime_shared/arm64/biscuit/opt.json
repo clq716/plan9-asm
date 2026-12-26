@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_d228bce0f53dd38f"
+ ],
+ "functions": [
+  "madvise"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "系统调用封装：用户态只有取参数、一条 SVC 和返回值处理，耗时在内核里，指令选择没有可优化的余地。",
+ "source": "corpus/madvise/runtime_shared/upstream/linux_biscuit/isolated/standalone"
+}

@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_a962bc2902f29c77",
+  "v_1d5612ff47a53560"
+ ],
+ "core": "fp6x64.montmul",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port from the definition of Montgomery multiplication; the original (go-ethereum, LGPL-3.0) was not translated; upstream/ (benchmark baseline only) from Consensys-Incorporated/gnark-crypto (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "c = a*b*2^-384 mod p: full 12-limb product, word-by-word Montgomery reduction, one conditional subtraction of p; writes 48 bytes at c.",
+ "notes": "汇编由 csrc/gen.py 生成，只按语义编写，没有照搬 LGPL 原文。amd64 的 mulADX 与 mulNoADX 结果相同，合并为一个函数 mul。基准 asm:gnark 是 gnark-crypto 的 arm64 实现（Apache-2.0，upstream/），只用于对比。只用标量指令：用 SVE 预先算出各行乘积、再经栈传给标量进位链的写法没有更快。逐字扫描的是 a，与项目的纯 Go 版相同，因此 a 可取任意 384 位值。前提：b < 2^384-p（约 8.8p），否则累加器的最高进位会丢失；这时纯 Go 版的结果同样不对，amd64 仍可能正确，但调用方的操作数不超过约 2p。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "mul"
+   ],
+   "out": "mul_arm64.s"
+  }
+ ]
+}

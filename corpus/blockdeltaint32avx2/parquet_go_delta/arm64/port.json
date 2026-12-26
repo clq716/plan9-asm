@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_79f661a1f39f750f"
+ ],
+ "core": "delta.encode.i32.n128",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "In place on 128 int32: block[i] = old block[i] - old block[i-1] with old block[-1] = lastValue (wrapping); returns the old block[127].",
+ "notes": "函数名中的 AVX2 改为 NEON。不需要原版依赖的包变量 rotateLeft32，错位由 EXT 完成。实测过完全展开、倒序非对齐加载和 SVE SPLICE，都不比本版的循环快。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/delta32.c",
+   "func": "delta32_neon",
+   "sig": "func blockDeltaInt32NEON(block *[blockSize]int32, lastValue int32) int32",
+   "march": "armv8.2-a",
+   "out": "blockDeltaInt32NEON_arm64.s"
+  }
+ ]
+}

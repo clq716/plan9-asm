@@ -1,0 +1,29 @@
+{
+ "amd64": [
+  "v_46c82fdc0462cf37"
+ ],
+ "core": "vec.axpy.f32",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_elementwise_exact",
+ "semantics": "y[i] = alpha*x[i] + y[i] in f32, two roundings, for i < min(len(x), len(y)).",
+ "notes": "乘和加分别舍入，不用 fmla；NaN 载荷不保证相同。主循环用 NEON，尾部用 SVE 谓词。n=3 时实测慢于纯 Go，n>=16 更快。改用纯 SVE、展开成八路、对齐目的地址或用四寄存器的 ld1/st1，长输入都不会更快。y 与 x 可以重叠，只要 y 的起点在 x 之前（含相同），或至少在其后 16 个元素。",
+ "survivors": {
+  "cmp x12, x8": "去掉后沿用 whilelt 的标志，最多多跑一轮谓词全空的循环"
+ },
+ "gen": [
+  {
+   "c": "csrc/axpy.c",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-ffp-contract=off"
+   ],
+   "out": "AxpyUnitary_arm64.s",
+   "func": "axpy_neon",
+   "sig": "func AxpyUnitary(alpha float32, x, y []float32)"
+  }
+ ]
+}

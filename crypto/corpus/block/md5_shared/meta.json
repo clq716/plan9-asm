@@ -1,0 +1,110 @@
+{
+  "group": "block",
+  "logical": "block",
+  "variants": [
+    {
+      "id": "v_cdf31caab7c222fa",
+      "function": "block",
+      "go_package": "md5",
+      "projects": [
+        "bytedance/tango",
+        "cloudflare/go",
+        "zuoyebang/bitalostored"
+      ],
+      "path": "corpus/block/md5_shared/upstream/linux_cloudflare_go_md5",
+      "test_path": "corpus/block/md5_shared/upstream/linux_cloudflare_go_md5",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/block/md5_shared/upstream/linux_ehoney_md5/block_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "zuoyebang/bitalostored",
+          "commit": "6150692f5a7991115c461b7f54e60fa8b8c2b5ed",
+          "package_dir": "butils/md5hash",
+          "amd64_files": [
+            "butils/md5hash/md5block_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "butils/md5hash/md5block_arm64.s"
+          ]
+        },
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/crypto/md5",
+          "amd64_files": [
+            "src/crypto/md5/md5block_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/md5/md5block_arm64.s"
+          ]
+        },
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/crypto/md5",
+          "amd64_files": [
+            "src/crypto/md5/md5block_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/crypto/md5/md5block_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/block/md5_shared/arm64/cloudflare_go_md5",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/block/md5_shared/arm64/cloudflare_go_md5/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/md5_shared/arm64/cloudflare_go_md5",
+        "inputs": 3
+      }
+    },
+    {
+      "id": "v_6b3e68dce74cdd6a",
+      "function": "block",
+      "go_package": "md5",
+      "projects": [
+        "seccome/Ehoney"
+      ],
+      "path": "corpus/block/md5_shared/upstream/linux_ehoney_md5",
+      "test_path": "corpus/block/md5_shared/upstream/linux_ehoney_md5",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/block/md5_shared/upstream/linux_ehoney_md5/block_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/crypto/md5",
+          "amd64_files": [
+            "tool/go/src/crypto/md5/md5block_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "tool/go/src/crypto/md5/md5block_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/block/md5_shared/arm64/ehoney_md5",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/block/md5_shared/arm64/ehoney_md5/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/block/md5_shared/arm64/ehoney_md5",
+        "inputs": 3
+      }
+    }
+  ]
+}

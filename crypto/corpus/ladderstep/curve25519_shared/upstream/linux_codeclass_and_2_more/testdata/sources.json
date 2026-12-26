@@ -1,0 +1,94 @@
+{
+  "directory": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more",
+  "implementations": [
+    {
+      "implementation_id": "v_f28c44f09a8f8c0c",
+      "arch": "amd64",
+      "version_path": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more",
+      "symbol": "ladderstep",
+      "signature": "func(*[5][5]uint64)()",
+      "source": {
+        "projects": "BytomDAO/bytom | Golangltd/codeclass | kubernetes-retired/contrib | mit-pdos/biscuit | zboya/golang_runtime_reading",
+        "commits": {
+          "BytomDAO/bytom": "bbcba3df60758d507405c00a2e85a2b337da092f",
+          "Golangltd/codeclass": "77a558381c761319af7dd715b8720e158141b95e",
+          "kubernetes-retired/contrib": "89f6948e24578fed2a90a87871b2263729f90ac3",
+          "mit-pdos/biscuit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "zboya/golang_runtime_reading": "1bdcdcc6333543e757cb4e555c11285cfaceae0d"
+        },
+        "upstream_files": [
+          "interface{}/src/golang.org/x/crypto/curve25519/ladderstep_amd64.s",
+          "lib/golang.org/x/crypto/curve25519/ladderstep_amd64.s",
+          "rescheduler/vendor/golang.org/x/crypto/curve25519/ladderstep_amd64.s",
+          "src/vendor/golang_org/x/crypto/curve25519/ladderstep_amd64.s"
+        ]
+      },
+      "test": "TestLadderstep",
+      "benchmark": "BenchmarkLadderstep",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more/const_amd64.s",
+          "target": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more/const_amd64.s",
+          "purpose": "Byte-identical copy of the same-source upstream const_amd64.s providing the _2P0/_2P1234/_121666_213 constant DATA/GLOBL symbols required by ladderstep_amd64.s.",
+          "sha256": "ca4281b5abe99fc477450a8c71bc1f7f4906986bd5e84c1687d5ef3b7fdda49f",
+          "size": 644,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "// +build amd64,!gccgo,!appengine",
+          "execution_path": "go test in corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more/go.mod",
+          "target": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "d76d076b32a768452c539da82c7b06aa0be56ffdc05a3f1dfcdd1b8639df1402",
+          "size": 27,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more/ladderstep_test.go",
+          "target": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more/ladderstep_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "4fae03d57e6f9a084baa409785195825d8824343eebfa96e08ffd60bbef2f4e1",
+          "size": 6692,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build amd64",
+          "execution_path": "go test in corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more/run_test.go",
+          "target": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "3b34d30e35944812d77c9e773d7ae0e27cbef6833c6ab1a2e2b949ed44a2bfc5",
+          "size": 8800,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more/interface.go",
+          "sha256": "0d494de4599859beb2c21b441092d6b7bf1e0ed3311ae7eb61921a9489865d81",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more/ladderstep_amd64.s",
+          "sha256": "90bef8c5fef3757f7d5df4a16a2a25640fc68060664855b3c2ec276c7969b8b9",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/ladderstep/curve25519_shared/upstream/linux_codeclass_and_2_more/ladderstep_test.go",
+          "sha256": "4fae03d57e6f9a084baa409785195825d8824343eebfa96e08ffd60bbef2f4e1",
+          "role": "test entry (current)"
+        }
+      ]
+    }
+  ]
+}

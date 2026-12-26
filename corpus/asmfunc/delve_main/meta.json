@@ -1,0 +1,40 @@
+{
+  "group": "asmfunc",
+  "logical": "asmFunc",
+  "variants": [
+    {
+      "id": "v_a445c70b4a3328b2",
+      "function": "asmFunc",
+      "go_package": "main",
+      "projects": [
+        "go-delve/delve"
+      ],
+      "path": "corpus/asmfunc/delve_main/upstream",
+      "test_path": "corpus/asmfunc/delve_main/upstream/isolated",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/asmfunc/delve_main/upstream/asmFunc_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "go-delve/delve",
+          "commit": "e0b5ea35fe8b69c768dc6b56a5383407898375d9",
+          "package_dir": "_fixtures/asmnilptr",
+          "amd64_files": [
+            "_fixtures/asmnilptr/main_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "_fixtures/asmnilptr/main_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/asmfunc/delve_main/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/asmfunc/delve_main/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

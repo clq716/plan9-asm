@@ -1,0 +1,41 @@
+{
+  "group": "asmif",
+  "logical": "AsmIf",
+  "variants": [
+    {
+      "id": "v_2894251b78531440",
+      "function": "AsmIf",
+      "go_package": "ifelse",
+      "projects": [
+        "chai2010/advanced-go-programming-book"
+      ],
+      "path": "corpus/asmif/advanced_go_programming_book_ifelse/upstream",
+      "test_path": "corpus/asmif/advanced_go_programming_book_ifelse/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "chai2010/advanced-go-programming-book",
+          "commit": "4447d098a22be363b6d3f1c202b6f887982962dd",
+          "package_dir": "examples/ch3.x/ifelse",
+          "amd64_files": [
+            "examples/ch3.x/ifelse/ifelse_ams_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/asmif/advanced_go_programming_book_ifelse/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/asmif/advanced_go_programming_book_ifelse/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/asmif/advanced_go_programming_book_ifelse/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

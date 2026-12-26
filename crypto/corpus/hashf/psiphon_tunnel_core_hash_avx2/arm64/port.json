@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_3d6273da379ac04f"
+ ],
+ "core": "blake3.hash8_chunks",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; the plain Go baseline in ref_test.go is from zeebo/blake3 (CC0-1.0)",
+ "equality": "bit_exact",
+ "semantics": "Hashes eight 1024-byte chunks in parallel (chunk i uses counter+i; flag 1 is added on block 0 and flag 2 on block 15), stores word j of lane i in out[8*j+i], and stores in chain the chaining value that chunk (length-1)/1024 had just before its last block. With length <= 1024 it stops after the block of the last valid byte; length 0 behaves like 1.",
+ "notes": "与 amd64 逐位一致，包括未完成块所在通道里没有意义的输出字。前提与 amd64 相同：length 不超过 8192，且无论 length 多大，输入都要有 8192 字节可读。length 不超过 1024 时八路仍全部计算，而纯 Go 只算一个块，所以这种长度实测仍慢于纯 Go（1024 字节约 3310 对 1560 ns，64 字节约 220 对 102 ns），amd64 原版也是同样的做法。length 为 0 时 amd64 按 1 处理，纯 Go 版什么也不写，这里跟随 amd64。八路分成两组各四路的 NEON，同时交错执行；指令顺序和寄存器由 csrc/gen.py 与 csrc/sched.py 生成，与 HashP 共用。暂存区按 64 字节对齐，否则成对存取会跨缓存行，速度变慢。",
+ "survivors": {
+  "nop stp x29, x30, [x20, #-8]": "Go 汇编器自动生成的帧指针保存，只供回溯使用"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "HashFNEON_arm64.s"
+  }
+ ]
+}

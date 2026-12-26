@@ -1,0 +1,32 @@
+{
+ "amd64": [
+  "v_fd5171f9520e599b"
+ ],
+ "core": "blas.ger.f64",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_elementwise_exact",
+ "semantics": "a[i*lda+j] += (alpha*x[i])*y[j] for i < m, j < n, strides incX and incY in elements, negative ones by the BLAS rule (wrong on amd64); elements of a between n and lda are left alone.",
+ "notes": "正步长时与 amd64 逐位相同。负步长按 BLAS 规则实现；amd64 对负 incX 重复乘以元素大小、读错位置，对负 incY 直接返回（见 negative_amd64_test.go）。3x3 这样的极小矩阵仍慢于纯 Go，差的是一次汇编调用的开销。",
+ "survivors": {
+  "junk ldr x3, [sp, #40]": "x 的长度不使用，与原版一样只看 m、n 和步长",
+  "junk ldr x6, [sp, #72]": "y 的长度不使用",
+  "junk ldr x10, [sp, #104]": "a 的长度不使用",
+  "nop str x10, [sp, #8]": "a 的长度不使用"
+ },
+ "gen": [
+  {
+   "c": "csrc/ger.c",
+   "func": "ger",
+   "sig": "func Ger(m, n uintptr, alpha float64, x []float64, incX uintptr, y []float64, incY uintptr, a []float64, lda uintptr)",
+   "march": "armv8.2-a+sve",
+   "cflags": [
+    "-ffp-contract=off"
+   ],
+   "out": "Ger_arm64.s"
+  }
+ ]
+}

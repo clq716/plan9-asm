@@ -1,0 +1,46 @@
+{
+  "group": "indexbytetwo",
+  "logical": "IndexByteTwo",
+  "variants": [
+    {
+      "id": "v_0f9757632a9f6cc1",
+      "function": "IndexByteTwo",
+      "go_package": "algo",
+      "projects": [
+        "junegunn/fzf"
+      ],
+      "path": "corpus/indexbytetwo/fzf_algo/upstream",
+      "test_path": "corpus/indexbytetwo/fzf_algo/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/indexbytetwo/fzf_algo/upstream/IndexByteTwo_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "junegunn/fzf",
+          "commit": "4ed1e6e8ce1d92845c2639cd7a6c7d8246f46238",
+          "package_dir": "src/algo",
+          "amd64_files": [
+            "src/algo/indexbyte2_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/algo/indexbyte2_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/indexbytetwo/fzf_algo/arm64",
+      "status": "optimized",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/indexbytetwo/fzf_algo/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/indexbytetwo/fzf_algo/arm64",
+        "inputs": 23
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "group": "g0layoutok",
+  "logical": "g0LayoutOK",
+  "variants": [
+    {
+      "id": "v_3cf09736ba2fedd3",
+      "function": "g0LayoutOK",
+      "go_package": "log",
+      "projects": [
+        "phuslu/log"
+      ],
+      "path": "corpus/g0layoutok/log/upstream",
+      "test_path": "corpus/g0layoutok/log/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/g0layoutok/log/upstream/g0LayoutOK_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "phuslu/log",
+          "commit": "fc739ba3c69bf5fa7a93737c43d3128bdf6acb79",
+          "package_dir": ".",
+          "amd64_files": [
+            "fasttime_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "fasttime_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/g0layoutok/log/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/g0layoutok/log/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

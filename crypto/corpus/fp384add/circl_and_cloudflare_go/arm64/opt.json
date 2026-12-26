@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_bcf7966b8d0dde2d"
+ ],
+ "functions": [
+  "fp384Add"
+ ],
+ "verdict": "keep",
+ "class": "estimate",
+ "why": "没有写候选，先用官方代码。只量了官方的耗时：4.93 ns，其中空调用约 2.4 ns；按指令数估计余地不大，但没有证实。",
+ "source": "corpus/fp384add/circl_and_cloudflare_go/upstream/linux_circl_and_cloudflare_go"
+}

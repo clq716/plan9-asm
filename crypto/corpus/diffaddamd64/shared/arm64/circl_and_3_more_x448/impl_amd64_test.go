@@ -1,0 +1,13 @@
+//go:build plan9_record
+
+package x448
+
+import "plan9asm/crypto/internal/golden"
+
+// Declared in the original's test file.
+type Elt [56]byte
+
+var impls = []golden.Impl[portFn]{
+	{Name: "legacy", Enable: func() { hasBmi2Adx = false }, Fn: diffAddAmd64},
+	{Name: "adx", Need: "bmi2 adx", Enable: func() { hasBmi2Adx = true }, Fn: diffAddAmd64},
+}

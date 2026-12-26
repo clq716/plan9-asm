@@ -1,0 +1,41 @@
+{
+  "group": "distributebackward128",
+  "logical": "distributeBackward128",
+  "variants": [
+    {
+      "id": "v_2875240853065116",
+      "function": "distributeBackward128",
+      "go_package": "qsort",
+      "projects": [
+        "segmentio/asm"
+      ],
+      "path": "corpus/distributebackward128/asm_qsort/upstream",
+      "test_path": "corpus/distributebackward128/asm_qsort/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "segmentio/asm",
+          "commit": "1cfacc81a878d4a07b13f51f2368cd86893d23fa",
+          "package_dir": "qsort",
+          "amd64_files": [
+            "qsort/sort_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/distributebackward128/asm_qsort/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/distributebackward128/asm_qsort/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/distributebackward128/asm_qsort/arm64",
+        "inputs": 6
+      }
+    }
+  ]
+}

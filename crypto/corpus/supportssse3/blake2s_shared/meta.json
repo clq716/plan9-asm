@@ -1,0 +1,49 @@
+{
+  "group": "supportssse3",
+  "logical": "supportSSSE3",
+  "variants": [
+    {
+      "id": "v_8737a65dccdf0a84",
+      "function": "supportSSSE3",
+      "go_package": "blake2s",
+      "projects": [
+        "BytomDAO/bytom",
+        "Golangltd/codeclass"
+      ],
+      "path": "corpus/supportssse3/blake2s_shared/upstream",
+      "test_path": "corpus/supportssse3/blake2s_shared/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "BytomDAO/bytom",
+          "commit": "bbcba3df60758d507405c00a2e85a2b337da092f",
+          "package_dir": "lib/golang.org/x/crypto/blake2s",
+          "amd64_files": [
+            "lib/golang.org/x/crypto/blake2s/blake2s_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Golangltd/codeclass",
+          "commit": "77a558381c761319af7dd715b8720e158141b95e",
+          "package_dir": "interface{}/src/golang.org/x/crypto/blake2s",
+          "amd64_files": [
+            "interface{}/src/golang.org/x/crypto/blake2s/blake2s_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "检测 x86 的 CPUID 特性位，arm64 不需要对应的函数。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

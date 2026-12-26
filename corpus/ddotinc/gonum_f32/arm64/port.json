@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_52115f55495acc00"
+ ],
+ "core": "vec.dot_inc.f32_f64",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "fp_reduction_order",
+ "semantics": "Returns the f64 sum over k < n of float64(x[ix+k*incX]) * float64(y[iy+k*incY]), with even/odd accumulators.",
+ "notes": "求和分组与 amd64 完全相同（奇偶两个累加器），逐位一致。NaN 载荷不保证相同。两个 f32 扩展后的乘积在 f64 中精确，所以用 fmadd 结果不变。按 int 解释为负的 n 直接返回（与文档中的循环一致）；amd64 只判断 n==0，负数会越界运行。n=3 时实测慢于纯 Go，差的是一次汇编调用的开销，n>=16 更快。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "DdotInc",
+    "f32"
+   ],
+   "out": "DdotInc_arm64.s"
+  }
+ ]
+}

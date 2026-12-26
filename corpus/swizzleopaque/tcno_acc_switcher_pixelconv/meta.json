@@ -1,0 +1,111 @@
+{
+  "group": "swizzleopaque",
+  "logical": "swizzleOpaque",
+  "variants": [
+    {
+      "id": "v_29671aab075e5ac3",
+      "function": "swizzleOpaqueAVX2",
+      "go_package": "pixelconv",
+      "projects": [
+        "TCNOco/TcNo-Acc-Switcher"
+      ],
+      "path": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/upstream",
+      "test_path": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "TCNOco/TcNo-Acc-Switcher",
+          "commit": "348f339bce67ff27b674ffa08e6d54340209baff",
+          "package_dir": "internal/pixelconv",
+          "amd64_files": [
+            "internal/pixelconv/pixelconv_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/arm64",
+        "inputs": 6
+      }
+    },
+    {
+      "id": "v_c7f825c0284a4ea1",
+      "function": "swizzleOpaqueAVX2NT",
+      "go_package": "pixelconv",
+      "projects": [
+        "TCNOco/TcNo-Acc-Switcher"
+      ],
+      "path": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/upstream",
+      "test_path": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "TCNOco/TcNo-Acc-Switcher",
+          "commit": "348f339bce67ff27b674ffa08e6d54340209baff",
+          "package_dir": "internal/pixelconv",
+          "amd64_files": [
+            "internal/pixelconv/pixelconv_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/arm64",
+        "inputs": 6
+      }
+    },
+    {
+      "id": "v_b5fa490c2fe110db",
+      "function": "swizzleOpaqueSSSE3",
+      "go_package": "pixelconv",
+      "projects": [
+        "TCNOco/TcNo-Acc-Switcher"
+      ],
+      "path": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/upstream",
+      "test_path": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "TCNOco/TcNo-Acc-Switcher",
+          "commit": "348f339bce67ff27b674ffa08e6d54340209baff",
+          "package_dir": "internal/pixelconv",
+          "amd64_files": [
+            "internal/pixelconv/pixelconv_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/swizzleopaque/tcno_acc_switcher_pixelconv/arm64",
+        "inputs": 6
+      }
+    }
+  ]
+}

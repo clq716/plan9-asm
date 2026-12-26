@@ -1,0 +1,80 @@
+package big
+
+import (
+	"fmt"
+	"testing"
+
+	"plan9asm/internal/check"
+	upstream "plan9asm/corpus/rshvu/big_shared/arm64/upstream"
+)
+
+type optFn = func(z, x []Word, s uint) (c Word)
+
+var impls = []check.Impl[optFn]{
+	{Name: "official", Fn: check.Cast[optFn](upstream.OfficialRshVU)},
+	{Name: "opt", Fn: rshVU},
+}
+
+func ref(z, x []Word, s uint) (c Word) {
+	for i := len(z) - 1; i >= 0; i-- {
+		z[i] = x[i]>>s | c
+		c = x[i] << (64 - s)
+	}
+	return
+}
+
+func TestOpt(t *testing.T) {
+	rec := check.Open(t)
+	check.Each(t, impls, func(im check.Impl[optFn]) {
+		rng := check.NewRand(1) // the same inputs for every implementation
+		for _, n := range check.Lens(50, 63, 64, 65, 96, 100, 127, 128, 129) {
+			for k := 0; k < 14; k++ {
+				s := 1 + uint(rng.Uint64N(63))
+				z, x := check.Place[Word](k, n), check.Place[Word](k/2, n)
+				check.Fill(rng, z)
+				check.Fill(rng, x)
+				if k%7 == 3 {
+					check.FillEdge(rng, x)
+				}
+				if k >= 7 { // Lsh and Rsh of math/big work in place, also with a distance of some words
+					d := k - 7
+					if k == 13 {
+						d = rng.IntN(n + 1)
+					}
+					buf := check.Place[Word](k, n+d)
+					check.Fill(rng, buf)
+					z, x = buf[:n], buf[d:]
+				}
+				want := make([]Word, n)
+				wc := ref(want, x, s)
+				c := rec.Case(im.Name, fmt.Sprint("n", n), x, z, s)
+				got := im.Fn(z, x, s)
+				if d := check.Diff(z, want); d != "" || got != wc {
+					t.Fatalf("%s n=%d k=%d s=%d: %s carry %x want %x", im.Name, n, k, s, d, got, wc)
+				}
+				c.Out(z, got)
+			}
+		}
+	})
+}
+
+func BenchmarkOpt(b *testing.B) {
+	rng := check.NewRand(3)
+	for _, n := range []int{4, 8, 16, 32, 64} {
+		z, x := make([]Word, n), make([]Word, n)
+		check.Fill(rng, x)
+		check.Bench(b, impls, fmt.Sprint("n=", n), n*8, func(fn optFn, N int) {
+			for i := 0; i < N; i++ {
+				fn(z, x, 9)
+			}
+		})
+	}
+	n := 32
+	z := make([]Word, n)
+	check.Fill(rng, z)
+	check.Bench(b, impls, fmt.Sprint("in place n=", n), n*8, func(fn optFn, N int) {
+		for i := 0; i < N; i++ {
+			fn(z, z, 1)
+		}
+	})
+}

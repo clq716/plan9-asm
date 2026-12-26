@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_dad7ecbdcb341d5f"
+ ],
+ "core": "farmhash.fingerprint32",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port after the Go code of github.com/dgryski/go-farm (MIT)",
+ "equality": "bit_exact",
+ "semantics": "Returns the 32-bit FarmHash fingerprint (farmhashmk Hash32, seed 0) of s; reads only s and writes only the return value.",
+ "notes": "每 20 字节一步，受整数运算条数限制：约 29 条，每周期 4 条，下限约 7.3 周期，实测约 7.6 周期。为缩短 g→f→g 的依赖链，两者都由 5f+c3+d 与新的 g 直接算出。用 NEON 预先算好乘法和常数部分虽能再缩短依赖链，但总指令数不减，不会更快。0 到 4 字节的输入按有符号字节扩展，与原版一致。约 50 字节以内实测仍慢于纯 Go，差距来自 ABI0 调用（约 2 ns）。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/farm32.c",
+   "func": "fingerprint32",
+   "sig": "func Fingerprint32(s []byte) uint32",
+   "march": "armv8.2-a",
+   "out": "Fingerprint32_arm64.s"
+  }
+ ]
+}

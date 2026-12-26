@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_e3e74f57350e91b7"
+ ],
+ "functions": [
+  "p256Select"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sha3"
+ ],
+ "source": "written for this port",
+ "how": "每个 32 字节对齐的 LDP Q 对每周期可取两对；TBL 用一条指令从两个表项中取一个，下标越界得零，再用 EOR3 合并，代替逐项比较加 VBIT 或 CSEL。栈上的表只保证 8 字节对齐，按表地址模 32 的四种情况各有一个版本。表的每个字都读取，与下标无关",
+ "notes": "需要 sha3（EOR3）。下标为 0 或大于 16 时结果为零，与官方一致",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "select"
+   ],
+   "out": "p256Select_arm64.s"
+  }
+ ]
+}

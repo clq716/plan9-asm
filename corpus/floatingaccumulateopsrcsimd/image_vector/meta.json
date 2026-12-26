@@ -1,0 +1,41 @@
+{
+  "group": "floatingaccumulateopsrcsimd",
+  "logical": "floatingAccumulateOpSrcSIMD",
+  "variants": [
+    {
+      "id": "v_73723c43fca11258",
+      "function": "floatingAccumulateOpSrcSIMD",
+      "go_package": "vector",
+      "projects": [
+        "golang/image"
+      ],
+      "path": "corpus/floatingaccumulateopsrcsimd/image_vector/upstream",
+      "test_path": "corpus/floatingaccumulateopsrcsimd/image_vector/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "golang/image",
+          "commit": "884d13f747188b6b8581f58ddb403e7a98874f3c",
+          "package_dir": "vector",
+          "amd64_files": [
+            "vector/acc_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/floatingaccumulateopsrcsimd/image_vector/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/floatingaccumulateopsrcsimd/image_vector/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/floatingaccumulateopsrcsimd/image_vector/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

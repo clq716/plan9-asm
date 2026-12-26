@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_eb3744f610b8a1ee"
+ ],
+ "core": "siphash24.sum64",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; round macro shared with corpus/blocks/shared/arm64/psiphon_tunnel_core_siphash; portref_test.go is the generic Go code of github.com/dchest/siphash (CC0)",
+ "equality": "bit_exact",
+ "semantics": "Returns the 64-bit SipHash-2-4 of b under the key (k0,k1); reads only b and writes only the return value.",
+ "notes": "SipRound 是四拍的依赖链，每个字另有一次异或，每 8 字节 9 周期（按实测约 2.9 GHz 换算），已到延迟下限，单条消息无法向量化。旋转与异或分成两条指令，因为合成带旋转操作数的 EOR（Go 编译器的写法）延迟为 2。末尾 0 到 7 字节：总长不小于 8 时取最后 8 字节再右移，更短时用两次 4 字节或三次单字节加载，不越界读。末轮省去 v0：它在四字异或中抵消。gocoin 与 psiphon 两个目录的 arm64 代码相同，原版只差尾部长度的分派写法。短输入（约 20 字节以内）实测仍慢于纯 Go，3 字节 14.5 对 12.4 ns，主要是 ABI0 空调用约 2.6 ns；64 字节起更快。",
+ "survivors": {},
+ "gen": []
+}

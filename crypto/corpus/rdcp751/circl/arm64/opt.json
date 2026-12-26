@@ -1,0 +1,23 @@
+{
+ "variants": [
+  "v_c6d44ea9a122075c"
+ ],
+ "functions": [
+  "rdcP751"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py); semantics from cloudflare/circl (BSD-3-Clause)",
+ "how": "p751+1 的低 5 个字为零，商字就是 x 的字。12 个商字分成 4、4、4 三组，每组一起乘 (p751+1) 的高 6 个字，组内互不依赖，乘法可以提前发出；左移用 LSL/EXTR 穿插在加法链里，每组加法的进位并入下一组乘积的最高字，不再沿到最高位。代码由 csrc/gen.py 生成，经列表调度器排布，放不下的中间值暂存在 F 寄存器。",
+ "notes": "与官方所有输入逐位一致；只读 x 的 24 个字，只写 z 的 12 个字，与官方相同。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "rdcP751"
+   ],
+   "out": "rdcP751_arm64.s"
+  }
+ ]
+}

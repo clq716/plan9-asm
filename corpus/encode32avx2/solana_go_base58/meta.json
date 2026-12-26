@@ -1,0 +1,41 @@
+{
+  "group": "encode32avx2",
+  "logical": "encode32AVX2",
+  "variants": [
+    {
+      "id": "v_db0b0462934258f4",
+      "function": "encode32AVX2",
+      "go_package": "base58",
+      "projects": [
+        "solana-foundation/solana-go"
+      ],
+      "path": "corpus/encode32avx2/solana_go_base58/upstream",
+      "test_path": "corpus/encode32avx2/solana_go_base58/upstream",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "solana-foundation/solana-go",
+          "commit": "577fe29b6b233c289957e0ae2f27f66f80a4115b",
+          "package_dir": "base58",
+          "amd64_files": [
+            "base58/avx2_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/encode32avx2/solana_go_base58/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/encode32avx2/solana_go_base58/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/encode32avx2/solana_go_base58/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "group": "raceuncheckedatomiccompareandswapuintptr",
+  "logical": "RaceUncheckedAtomicCompareAndSwapUintptr",
+  "variants": [
+    {
+      "id": "v_a3b06ef88e9b73c6",
+      "function": "RaceUncheckedAtomicCompareAndSwapUintptr",
+      "go_package": "sync",
+      "projects": [
+        "ProjectClash/Clash-Legacy",
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/raceuncheckedatomiccompareandswapuintptr/gvisor_and_clash_legacy/upstream/linux_gvisor_and_clash_legacy",
+      "test_path": "corpus/raceuncheckedatomiccompareandswapuintptr/gvisor_and_clash_legacy/upstream/linux_gvisor_and_clash_legacy",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/raceuncheckedatomiccompareandswapuintptr/gvisor_and_clash_legacy/upstream/linux_gvisor_and_clash_legacy/RaceUncheckedAtomicCompareAndSwapUintptr_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/gvisor/pkg/sync",
+          "amd64_files": [
+            "third_party/gvisor/pkg/sync/race_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "third_party/gvisor/pkg/sync/race_arm64.s"
+          ]
+        },
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/sync",
+          "amd64_files": [
+            "pkg/sync/race_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "pkg/sync/race_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/raceuncheckedatomiccompareandswapuintptr/gvisor_and_clash_legacy/arm64",
+      "status": "optimized",
+      "cpu": [
+        "atomics"
+      ],
+      "metadata": "corpus/raceuncheckedatomiccompareandswapuintptr/gvisor_and_clash_legacy/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/raceuncheckedatomiccompareandswapuintptr/gvisor_and_clash_legacy/arm64",
+        "inputs": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "directory": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm",
+  "implementations": [
+    {
+      "implementation_id": "v_9c38eb0c8396fc59",
+      "arch": "arm64 record + amd64 regression",
+      "version_path": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm",
+      "symbol": "addMulVVW1536",
+      "signature": "func(*uint,*uint,uint)(uint)",
+      "source": {
+        "project": "emmansun/gmsm",
+        "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+        "upstream_files": [
+          "internal/bigmod/nat_amd64.s",
+          "internal/bigmod/nat_arm64.s"
+        ]
+      },
+      "test": "TestAddMulVVW1536",
+      "benchmark": "BenchmarkAddMulVVW1536",
+      "measurement": "direct",
+      "records": [
+        {
+          "artifact": "corpus/addmulvvw1536/bigmod_shared/upstream/run_test.go",
+          "purpose": "Unified explicit-file-list entry point (//go:build ignore): TestMain dispatches standard go test subprocesses, checks go list SFiles/GoFiles, target test pass and benchmark ns/op+B/op+allocs/op; exits non-zero on missing target, SKIP, failure or empty selection.",
+          "target": "corpus/addmulvvw1536/bigmod_shared/upstream/run_test.go",
+          "sha256": "d18dcc74e51143824ba4fd312de9689ab74b19ec926ed1978fec51be6d127e58",
+          "size": 10309,
+          "license": "MIT (emmansun/gmsm LICENSE)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "go test -count=1 -v run_test.go and go test -count=1 -run '^$' -bench=. -benchmem run_test.go from function root; targets listed in manifest"
+        },
+        {
+          "artifact": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/addMulVVW1536_test.go",
+          "purpose": "Functional tests and benchmark for addMulVVW1536: independent oracle, legal/boundary inputs, branch/CPU-offset assertions where applicable; TestaddMulVVW1536 / BenchmarkaddMulVVW1536.",
+          "target": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/addMulVVW1536_test.go",
+          "sha256": "6895cf4a4fa2efe25dfa0eb875629cf8975fbaff7d4d3168bc1f78b19f5afb08",
+          "size": 4214,
+          "license": "MIT (emmansun/gmsm LICENSE)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "TestAddMulVVW1536 and BenchmarkAddMulVVW1536 run in package bigmod (module plan9.local/amd64_arm64/addMulVVW1536/linux_gmsm/isolated)"
+        },
+        {
+          "artifact": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/go.mod",
+          "purpose": "Module definition for the self-contained test package; no external dependencies or replace directives.",
+          "target": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/go.mod",
+          "sha256": "3136d32a5cdad000bff2b866d0eba8a1987813ebccdf0f28c7b0395d7fc8d9b1",
+          "size": 65,
+          "license": "MIT (emmansun/gmsm LICENSE)",
+          "build_conditions": "n/a",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "go test runs offline with GOPROXY=off and empty GOMODCACHE"
+        },
+        {
+          "artifact": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/run_test.go",
+          "purpose": "Unified explicit-file-list entry point (//go:build ignore): TestMain dispatches standard go test subprocesses, checks go list SFiles/GoFiles, target test pass and benchmark ns/op+B/op+allocs/op; exits non-zero on missing target, SKIP, failure or empty selection.",
+          "target": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/run_test.go",
+          "sha256": "82a284481cc657a2038cf0b7b7b369a2064498214dacc36ef12777e9353d0bd4",
+          "size": 9101,
+          "license": "MIT (emmansun/gmsm LICENSE)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "go test -count=1 -v run_test.go and go test -count=1 -run '^$' -bench=. -benchmem run_test.go from function root; targets listed in manifest"
+        },
+        {
+          "artifact": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/support_unsafe.go",
+          "purpose": "Small helper exposing []uint as bytes for deterministic random filling in tests.",
+          "target": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/support_unsafe.go",
+          "sha256": "863396e68e66a801421964b33d2aa0e63fc8873e6e35fcb1fec6540349469824",
+          "size": 157,
+          "license": "MIT (emmansun/gmsm LICENSE)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "compiles in package bigmod and used by Test*"
+        },
+        {
+          "artifact": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/addMulVVW1536_arm64.s",
+          "purpose": "Byte-identical copy of the original arm64 dispatcher entry (original JMP preserved) for the isolated arm64 test package.",
+          "target": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/addMulVVW1536_arm64.s",
+          "sha256": "fe2868989150d5178aba16d29fbf7e6163111c4d22646134c3686d068fea33fc",
+          "size": 321,
+          "license": "MIT (emmansun/gmsm LICENSE)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "sha256 equals original (fe2868989150d5178aba16d29fbf7e6163111c4d22646134c3686d068fea33fc); go list SFiles includes it"
+        },
+        {
+          "artifact": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/addMulVVW_test.go",
+          "purpose": "Functional tests and benchmark for addMulVVW1536: independent oracle, legal/boundary inputs, branch/CPU-offset assertions where applicable; TestaddMulVVW1536 / BenchmarkaddMulVVW1536.",
+          "target": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/addMulVVW_test.go",
+          "sha256": "6895cf4a4fa2efe25dfa0eb875629cf8975fbaff7d4d3168bc1f78b19f5afb08",
+          "size": 4214,
+          "license": "MIT (emmansun/gmsm LICENSE)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "TestAddMulVVW1536 and BenchmarkAddMulVVW1536 run in package bigmod (module plan9.local/amd64_arm64/addMulVVW1536/linux_gmsm/isolated)"
+        },
+        {
+          "artifact": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/go.mod",
+          "purpose": "Module definition for the self-contained test package; no external dependencies or replace directives.",
+          "target": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/go.mod",
+          "sha256": "788d118a7e532cb9f2db456e2a7632ca158f09d822d7347ffbbb0d72125d8b56",
+          "size": 74,
+          "license": "MIT (emmansun/gmsm LICENSE)",
+          "build_conditions": "n/a",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "go test runs offline with GOPROXY=off and empty GOMODCACHE"
+        },
+        {
+          "artifact": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/interface.go",
+          "purpose": "Byte-identical copy of the original interface declaration for the isolated test package.",
+          "target": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/interface.go",
+          "sha256": "28aceeb0cc731ac09c63736bc6788dbfff9b3d1a0cf1ac01c8276e346af208f9",
+          "size": 343,
+          "license": "MIT (emmansun/gmsm LICENSE)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "sha256 equals original interface.go (28aceeb0cc731ac09c63736bc6788dbfff9b3d1a0cf1ac01c8276e346af208f9)"
+        },
+        {
+          "artifact": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/nat_arm64_helper_arm64.s",
+          "purpose": "Verbatim fragment of the matching upstream nat_arm64.s addMulVVWy helper (from its TEXT line through RET) with only //go:build !purego and #include textflag.h prepended; resolves the original arm64 entry's JMP target without changing entry bytes or algorithm.",
+          "target": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/nat_arm64_helper_arm64.s",
+          "sha256": "5c31c34a4a9f0432cd7a6131dd74d133271efcaa832669de997f13f99c18e501",
+          "size": 1066,
+          "license": "MIT (emmansun/gmsm LICENSE)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "fragment sha256 5c31c34a4a9f0432cd7a6131dd74d133271efcaa832669de997f13f99c18e501; go list SFiles includes it; arm64 TestAddMulVVW tests all output words/carry/full 64-bit y vs math/big"
+        },
+        {
+          "artifact": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/support_unsafe.go",
+          "purpose": "Small helper exposing []uint as bytes for deterministic random filling in tests.",
+          "target": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/isolated/support_unsafe.go",
+          "sha256": "863396e68e66a801421964b33d2aa0e63fc8873e6e35fcb1fec6540349469824",
+          "size": 157,
+          "license": "MIT (emmansun/gmsm LICENSE)",
+          "build_conditions": "see file header / build tag",
+          "execution_path": "package bigmod, workdir isolated",
+          "verification": "compiles in package bigmod and used by Test*"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/addMulVVW1536_amd64.s",
+          "sha256": "53c38bc746ae83f35f8118f970c9a5c1a4e4a94b6103e10da68226a631b38b32"
+        },
+        {
+          "path": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/addMulVVW1536_arm64.s",
+          "sha256": "fe2868989150d5178aba16d29fbf7e6163111c4d22646134c3686d068fea33fc"
+        },
+        {
+          "path": "corpus/addmulvvw1536/bigmod_shared/upstream/linux_gmsm/interface.go",
+          "sha256": "28aceeb0cc731ac09c63736bc6788dbfff9b3d1a0cf1ac01c8276e346af208f9"
+        }
+      ]
+    }
+  ]
+}

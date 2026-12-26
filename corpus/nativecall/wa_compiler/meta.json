@@ -1,0 +1,40 @@
+{
+  "group": "nativecall",
+  "logical": "nativecall",
+  "variants": [
+    {
+      "id": "v_7936717d552707dc",
+      "function": "nativecall",
+      "go_package": "compiler",
+      "projects": [
+        "wa-lang/wa"
+      ],
+      "path": "corpus/nativecall/wa_compiler/upstream",
+      "test_path": "corpus/nativecall/wa_compiler/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/nativecall/wa_compiler/upstream/nativecall_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "wa-lang/wa",
+          "commit": "68289efad08785938a1ea5225c23d0fcbf5bb9cb",
+          "package_dir": "internal/3rdparty/wazero/internal/engine/compiler",
+          "amd64_files": [
+            "internal/3rdparty/wazero/internal/engine/compiler/arch_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/3rdparty/wazero/internal/engine/compiler/arch_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/nativecall/wa_compiler/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/nativecall/wa_compiler/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

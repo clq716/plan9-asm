@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_df955a2e28efdba7"
+ ],
+ "core": "limbs.cswap",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), whose Go code is the benchmark reference",
+ "equality": "bit_exact",
+ "semantics": "If n != 0 exchange the 32 bytes of x and y, otherwise rewrite both unchanged; constant time, always writes both buffers.",
+ "notes": "n 为任意非零值时都视为真，与 amd64 相同（circl 的 Go 版本只看最低位）。",
+ "survivors": {},
+ "gen": []
+}

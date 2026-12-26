@@ -1,0 +1,86 @@
+{
+  "group": "memcpy",
+  "logical": "memcpy",
+  "variants": [
+    {
+      "id": "v_4318b774764ce033",
+      "function": "memcpy",
+      "go_package": "safecopy",
+      "projects": [
+        "ProjectClash/Clash-Legacy"
+      ],
+      "path": "corpus/memcpy/safecopy_shared/upstream/linux_clash_legacy",
+      "test_path": "corpus/memcpy/safecopy_shared/upstream/linux_clash_legacy/isolated",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/memcpy/safecopy_shared/upstream/linux_clash_legacy/memcpy_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/gvisor/pkg/safecopy",
+          "amd64_files": [
+            "third_party/gvisor/pkg/safecopy/memcpy_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "third_party/gvisor/pkg/safecopy/memcpy_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/memcpy/safecopy_shared/arm64/clash_legacy",
+      "status": "optimized",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/memcpy/safecopy_shared/arm64/clash_legacy/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/memcpy/safecopy_shared/arm64/clash_legacy",
+        "inputs": 15
+      }
+    },
+    {
+      "id": "v_96d8581ef5c83c1e",
+      "function": "memcpy",
+      "go_package": "safecopy",
+      "projects": [
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/memcpy/safecopy_shared/upstream/linux_gvisor",
+      "test_path": "corpus/memcpy/safecopy_shared/upstream/linux_gvisor/isolated",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/memcpy/safecopy_shared/upstream/linux_gvisor/memcpy_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/safecopy",
+          "amd64_files": [
+            "pkg/safecopy/memcpy_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "pkg/safecopy/memcpy_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/memcpy/safecopy_shared/arm64/gvisor",
+      "status": "optimized",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/memcpy/safecopy_shared/arm64/gvisor/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/memcpy/safecopy_shared/arm64/gvisor",
+        "inputs": 15
+      }
+    }
+  ]
+}

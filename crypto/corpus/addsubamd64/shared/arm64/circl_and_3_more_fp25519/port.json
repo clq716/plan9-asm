@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_78a7fb57cbb7689f"
+ ],
+ "core": "fp25519_4x64.addsub",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), whose Go code is the benchmark reference",
+ "equality": "bit_exact",
+ "semantics": "(x,y) = (x+y, x-y) mod 2^255-19 in place, both unreduced 256-bit results with two folds of 38; writes 32 bytes at x and y.",
+ "notes": "x 与 y 指向同一元素时与 amd64 一样留下差值（circl 的 Go 版本留下和）。",
+ "survivors": {},
+ "gen": []
+}

@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_e607518e4896acd6"
+ ],
+ "core": "vec.sum_lanes4.u32_to_u64",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; the declaration in decl_arm64.go after Consensys-Incorporated/gnark-crypto (Apache-2.0)",
+ "equality": "bit_exact",
+ "semantics": "res[j]=sum of coefficient j over the first (N>>1)*2 E4 elements, zero-extended to 64 bits, j=0..3.",
+ "notes": "函数名中的 avx512 去掉，改为 NEON 后缀。N 为奇数时忽略最后一个元素，N 为 0 时结果清零，与原版相同。任意 uint32 都直接加宽到 64 位，不依赖元素小于 2^31。N 为 2 时实测仍慢于可内联的纯 Go（3.3 对 2.7 ns，主要是调用开销），N 为 8 起更快。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/vectorsum.c",
+   "func": "vectorsum_neon",
+   "sig": "func vectorSumNEON(res *[4]uint64, a *E4, N uint64)",
+   "march": "armv8.2-a",
+   "out": "vectorSumNEON_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_6c3d79d636f5bd23"
+ ],
+ "functions": [
+  "cswapP751"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "官方 7.44 ns（链式 6.81 ns）。NEON 三指令版 7.00 ns，但链式 7.05 ns 慢 3.5%；BSL 版 7.24 ns、链式 7.28 ns 慢 7%；通用寄存器重排版 7.28 ns、链式 6.83 ns 无收益，所以保留官方。",
+ "source": "corpus/cswapp751/circl/upstream/linux_circl"
+}

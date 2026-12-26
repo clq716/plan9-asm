@@ -1,0 +1,154 @@
+{
+  "group": "euclideandistance64",
+  "logical": "EuclideanDistance64",
+  "variants": [
+    {
+      "id": "v_29ef280c994adfa8",
+      "function": "__euclideanDistance64_AVX",
+      "go_package": "calc",
+      "projects": [
+        "monetr/monetr"
+      ],
+      "path": "corpus/euclideandistance64/monetr_calc/upstream",
+      "test_path": "corpus/euclideandistance64/monetr_calc/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "monetr/monetr",
+          "commit": "8aadaca31f8da5d8a170700f2080104f7c22a07d",
+          "package_dir": "server/internal/calc",
+          "amd64_files": [
+            "server/internal/calc/euclidean_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/euclideandistance64/monetr_calc/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/euclideandistance64/monetr_calc/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/euclideandistance64/monetr_calc/arm64",
+        "inputs": 5
+      }
+    },
+    {
+      "id": "v_c73c512a469fdde7",
+      "function": "__euclideanDistance64_AVX512",
+      "go_package": "calc",
+      "projects": [
+        "monetr/monetr"
+      ],
+      "path": "corpus/euclideandistance64/monetr_calc/upstream",
+      "test_path": "corpus/euclideandistance64/monetr_calc/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "monetr/monetr",
+          "commit": "8aadaca31f8da5d8a170700f2080104f7c22a07d",
+          "package_dir": "server/internal/calc",
+          "amd64_files": [
+            "server/internal/calc/euclidean_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/euclideandistance64/monetr_calc/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/euclideandistance64/monetr_calc/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/euclideandistance64/monetr_calc/arm64",
+        "inputs": 5
+      }
+    },
+    {
+      "id": "v_512bac18f9c80a89",
+      "function": "__euclideanDistance64_AVX512_FMA",
+      "go_package": "calc",
+      "projects": [
+        "monetr/monetr"
+      ],
+      "path": "corpus/euclideandistance64/monetr_calc/upstream",
+      "test_path": "corpus/euclideandistance64/monetr_calc/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "monetr/monetr",
+          "commit": "8aadaca31f8da5d8a170700f2080104f7c22a07d",
+          "package_dir": "server/internal/calc",
+          "amd64_files": [
+            "server/internal/calc/euclidean_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/euclideandistance64/monetr_calc/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/euclideandistance64/monetr_calc/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/euclideandistance64/monetr_calc/arm64",
+        "inputs": 5
+      }
+    },
+    {
+      "id": "v_1711e3af4cef4f0c",
+      "function": "__euclideanDistance64_AVX_FMA",
+      "go_package": "calc",
+      "projects": [
+        "monetr/monetr"
+      ],
+      "path": "corpus/euclideandistance64/monetr_calc/upstream",
+      "test_path": "corpus/euclideandistance64/monetr_calc/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "monetr/monetr",
+          "commit": "8aadaca31f8da5d8a170700f2080104f7c22a07d",
+          "package_dir": "server/internal/calc",
+          "amd64_files": [
+            "server/internal/calc/euclidean_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/euclideandistance64/monetr_calc/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/euclideandistance64/monetr_calc/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/euclideandistance64/monetr_calc/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

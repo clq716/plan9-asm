@@ -1,0 +1,70 @@
+{
+  "group": "stmxcsr",
+  "logical": "stmxcsr",
+  "variants": [
+    {
+      "id": "v_f2d2518d87352708",
+      "function": "stmxcsr",
+      "go_package": "kvm",
+      "projects": [
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/stmxcsr/gvisor/upstream/linux_gvisor_kvm",
+      "test_path": "corpus/stmxcsr/gvisor/upstream/linux_gvisor_kvm",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/sentry/platform/kvm",
+          "amd64_files": [
+            "pkg/sentry/platform/kvm/kvm_amd64_test.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "MXCSR 只有 x86 有；arm64 对应的是分开的 FPCR 和 FPSR，各位的位置也不同。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    },
+    {
+      "id": "v_4806c4137bec9863",
+      "function": "stmxcsr",
+      "go_package": "ring0",
+      "projects": [
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/stmxcsr/gvisor/upstream/linux_gvisor_ring0",
+      "test_path": "corpus/stmxcsr/gvisor/upstream/linux_gvisor_ring0",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/ring0",
+          "amd64_files": [
+            "pkg/ring0/lib_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": null,
+      "status": "unported",
+      "reason": "MXCSR 只有 x86 有；arm64 对应的是分开的 FPCR 和 FPSR，各位的位置也不同。",
+      "cpu": [],
+      "metadata": null,
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

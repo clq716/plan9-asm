@@ -1,0 +1,92 @@
+{
+  "group": "cipherblocks",
+  "logical": "cipherBlocks",
+  "variants": [
+    {
+      "id": "v_cf1c333fd3c51ae3",
+      "function": "cipherBlocksAVX2",
+      "go_package": "ws",
+      "projects": [
+        "gobwas/ws"
+      ],
+      "path": "corpus/cipherblocks/ws/upstream",
+      "test_path": "corpus/cipherblocks/ws/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/cipherblocks/ws/arm64/upstream/cipher_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "gobwas/ws",
+          "commit": "c74a7c3cebd1cb8dd0f913b7c1a25709192adbbb",
+          "package_dir": ".",
+          "amd64_files": [
+            "cipher_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "cipher_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "gobwas/ws",
+        "path": "corpus/cipherblocks/ws/arm64/upstream/cipher_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/cipherblocks/ws/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/cipherblocks/ws/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/cipherblocks/ws/arm64",
+        "inputs": 5
+      }
+    },
+    {
+      "id": "v_5572cf7c170cdec9",
+      "function": "cipherBlocksSSE2",
+      "go_package": "ws",
+      "projects": [
+        "gobwas/ws"
+      ],
+      "path": "corpus/cipherblocks/ws/upstream",
+      "test_path": "corpus/cipherblocks/ws/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/cipherblocks/ws/arm64/upstream/cipher_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "gobwas/ws",
+          "commit": "c74a7c3cebd1cb8dd0f913b7c1a25709192adbbb",
+          "package_dir": ".",
+          "amd64_files": [
+            "cipher_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "same_package_reference",
+          "arm64_files": [
+            "cipher_arm64.s"
+          ]
+        }
+      ],
+      "comparison_arm64": {
+        "project": "gobwas/ws",
+        "path": "corpus/cipherblocks/ws/arm64/upstream/cipher_arm64.s",
+        "same_project": true
+      },
+      "arm64_path": "corpus/cipherblocks/ws/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/cipherblocks/ws/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/cipherblocks/ws/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

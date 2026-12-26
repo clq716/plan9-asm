@@ -1,0 +1,23 @@
+{
+ "amd64": [
+  "v_1708eed5f4cd1fdc"
+ ],
+ "core": "fp25519_4x64.ladder_step",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), whose Go code is the benchmark reference",
+ "equality": "bit_exact",
+ "semantics": "One combined Montgomery ladder step on w = [x1,x2,z2,x3,z3]: differential addition into (x3,z3) and doubling into (x2,z2) of the point chosen by b; rewrites w[1..4], leaves w[0].",
+ "notes": "汇编由 csrc/gen.py 生成，两个互不依赖的域运算按进位链交错发射。E=S-T 的第二次借位折叠不可能发生，已省略（证明见 gen.py 的 suba24）；121666*E+T 只折叠一次，字节结果与 amd64 相同。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "ladderStep"
+   ],
+   "out": "ladderStep_arm64.s"
+  }
+ ]
+}

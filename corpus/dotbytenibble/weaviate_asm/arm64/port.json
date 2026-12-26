@@ -1,0 +1,35 @@
+{
+ "amd64": [
+  "v_e83058d9a403e35f",
+  "v_a5f0df096e17f550"
+ ],
+ "core": "vec.dot.u8_u4",
+ "route": "neon+sve",
+ "cpu": [
+  "sve",
+  "asimddp"
+ ],
+ "source": "written for this port; upstream/ (benchmark baseline only) from weaviate/weaviate (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Returns the uint32 (mod 2^32) sum over i < half of q[i]*(packed[i]&15) + q[half+i]*(packed[i]>>4), q unsigned bytes.",
+ "notes": "half 可以为 0；q 只读 2*half 个字节，packed 只读 half 个字节。结果按 2^32 取模，与 amd64 逐位一致。两个 amd64 版本结果相同，合并为一个函数。半字节都是无符号数，用 UDOT 即可，不需要 i8mm。",
+ "survivors": {
+  "b.hi": "提前离开 NEON 循环，剩余部分由 SVE 循环处理，结果相同，只是更慢"
+ },
+ "gen": [
+  {
+   "c": "csrc/bytesum.c",
+   "func": "bytesum",
+   "sig": "func dotByteNibbleSVEAsm(q, packed *byte, half int) uint32",
+   "march": "armv8.2-a+sve+dotprod",
+   "cflags": [
+    "-DBYTENIB",
+    "-mllvm",
+    "-enable-misched=0",
+    "-mllvm",
+    "-enable-post-misched=0"
+   ],
+   "out": "dotByteNibbleSVEAsm_arm64.s"
+  }
+ ]
+}

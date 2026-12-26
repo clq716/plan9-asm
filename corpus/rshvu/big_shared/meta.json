@@ -1,0 +1,58 @@
+{
+  "group": "rshvu",
+  "logical": "rshVU",
+  "variants": [
+    {
+      "id": "v_d01a88fdad1ff75b",
+      "function": "rshVU",
+      "go_package": "big",
+      "projects": [
+        "bytedance/tango",
+        "golang/go"
+      ],
+      "path": "corpus/rshvu/big_shared/upstream",
+      "test_path": "corpus/rshvu/big_shared/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/rshvu/big_shared/upstream/rshVU_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "bytedance/tango",
+          "commit": "0651925c427ca1066c6777eb9a484015f027d697",
+          "package_dir": "src/math/big",
+          "amd64_files": [
+            "src/math/big/arith_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/math/big/arith_arm64.s"
+          ]
+        },
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/math/big",
+          "amd64_files": [
+            "src/math/big/arith_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/math/big/arith_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/rshvu/big_shared/arm64",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/rshvu/big_shared/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/rshvu/big_shared/arm64",
+        "inputs": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "directory": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+  "implementations": [
+    {
+      "implementation_id": "v_c227bd8c7b67e8cc",
+      "arch": "amd64_arm64",
+      "version_path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+      "symbol": "sequenceDecs_decodeSync_amd64",
+      "signature": "func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",
+      "source": {
+        "projects": "moby/buildkit | neuvector/neuvector | u-root/u-root",
+        "commits": {
+          "moby/buildkit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "neuvector/neuvector": "9d4edc55c0d22530123c027f54ebf13db07ed79b",
+          "u-root/u-root": "b42b8ab77e5108143327530677cd940cf8d0f5fa"
+        },
+        "upstream_files": [
+          "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s",
+          "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+        ]
+      },
+      "test": "TestSequenceDecsDecodeSyncAmd64/TestSequenceDecsDecodeSyncArm64",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncAmd64/BenchmarkSequenceDecsDecodeSyncArm64",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "target": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "a719e0298a59820e09e0756d5e93fc11acf962367b240abacc435d0b7ed7f522",
+          "size": 90,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "target": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "1d8a658b605f5750af1097930f063cf8e30a150860553560b1e7fa1e7c21846f",
+          "size": 9640,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/seqdec_impl_amd64_test.go",
+          "target": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/seqdec_impl_amd64_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "a15a0069a692fdfb0e0e6d0f78a2d3b190baf2863a9fe66ca98d382ae5164f22",
+          "size": 725,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build amd64 && !noasm && gc",
+          "execution_path": "go test in corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/seqdec_impl_arm64_test.go",
+          "target": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/seqdec_impl_arm64_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "de752143a79ebb0b341f0ad9cefcb681cc624b0b2754c0bd3f53a685fd461426",
+          "size": 397,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build arm64 && !noasm && gc",
+          "execution_path": "go test in corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_test.go",
+          "target": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "fcd7cdda7d863f6ff49e934ec18b8a7c1b25b24d26aa22281c2c46f0522a3a8f",
+          "size": 24628,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_amd64.go",
+          "sha256": "084a08ca24ccffee70f7c361f5ef7075ae73df5b4e5a2df8592c9d27ecebf61c",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_arm64.go",
+          "sha256": "6b966aacfd12c6a54424794126b38f035f9579e49efaf8c1f2a4c9efc23c4a3f",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_bmi2_amd64.go",
+          "sha256": "1b130c9fd067b09f1735aa911893df513fe2d92b221134b69ca554d89df0947b",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_amd64.s",
+          "sha256": "ddbf24bf3765654e5ea2653cd51a7e1f261c686393a1f7a095e575c72c4479d3",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_arm64.s",
+          "sha256": "334464a649a3bf6263cf25f314dd437f9dbf4bd3995cc69bae80b08b43430f10",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_bmi2_amd64.s",
+          "sha256": "68fdd30ba2726167c09f3c59c9e85471aacbc4484550fbc187fdd51ec7e22489",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_test.go",
+          "sha256": "fcd7cdda7d863f6ff49e934ec18b8a7c1b25b24d26aa22281c2c46f0522a3a8f",
+          "role": "test entry (current)"
+        }
+      ]
+    },
+    {
+      "implementation_id": "v_f243aa6fb07c7035",
+      "arch": "amd64_arm64",
+      "version_path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+      "symbol": "sequenceDecs_decodeSync_bmi2",
+      "signature": "func(*sequenceDecs,*bitReader,*decodeSyncAsmContext)(int)",
+      "source": {
+        "projects": "moby/buildkit | neuvector/neuvector | u-root/u-root",
+        "commits": {
+          "moby/buildkit": "697c758a3f8fa670fa4c6e12902ac3d8af08fafe",
+          "neuvector/neuvector": "9d4edc55c0d22530123c027f54ebf13db07ed79b",
+          "u-root/u-root": "b42b8ab77e5108143327530677cd940cf8d0f5fa"
+        },
+        "upstream_files": [
+          "vendor/github.com/klauspost/compress/zstd/seqdec_amd64.s",
+          "vendor/github.com/klauspost/compress/zstd/seqdec_arm64.s"
+        ]
+      },
+      "test": "TestSequenceDecsDecodeSyncBmi2",
+      "benchmark": "BenchmarkSequenceDecsDecodeSyncBmi2",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "target": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "a719e0298a59820e09e0756d5e93fc11acf962367b240abacc435d0b7ed7f522",
+          "size": 90,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "target": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "1d8a658b605f5750af1097930f063cf8e30a150860553560b1e7fa1e7c21846f",
+          "size": 9640,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/seqdec_impl_amd64_test.go",
+          "target": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/seqdec_impl_amd64_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "a15a0069a692fdfb0e0e6d0f78a2d3b190baf2863a9fe66ca98d382ae5164f22",
+          "size": 725,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build amd64 && !noasm && gc",
+          "execution_path": "go test in corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/seqdec_impl_arm64_test.go",
+          "target": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/seqdec_impl_arm64_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "de752143a79ebb0b341f0ad9cefcb681cc624b0b2754c0bd3f53a685fd461426",
+          "size": 397,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build arm64 && !noasm && gc",
+          "execution_path": "go test in corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_test.go",
+          "target": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "fcd7cdda7d863f6ff49e934ec18b8a7c1b25b24d26aa22281c2c46f0522a3a8f",
+          "size": 24628,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_amd64.go",
+          "sha256": "084a08ca24ccffee70f7c361f5ef7075ae73df5b4e5a2df8592c9d27ecebf61c",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_arm64.go",
+          "sha256": "6b966aacfd12c6a54424794126b38f035f9579e49efaf8c1f2a4c9efc23c4a3f",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/interface_sequenceDecs_decodeSync_bmi2_amd64.go",
+          "sha256": "1b130c9fd067b09f1735aa911893df513fe2d92b221134b69ca554d89df0947b",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_amd64.s",
+          "sha256": "ddbf24bf3765654e5ea2653cd51a7e1f261c686393a1f7a095e575c72c4479d3",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_arm64.s",
+          "sha256": "334464a649a3bf6263cf25f314dd437f9dbf4bd3995cc69bae80b08b43430f10",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_bmi2_amd64.s",
+          "sha256": "68fdd30ba2726167c09f3c59c9e85471aacbc4484550fbc187fdd51ec7e22489",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/sequencedecs_decodesync/zstd_shared/upstream/linux_buildkit_and_2_more/sequenceDecs_decodeSync_test.go",
+          "sha256": "fcd7cdda7d863f6ff49e934ec18b8a7c1b25b24d26aa22281c2c46f0522a3a8f",
+          "role": "test entry (current)"
+        }
+      ]
+    }
+  ]
+}

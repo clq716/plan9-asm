@@ -1,0 +1,16 @@
+{
+ "amd64": [
+  "v_67f593ee3c7ee17b"
+ ],
+ "core": "linux.rt_sigaction",
+ "route": "scalar",
+ "cpu": [],
+ "source": "corpus/rt_sigaction/runtime_shared/upstream/linux_biscuit (Go runtime, BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Calls Linux rt_sigaction and returns the raw kernel result (0 or -errno) as int32.",
+ "notes": "svc 是系统调用本身，调用号 134。返回值是 0 或 -errno，与 amd64 一致。sigactiont 的布局在两种架构上相同，arm64 的处理函数不需要 SA_RESTORER。测试包含真实的信号投递：取出 Go 运行时的处理函数，改为忽略，再放回并收到信号。",
+ "survivors": {
+  "rn^1 svc #0x0": "Linux 忽略 svc 的立即数"
+ },
+ "gen": []
+}

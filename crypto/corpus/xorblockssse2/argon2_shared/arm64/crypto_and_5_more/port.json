@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_f18e49ecc233c23f"
+ ],
+ "core": "argon2.block_xor4_acc",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; refXor in port_test.go from golang/crypto (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "out[i] ^= a[i] ^ b[i] ^ c[i] for 128 uint64 words.",
+ "notes": "out 可以与任一输入是同一个块（调用方就是这样用的），每轮先读完再写；部分重叠不支持。每轮处理每个块的 128 字节，速度受读写端口限制，所以没有用 SVE。",
+ "survivors": {},
+ "gen": []
+}

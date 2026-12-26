@@ -1,0 +1,40 @@
+{
+  "group": "rawsyscallnoerror",
+  "logical": "rawSyscallNoError",
+  "variants": [
+    {
+      "id": "v_88fe0b97666f8c74",
+      "function": "rawSyscallNoError",
+      "go_package": "syscall",
+      "projects": [
+        "mit-pdos/biscuit"
+      ],
+      "path": "corpus/rawsyscallnoerror/biscuit/upstream/linux_biscuit",
+      "test_path": "corpus/rawsyscallnoerror/biscuit/upstream/linux_biscuit",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/rawsyscallnoerror/biscuit/upstream/linux_biscuit/rawSyscallNoError_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/syscall",
+          "amd64_files": [
+            "src/syscall/asm_linux_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/syscall/asm_linux_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/rawsyscallnoerror/biscuit/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/rawsyscallnoerror/biscuit/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}

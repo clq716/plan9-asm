@@ -1,0 +1,44 @@
+{
+  "group": "gfp4copy",
+  "logical": "gfp4Copy",
+  "variants": [
+    {
+      "id": "v_1f5fde33a76efce9",
+      "function": "gfp4Copy",
+      "go_package": "bn256",
+      "projects": [
+        "emmansun/gmsm"
+      ],
+      "path": "corpus/gfp4copy/gmsm_bn256/upstream",
+      "test_path": "corpus/gfp4copy/gmsm_bn256/upstream",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/gfp4copy/gmsm_bn256/upstream/gfp4Copy_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "emmansun/gmsm",
+          "commit": "89d7ddf79264df8615e27eae39c7dd05140fcd38",
+          "package_dir": "internal/sm9/bn256",
+          "amd64_files": [
+            "internal/sm9/bn256/select_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "internal/sm9/bn256/select_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/gfp4copy/gmsm_bn256/arm64",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/gfp4copy/gmsm_bn256/arm64/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gfp4copy/gmsm_bn256/arm64",
+        "inputs": 3
+      }
+    }
+  ]
+}

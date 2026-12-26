@@ -1,0 +1,43 @@
+{
+  "group": "ip",
+  "logical": "IP",
+  "variants": [
+    {
+      "id": "v_3e0139ab5b9aba77",
+      "function": "IP",
+      "go_package": "asm",
+      "projects": [
+        "milvus-io/milvus"
+      ],
+      "path": "corpus/ip/milvus_asm/upstream",
+      "test_path": "corpus/ip/milvus_asm/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "milvus-io/milvus",
+          "commit": "1b05dd5d8cad4d2355eef498f8e789765359c1e6",
+          "package_dir": "pkg/util/distance/asm",
+          "amd64_files": [
+            "pkg/util/distance/asm/ip_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/ip/milvus_asm/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/ip/milvus_asm/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/ip/milvus_asm/arm64",
+        "inputs": 7
+      }
+    }
+  ]
+}

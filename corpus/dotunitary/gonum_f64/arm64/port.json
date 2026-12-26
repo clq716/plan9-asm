@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_92664c7511f5da20"
+ ],
+ "core": "vec.dot.f64.sse2x2_tail0",
+ "route": "neon+sve",
+ "cpu": [
+  "sve"
+ ],
+ "source": "written for this port",
+ "equality": "fp_reduction_order",
+ "semantics": "Returns the f64 dot product over len(x) elements, with free grouping; amd64: unfused, with two two-lane accumulators.",
+ "notes": "求和分组与 amd64 不同，并使用融合乘加，结果可能和 amd64 不同：差值以 Σ|x·y| 的舍入误差为界，正负相消时相对误差可以很大；部分和溢出时，可能一边是 NaN 或 Inf 而另一边有限（见 TestPortOverflow）；测试按误差上界判断。长度 8 以内仍慢于纯 Go，差的是一次汇编调用的开销。",
+ "survivors": {
+  "junk ldr x3": "y 的长度不使用，与原版一样只看 x 的长度"
+ },
+ "gen": [
+  {
+   "c": "csrc/dot.c",
+   "func": "dot",
+   "sig": "func DotUnitary(x, y []float64) (sum float64)",
+   "march": "armv8.2-a+sve",
+   "out": "DotUnitary_arm64.s"
+  }
+ ]
+}

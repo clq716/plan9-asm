@@ -1,0 +1,52 @@
+{
+  "group": "mulbmiasm",
+  "logical": "mulBmiAsm",
+  "variants": [
+    {
+      "id": "v_0e65b98315895052",
+      "function": "mulBmiAsm",
+      "go_package": "csidh",
+      "projects": [
+        "cloudflare/circl",
+        "qtgolang/SunnyNet"
+      ],
+      "path": "corpus/mulbmiasm/circl/upstream/linux_circl",
+      "test_path": "corpus/mulbmiasm/circl/upstream/linux_circl",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/circl",
+          "commit": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+          "package_dir": "dh/csidh",
+          "amd64_files": [
+            "dh/csidh/fp511_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "qtgolang/SunnyNet",
+          "commit": "c17568ae9e0d78fd2a9c6a13664cd9960ae94839",
+          "package_dir": "src/tlsClient/circl/dh/csidh",
+          "amd64_files": [
+            "src/tlsClient/circl/dh/csidh/fp511_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/mulbmiasm/circl/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/mulbmiasm/circl/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/mulbmiasm/circl/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

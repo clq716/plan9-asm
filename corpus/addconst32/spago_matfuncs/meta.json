@@ -1,0 +1,80 @@
+{
+  "group": "addconst32",
+  "logical": "AddConst32",
+  "variants": [
+    {
+      "id": "v_295f8fc590a6b6a6",
+      "function": "AddConstAVX32",
+      "go_package": "matfuncs",
+      "projects": [
+        "nlpodyssey/spago"
+      ],
+      "path": "corpus/addconst32/spago_matfuncs/upstream",
+      "test_path": "corpus/addconst32/spago_matfuncs/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "nlpodyssey/spago",
+          "commit": "3130dda657565c0b6b8e494070d8c35a037eee4e",
+          "package_dir": "mat/internal/matfuncs",
+          "amd64_files": [
+            "mat/internal/matfuncs/addconst_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/addconst32/spago_matfuncs/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/addconst32/spago_matfuncs/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/addconst32/spago_matfuncs/arm64",
+        "inputs": 7
+      }
+    },
+    {
+      "id": "v_0c8a165e8b43353e",
+      "function": "AddConstSSE32",
+      "go_package": "matfuncs",
+      "projects": [
+        "nlpodyssey/spago"
+      ],
+      "path": "corpus/addconst32/spago_matfuncs/upstream",
+      "test_path": "corpus/addconst32/spago_matfuncs/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "nlpodyssey/spago",
+          "commit": "3130dda657565c0b6b8e494070d8c35a037eee4e",
+          "package_dir": "mat/internal/matfuncs",
+          "amd64_files": [
+            "mat/internal/matfuncs/addconst_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/addconst32/spago_matfuncs/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/addconst32/spago_matfuncs/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/addconst32/spago_matfuncs/arm64",
+        "inputs": 7
+      }
+    }
+  ]
+}

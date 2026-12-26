@@ -1,0 +1,41 @@
+{
+  "group": "matrix4_mult",
+  "logical": "Matrix4_Mult",
+  "variants": [
+    {
+      "id": "v_084c939f0100ffba",
+      "function": "Matrix4_Mult",
+      "go_package": "tetra3d",
+      "projects": [
+        "SolarLune/tetra3d"
+      ],
+      "path": "corpus/matrix4_mult/tetra3d/upstream",
+      "test_path": "corpus/matrix4_mult/tetra3d/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "SolarLune/tetra3d",
+          "commit": "5c6f80a026f8eb21349b44e3167e8ed28f7bdbca",
+          "package_dir": ".",
+          "amd64_files": [
+            "matrix_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/matrix4_mult/tetra3d/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/matrix4_mult/tetra3d/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/matrix4_mult/tetra3d/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

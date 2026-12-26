@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_730bfd8357af5193"
+ ],
+ "core": "bitpack.u32x256.4",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; same kernel as corpus/simplebitpack4bitsavx2/gmsm_mldsa/arm64; refOp in port_test.go from cloudflare/circl (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Packs 256 uint32 coefficients below 16 as 4-bit fields, low nibble first; writes 128 bytes.",
+ "notes": "前提：系数小于 16，与原版相同；更大的系数在原版中会串到同一个双字的其他位，本版不复现。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/packLe16.c",
+   "func": "pack4",
+   "sig": "func packLe16NEON(p *[256]uint32, buf *byte)",
+   "march": "armv8.2-a",
+   "out": "packLe16NEON_arm64.s"
+  }
+ ]
+}

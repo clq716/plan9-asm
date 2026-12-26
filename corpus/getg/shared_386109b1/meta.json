@@ -1,0 +1,76 @@
+{
+  "group": "getg",
+  "logical": "getg",
+  "variants": [
+    {
+      "id": "v_386109b1935ec818",
+      "function": "getg",
+      "go_package": "main",
+      "projects": [
+        "chai2010/advanced-go-programming-book"
+      ],
+      "path": "corpus/getg/shared_386109b1/upstream/linux_advanced_go_programming_book_main",
+      "test_path": "corpus/getg/shared_386109b1/upstream/linux_advanced_go_programming_book_main",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "chai2010/advanced-go-programming-book",
+          "commit": "4447d098a22be363b6d3f1c202b6f887982962dd",
+          "package_dir": "examples/ch3.8/ch3.8-4",
+          "amd64_files": [
+            "examples/ch3.8/ch3.8-4/main_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/getg/shared_386109b1/arm64/advanced_go_programming_book_main",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/getg/shared_386109b1/arm64/advanced_go_programming_book_main/port.json",
+      "baseline": "none",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/getg/shared_386109b1/arm64/advanced_go_programming_book_main",
+        "inputs": 1
+      }
+    },
+    {
+      "id": "v_5b9bea2c391a969b",
+      "function": "getg",
+      "go_package": "kernel",
+      "projects": [
+        "icexin/eggos"
+      ],
+      "path": "corpus/getg/shared_386109b1/upstream/linux_eggos_kernel",
+      "test_path": "corpus/getg/shared_386109b1/upstream/linux_eggos_kernel",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "icexin/eggos",
+          "commit": "78b167e4f34946b41fc39fe444bfc44133ab1ecb",
+          "package_dir": "kernel",
+          "amd64_files": [
+            "kernel/asm_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/getg/shared_386109b1/arm64/eggos_kernel",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/getg/shared_386109b1/arm64/eggos_kernel/port.json",
+      "baseline": "none",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/getg/shared_386109b1/arm64/eggos_kernel",
+        "inputs": 1
+      }
+    }
+  ]
+}

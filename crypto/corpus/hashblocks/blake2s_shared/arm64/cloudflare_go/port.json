@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_bc616395542ebb0a",
+  "v_3ac503726d98d080",
+  "v_0de03e7bddb7ecbc"
+ ],
+ "core": "blake2s.blocks",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; refPrecomputed and refGeneric in port_test.go from golang/crypto (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "For each 64-byte block add 64 to the little-endian 64-bit counter c, then run the 10-round BLAKE2s compression into h; flag is XORed into v14. Writes h and c.",
+ "notes": "三个 amd64 版本（SSE2/SSSE3/SSE4）合并为一个标量函数 hashBlocks。前提：len(blocks) 是 64 的非零倍数；amd64 是先执行后判断的循环，长度不合要求时会越界，arm64 版改为只处理完整块，长度不足 64 时什么也不做。汇编由 csrc/gen.py 生成。只用通用寄存器：状态和消息都放在寄存器里，消息字两个一组，轮函数不读内存。用 SHA3 的 XAR 做异或加循环移位的 NEON 写法比纯 Go 还慢，所以不用。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "hashBlocks_arm64.s"
+  }
+ ],
+ "cloned_from": "corpus/hashblocks/blake2s_shared/arm64/crypto_and_2_more"
+}

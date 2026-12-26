@@ -1,0 +1,72 @@
+{
+  "directory": "corpus/xorbytesmini/codeclass_xor/upstream",
+  "implementations": [
+    {
+      "implementation_id": "v_e2ccb80785bbb8f1",
+      "arch": "amd64",
+      "version_path": "corpus/xorbytesmini/codeclass_xor/upstream",
+      "symbol": "bytesAVX2mini",
+      "signature": "func([]byte,[]byte,[]byte,int)()",
+      "source": {
+        "projects": "Golangltd/codeclass",
+        "commits": {
+          "Golangltd/codeclass": "77a558381c761319af7dd715b8720e158141b95e"
+        },
+        "upstream_files": [
+          "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/templexxx/xor/avx2_amd64.s",
+          "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/templexxx/xor/avx2_amd64.s"
+        ]
+      },
+      "test": "TestXorBytesMini",
+      "benchmark": "BenchmarkXorBytesMiniAVX2",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "corpus/xorbytesmini/codeclass_xor/upstream/go.mod",
+          "target": "corpus/xorbytesmini/codeclass_xor/upstream/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "da6bccf82c8d3909b4542e8a54196aa1be0872f97e659fd86f6a69c139eeda5f",
+          "size": 20,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in corpus/xorbytesmini/codeclass_xor/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/xorbytesmini/codeclass_xor/upstream/run_test.go",
+          "target": "corpus/xorbytesmini/codeclass_xor/upstream/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection. Target manifest retains only the AVX2 implementation (v_e2ccb80785bbb8f1).",
+          "sha256": "c91952999fbd3cfc6950213bf252052c1fc6ad0d2be47fc130f7fca2e7f15b83",
+          "size": 8808,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in corpus/xorbytesmini/codeclass_xor/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "corpus/xorbytesmini/codeclass_xor/upstream/xor_test.go",
+          "target": "corpus/xorbytesmini/codeclass_xor/upstream/xor_test.go",
+          "purpose": "Functional test and AVX2 benchmark for bytesAVX2mini; see test comments for assertions. The SSE2 test path, benchmark and unaligned probe were removed together with the defective bytesSSE2mini implementation.",
+          "sha256": "7fa6b1048c7626659bcb74becf3a78a34876d6ab8761cfe67b0caea18a698c1e",
+          "size": 3320,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build amd64",
+          "execution_path": "go test in corpus/xorbytesmini/codeclass_xor/upstream",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "corpus/xorbytesmini/codeclass_xor/upstream/bytesAVX2mini_amd64.s",
+          "sha256": "bc18ef5251787399964e4a670c595d5f3f9ccd11acd78f4fa9111d6dc4965cfd",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "corpus/xorbytesmini/codeclass_xor/upstream/interface_bytesAVX2mini.go",
+          "sha256": "7121fc64282075bde018025056479d165045ed8933e6732385b3fb531fb681f9",
+          "role": "frozen original (unchanged)"
+        }
+      ]
+    }
+  ]
+}

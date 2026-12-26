@@ -1,0 +1,52 @@
+{
+  "group": "gettscstart",
+  "logical": "GetTSCStart",
+  "variants": [
+    {
+      "id": "v_8389d8a31925082c",
+      "function": "GetTSCStart",
+      "go_package": "main",
+      "projects": [
+        "intel/PerfSpect",
+        "intel/svr-info"
+      ],
+      "path": "corpus/gettscstart/svr_info/upstream/linux_svr_info",
+      "test_path": "corpus/gettscstart/svr_info/upstream/linux_svr_info/isolated",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "intel/PerfSpect",
+          "commit": "f8c1be2d64d12d854f95236e88baaf82d9dfa291",
+          "package_dir": "tools/tsc",
+          "amd64_files": [
+            "tools/tsc/tsc_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "intel/svr-info",
+          "commit": "a6b93d5340013ac5f5be5c845a21411cf06ab017",
+          "package_dir": "cmd/pmu2metrics",
+          "amd64_files": [
+            "cmd/pmu2metrics/tsc_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/gettscstart/svr_info/arm64",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/gettscstart/svr_info/arm64/port.json",
+      "baseline": "stdlib",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/gettscstart/svr_info/arm64",
+        "inputs": 1
+      }
+    }
+  ]
+}

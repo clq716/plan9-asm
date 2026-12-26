@@ -1,0 +1,43 @@
+{
+  "group": "minuint64",
+  "logical": "minUint64",
+  "variants": [
+    {
+      "id": "v_b87d2409572f2b17",
+      "function": "minUint64",
+      "go_package": "parquet",
+      "projects": [
+        "parquet-go/parquet-go"
+      ],
+      "path": "corpus/minuint64/parquet_go_parquet/upstream",
+      "test_path": "corpus/minuint64/parquet_go_parquet/upstream",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "parquet-go/parquet-go",
+          "commit": "047e1ba3dbbe977476f8aaad7dbed3c0ca5ec374",
+          "package_dir": ".",
+          "amd64_files": [
+            "page_min_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/minuint64/parquet_go_parquet/arm64",
+      "status": "ported",
+      "cpu": [
+        "sve"
+      ],
+      "metadata": "corpus/minuint64/parquet_go_parquet/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/minuint64/parquet_go_parquet/arm64",
+        "inputs": 5
+      }
+    }
+  ]
+}

@@ -78,7 +78,7 @@
     "benchmark_run": false,
     "implementations_retested": 0,
     "merged": 180,
-    "report": "reports/cross-project-20261222/README.md",
+    "report": "reports/README.md",
     "linux_test_compilations": {
       "amd64": 73,
       "arm64": 30

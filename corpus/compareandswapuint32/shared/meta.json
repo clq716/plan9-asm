@@ -1,0 +1,128 @@
+{
+  "group": "compareandswapuint32",
+  "logical": "compareAndSwapUint32",
+  "variants": [
+    {
+      "id": "v_7be7334b96d15977",
+      "function": "compareAndSwapUint32",
+      "go_package": "atomicbitops",
+      "projects": [
+        "ProjectClash/Clash-Legacy",
+        "gvisor/gvisor",
+        "yaklang/yaklang"
+      ],
+      "path": "corpus/compareandswapuint32/shared/upstream/linux_gvisor_and_2_more_atomicbitops",
+      "test_path": "corpus/compareandswapuint32/shared/upstream/linux_gvisor_and_2_more_atomicbitops",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/compareandswapuint32/shared/upstream/linux_gvisor_and_2_more_atomicbitops/compareAndSwapUint32_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/gvisor/pkg/atomicbitops",
+          "amd64_files": [
+            "third_party/gvisor/pkg/atomicbitops/atomicbitops_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "third_party/gvisor/pkg/atomicbitops/atomicbitops_arm64.s"
+          ]
+        },
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/atomicbitops",
+          "amd64_files": [
+            "pkg/atomicbitops/atomicbitops_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "pkg/atomicbitops/atomicbitops_arm64.s"
+          ]
+        },
+        {
+          "project": "yaklang/yaklang",
+          "commit": "8bf2ad00455e094eb01e246deadae2e6b3949bcb",
+          "package_dir": "common/lowtun/netstack/gvisor/pkg/atomicbitops",
+          "amd64_files": [
+            "common/lowtun/netstack/gvisor/pkg/atomicbitops/atomicbitops_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "common/lowtun/netstack/gvisor/pkg/atomicbitops/atomicbitops_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/compareandswapuint32/shared/arm64/gvisor_and_2_more_atomicbitops",
+      "status": "optimized",
+      "cpu": [
+        "atomics"
+      ],
+      "metadata": "corpus/compareandswapuint32/shared/arm64/gvisor_and_2_more_atomicbitops/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/compareandswapuint32/shared/arm64/gvisor_and_2_more_atomicbitops",
+        "inputs": 3
+      }
+    },
+    {
+      "id": "v_8e0953e22ee5f04f",
+      "function": "compareAndSwapUint32",
+      "go_package": "safecopy",
+      "projects": [
+        "ProjectClash/Clash-Legacy",
+        "gvisor/gvisor"
+      ],
+      "path": "corpus/compareandswapuint32/shared/upstream/linux_gvisor_and_clash_legacy_safecopy",
+      "test_path": "corpus/compareandswapuint32/shared/upstream/linux_gvisor_and_clash_legacy_safecopy",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/compareandswapuint32/shared/upstream/linux_gvisor_and_clash_legacy_safecopy/compareAndSwapUint32_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "ProjectClash/Clash-Legacy",
+          "commit": "da4952d3cac6794138835da23f293171d2593704",
+          "package_dir": "third_party/gvisor/pkg/safecopy",
+          "amd64_files": [
+            "third_party/gvisor/pkg/safecopy/atomic_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "third_party/gvisor/pkg/safecopy/atomic_arm64.s"
+          ]
+        },
+        {
+          "project": "gvisor/gvisor",
+          "commit": "694e97254a3b41dc6f8a4ba89e0e3ef12b6e7c54",
+          "package_dir": "pkg/safecopy",
+          "amd64_files": [
+            "pkg/safecopy/atomic_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "pkg/safecopy/atomic_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/compareandswapuint32/shared/arm64/gvisor_and_clash_legacy_safecopy",
+      "status": "optimized",
+      "cpu": [
+        "atomics"
+      ],
+      "metadata": "corpus/compareandswapuint32/shared/arm64/gvisor_and_clash_legacy_safecopy/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/compareandswapuint32/shared/arm64/gvisor_and_clash_legacy_safecopy",
+        "inputs": 3
+      }
+    }
+  ]
+}

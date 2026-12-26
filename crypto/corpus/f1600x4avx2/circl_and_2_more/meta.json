@@ -1,0 +1,76 @@
+{
+  "group": "f1600x4avx2",
+  "logical": "f1600x4AVX2",
+  "variants": [
+    {
+      "id": "v_be76802aaecf362e",
+      "function": "f1600x4AVX2",
+      "go_package": "keccakf1600",
+      "projects": [
+        "cloudflare/circl",
+        "cloudflare/go",
+        "podman-container-tools/buildah",
+        "qtgolang/SunnyNet"
+      ],
+      "path": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more",
+      "test_path": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more",
+      "has_upstream_arm64": null,
+      "upstream_arm64_status": "unknown",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "cloudflare/circl",
+          "commit": "31be93db4772d9482a06c44eb2ed134fdacd2a2b",
+          "package_dir": "simd/keccakf1600",
+          "amd64_files": [
+            "simd/keccakf1600/f1600x4_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/vendor/github.com/cloudflare/circl/simd/keccakf1600",
+          "amd64_files": [
+            "src/vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "podman-container-tools/buildah",
+          "commit": "a37dca7c0253646a77a3715746a66348ca4e26ba",
+          "package_dir": "vendor/github.com/cloudflare/circl/simd/keccakf1600",
+          "amd64_files": [
+            "vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        },
+        {
+          "project": "qtgolang/SunnyNet",
+          "commit": "c17568ae9e0d78fd2a9c6a13664cd9960ae94839",
+          "package_dir": "src/tlsClient/circl/simd/keccakf1600",
+          "amd64_files": [
+            "src/tlsClient/circl/simd/keccakf1600/f1600x4_amd64.s"
+          ],
+          "has_upstream_arm64": null,
+          "evidence": "unresolved"
+        }
+      ],
+      "arm64_path": "corpus/f1600x4avx2/circl_and_2_more/arm64",
+      "status": "ported",
+      "cpu": [
+        "sha3"
+      ],
+      "metadata": "corpus/f1600x4avx2/circl_and_2_more/arm64/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/f1600x4avx2/circl_and_2_more/arm64",
+        "inputs": 2
+      }
+    }
+  ]
+}

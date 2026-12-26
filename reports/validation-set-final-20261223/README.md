@@ -2,6 +2,8 @@
 
 [仓库首页](../../README.md) · [六门禁审计明细](audit.txt) · [移除清单](removed.csv) · [修复清单](fixed.csv) · [AMD64 全量结果](full-verify-amd64.json) · [ARM64 全量结果](full-verify-arm64.json)
 
+> 这是 2026-12-23 的历史报告，统计范围包含之后单列的密码学语料。当前路径、测试命令和文档结构见[语料阅读指南](../../AGENTS.md)和[证据总览](../README.md)。
+
 ## 结论
 
 **六门禁全部 PASS，验证集最终状态收口完成：**

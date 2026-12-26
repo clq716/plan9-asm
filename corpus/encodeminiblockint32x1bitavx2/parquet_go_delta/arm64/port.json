@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_70aded232cf70ddc"
+ ],
+ "core": "bitpack.pack.u32.w1.n32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Writes one little-endian uint32 whose bit i is the lowest bit of src[i] for i < 32; overwrites exactly 4 bytes at dst.",
+ "notes": "不逐位抽取：先用 SLI 把相隔 4 个的值合并到同一通道，再掩码、移位、横向相加。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/mini.c",
+   "func": "pack_1bit",
+   "sig": "func encodeMiniBlockInt32x1bitNEON(dst *byte, src *[miniBlockSize]int32)",
+   "march": "armv8.2-a",
+   "out": "encodeMiniBlockInt32x1bitNEON_arm64.s"
+  }
+ ]
+}

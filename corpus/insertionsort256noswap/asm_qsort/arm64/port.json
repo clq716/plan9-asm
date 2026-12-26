@@ -1,0 +1,23 @@
+{
+ "amd64": [
+  "v_252a0b57490ec0c1"
+ ],
+ "core": "sort.insertion.u256",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; refSort in port_test.go from segmentio/asm (MIT-0)",
+ "equality": "bit_exact",
+ "semantics": "Sorts data in place in ascending unsigned lexicographic order of the 64-bit fields (a, b, c, d), the field at the lowest address being most significant; base and swap are ignored.",
+ "notes": "每轮插入两项：先放较大的一项，再从该位置继续放较小的一项，移动次数约减半。相等的项逐位相同，所以结果与 amd64 的逐项插入一致。base 与 swap 不使用。先只比较第一个字段，相等时才比较其余字段。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "256"
+   ],
+   "out": "insertionsort256NoSwap_arm64.s"
+  }
+ ]
+}

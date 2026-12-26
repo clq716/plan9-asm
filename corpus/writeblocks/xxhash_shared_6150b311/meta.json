@@ -1,0 +1,87 @@
+{
+  "group": "writeblocks",
+  "logical": "writeBlocks",
+  "variants": [
+    {
+      "id": "v_6150b31116ba6a9b",
+      "function": "writeBlocks",
+      "go_package": "xxhash",
+      "projects": [
+        "eolinker/goku_lite",
+        "seccome/Ehoney"
+      ],
+      "path": "corpus/writeblocks/xxhash_shared_6150b311/upstream/linux_goku_lite_and_ehoney",
+      "test_path": "corpus/writeblocks/xxhash_shared_6150b311/upstream/linux_goku_lite_and_ehoney",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "eolinker/goku_lite",
+          "commit": "553e6cf2b22a981c8eb9203304aff8acee159dc2",
+          "package_dir": "pkg/mod/github.com/cespare/xxhash/v2@v2.1.1",
+          "amd64_files": [
+            "pkg/mod/github.com/cespare/xxhash/v2@v2.1.1/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "vendor/github.com/cespare/xxhash/v2",
+          "amd64_files": [
+            "vendor/github.com/cespare/xxhash/v2/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/writeblocks/xxhash_shared_6150b311/arm64/goku_lite_and_ehoney",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/writeblocks/xxhash_shared_6150b311/arm64/goku_lite_and_ehoney/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/writeblocks/xxhash_shared_6150b311/arm64/goku_lite_and_ehoney",
+        "inputs": 5
+      }
+    },
+    {
+      "id": "v_f7dd98ccc7d2b33a",
+      "function": "writeBlocks",
+      "go_package": "xxhash",
+      "projects": [
+        "Psiphon-Labs/psiphon-tunnel-core"
+      ],
+      "path": "corpus/writeblocks/xxhash_shared_6150b311/upstream/linux_psiphon_tunnel_core",
+      "test_path": "corpus/writeblocks/xxhash_shared_6150b311/upstream/linux_psiphon_tunnel_core",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "Psiphon-Labs/psiphon-tunnel-core",
+          "commit": "bdec6f5b0311d410afee50f7780391c75992e9f7",
+          "package_dir": "vendor/github.com/cespare/xxhash",
+          "amd64_files": [
+            "vendor/github.com/cespare/xxhash/xxhash_amd64.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/writeblocks/xxhash_shared_6150b311/arm64/psiphon_tunnel_core",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/writeblocks/xxhash_shared_6150b311/arm64/psiphon_tunnel_core/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/writeblocks/xxhash_shared_6150b311/arm64/psiphon_tunnel_core",
+        "inputs": 5
+      }
+    }
+  ]
+}

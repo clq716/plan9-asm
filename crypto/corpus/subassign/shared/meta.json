@@ -1,0 +1,98 @@
+{
+  "group": "subassign",
+  "logical": "subAssign",
+  "variants": [
+    {
+      "id": "v_639160b169db7084",
+      "function": "subAssign",
+      "go_package": "bls12377",
+      "projects": [
+        "celo-org/celo-blockchain"
+      ],
+      "path": "corpus/subassign/shared/upstream/linux_celo_blockchain_bls12377",
+      "test_path": "corpus/subassign/shared/upstream/linux_celo_blockchain_bls12377",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "celo-org/celo-blockchain",
+          "commit": "b1b88599dae455ccc08a1084acea6ccdcb817612",
+          "package_dir": "crypto/bls12377",
+          "amd64_files": [
+            "crypto/bls12377/arithmetic_x86.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/subassign/shared/arm64/celo_blockchain_bls12377",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/subassign/shared/arm64/celo_blockchain_bls12377/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/subassign/shared/arm64/celo_blockchain_bls12377",
+        "inputs": 2
+      }
+    },
+    {
+      "id": "v_1c2c77feef34da61",
+      "function": "subAssign",
+      "go_package": "bls12381",
+      "projects": [
+        "Consensys-inc-archive/quorum",
+        "celo-org/celo-blockchain",
+        "okx/go-wallet-sdk"
+      ],
+      "path": "corpus/subassign/shared/upstream/linux_quorum_and_go_wallet_sdk_bls12381",
+      "test_path": "corpus/subassign/shared/upstream/linux_quorum_and_go_wallet_sdk_bls12381",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
+      "upstream_arm64_path": null,
+      "origins_by_package": [
+        {
+          "project": "celo-org/celo-blockchain",
+          "commit": "b1b88599dae455ccc08a1084acea6ccdcb817612",
+          "package_dir": "crypto/bls12381",
+          "amd64_files": [
+            "crypto/bls12381/arithmetic_x86.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "Consensys-inc-archive/quorum",
+          "commit": "5ffacc482866197bd500062abfd6dca33262ac67",
+          "package_dir": "crypto/bls12381",
+          "amd64_files": [
+            "crypto/bls12381/arithmetic_x86.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        },
+        {
+          "project": "okx/go-wallet-sdk",
+          "commit": "89c5153f4669b0d81658b37bae902b62d495d574",
+          "package_dir": "crypto/go-ethereum/crypto/bls12381",
+          "amd64_files": [
+            "crypto/go-ethereum/crypto/bls12381/arithmetic_x86.s"
+          ],
+          "has_upstream_arm64": false,
+          "evidence": "amd64_only_package"
+        }
+      ],
+      "arm64_path": "corpus/subassign/shared/arm64/quorum_and_go_wallet_sdk_bls12381",
+      "status": "ported",
+      "cpu": [],
+      "metadata": "corpus/subassign/shared/arm64/quorum_and_go_wallet_sdk_bls12381/port.json",
+      "baseline": "pure_go",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/subassign/shared/arm64/quorum_and_go_wallet_sdk_bls12381",
+        "inputs": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_b5a156b9dba0376b"
+ ],
+ "core": "closure.double_ctx_i64",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Doubles the int64 at offset 8 of the closure context, stores it back and returns the new value.",
+ "notes": "上下文寄存器在 amd64 是 DX，在 arm64 是 R26，只有通过 func 值调用才有效。与 amd64 不同：结果只放在 R0，不写 ret+0(FP)。func 值按 ABIInternal 调用，调用者不为结果预留栈空间，原实现写入该处会覆盖调用者的局部变量（在 x86 上实测确认）；本移植的 TestPortFrame 检查这一点。因此末尾的 RET 写成 WORD，否则 go vet 报未写返回值。目录内另有辅助函数 asmFunTwiceClosureAddr 和 ptrToFunc，对应原目录的 support_closure_amd64.s。",
+ "survivors": {},
+ "gen": []
+}

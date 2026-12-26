@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_a4949d4d0cbe3958"
+ ],
+ "functions": [
+  "addrOfInitStubProcess"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "只把一个符号的地址写入返回值，已是最短序列。",
+ "source": "corpus/addrofinitstubprocess/gvisor_systrap/upstream"
+}

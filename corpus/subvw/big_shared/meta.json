@@ -1,0 +1,134 @@
+{
+  "group": "subvw",
+  "logical": "subVW",
+  "variants": [
+    {
+      "id": "v_349672f1929110f6",
+      "function": "subVW",
+      "go_package": "big",
+      "projects": [
+        "mit-pdos/biscuit"
+      ],
+      "path": "corpus/subvw/big_shared/upstream/linux_biscuit",
+      "test_path": "corpus/subvw/big_shared/upstream/linux_biscuit",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/subvw/big_shared/upstream/linux_biscuit/subVW_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "mit-pdos/biscuit",
+          "commit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "package_dir": "src/math/big",
+          "amd64_files": [
+            "src/math/big/arith_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/math/big/arith_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/subvw/big_shared/arm64/biscuit",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/subvw/big_shared/arm64/biscuit/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/subvw/big_shared/arm64/biscuit",
+        "inputs": 8
+      }
+    },
+    {
+      "id": "v_75ebb2cc858d898f",
+      "function": "subVW",
+      "go_package": "big",
+      "projects": [
+        "cloudflare/go",
+        "seccome/Ehoney"
+      ],
+      "path": "corpus/subvw/big_shared/upstream/linux_cloudflare_go",
+      "test_path": "corpus/subvw/big_shared/upstream/linux_cloudflare_go",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/subvw/big_shared/upstream/linux_cloudflare_go/subVW_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "cloudflare/go",
+          "commit": "37bc41c6ff79507200a315b72834fce6ca427a7e",
+          "package_dir": "src/math/big",
+          "amd64_files": [
+            "src/math/big/arith_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/math/big/arith_arm64.s"
+          ]
+        },
+        {
+          "project": "seccome/Ehoney",
+          "commit": "3712e644d326466a7d64b1dec937064c6f7db8d7",
+          "package_dir": "tool/go/src/math/big",
+          "amd64_files": [
+            "tool/go/src/math/big/arith_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "tool/go/src/math/big/arith_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/subvw/big_shared/arm64/cloudflare_go",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/subvw/big_shared/arm64/cloudflare_go/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/subvw/big_shared/arm64/cloudflare_go",
+        "inputs": 8
+      }
+    },
+    {
+      "id": "v_5b37b99e27bb5ba3",
+      "function": "subVW",
+      "go_package": "big",
+      "projects": [
+        "zboya/golang_runtime_reading"
+      ],
+      "path": "corpus/subvw/big_shared/upstream/linux_golang_runtime_reading",
+      "test_path": "corpus/subvw/big_shared/upstream/linux_golang_runtime_reading",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/subvw/big_shared/upstream/linux_golang_runtime_reading/subVW_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "zboya/golang_runtime_reading",
+          "commit": "1bdcdcc6333543e757cb4e555c11285cfaceae0d",
+          "package_dir": "src/math/big",
+          "amd64_files": [
+            "src/math/big/arith_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/math/big/arith_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/subvw/big_shared/arm64/golang_runtime_reading",
+      "status": "optimized",
+      "cpu": [],
+      "metadata": "corpus/subvw/big_shared/arm64/golang_runtime_reading/opt.json",
+      "baseline": "official_arm64",
+      "benchmark": {
+        "path": "results.csv",
+        "directory": "corpus/subvw/big_shared/arm64/golang_runtime_reading",
+        "inputs": 8
+      }
+    }
+  ]
+}

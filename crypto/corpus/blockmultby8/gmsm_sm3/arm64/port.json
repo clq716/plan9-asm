@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_3ed8c2ac98a75620"
+ ],
+ "core": "sm3.blocks_x8",
+ "route": "crypto",
+ "cpu": [
+  "sm3"
+ ],
+ "source": "written for this port; the plain Go baseline in ref_test.go is from emmansun/gmsm (MIT)",
+ "equality": "bit_exact",
+ "semantics": "Hashes eight independent streams in parallel: lane i compresses blocks*64 bytes at p[i] into the state dig[i]; the scratch buffer is overwritten, the pointer tables are not. blocks <= 0 changes nothing.",
+ "notes": "需要 CPU 支持 SM3 指令，函数内不做检测。前提差异：amd64 要求 blocks 至少为 1（为 0 时循环不会结束），arm64 版 blocks 不大于 0 时直接返回，由 TestPortNone 单独测试；buffer 仍按 amd64 的 2432 字节使用，内部按 64 字节对齐。前四路用 NEON 一起算，后四路用 SM3 指令、每次两路，两部分指令交错执行。前四路的速度受依赖链限制，执行单元没有用满，后四路正好用上空闲的部分，所以比八路全用 NEON 或全用 SM3 指令都快。920B 上每路 16 块实测约 6890 ns。指令顺序和寄存器由 csrc/gen.py 与 csrc/sched.py 生成。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "blockMultBy8_arm64.s"
+  }
+ ]
+}

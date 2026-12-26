@@ -1,0 +1,40 @@
+{
+  "group": "timer_create",
+  "logical": "timer_create",
+  "variants": [
+    {
+      "id": "v_3ee48e5b5d888bea",
+      "function": "timer_create",
+      "go_package": "runtime",
+      "projects": [
+        "golang/go"
+      ],
+      "path": "corpus/timer_create/golang_go/upstream/linux_golang_go",
+      "test_path": "corpus/timer_create/golang_go/upstream/linux_golang_go/isolated",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/timer_create/golang_go/upstream/linux_golang_go/timer_create_arm64.s",
+      "origins_by_package": [
+        {
+          "project": "golang/go",
+          "commit": "1192fc9be83423b42cc25e60aa37fda88d95521a",
+          "package_dir": "src/runtime",
+          "amd64_files": [
+            "src/runtime/sys_linux_amd64.s"
+          ],
+          "has_upstream_arm64": true,
+          "evidence": "paired",
+          "arm64_files": [
+            "src/runtime/sys_linux_arm64.s"
+          ]
+        }
+      ],
+      "arm64_path": "corpus/timer_create/golang_go/arm64",
+      "status": "retained",
+      "cpu": [],
+      "metadata": "corpus/timer_create/golang_go/arm64/opt.json",
+      "baseline": null,
+      "benchmark": null
+    }
+  ]
+}
