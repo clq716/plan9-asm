@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_bd834081c95d668a"
+ ],
+ "core": "fp6x64.neg_raw",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port from the definition of the operation modulo p; the original (go-ethereum crypto/bls12381, LGPL-3.0) was not translated",
+ "equality": "bit_exact",
+ "semantics": "c = p - a as a plain 384-bit subtraction (p = BLS12-377 base-field modulus); writes 48 bytes at c.",
+ "notes": "对任意 384 位输入与 amd64 逐位一致；a=0 返回 p 而不是 0，与 amd64 相同，由调用方处理。",
+ "survivors": {},
+ "gen": []
+}

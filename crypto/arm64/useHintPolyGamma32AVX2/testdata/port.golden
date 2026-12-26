@@ -1,0 +1,5 @@
+# group, cases, input digest, output digest; recorded from the original assembly on amd64
+edges	96	a074ceefb229ea92	d08e81716dafe36d
+mixed edges	48	f0350b1f32998e29	070eccb77c1f6c79
+random	48	d17c440d34d6929c	c705024af5f59c1d
+single	256	6af0e43cec61f38f	faab21f78a5f5765

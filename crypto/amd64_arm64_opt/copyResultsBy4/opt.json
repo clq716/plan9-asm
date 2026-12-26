@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_90ab41fd677ea08f"
+ ],
+ "functions": [
+  "copyResultsBy4"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "官方只有两次 4 寄存器读、8 次 REV32、两次 4 寄存器写，实测 4.71 ns（约 13.7 周期，调用本身约占 7 周期）；128 字节存储的下限约 4.3 周期，改用 8 条 str q 的候选为 4.53 ns，只快 4%，不到 5%。",
+ "source": "amd64_arm64/copyResultsBy4"
+}

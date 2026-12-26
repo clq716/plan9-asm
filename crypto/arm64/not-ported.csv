@@ -1,0 +1,9 @@
+﻿实现 ID,函数,目录,来源项目,运算,不移植原因
+v_0324c1488f7d10ec,cpuidAmd64,amd64/cpuidAmd64/linux_codeclass,Golangltd/codeclass、Psiphon-Labs/psiphon-tunnel-core,cpu.cpuid,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
+v_8f8ae528a33833f6,hasAESNI,amd64/hasAESNI,honeytrap/honeytrap、mit-pdos/biscuit、zboya/golang_runtime_reading,cpu.has_aes,CPUID 只有 x86 有；arm64 的 CPU 特性从 HWCAP 或 ID_AA64* 寄存器取得（golang.org/x/sys/cpu、internal/cpu）。
+v_4c346a4ee9c506fd,hasGCMAsm,amd64/hasGCMAsm,mit-pdos/biscuit、zboya/golang_runtime_reading,cpu.has_aes_pclmul,执行 CPUID 并检查 ECX 的第 25 和第 1 位；arm64 上对应的是运行时读取的 HWCAP AES 和 PMULL 标志。
+v_78152e9b35ca8d92,supportSSE4,amd64/supportSSE4,BytomDAO/bytom、Golangltd/codeclass,cpu.has_sse41,检测 x86 的 CPUID 特性位；arm64 一定有 NEON，SVE 由 HWCAP 报告。
+v_8737a65dccdf0a84,supportSSSE3,amd64/supportSSSE3,BytomDAO/bytom、Golangltd/codeclass,cpu.has_ssse3,检测 x86 的 CPUID 特性位，arm64 不需要对应的函数。
+v_d15f18adbe50799f,supportsCPUID,amd64/supportsCPUID,decred/dcrd,cpu.supports_cpuid,EFLAGS.ID 位和 CPUID 只有 x86 有。
+v_0cce7f94fc44d1be,supportsSSE4,amd64/supportsSSE4,BytomDAO/bytom、Golangltd/codeclass,cpu.has_sse41,检测 x86 的 CPUID 特性位；arm64 一定有 NEON，SVE 由 HWCAP 报告。
+v_f649eae82c68993c,xgetbv,amd64/xgetbv/linux_dcrd_compress,decred/dcrd,cpu.xgetbv,读取 x86 的扩展控制寄存器，判断系统保存哪些向量状态；arm64 上 HWCAP 已经包含这个信息。

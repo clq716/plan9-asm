@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_ecb36c4d506b30c4"
+ ],
+ "core": "limbs.cswap",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), whose Go code is the benchmark reference",
+ "equality": "bit_exact",
+ "semantics": "If choice == 1 exchange 7 limbs of x and y; choice == 0 leaves both; constant time, always writes both buffers.",
+ "notes": "choice 只允许 0 和 1。其他值在上游约定中未定义；本版与 amd64 一样用 -choice 作掩码，由 TestPortMask 检查。",
+ "survivors": {},
+ "gen": []
+}

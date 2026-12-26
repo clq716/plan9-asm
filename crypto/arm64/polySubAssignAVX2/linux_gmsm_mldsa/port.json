@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_8415be79c3a96c54"
+ ],
+ "core": "mldsa.poly.sub_reduce.u32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "dst[i]=(dst[i]-src[i]) mod q, 256 uint32, output in [0,q).",
+ "notes": "输入须在 [0,q)。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/sub.c",
+   "func": "sub",
+   "sig": "func polySubAssignNEON(dst, src *fieldElement)",
+   "march": "armv8.2-a",
+   "out": "polySubAssignNEON_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_1beb104bc7ef1318"
+ ],
+ "core": "kyber.barrett_reduce.i16",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; refValue in port_test.go from cloudflare/circl (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "x-((20159*x)>>26)*3329 for 256 int16; output in [0,q].",
+ "notes": "结果在 [0,q]，负的 q 的倍数得到 q 而不是 0，与原版相同。测试穷举全部 65536 个输入。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/barrettReduce.c",
+   "func": "barrettReduce_neon",
+   "sig": "func barrettReduceNEON(p *[256]int16)",
+   "march": "armv8.2-a",
+   "out": "barrettReduceNEON_arm64.s"
+  }
+ ]
+}

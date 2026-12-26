@@ -23,8 +23,8 @@
 
 ## 实际复测
 
-- [RaceUncheckedAtomicCompareAndSwapUintptr](../../amd64_arm64/RaceUncheckedAtomicCompareAndSwapUintptr/) 采用原代码、CGO 和 `-race`，功能通过，基准为 8.420 ns/op。此值包含竞态检测开销。上次的环境错误没有重现。
+- [RaceUncheckedAtomicCompareAndSwapUintptr](../../upstream/amd64_arm64/RaceUncheckedAtomicCompareAndSwapUintptr/) 采用原代码、CGO 和 `-race`，功能通过，基准为 8.420 ns/op。此值包含竞态检测开销。上次的环境错误没有重现。
 - 10 个包中的 17 个实现原样构建仍报 `misplaced //go:build comment`。在远程临时副本上把被包含汇编的构建条件移到入口文件顶部，未改指令。全部 17 个实现均通过功能测试并产出基准。原件中的构建问题仍在。
-- [Find](../../amd64/Find/) 和 [SumVec](../../amd64/SumVec/) 保留首轮功能失败结论，本次未重跑。前者在索引等于切片长度时仍读取下一个元素，后者使用浮点加法处理 int32。两项已有计时不应用于性能比较。
+- Find 和 SumVec 保留首轮功能失败结论，本次未重跑。前者在索引等于切片长度时仍读取下一个元素，后者使用浮点加法处理 int32。两项已有计时不应用于性能比较。
 - 复测核对了 94 份输入文件和上次的临时调整清单。使用非特权用户、Go 1.26.10、离线独立缓存，基准固定逻辑 CPU 3，GOMAXPROCS 为 1，每项 300 ms，采样一次。873 行基准包括首轮 853 行、上次 ARM64 复测 2 行和本次 AMD64 补测 18 行。未设置性能门槛。
 - 原始日志按包编号记录命令、退出码和输出。original 为原始输入，tags 为临时调整。测试前后 /dev/null 均为同一字符设备。两端临时工作目录均已清理，shanghai 上次留存目录回收约 340 MiB。未对上次设备异常的根因作推断。

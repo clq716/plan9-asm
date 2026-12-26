@@ -1,0 +1,6 @@
+// +build amd64,!generic arm64,!generic
+
+package bn256
+
+//go:noescape
+func gfpMul(c, a, b *gfP)

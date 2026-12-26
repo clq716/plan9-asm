@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Create, verify and measure the arm64 ports in this directory.
 
-  port.py show  amd64/<dir>          what has to be ported: assembly, declarations, classification, siblings
-  port.py new   amd64/<dir>          create the port directory with declarations and test skeletons
+  port.py show  upstream/amd64/<dir> what has to be ported: assembly, declarations, classification, siblings
+  port.py new   upstream/amd64/<dir> create the port directory with declarations and test skeletons
   port.py clone <port> <port> [a=b]  copy a finished port to a sibling directory, renaming identifiers
   port.py gen   <port>               regenerate the .s files listed under "gen" in port.json
   port.py dis   <port>               disassembly of the port
@@ -37,6 +37,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 REPO = ROOT.parent
+UPSTREAM = REPO / "upstream"
 STATE = Path(os.environ.get("PORT_STATE") or TOOLS / ".state")
 MODULE = "plan9asm/arm64"
 
@@ -59,7 +60,7 @@ def index():
     global _index
     if _index is None:
         _index = {}
-        for v in json.load(open(REPO / "index.json"))["variants"]:
+        for v in json.load(open(UPSTREAM / "index.json"))["variants"]:
             if v["category"] == "amd64":
                 _index.setdefault(v["test_path"], []).append(v)
     return _index
@@ -69,7 +70,7 @@ def port_dir(test_path):
     """Name of the port directory; leading underscores would hide it from the go tool."""
     parts = [p for p in test_path.split("/")[1:] if p != "isolated"]
     out = "/".join(p.lstrip("_") for p in parts)
-    if out != "/".join(parts) and (REPO / "amd64" / out).exists():
+    if out != "/".join(parts) and (UPSTREAM / "amd64" / out).exists():
         out = "/".join("x" + p if p.startswith("_") else p for p in parts)
     # The go command refuses two import paths in one build that differ only in case.
     return {"lfence": "lfence/linux_atmanos"}.get(out, out)
@@ -83,24 +84,22 @@ def amd64_dir(port):
 
 
 def norm(arg):
-    """Accept amd64/<dir>, arm64/<dir>, <dir> or a path and return the port directory name."""
-    a = arg.rstrip("/")
-    if a.startswith(".") and Path(a).resolve().is_relative_to(ROOT):
+    """Accept an upstream path, a port path, or a name relative to either tree."""
+    a = os.path.normpath(arg)
+    if a.startswith("../"):
         a = str(Path(a).resolve())
-    for base in (str(ROOT) + "/", str(REPO) + "/", "./"):
-        if a.startswith(base):
-            a = a[len(base):]
-    if a.startswith("arm64/"):
-        a = a[6:]
-    if a.startswith("amd64/"):
-        if a not in index():
-            c = [t for t in index() if t.startswith(a + "/")]
-            if len(c) != 1:
-                die(f"{arg}: " + ("choose one of " + " ".join(c) if c else "not in the index"))
-            a = c[0]
-        return port_dir(a)
-    amd64_dir(a)
-    return a
+    for base in (str(REPO) + "/", "upstream/", "arm64/"):
+        a = a.removeprefix(base)
+    if a.startswith("_"):
+        a = "amd64/" + a  # port_dir strips leading underscores.
+    original = a.startswith("amd64/")
+    paths = index() if original else {port_dir(t) for t in index()}
+    if a not in paths:
+        matches = sorted(t for t in paths if t.startswith(a + "/"))
+        if len(matches) != 1:
+            die(f"{arg}: " + ("choose one of " + " ".join(matches) if matches else "not in the index"))
+        a = matches[0]
+    return port_dir(a) if original else a
 
 
 def classification():
@@ -126,7 +125,7 @@ def cmd_show(a):
         port = norm(arg)
         t = amd64_dir(port)
         vs = index()[t]
-        print(f"=== {t} -> arm64/{port}" + (" (exists)" if (ROOT / port / "port.json").exists() else ""))
+        print(f"=== upstream/{t} -> arm64/{port}" + (" (exists)" if (ROOT / port / "port.json").exists() else ""))
         for v in vs:
             r = cls.get(v["variant"], {})
             print(f"* {v['variant']} {v['function']} isa={v['isa'] or '-'} tag={v['tag'] or '-'} instructions={v['amd64_instructions']} projects={','.join(v['projects'])[:150]}")
@@ -138,7 +137,7 @@ def cmd_show(a):
                       if x["variant"] in cls and cls[x["variant"]]["core"] in core and x["test_path"] != t})
         if sib:
             print("same core elsewhere: " + "; ".join(f"{p} [{g}]{' DONE' if (STATE / 'results' / (slug(p) + '.json')).exists() else ''}" for p, g in sib[:25]))
-        d = REPO / t
+        d = UPSTREAM / t
         files = sorted(p for p in d.rglob("*") if p.is_file())
         print("files: " + " ".join(str(p.relative_to(d)) for p in files))
         if a.brief:
@@ -147,7 +146,7 @@ def cmd_show(a):
             if p.suffix == ".go" and not p.name.endswith("_test.go") and p.name not in ("features.go", "case.go", "fixture_amd64.go"):
                 cat(p, 160)
         for v in vs:
-            for g in [d / v["files"]["amd64"]["file"], REPO / v["path"] / v["files"]["amd64"]["file"]]:
+            for g in [d / v["files"]["amd64"]["file"], UPSTREAM / v["path"] / v["files"]["amd64"]["file"]]:
                 if g.exists():
                     cat(g, a.lines)
                     break
@@ -156,7 +155,7 @@ def cmd_show(a):
 # ---------------------------------------------------------------- scaffolding
 
 def go_package(t):
-    for p in sorted((REPO / t).glob("*.go")):
+    for p in sorted((UPSTREAM / t).glob("*.go")):
         m = re.search(r"^package (\w+)", p.read_text(errors="replace"), re.M)
         if m and not m[1].endswith("_test"):
             return m[1]
@@ -203,11 +202,11 @@ def cmd_new(a):
         (d / "port.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
 
         # Declarations: the original package without its tests, and what only its tests declare.
-        go_files = sorted((REPO / t).glob("*.go"))
+        go_files = sorted((UPSTREAM / t).glob("*.go"))
         decls = [x for x in declarations(go_files) if Path(x["File"]).name not in ("features.go", "fixture_amd64.go")]
         main = [x for x in decls if not x["File"].endswith("_test.go")]
         tests = [x for x in decls if x["File"].endswith("_test.go")]
-        asm = "".join(p.read_text(errors="replace") for p in (REPO / t).rglob("*") if p.suffix in (".s", ".h"))
+        asm = "".join(p.read_text(errors="replace") for p in (UPSTREAM / t).rglob("*") if p.suffix in (".s", ".h"))
         fns = [v["function"] for v in vs]
         sigs = {n: x for x in main if x["Kind"] == "asm" for n in x["Names"]}
         used = set(re.findall(r"·(\w+)", asm)) | {u for x in main if x["Names"] and x["Names"][0] in fns for u in x["Uses"]}
@@ -429,10 +428,10 @@ def amd64_files(port):
     d = "src/pkg" + t[len(group):]
     out = port_files("internal/golden")
     # the whole group becomes part of this module, so imports of packages in the original modules change their names
-    modules = {re.search(r"^module\s+(\S+)", m.read_text(), re.M)[1]: "/".join([MODULE, "pkg", *m.parent.relative_to(REPO / group).parts]) for m in (REPO / group).rglob("go.mod")}
-    for f in (REPO / group).rglob("*"):
-        rel = f.relative_to(REPO / group)
-        if f.is_file() and f.name not in ("go.mod", "README.md") and "testdata" not in rel.parts and not (f.parent == REPO / t and f.name.endswith("_test.go")):
+    modules = {re.search(r"^module\s+(\S+)", m.read_text(), re.M)[1]: "/".join([MODULE, "pkg", *m.parent.relative_to(UPSTREAM / group).parts]) for m in (UPSTREAM / group).rglob("go.mod")}
+    for f in (UPSTREAM / group).rglob("*"):
+        rel = f.relative_to(UPSTREAM / group)
+        if f.is_file() and f.name not in ("go.mod", "README.md") and "testdata" not in rel.parts and not (f.parent == UPSTREAM / t and f.name.endswith("_test.go")):
             out[f"src/pkg/{rel}"] = f
             if f.suffix == ".go" and any(f'"{m}/' in f.read_text() for m in modules):
                 text = f.read_text()
@@ -559,7 +558,7 @@ def cover(port, again=False):
         if c.get("tests") == tests:
             return c
     static = set()  # functions declared with <>
-    for p in (REPO / "/".join(amd64_dir(port).split("/")[:2])).rglob("*.[sh]"):
+    for p in (UPSTREAM / "/".join(amd64_dir(port).split("/")[:2])).rglob("*.[sh]"):
         static |= {m.split("·")[-1] for m in re.findall(r"^TEXT\s+([^\s(<]*)<>", p.read_text(errors="replace"), re.M)}
     out = remote("x86", port, {"cover": {"static": sorted(static), "workers": 3}})
     if out["build"]:

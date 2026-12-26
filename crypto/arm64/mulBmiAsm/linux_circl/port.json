@@ -1,0 +1,23 @@
+{
+ "amd64": [
+  "v_0e65b98315895052"
+ ],
+ "core": "fp511.montmul_lazy",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), the Go reference in port_test.go is written for this port",
+ "equality": "bit_exact",
+ "semantics": "r = x*y*2^-512 mod p for the CSIDH-512 prime, result in [0,2p); writes 64 bytes.",
+ "notes": "汇编由 csrc/gen.py 生成。前提：y < 2^512-p（中间值只有 8 个字，amd64 相同）；x 可为任意值。结果不做最后一次减法，与 amd64 逐位相同。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "mulAsm"
+   ],
+   "out": "mulAsm_arm64.s"
+  }
+ ]
+}

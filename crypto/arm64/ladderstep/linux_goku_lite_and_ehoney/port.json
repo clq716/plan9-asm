@@ -1,0 +1,23 @@
+{
+ "amd64": [
+  "v_edab530f99197bd3"
+ ],
+ "core": "fp25519_5x51.ladder_step",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py, shared with feMul, feSquare, mul and square); operation order, 2p bias and carry order from SUPERCOP amd64-51 as translated in golang.org/x/crypto/curve25519 (public domain / BSD-3-Clause); generic_test.go and arithmetic and carry order in csrc/gen.py from golang/go (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "One combined Montgomery ladder step on x1,x2,z2,x3,z3 (25 limbs at one pointer): doubling of (x2,z2) and differential addition into (x3,z3), modulo 2^255-19.",
+ "notes": "汇编由 csrc/gen.py 生成：每个域运算从内存（工作区或 160 字节帧中的 T6..T9）读取输入、结果写回内存，列表调度器让相邻两个运算重叠并分配寄存器。乘法、平方的列和项序不影响结果，进位顺序（先同时、再从 limb 0 依次）、减法加 2p、乘 121666*2^13 后取低字>>13 与高字，均与 amd64 逐位相同。基准中的 go 由标准库的 feMulGeneric/feSquareGeneric 组成，进位方式不同但计算量相同。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "ladderstep"
+   ],
+   "out": "ladderstep_arm64.s"
+  }
+ ]
+}

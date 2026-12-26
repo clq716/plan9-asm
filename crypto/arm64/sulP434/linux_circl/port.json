@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_4f4d9207fb02087a"
+ ],
+ "core": "limbs.sub_add_hi",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), whose Go code is the benchmark reference",
+ "equality": "bit_exact",
+ "semantics": "z = x-y on 14 limbs; if it borrowed add p to the upper 7 limbs (adds p*2^448); writes 112 bytes at z.",
+ "notes": "依赖前一次结果的连续调用与纯 Go 相当（7.8 对 7.9 ns），互不依赖的连续调用略慢（7.7 对 7.3 ns）：函数很短，汇编不能内联，一次调用的开销约 2.5 ns。",
+ "survivors": {},
+ "gen": []
+}

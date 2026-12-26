@@ -1,0 +1,159 @@
+// Extracted from minio/highwayhash. Only initialization and update are retained as a reference.
+// Copyright (c) 2017 Minio Inc. All rights reserved.
+// Use of this source code is governed by a license that can be
+// found in the LICENSE file.
+
+package highwayhash
+
+import (
+	"encoding/binary"
+)
+
+const (
+	v0   = 0
+	v1   = 4
+	mul0 = 8
+	mul1 = 12
+)
+
+var (
+	init0 = [4]uint64{0xdbe6d5d5fe4cce2f, 0xa4093822299f31d0, 0x13198a2e03707344, 0x243f6a8885a308d3}
+	init1 = [4]uint64{0x3bd39e10cb0ef593, 0xc0acf169b5f18a8c, 0xbe5466cf34e90c6c, 0x452821e638d01377}
+)
+
+func initializeGeneric(state *[16]uint64, k []byte) {
+	var key [4]uint64
+
+	key[0] = binary.LittleEndian.Uint64(k[0:])
+	key[1] = binary.LittleEndian.Uint64(k[8:])
+	key[2] = binary.LittleEndian.Uint64(k[16:])
+	key[3] = binary.LittleEndian.Uint64(k[24:])
+
+	copy(state[mul0:], init0[:])
+	copy(state[mul1:], init1[:])
+
+	for i, k := range key {
+		state[v0+i] = init0[i] ^ k
+	}
+
+	key[0] = key[0]>>32 | key[0]<<32
+	key[1] = key[1]>>32 | key[1]<<32
+	key[2] = key[2]>>32 | key[2]<<32
+	key[3] = key[3]>>32 | key[3]<<32
+
+	for i, k := range key {
+		state[v1+i] = init1[i] ^ k
+	}
+}
+
+func updateGeneric(state *[16]uint64, msg []byte) {
+	for len(msg) >= 32 {
+		m := msg[:32]
+
+		// add message + mul0
+		// Interleave operations to hide multiplication
+		state[v1+0] += binary.LittleEndian.Uint64(m) + state[mul0+0]
+		state[mul0+0] ^= uint64(uint32(state[v1+0])) * (state[v0+0] >> 32)
+		state[v0+0] += state[mul1+0]
+		state[mul1+0] ^= uint64(uint32(state[v0+0])) * (state[v1+0] >> 32)
+
+		state[v1+1] += binary.LittleEndian.Uint64(m[8:]) + state[mul0+1]
+		state[mul0+1] ^= uint64(uint32(state[v1+1])) * (state[v0+1] >> 32)
+		state[v0+1] += state[mul1+1]
+		state[mul1+1] ^= uint64(uint32(state[v0+1])) * (state[v1+1] >> 32)
+
+		state[v1+2] += binary.LittleEndian.Uint64(m[16:]) + state[mul0+2]
+		state[mul0+2] ^= uint64(uint32(state[v1+2])) * (state[v0+2] >> 32)
+		state[v0+2] += state[mul1+2]
+		state[mul1+2] ^= uint64(uint32(state[v0+2])) * (state[v1+2] >> 32)
+
+		state[v1+3] += binary.LittleEndian.Uint64(m[24:]) + state[mul0+3]
+		state[mul0+3] ^= uint64(uint32(state[v1+3])) * (state[v0+3] >> 32)
+		state[v0+3] += state[mul1+3]
+		state[mul1+3] ^= uint64(uint32(state[v0+3])) * (state[v1+3] >> 32)
+
+		// inlined: zipperMerge(state[v1+0], state[v1+1], &state[v0+0], &state[v0+1])
+		{
+			val0 := state[v1+0]
+			val1 := state[v1+1]
+			res := val0 & (0xff << (2 * 8))
+			res2 := (val0 & (0xff << (7 * 8))) + (val1 & (0xff << (2 * 8)))
+			res += (val1 & (0xff << (7 * 8))) >> 8
+			res2 += (val0 & (0xff << (6 * 8))) >> 8
+			res += ((val0 & (0xff << (5 * 8))) + (val1 & (0xff << (6 * 8)))) >> 16
+			res2 += (val1 & (0xff << (5 * 8))) >> 16
+			res += ((val0 & (0xff << (3 * 8))) + (val1 & (0xff << (4 * 8)))) >> 24
+			res2 += ((val1 & (0xff << (3 * 8))) + (val0 & (0xff << (4 * 8)))) >> 24
+			res += (val0 & (0xff << (1 * 8))) << 32
+			res2 += (val1 & 0xff) << 48
+			res += val0 << 56
+			res2 += (val1 & (0xff << (1 * 8))) << 24
+
+			state[v0+0] += res
+			state[v0+1] += res2
+		}
+		// zipperMerge(state[v1+2], state[v1+3], &state[v0+2], &state[v0+3])
+		{
+			val0 := state[v1+2]
+			val1 := state[v1+3]
+			res := val0 & (0xff << (2 * 8))
+			res2 := (val0 & (0xff << (7 * 8))) + (val1 & (0xff << (2 * 8)))
+			res += (val1 & (0xff << (7 * 8))) >> 8
+			res2 += (val0 & (0xff << (6 * 8))) >> 8
+			res += ((val0 & (0xff << (5 * 8))) + (val1 & (0xff << (6 * 8)))) >> 16
+			res2 += (val1 & (0xff << (5 * 8))) >> 16
+			res += ((val0 & (0xff << (3 * 8))) + (val1 & (0xff << (4 * 8)))) >> 24
+			res2 += ((val1 & (0xff << (3 * 8))) + (val0 & (0xff << (4 * 8)))) >> 24
+			res += (val0 & (0xff << (1 * 8))) << 32
+			res2 += (val1 & 0xff) << 48
+			res += val0 << 56
+			res2 += (val1 & (0xff << (1 * 8))) << 24
+
+			state[v0+2] += res
+			state[v0+3] += res2
+		}
+
+		// inlined: zipperMerge(state[v0+0], state[v0+1], &state[v1+0], &state[v1+1])
+		{
+			val0 := state[v0+0]
+			val1 := state[v0+1]
+			res := val0 & (0xff << (2 * 8))
+			res2 := (val0 & (0xff << (7 * 8))) + (val1 & (0xff << (2 * 8)))
+			res += (val1 & (0xff << (7 * 8))) >> 8
+			res2 += (val0 & (0xff << (6 * 8))) >> 8
+			res += ((val0 & (0xff << (5 * 8))) + (val1 & (0xff << (6 * 8)))) >> 16
+			res2 += (val1 & (0xff << (5 * 8))) >> 16
+			res += ((val0 & (0xff << (3 * 8))) + (val1 & (0xff << (4 * 8)))) >> 24
+			res2 += ((val1 & (0xff << (3 * 8))) + (val0 & (0xff << (4 * 8)))) >> 24
+			res += (val0 & (0xff << (1 * 8))) << 32
+			res2 += (val1 & 0xff) << 48
+			res += val0 << 56
+			res2 += (val1 & (0xff << (1 * 8))) << 24
+
+			state[v1+0] += res
+			state[v1+1] += res2
+		}
+
+		//inlined: zipperMerge(state[v0+2], state[v0+3], &state[v1+2], &state[v1+3])
+		{
+			val0 := state[v0+2]
+			val1 := state[v0+3]
+			res := val0 & (0xff << (2 * 8))
+			res2 := (val0 & (0xff << (7 * 8))) + (val1 & (0xff << (2 * 8)))
+			res += (val1 & (0xff << (7 * 8))) >> 8
+			res2 += (val0 & (0xff << (6 * 8))) >> 8
+			res += ((val0 & (0xff << (5 * 8))) + (val1 & (0xff << (6 * 8)))) >> 16
+			res2 += (val1 & (0xff << (5 * 8))) >> 16
+			res += ((val0 & (0xff << (3 * 8))) + (val1 & (0xff << (4 * 8)))) >> 24
+			res2 += ((val1 & (0xff << (3 * 8))) + (val0 & (0xff << (4 * 8)))) >> 24
+			res += (val0 & (0xff << (1 * 8))) << 32
+			res2 += (val1 & 0xff) << 48
+			res += val0 << 56
+			res2 += (val1 & (0xff << (1 * 8))) << 24
+
+			state[v1+2] += res
+			state[v1+3] += res2
+		}
+		msg = msg[32:]
+	}
+}

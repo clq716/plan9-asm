@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_60769a9ed53f24b9"
+ ],
+ "core": "poly.add.wrap.u32.n256",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; refOp in port_test.go from cloudflare/circl (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "p[i]=a[i]+b[i] for 256 uint32, wrapping.",
+ "notes": "溢出时按 2^32 回绕，与原版相同；p 可与 a、b 重叠，只要起点不在它们之后。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/add.c",
+   "func": "add_neon",
+   "sig": "func addNEON(p *[256]uint32, a *[256]uint32, b *[256]uint32)",
+   "march": "armv8.2-a",
+   "out": "addNEON_arm64.s"
+  }
+ ]
+}

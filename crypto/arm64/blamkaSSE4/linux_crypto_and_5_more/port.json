@@ -1,0 +1,24 @@
+{
+ "amd64": [
+  "v_9bef046efc77787f"
+ ],
+ "core": "argon2.blamka_block",
+ "route": "neon",
+ "cpu": [
+  "sha3"
+ ],
+ "source": "written for this port; refGeneric and refBlamkaGeneric in port_test.go from golang/crypto (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Applies the Argon2 BlaMka permutation in place to one 1024-byte block: 8 row rounds over 16 consecutive words, then 8 column rounds over words i, i+1, i+16, i+17, ...",
+ "notes": "每半轮的 8 个独立置换里，5 个放在 NEON 寄存器同时算，另外 3 个用通用寄存器依次算，两组指令交错执行，互不争抢运算单元。指令顺序、寄存器分配和暂存由 csrc/gen.py 生成；中间值只暂存到这个块自己的 1024 字节内，不用栈。需要 SHA3 扩展（XAR 指令）。920B 实测每块约 145 ns（约 420 周期）；只用通用寄存器或只用 NEON 都更慢。原测试注释说汇编可能写到块外，实际 amd64 和 arm64 版都只读写 1024 字节，测试把块贴着不可访问页放置。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py"
+   ],
+   "out": "blamkaNEON_arm64.s"
+  }
+ ]
+}

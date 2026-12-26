@@ -1,0 +1,80 @@
+{
+  "directory": "amd64/ladderstep",
+  "implementations": [
+    {
+      "implementation_id": "v_f28c44f09a8f8c0c",
+      "arch": "amd64",
+      "version_path": "amd64/ladderstep/linux_codeclass_and_2_more",
+      "symbol": "ladderstep",
+      "signature": "func(*[5][5]uint64)()",
+      "source": {
+        "projects": "BytomDAO/bytom | Golangltd/codeclass | kubernetes-retired/contrib | mit-pdos/biscuit | zboya/golang_runtime_reading",
+        "commits": {
+          "BytomDAO/bytom": "bbcba3df60758d507405c00a2e85a2b337da092f",
+          "Golangltd/codeclass": "77a558381c761319af7dd715b8720e158141b95e",
+          "kubernetes-retired/contrib": "89f6948e24578fed2a90a87871b2263729f90ac3",
+          "mit-pdos/biscuit": "70d8496d1d31ec332f09200184229b743d433d45",
+          "zboya/golang_runtime_reading": "1bdcdcc6333543e757cb4e555c11285cfaceae0d"
+        },
+        "upstream_files": [
+          "interface{}/src/golang.org/x/crypto/curve25519/ladderstep_amd64.s",
+          "lib/golang.org/x/crypto/curve25519/ladderstep_amd64.s",
+          "rescheduler/vendor/golang.org/x/crypto/curve25519/ladderstep_amd64.s",
+          "src/vendor/golang_org/x/crypto/curve25519/ladderstep_amd64.s"
+        ]
+      },
+      "test": "TestLadderstep",
+      "benchmark": "BenchmarkLadderstep",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "amd64/ladderstep/run_test.go",
+          "target": "amd64/ladderstep/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "75b71f7bc9c2feaf13b70a795b514953a9ea4d6577b9c2c97900020d584d6cec",
+          "size": 9073,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in amd64/ladderstep",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": []
+    },
+    {
+      "implementation_id": "v_edab530f99197bd3",
+      "arch": "amd64",
+      "version_path": "amd64/ladderstep/linux_goku_lite_and_ehoney",
+      "symbol": "ladderstep",
+      "signature": "func(*[5][5]uint64)()",
+      "source": {
+        "projects": "eolinker/goku_lite | seccome/Ehoney",
+        "commits": {
+          "eolinker/goku_lite": "553e6cf2b22a981c8eb9203304aff8acee159dc2",
+          "seccome/Ehoney": "3712e644d326466a7d64b1dec937064c6f7db8d7"
+        },
+        "upstream_files": [
+          "pkg/mod/golang.org/x/crypto@v0.0.0-20200221231518-2aa609cf4a9d/curve25519/curve25519_amd64.s",
+          "tool/go/src/vendor/golang.org/x/crypto/curve25519/curve25519_amd64.s"
+        ]
+      },
+      "test": "TestLadderstep",
+      "benchmark": "BenchmarkLadderstep",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "amd64/ladderstep/run_test.go",
+          "target": "amd64/ladderstep/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "75b71f7bc9c2feaf13b70a795b514953a9ea4d6577b9c2c97900020d584d6cec",
+          "size": 9073,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in amd64/ladderstep",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": []
+    }
+  ]
+}

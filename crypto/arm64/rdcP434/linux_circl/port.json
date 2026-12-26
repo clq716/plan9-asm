@@ -1,0 +1,23 @@
+{
+ "amd64": [
+  "v_9e89f8c124f598d4"
+ ],
+ "core": "sidh.mont_redc",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; semantics from cloudflare/circl (BSD-3-Clause), the Go reference in port_test.go is written for this port",
+ "equality": "bit_exact",
+ "semantics": "z = (x + m*p)/2^448 truncated to 7 limbs with m = x mod 2^448 processed limb by limb (p = -1 mod 2^64), i.e. x*2^-448 mod p in [0,2p) for x < p*2^448; writes 56 bytes at z.",
+ "notes": "汇编由 csrc/gen.py 生成。amd64 的 MULQ 路径会改写 x，本版不改写 x，且允许 z 与 x 重叠。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "rdcP434"
+   ],
+   "out": "rdcP434_arm64.s"
+  }
+ ]
+}

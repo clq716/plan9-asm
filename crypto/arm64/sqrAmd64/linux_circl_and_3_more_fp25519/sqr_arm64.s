@@ -1,0 +1,92 @@
+//go:build arm64
+
+#include "textflag.h"
+
+// func sqr(z, x *Elt)
+// z = x^2 mod 2^256-38, the same representative as sqrAmd64 and mul(z, x, x).
+TEXT ·sqr(SB), NOSPLIT, $0-16
+	MOVD	z+0(FP), R0
+	MOVD	x+8(FP), R1
+	LDP	0(R1), (R4, R5)
+	LDP	16(R1), (R6, R7)
+
+	// mixed products, limbs 1-6 in R17, R19-R23
+	MUL	R4, R5, R17
+	UMULH	R4, R5, R19
+	MUL	R4, R6, R12
+	UMULH	R4, R6, R20
+	MUL	R4, R7, R13
+	UMULH	R4, R7, R21
+	MUL	R5, R7, R14
+	UMULH	R5, R7, R22
+	MUL	R6, R7, R15
+	UMULH	R6, R7, R23
+	ADDS	R12, R19
+	ADCS	R13, R20
+	ADCS	R14, R21
+	ADCS	R15, R22
+	ADC	ZR, R23
+	MUL	R5, R6, R12
+	UMULH	R5, R6, R13
+	ADDS	R12, R20
+	ADCS	R13, R21
+	ADCS	ZR, R22
+	ADC	ZR, R23
+
+	// double them
+	LSR	$63, R23, R24
+	EXTR	$63, R22, R23, R23
+	EXTR	$63, R21, R22, R22
+	EXTR	$63, R20, R21, R21
+	EXTR	$63, R19, R20, R20
+	EXTR	$63, R17, R19, R19
+	LSL	$1, R17, R17
+
+	// add the squares
+	MUL	R4, R4, R16
+	UMULH	R4, R4, R8
+	MUL	R5, R5, R9
+	UMULH	R5, R5, R10
+	MUL	R6, R6, R11
+	UMULH	R6, R6, R12
+	MUL	R7, R7, R13
+	UMULH	R7, R7, R14
+	ADDS	R8, R17
+	ADCS	R9, R19
+	ADCS	R10, R20
+	ADCS	R11, R21
+	ADCS	R12, R22
+	ADCS	R13, R23
+	ADC	R14, R24
+
+	// fold the high half: 2^256 = 38 (mod p)
+	MOVD	$38, R3
+	MUL	R3, R21, R12
+	MUL	R3, R22, R13
+	MUL	R3, R23, R14
+	MUL	R3, R24, R15
+	ADDS	R12, R16
+	UMULH	R3, R21, R12
+	ADCS	R13, R17
+	UMULH	R3, R22, R13
+	ADCS	R14, R19
+	UMULH	R3, R23, R14
+	ADCS	R15, R20
+	UMULH	R3, R24, R15
+	ADC	ZR, R15
+	ADDS	R12, R17
+	ADCS	R13, R19
+	ADCS	R14, R20
+	ADC	ZR, R15
+
+	// fold the remaining limb and the last carry
+	MUL	R3, R15
+	ADDS	R15, R16
+	ADCS	ZR, R17
+	ADCS	ZR, R19
+	ADCS	ZR, R20
+	CSEL	CS, R3, ZR, R15
+	ADD	R15, R16
+	STP	(R16, R17), 0(R0)
+	STP	(R19, R20), 16(R0)
+	RET

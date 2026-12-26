@@ -1,0 +1,108 @@
+{
+  "directory": "amd64_arm64/aesBytesBatchGenHashStates",
+  "implementations": [
+    {
+      "implementation_id": "v_ea560c4ee8ed76d3",
+      "arch": "amd64_arm64",
+      "version_path": "amd64_arm64/aesBytesBatchGenHashStates",
+      "symbol": "aesBytesBatchGenHashStates",
+      "signature": "func(*[]byte,*[3]uint64,int)",
+      "source": {
+        "project": "matrixorigin/matrixone",
+        "commit": "9b993d652c7b5c697431445c92e4472c85978a53",
+        "upstream_file": "pkg/container/hashtable/hash_amd64.s and hash_arm64.s",
+        "caller": "upstream hash.go BytesBatchGenHashStates batch variable; hash_amd64.go/hash_arm64.go init dispatch selects aesBytesBatchGenHashStates on AVX+AES / NEON+AES; call sites pass *[]byte (array of slice headers, 24-byte stride), *[3]uint64 slots (24-byte stride) and length"
+      },
+      "test": "TestAesBytesBatchGenHashStates",
+      "benchmark": "BenchmarkAesBytesBatchGenHashStates",
+      "measurement": "direct call to target with upstream batch layout; dispatch selected via BytesBatchGenHashStates (support_dispatch.go same logic)",
+      "records": [
+        {
+          "artifact": "amd64_arm64/aesBytesBatchGenHashStates/support_hash.go",
+          "purpose": "Byte-identical copy of upstream pkg/container/hashtable/hash.go: batch hash layout (BytesBatchGenHashStates and sibling batch variables/functions, wyhash fallback).",
+          "target": "amd64_arm64/aesBytesBatchGenHashStates/support_hash.go",
+          "sha256": "a346d09d4396711ac78337e90773f3a8ac6c2d67abed1ad4ad5817aefe6b6077",
+          "size": 6164,
+          "license": "Apache-2.0 (Matrix Origin)",
+          "build_conditions": "amd64 || arm64",
+          "execution_path": "root module plan9.local/amd64_arm64/aesBytesBatchGenHashStates, package hashtable",
+          "verification": "sha256 matches recorded artifact; go list; tests compare asm to upstream golden and independent Go model"
+        },
+        {
+          "artifact": "amd64_arm64/aesBytesBatchGenHashStates/support_dispatch.go",
+          "purpose": "Same dispatch logic as upstream hash_amd64.go/hash_arm64.go init(): selects aesBytesBatchGenHashStates when AVX/NEON+AES present. Reads /proc/cpuinfo instead of golang.org/x/sys/cpu so module is offline/self-contained.",
+          "target": "amd64_arm64/aesBytesBatchGenHashStates/support_dispatch.go",
+          "sha256": "7ac18e5ab07a234746a5c823837c99cb3907b7c0abb7a949c85fa1330ebc8a17",
+          "size": 1701,
+          "license": "Apache-2.0 (Matrix Origin)",
+          "build_conditions": "amd64 || arm64",
+          "execution_path": "root module plan9.local/amd64_arm64/aesBytesBatchGenHashStates, package hashtable",
+          "verification": "sha256 matches recorded artifact; go list; tests compare asm to upstream golden and independent Go model"
+        },
+        {
+          "artifact": "amd64_arm64/aesBytesBatchGenHashStates/hash_batch_test.go",
+          "purpose": "Functional tests + benchmark: upstream hash_test.go data/golden samples (same commit), independent Go AES-round model of the kernel, dispatch check, slot/sentinel/batch boundary checks.",
+          "target": "amd64_arm64/aesBytesBatchGenHashStates/hash_batch_test.go",
+          "sha256": "185f765d1d672492fb34f2f3c373f5943cba4942b24e221c3ae3daa6a7fb2c37",
+          "size": 16011,
+          "license": "Apache-2.0 (Matrix Origin) + Go Authors BSD for AES constants",
+          "build_conditions": "test file (amd64 || arm64)",
+          "execution_path": "root module plan9.local/amd64_arm64/aesBytesBatchGenHashStates, package hashtable",
+          "verification": "sha256 matches recorded artifact; go list; tests compare asm to upstream golden and independent Go model"
+        },
+        {
+          "artifact": "amd64_arm64/aesBytesBatchGenHashStates/go.mod",
+          "purpose": "Module definition for standalone test package.",
+          "target": "amd64_arm64/aesBytesBatchGenHashStates/go.mod",
+          "sha256": "cdb60b811e57734f0bda4145c7fd9d93e338dfbc59b76bfe76fde0219232f7d3",
+          "size": 67,
+          "license": "n/a",
+          "build_conditions": "module file",
+          "execution_path": "root module plan9.local/amd64_arm64/aesBytesBatchGenHashStates, package hashtable",
+          "verification": "sha256 matches recorded artifact; go list; tests compare asm to upstream golden and independent Go model"
+        },
+        {
+          "artifact": "amd64_arm64/aesBytesBatchGenHashStates/run_test.go",
+          "purpose": "Unified template launcher (explicit file-list mode); verifies go list SFiles/GoFiles and target test/benchmark results.",
+          "target": "amd64_arm64/aesBytesBatchGenHashStates/run_test.go",
+          "sha256": "d2ed9a642c2e54af8738841b9499fa711681056483805ae88815cb19a295fa2a",
+          "size": 9258,
+          "license": "template",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "root module plan9.local/amd64_arm64/aesBytesBatchGenHashStates, package hashtable",
+          "verification": "sha256 matches recorded artifact; go list; tests compare asm to upstream golden and independent Go model"
+        },
+        {
+          "artifact": "amd64_arm64/aesBytesBatchGenHashStates/README.md",
+          "purpose": "Added test-related file (README.md) for the target directory.",
+          "target": "amd64_arm64/aesBytesBatchGenHashStates/README.md",
+          "sha256": "766abf5fa9ac63355674a4ec95c6616b42f69d32e1eacd1c185f1cca425bc691",
+          "size": 1182,
+          "license": "see upstream header / test support",
+          "build_conditions": "test-related",
+          "execution_path": "amd64_arm64/aesBytesBatchGenHashStates",
+          "verification": "sha256 matches recorded artifact; listed for metadata audit"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64_arm64/aesBytesBatchGenHashStates/aesBytesBatchGenHashStates_amd64.s",
+          "sha256": "878a273ef6fcad13b0a15ecb09d315d064d36f5ff969a8c8862345f6cc1d614e"
+        },
+        {
+          "path": "amd64_arm64/aesBytesBatchGenHashStates/aesBytesBatchGenHashStates_arm64.s",
+          "sha256": "8b14476eca2e3092eaba9a8d9c13e96e565fd192ebacc4a6c701d2ab7cf5be9e"
+        },
+        {
+          "path": "amd64_arm64/aesBytesBatchGenHashStates/interface.go",
+          "sha256": "795fcc1d57c7b42a5c4929464742f8a03235c8b5b6718a8b7bdb740422935b1a"
+        }
+      ],
+      "tested_arches": [
+        "amd64",
+        "arm64"
+      ]
+    }
+  ],
+  "notes": "Upstream hash_test.go sample table (data+golden) is copied verbatim; upstream pads keys shorter than StrKeyPadding (16 zero bytes) to 16 bytes before hashing. The independent Go model uses the same CryptedPi constants and AES round operations (from the asm DATA/instructions) and reproduces all golden slots. Both amd64 and arm64 targets are compiled/tested separately (run_test.go entries per arch)."
+}

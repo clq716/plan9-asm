@@ -13,7 +13,7 @@
 | [上轮正式语料](../recheck-20261222-1416/README.md) | 575 | 17 | 2 | 20 |
 | 本轮合并 | 592 | 0 | 2 | 20 |
 
-[Find](../../amd64/Find/) 和 [SumVec](../../amd64/SumVec/) 未修改、未复测，保留[首轮](../remote-20261222-1311/README.md)功能失败结果。20 个未执行的实现分别适用 FreeBSD 和 NetBSD，各 10 个。
+Find 和 SumVec 未修改、未复测，保留[首轮](../remote-20261222-1311/README.md)功能失败结果。20 个未执行的实现分别适用 FreeBSD 和 NetBSD，各 10 个。
 
 | 执行端 | Linux 适用 | 功能通过 | 有基准的实现 | 基准条数 |
 |---|---:|---:|---:|---:|
@@ -28,23 +28,23 @@
 
 | 函数 | 来源版本 | shanghai AMD64 | 920B ARM64 |
 |---|---|---:|---:|
-| [`__sparseNeighbors32_AVX`](../../amd64/SparseNeighbors32/) | 单版本 | 1417 | 无此架构 |
-| [`__sparseNeighbors32_AVX512`](../../amd64/SparseNeighbors32/) | 单版本 | 1227 | 无此架构 |
-| [`__sparseNeighbors32_AVX512VL`](../../amd64/SparseNeighbors32/) | 单版本 | 1349 | 无此架构 |
-| [`__sparseDot32Scalar_AVX`](../../amd64/__sparseDot32Scalar_AVX/) | 单版本 | 50.93 | 无此架构 |
-| [`_popcntAndSliceAVX2`](../../amd64/popcntAndSlice/) | 单版本 | 207.1 | 无此架构 |
-| [`popcntAndSliceAVX512`](../../amd64/popcntAndSlice/) | 单版本 | 79.09 | 无此架构 |
-| [`_popcntMaskSliceAVX2`](../../amd64/popcntMaskSlice/) | 单版本 | 207.2 | 无此架构 |
-| [`popcntMaskSliceAVX512`](../../amd64/popcntMaskSlice/) | 单版本 | 78.96 | 无此架构 |
-| [`_popcntOrSliceAVX2`](../../amd64/popcntOrSlice/) | 单版本 | 206.9 | 无此架构 |
-| [`popcntOrSliceAVX512`](../../amd64/popcntOrSlice/) | 单版本 | 79.26 | 无此架构 |
-| [`_popcntSliceAVX2`](../../amd64/popcntSlice/) | 单版本 | 177.2 | 无此架构 |
-| [`popcntSliceAVX512`](../../amd64/popcntSlice/) | 单版本 | 47.60 | 无此架构 |
-| [`_popcntXorSliceAVX2`](../../amd64/popcntXorSlice/) | 单版本 | 207.3 | 无此架构 |
-| [`popcntXorSliceAVX512`](../../amd64/popcntXorSlice/) | 单版本 | 79.22 | 无此架构 |
-| [`amd64TrampolineBase`](../../amd64/amd64TrampolineBase/) | 单版本 | 0.8567 | 无此架构 |
-| [`PtrStaticText`](../../amd64_arm64/PtrStaticText/linux_golang_go/isolated/) | linux_golang_go | 0.9284 | 2.453 |
-| [`PtrStaticText`](../../amd64_arm64/PtrStaticText/linux_tango/isolated/) | linux_tango | 0.9278 | 2.454 |
+| [`__sparseNeighbors32_AVX`](../../upstream/amd64/SparseNeighbors32/) | 单版本 | 1417 | 无此架构 |
+| [`__sparseNeighbors32_AVX512`](../../upstream/amd64/SparseNeighbors32/) | 单版本 | 1227 | 无此架构 |
+| [`__sparseNeighbors32_AVX512VL`](../../upstream/amd64/SparseNeighbors32/) | 单版本 | 1349 | 无此架构 |
+| [`__sparseDot32Scalar_AVX`](../../upstream/amd64/__sparseDot32Scalar_AVX/) | 单版本 | 50.93 | 无此架构 |
+| [`_popcntAndSliceAVX2`](../../upstream/amd64/popcntAndSlice/) | 单版本 | 207.1 | 无此架构 |
+| [`popcntAndSliceAVX512`](../../upstream/amd64/popcntAndSlice/) | 单版本 | 79.09 | 无此架构 |
+| [`_popcntMaskSliceAVX2`](../../upstream/amd64/popcntMaskSlice/) | 单版本 | 207.2 | 无此架构 |
+| [`popcntMaskSliceAVX512`](../../upstream/amd64/popcntMaskSlice/) | 单版本 | 78.96 | 无此架构 |
+| [`_popcntOrSliceAVX2`](../../upstream/amd64/popcntOrSlice/) | 单版本 | 206.9 | 无此架构 |
+| [`popcntOrSliceAVX512`](../../upstream/amd64/popcntOrSlice/) | 单版本 | 79.26 | 无此架构 |
+| [`_popcntSliceAVX2`](../../upstream/amd64/popcntSlice/) | 单版本 | 177.2 | 无此架构 |
+| [`popcntSliceAVX512`](../../upstream/amd64/popcntSlice/) | 单版本 | 47.60 | 无此架构 |
+| [`_popcntXorSliceAVX2`](../../upstream/amd64/popcntXorSlice/) | 单版本 | 207.3 | 无此架构 |
+| [`popcntXorSliceAVX512`](../../upstream/amd64/popcntXorSlice/) | 单版本 | 79.22 | 无此架构 |
+| [`amd64TrampolineBase`](../../upstream/amd64/amd64TrampolineBase/) | 单版本 | 0.8567 | 无此架构 |
+| `PtrStaticText` | linux_golang_go | 0.9284 | 2.453 |
+| [`PtrStaticText`](../../crypto/amd64_arm64/PtrStaticText/linux_tango/isolated/) | linux_tango | 0.9278 | 2.454 |
 
 ## 修复范围与原始记录
 

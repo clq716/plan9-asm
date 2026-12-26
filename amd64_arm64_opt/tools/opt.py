@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the official arm64 assembly in amd64_arm64/ with faster versions for Kunpeng 920B.
+"""Compare the official arm64 assembly in upstream/amd64_arm64/ with faster versions for Kunpeng 920B.
 
   opt.py show  <dir> ...             official arm64 assembly, its declarations, benchmark sizes used so far
   opt.py new   <dir> ...             start a replacement: upstream/ (official code), declarations, test and benchmark skeleton
@@ -12,7 +12,7 @@
   opt.py full  [<dir> ...]           acceptance: more seeds, both machines, mutation testing, then benchmarks on quiet machines
   opt.py status                      what is finished, open or changed
 
-<dir> is a directory below amd64_arm64/ or amd64_arm64_opt/ (without isolated/ and standalone/).
+<dir> is a directory below upstream/amd64_arm64/ or amd64_arm64_opt/ (without isolated/ and standalone/).
 Tests are cross-compiled here and run on the machines in the JSON file named by OPT_HOSTS:
   {"key": "~/.ssh/id", "hosts": {"a": {"ssh": "user@host", "work": "/root/x", "cores": [1,2,3]}, "b": {...}}}
 Working files go to OPT_STATE (default: tools/.state).
@@ -38,6 +38,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
 REPO = ROOT.parent
+UPSTREAM = REPO / "upstream"
 STATE = Path(os.environ.get("OPT_STATE") or TOOLS / ".state")
 MODULE = "plan9asm/amd64_arm64_opt"
 GOENV = dict(os.environ, GOOS="linux", GOARCH="arm64", CGO_ENABLED="0", GOWORK="off", GOFLAGS="-mod=mod", GOTOOLCHAIN="local", GOPROXY="off")
@@ -92,15 +93,17 @@ def index():
     global _index
     if _index is None:
         _index = {}
-        for v in json.load(open(REPO / "index.json"))["variants"]:
+        for v in json.load(open(UPSTREAM / "index.json"))["variants"]:
             if v["category"] == "amd64_arm64":
                 _index.setdefault(opt_dir(v["test_path"]), (v["test_path"], []))[1].append(v)
     return _index
 
 
 def norm(arg):
-    a = arg.rstrip("/")
-    for base in (str(ROOT) + "/", str(REPO) + "/", "./", "amd64_arm64_opt/"):
+    a = os.path.normpath(arg)
+    if a.startswith("../"):
+        a = str(Path(a).resolve())
+    for base in (str(REPO) + "/", "upstream/", "amd64_arm64_opt/"):
         a = a.removeprefix(base)
     if a.startswith("amd64_arm64/"):
         a = opt_dir(a)
@@ -123,7 +126,7 @@ _tests = {}
 
 def official(d):
     """The files of the official package that are compiled for linux/arm64: {relative name: path}"""
-    t = REPO / index()[d][0]
+    t = UPSTREAM / index()[d][0]
     p = sh(["go", "list", "-json=GoFiles,SFiles,HFiles,TestGoFiles", *(["-tags", "race"] if any(v["tag"] == "race" for v in index()[d][1]) else []), "."], cwd=t, env=GOENV)
     if p.returncode:
         die(f"{t}: {p.stderr}")
@@ -170,7 +173,7 @@ def cmd_show(a):
     for arg in a.dirs:
         d = norm(arg)
         t, vs = index()[d]
-        print(f"=== {t} -> amd64_arm64_opt/{d}" + (" (exists)" if (ROOT / d / "opt.json").exists() else ""))
+        print(f"=== upstream/{t} -> amd64_arm64_opt/{d}" + (" (exists)" if (ROOT / d / "opt.json").exists() else ""))
         for v in vs:
             print(f"* {v['variant']} {v['arm_symbol']} {v['signature']} instructions={v['arm64_instructions']} from {v['files']['arm64']['upstream_files'][0]} projects={','.join(v['projects'])[:120]}")
         if ns.get(t):
@@ -183,7 +186,7 @@ def cmd_show(a):
             if a.brief:
                 print("  " + n)
             elif n != "features.go":
-                text = text_of(p, REPO / t).splitlines()
+                text = text_of(p, UPSTREAM / t).splitlines()
                 print(f"----- {n} ({len(text)} lines)")
                 print("\n".join(text[:a.lines]) + (f"\n... {len(text) - a.lines} more lines" if len(text) > a.lines else ""))
 
@@ -204,7 +207,7 @@ def missing_types(d, fs, dest, pkg):
     go = [p for n, p in fs.items() if n.endswith(".go")]
     main, tests = declarations(go), declarations(_tests[d])
     names = {n for x in main for n in x["Names"]}
-    asm = "".join(text_of(p, REPO / index()[d][0]) for n, p in fs.items() if not n.endswith(".go"))
+    asm = "".join(text_of(p, UPSTREAM / index()[d][0]) for n, p in fs.items() if not n.endswith(".go"))
     body = closure(tests, (set(re.findall(r"·(\w+)", asm)) | {u for x in main if x["Kind"] == "asm" for u in x["Uses"]}) - names)
     if body:
         text = "\n\n".join(body)
@@ -219,7 +222,7 @@ def write_decl(d, fs, dest):
     decls = declarations(go)
     have = {n for x in decls for n in x["Names"]}
     decls += [x for x in declarations(_tests[d]) if x["Kind"] in ("const", "type", "var") and not have & set(x["Names"])]
-    asm = "".join(text_of(p, REPO / index()[d][0]) for n, p in fs.items() if not n.endswith(".go"))
+    asm = "".join(text_of(p, UPSTREAM / index()[d][0]) for n, p in fs.items() if not n.endswith(".go"))
     fns = functions(d)
     sigs = [x for x in decls if x["Kind"] == "asm" and x["Names"][0] in fns]
     others = [x for x in decls if x["Kind"] == "asm" and x["Names"][0] not in fns and re.search(rf"^TEXT\s+(runtime)?·{x['Names'][0]}\b", asm, re.M)]
@@ -245,13 +248,13 @@ def copy_official(d, fs, dest, go=True):
     for n, p in fs.items():
         if go or not n.endswith(".go"):
             (dest / n).parent.mkdir(parents=True, exist_ok=True)
-            (dest / n).write_text(text_of(p, REPO / index()[d][0]), errors="surrogateescape")
+            (dest / n).write_text(text_of(p, UPSTREAM / index()[d][0]), errors="surrogateescape")
 
 
 def licence(d):
-    t = REPO / index()[d][0]
+    t = UPSTREAM / index()[d][0]
     for p in (t / "LICENSE", t.parent / "LICENSE"):
-        if p.exists() and p.parent != REPO / "amd64_arm64":
+        if p.exists() and p.parent != UPSTREAM / "amd64_arm64":
             shutil.copyfile(p, ROOT / d / "LICENSE")
             return
 
@@ -757,7 +760,7 @@ def cmd_full(a):
         if m["verdict"] == "keep":
             for n, p in official(d).items():
                 q = ROOT / d / n
-                if n.endswith((".s", ".h")) and (not q.exists() or q.read_text(errors="replace") != text_of(p, REPO / index()[d][0])):
+                if n.endswith((".s", ".h")) and (not q.exists() or q.read_text(errors="replace") != text_of(p, UPSTREAM / index()[d][0])):
                     bad.setdefault(d, []).append(f"{n} differs from the official file")
     vet = sh(["go", "vet", "-asmdecl=false", "-framepointer=false", "./..."], cwd=ROOT, env=GOENV)
     if vet.returncode:

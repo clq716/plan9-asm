@@ -1,0 +1,26 @@
+{
+ "variants": [
+  "v_2f774c5b9e6c64f3"
+ ],
+ "functions": [
+  "encryptSm4Ecb"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "aes",
+  "sm4"
+ ],
+ "source": "written for this port (csrc/sm4gen.py, a generator of SM4E kernels for ECB, XTS and GCM); the fallback without SM4 instructions is the official code of emmansun/gmsm internal/sm4/ecb_arm64.s, MIT",
+ "how": "有 SM4 指令时用 SM4E：8 块一组交错（SM4E 延迟 4，8 块让唯一的加密单元不停），32 个轮密钥常驻 8 个寄存器，1–7 块的尾部直线展开，约 8.2 周期/块（下限 8）。没有 SM4 指令时（启动时读 AT_HWCAP）跳到原官方代码。",
+ "notes": "gmsm 在有 SM4 指令的 CPU 上只在 DISABLE_SM4NI=1 时调用本函数，否则用 sm4ni 的逐块路径（ECB 没有 SM4E 汇编可比）；替换后这个开关不再能避开 SM4 指令，因为本函数自己检测并使用 SM4E，输出相同。S 盒改走 AESE 的设计估算约 39–40 周期/块，与 SM4E 并行最多再快 14–18%，又受 AES 与 SM4E 同时运行的干扰，未做。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/sm4gen.py",
+    "ecb"
+   ],
+   "out": "encryptSm4Ecb_arm64.s"
+  }
+ ]
+}

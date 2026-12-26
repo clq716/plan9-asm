@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_fcbb4feb65e67df9"
+ ],
+ "core": "rc4.xor_keystream",
+ "route": "scalar",
+ "source": "written for this port; the declaration in decl_arm64.go after golang/go (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "XORs n bytes with the RC4 keystream and updates the permutation and the indices i and j.",
+ "notes": "逐轮执行时，每轮读取 state[i] 都要等上一轮交换的写入地址，约 11 周期一字节，与纯 Go 相同。本版一次读出四个 state 字并先算出四个 j，确认前三个 j 不落在这四个字内再交换，否则退回逐轮执行，1024 字节实测 1503 ns，纯 Go 为 4033 ns。这个判断产生的分支与密钥流有关，RC4 的查表本身也与密钥有关，都不是常数时间。前提：state 每个字小于 256（amd64 只改写低字节，前提成立时结果相同）；不要求是排列，Reset 后的全零状态和含重复值的状态已测试。dst 可与 src 重叠，只要起点不在 src 之后。",
+ "survivors": {},
+ "gen": [],
+ "cpu": []
+}

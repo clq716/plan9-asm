@@ -1,0 +1,26 @@
+{
+ "variants": [
+  "v_ea99290dd3a26362"
+ ],
+ "functions": [
+  "decryptSm4Xts"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "aes",
+  "sm4"
+ ],
+ "source": "written for this port (csrc/sm4gen.py, a generator of SM4E kernels for ECB, XTS and GCM); the fallback without SM4 instructions is the official code of emmansun/gmsm internal/sm4/xts_arm64.s, MIT",
+ "how": "SM4E 8 块一组、循环展开两次；tweak 在通用寄存器里乘 2（IEEE 与 GB 各一个循环），提前一组算好，与 SM4E 并行；密文挪用与官方相同。约 8.7 周期/块。没有 SM4 指令时跳到原官方代码。",
+ "notes": "gmsm 在有 SM4 指令的 CPU 上只在 DISABLE_SM4NI=1 时调用本函数，否则调用 decryptSm4NiXts；替换后这个开关不再能避开 SM4 指令（输出相同）。同机对比 gmsm 自己的 SM4E 版 decryptSm4NiXts：16 KiB 3028 ns 对 5700 ns，64 KiB 13622 ns 对 22840 ns。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/sm4gen.py",
+    "xtsdec"
+   ],
+   "out": "decryptSm4Xts_arm64.s"
+  }
+ ]
+}

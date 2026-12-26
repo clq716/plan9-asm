@@ -1,0 +1,26 @@
+{
+ "amd64": [
+  "v_69dbba03374310b4"
+ ],
+ "core": "mldsa.highbits_pack.gamma88",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; upstream/ holds the NEON version of emmansun/gmsm (MIT) as the benchmark baseline only",
+ "equality": "bit_exact",
+ "semantics": "HighBits(f[i]) with gamma2=(q-1)/88=95232, 44 mapped to 0, packed as 6-bit fields; writes 192 bytes.",
+ "notes": "取高半部后直接得到半桶编号，窄化后再舍入；测试覆盖全部 q 个取值。超出 [0,q) 的输入不在约定范围内，结果与 amd64 可能不同。汇编由 csrc/gen.py 做软件流水并分配寄存器，生成时需要 clang 编码，结果固定。",
+ "survivors": {},
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "simpleBitPack6BitsHighBits",
+    "88",
+    "16",
+    "16"
+   ],
+   "out": "simpleBitPack6BitsHighBitsGamma88NEON_arm64.s"
+  }
+ ]
+}

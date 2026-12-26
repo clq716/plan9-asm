@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_abba1c3e1642d864"
+ ],
+ "core": "fp127.canon",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; algorithm, benchmark reference and test reference follow cloudflare/circl ecc/fourq (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "c = c mod 2^127-1 for c <= p: only p itself changes (to 0); writes 16 bytes at c.",
+ "notes": "除输入 2^128-1 外与 amd64 逐字节相同：该输入 amd64 返回 1，本实现与 circl 的 Go 版一样返回原值；包内没有函数会产生它。输入 2^128-2 时三者都返回 p。独立调用时与纯 Go 相当，连续依赖时更快。",
+ "survivors": {},
+ "gen": []
+}

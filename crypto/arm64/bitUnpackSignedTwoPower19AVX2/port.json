@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_800e5fb1fef64581"
+ ],
+ "core": "mldsa.bitunpack_signed.2p19",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; upstream/ holds the NEON version of emmansun/gmsm (MIT) as the benchmark baseline only",
+ "equality": "bit_exact",
+ "semantics": "Reads 256 little-endian 20-bit fields v from 640 bytes and writes f[i]=(2^19-v) mod q.",
+ "notes": "每组 8 个字段用两次 16 字节加载，最后一次正好止于输入末尾。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/unpack.c",
+   "func": "unpack",
+   "sig": "func bitUnpackSignedTwoPower19NEON(b *byte, f *ringElement)",
+   "march": "armv8.2-a",
+   "out": "bitUnpackSignedTwoPower19NEON_arm64.s",
+   "cflags": [
+    "-DBITS=20"
+   ]
+  }
+ ]
+}

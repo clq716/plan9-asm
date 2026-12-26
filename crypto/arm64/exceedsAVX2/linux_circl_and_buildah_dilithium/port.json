@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_e7363bfc61145fba"
+ ],
+ "core": "dilithium.exceeds.u32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns 1 if any centred absolute value min(x,q-x) is at least bound, else 0.",
+ "notes": "前提：系数不超过 q，circl 的调用方都先归一化；原版和纯 Go 对大于 q 的系数返回 1，本版可能返回 0，补上这项判断实测更慢，因此保留前提。原版每 32 个系数检查一次并提前返回；本版总是看完 256 个系数（实测约 21 ns，合 60 个周期），时间与数据无关，第一个系数就超界时慢于提前返回的纯 Go。bound 大于 2^31 时原版按符号位判断，只要有系数的绝对值小于 bound-2^31 就返回 1，本版按上游通用实现返回 0，这类输入不进入两机对比，只在 arm64 上单独测试。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/exceeds.c",
+   "func": "exceeds_neon",
+   "sig": "func exceedsNEON(p *[256]uint32, bound uint32) uint8",
+   "march": "armv8.2-a",
+   "out": "exceedsNEON_arm64.s"
+  }
+ ]
+}

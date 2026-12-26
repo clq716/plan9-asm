@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_d02782d0aef101b0"
+ ],
+ "core": "limbs.add",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port from the definition of the operation modulo p; the original (go-ethereum crypto/bls12381, LGPL-3.0) was not translated",
+ "equality": "bit_exact",
+ "semantics": "c = 2a mod 2^384, 6 limbs, no reduction, carry dropped; writes 48 bytes at c.",
+ "notes": "对任意 384 位输入与 amd64 逐位一致，最高位移出后丢弃。",
+ "survivors": {},
+ "gen": []
+}

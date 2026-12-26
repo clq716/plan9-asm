@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_a7bff824f12255f1"
+ ],
+ "core": "limbs.sub_mod",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port from the definition of the operation modulo p; the original (go-ethereum crypto/bls12381, LGPL-3.0) was not translated",
+ "equality": "bit_exact",
+ "semantics": "d = a-b; c = d+p if the subtraction borrowed else d (all mod 2^384), p = BLS12-381 modulus; writes 48 bytes at c.",
+ "notes": "对任意 384 位输入与 amd64 逐位一致（只在借位时加一次 p）。",
+ "survivors": {},
+ "gen": []
+}

@@ -1,0 +1,25 @@
+{
+ "variants": [
+  "v_ac15995f9444a59a"
+ ],
+ "functions": [
+  "ctrBlocks8Asm"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "aes"
+ ],
+ "source": "adapted from Go crypto/internal/fips140/aes (ctr_arm64_gen.go, BSD-3-Clause)",
+ "how": "官方代码用 VMOV R, V.D[1] 写计数器块，会保留寄存器里上一次调用的结果，所以每次调用都要等上一次的 AES 链跑完。这里用向量加法一次算出 8 个计数器（含进位），TBL 一步完成字节翻转和拼接；最后一把轮密钥提前并入源数据，结果用两条存储写出，减少排在 AES 之后等待的指令，下一次调用能更早开始。",
+ "notes": "只用 aes 指令，与官方一致，常数时间：计数器进位用比较掩码处理，没有分支。nr 小于 12 按 10 轮、大于 12 按 14 轮处理，与官方相同。源数据全部读入后才写 dst，允许任意重叠。 8 块的 AES 部分已经占满两个 AES 单元（128/192/256 位密钥下限 40/48/56 个周期），剩下约 12 个周期是调用和首尾开销。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "8"
+   ],
+   "out": "ctrBlocks8Asm_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "variants": [
+  "v_ebff5a94c80fed18"
+ ],
+ "functions": [
+  "xorBytes"
+ ],
+ "verdict": "replace",
+ "cpu": [
+  "sve"
+ ],
+ "source": "64-byte loop from the official file (Go, BSD-3-Clause), short lengths and tail written for this port",
+ "how": "官方按长度的每一位分支处理尾部，长度不固定时每次调用有多次分支误判。这里 64 字节以内用一到两个带谓词的 SVE 向量一次完成，没有逐位分支；主循环改用两寄存器的 VLD1，地址不对齐时少跨缓存行。",
+ "notes": "长数据且都对齐时与官方持平：每 64 字节要读 128 字节、写 64 字节，官方循环约 3.5 周期，另外试过的 9 种循环写法都不能明显更快。收益在长度不固定的短数据（1 到 16 字节快 4 倍）和不对齐的长数据（快约 10%）。dst 可以与 a 或 b 相同。",
+ "gen": []
+}

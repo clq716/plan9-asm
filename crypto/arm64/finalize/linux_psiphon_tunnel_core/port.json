@@ -1,0 +1,14 @@
+{
+ "amd64": [
+  "v_8a9fb9fea9309ac4"
+ ],
+ "core": "siphash24.finalize",
+ "route": "scalar",
+ "cpu": [],
+ "source": "written for this port; round macro shared with arm64/blocks/linux_psiphon_tunnel_core_siphash; digest in decl_arm64.go and refFast in port_test.go from dchest/siphash (CC0-1.0)",
+ "equality": "bit_exact",
+ "semantics": "Compresses the last block held in digest.x into register copies of v0..v3, applies v2 ^= 0xff and four SipRounds and returns v0^v1^v2^v3 without modifying the digest.",
+ "notes": "不改写 digest，与原版一致。末轮不算 v0：它在四字异或中抵消。实测仍慢于纯 Go（11.2 对 9.1 ns），差的大致是一次汇编调用的开销。",
+ "survivors": {},
+ "gen": []
+}

@@ -1,0 +1,16 @@
+{
+ "amd64": [
+  "v_bc15118365195f99"
+ ],
+ "core": "sha512.blocks",
+ "route": "crypto",
+ "cpu": [
+  "sha512"
+ ],
+ "source": "Go 1.26 standard library crypto/internal/fips140/sha512/sha512block_arm64.s (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Runs the SHA-512 compression function over the 128-byte blocks of p (big-endian words) and adds the result into dig.h[0..7]; only those 64 bytes are written.",
+ "notes": "需要 CPU 支持 SHA512 指令，函数内不做检测。与标准库版本的差别：长度截断为整块，长度为 0 直接返回，常量表放在本文件，用成对加载读取常量和消息。汇编与 block/linux_cfssl_sha512 相同。速度受 sha512h→add→ext 依赖链限制（实测每两轮 9 周期），与标准库基本持平。",
+ "survivors": {},
+ "gen": []
+}

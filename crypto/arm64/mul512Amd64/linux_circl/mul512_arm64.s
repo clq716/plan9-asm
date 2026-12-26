@@ -1,0 +1,41 @@
+//go:build arm64
+
+#include "textflag.h"
+
+// func mul512(a, b *fp, c uint64)
+// a = b*c mod 2^512
+TEXT ·mul512(SB), NOSPLIT, $0-24
+	MOVD	a+0(FP), R0
+	MOVD	b+8(FP), R1
+	MOVD	c+16(FP), R2
+	LDP	0(R1), (R3, R4)
+	LDP	16(R1), (R5, R6)
+	LDP	32(R1), (R7, R8)
+	LDP	48(R1), (R9, R10)
+	MUL	R2, R3, R11
+	MUL	R2, R4, R12
+	MUL	R2, R5, R13
+	MUL	R2, R6, R14
+	MUL	R2, R7, R15
+	MUL	R2, R8, R16
+	MUL	R2, R9, R17
+	MUL	R2, R10, R19
+	UMULH	R2, R3, R3
+	ADDS	R3, R12
+	UMULH	R2, R4, R4
+	ADCS	R4, R13
+	UMULH	R2, R5, R5
+	ADCS	R5, R14
+	UMULH	R2, R6, R6
+	ADCS	R6, R15
+	UMULH	R2, R7, R7
+	ADCS	R7, R16
+	UMULH	R2, R8, R8
+	ADCS	R8, R17
+	UMULH	R2, R9, R9
+	ADC	R9, R19
+	STP	(R11, R12), 0(R0)
+	STP	(R13, R14), 16(R0)
+	STP	(R15, R16), 32(R0)
+	STP	(R17, R19), 48(R0)
+	RET

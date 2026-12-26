@@ -1,0 +1,16 @@
+{
+ "amd64": [
+  "v_2094ec0041d3a8ef"
+ ],
+ "core": "aeshash.u64",
+ "route": "crypto",
+ "cpu": [
+  "aes"
+ ],
+ "source": "written for this port",
+ "equality": "bit_exact",
+ "semantics": "Returns the low 64 bits of three AESENC rounds with keys aeskeysched[0:16],[16:32],[32:48] on the block (seed, zero-extended value).",
+ "notes": "AESENC 用 AESE（密钥为 0）+AESMC+异或实现，上一轮的轮密钥直接并入下一条 AESE。aeskeysched 由使用方在首次调用前填好随机值，函数内不检测 CPU 是否支持 AES。",
+ "survivors": {},
+ "gen": []
+}

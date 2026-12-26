@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_14d25220bb80dcb6"
+ ],
+ "functions": [
+  "twistPointMovCond"
+ ],
+ "verdict": "keep",
+ "class": "measured",
+ "why": "官方用 4 寄存器的 VLD1 每周期读 64 字节，地址不对齐也不受影响。试了 6 种写法（单条 q 读写、LDP 成对读、VLD1 配单条存储、SVE 循环和直线展开）：对齐时 128、384 字节的最多快 5%、8%，256 字节的都更慢；地址除以 16 余 8 时持平或慢 5%–12%。没有处处更快的写法。",
+ "source": "amd64_arm64/twistPointMovCond"
+}

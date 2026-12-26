@@ -1,6 +1,6 @@
 # 接进上游项目的结果
 
-> 本文保留清理前的测试记录，统计和行号对应提交 `46d9dc41`。已移除的实现仅保留名称或原路径。当前收录范围见 [index.csv](index.csv)。
+> 统计和行号对应分组前的 `46d9dc41`。以下链接已按新目录调整，当前通用语料见[移植索引](index.csv)，密码学语料见[独立索引](../crypto/arm64/index.csv)。
 
 把 arm64 函数接进上游项目，在 920B 上跑项目自带的测试，再用公开接口与纯 Go 构建比较速度。上游源码取语料收录的那个提交，klauspost/compress 例外，取的是包含这些汇编的 v1.18.0。改过的上游源码不在本仓库里。不能整体构建的项目只测了相关的包，或按它的调用代码写最小调用；代码与别的项目相同、没有重复运行的，各节里也写明。
 
@@ -11,7 +11,7 @@
 - **CPU 特性**：列出需要可选特性的函数，名字与 `/proc/cpuinfo` 相同；没有这一行的，ARMv8.0 就能运行。汇编里不检测，接入时要先判断，没有这项特性就走纯 Go 或上游原来的实现，否则会触发非法指令。测试只在 920B 上做，它具备这里列出的全部特性，没有特性时改走别的实现这一步没有测过。
 - **速度**：纯 Go 和汇编各测 5 次以上，取最小值。测试期间机器上还有别的任务，5% 以内的差别不算快慢。有“上游 arm64”一列的，是上游自带的 arm64 构建在同一基准上的时间。
 
-表中“走不到的”指已经接上、但公开接口或上游代码不会调用的函数，多数由测试直接调用。“没有接的”指来自这个项目、但没有在这个项目里接的目录，其中 `mixBlocksSSE2/linux_goku_lite`、`xorBlocksSSE2/linux_goku_lite` 在哪个项目里都没有接过，其余在收录同样代码的别的项目里接过。
+表中“走不到的”指已经接上、但公开接口或上游代码不会调用的函数，多数由测试直接调用。“没有接的”指来自这个项目、但没有在这个项目里接的目录，其中 [mixBlocksSSE2/linux_goku_lite](../crypto/arm64/mixBlocksSSE2/linux_goku_lite/)、[xorBlocksSSE2/linux_goku_lite](../crypto/arm64/xorBlocksSSE2/linux_goku_lite/) 在哪个项目里都没有接过，其余在收录同样代码的别的项目里接过。
 
 | 项目 | 提交 | 接入的目录数 | 走不到的 | 没有接的 |
 |---|---|---:|---:|---:|
@@ -89,7 +89,7 @@
 ## 0xPolygon/bor
 
 - **包**：crypto/blake2b
-- **接入的函数**：`fSSE4/linux_bor_and_4_more`
+- **接入的函数**：[fSSE4/linux_bor_and_4_more](../crypto/arm64/fSSE4/linux_bor_and_4_more/)
 - **测试**：整个项目接上后，crypto/blake2b 和 core/vm（含 blake2F 预编译合约的测试向量）的测试在 920B 上通过。对照测试一致，与 x86 原汇编也一致，输入含 F 的 0 到数千轮和最终块标志。改错检查通过。
 - **接入时注意**：上游的 fAVX2、fAVX、fSSE4 接口相同，arm64 只需要一个。另有 8 个项目（go-ethereum、bsc 等）收录了同样的代码，没有逐个试。源码是 LGPL，移植按语义重写。
 
@@ -128,7 +128,7 @@
 
 ### crypto/internal/fips140/edwards25519、crypto/internal/fips140/edwards25519/field、crypto/ed25519、crypto/ecdh
 
-- **接入的函数**：`feMul/linux_golang_go_and_2_more`、`feSquare/linux_tango_and_psiphon_tunnel_core`
+- **接入的函数**：[feMul/linux_golang_go_and_2_more](../crypto/arm64/feMul/linux_golang_go_and_2_more/)、[feSquare/linux_tango_and_psiphon_tunnel_core](../crypto/arm64/feSquare/linux_tango_and_psiphon_tunnel_core/)
 - **测试**：没有编译 tango：它是 Go 的分支，这两个函数的汇编与 Go 1.26.10 标准库相同，测试在标准库上做，结果和速度见 golang/go 的 edwards25519 一节。
 - **接入时注意**：接法见 golang/go 的 edwards25519 一节。
 
@@ -140,7 +140,7 @@
 
 ### crypto/sha1、crypto/internal/fips140/sha256、crypto/internal/fips140/sha512
 
-- **接入的函数**：`block/linux_golang_go_and_tango_sha1`、`block/linux_golang_go_and_2_more_sha256`、`blockAVX2/linux_golang_go_and_2_more_sha512`
+- **接入的函数**：[block/linux_golang_go_and_tango_sha1](../crypto/arm64/block/linux_golang_go_and_tango_sha1/)、[block/linux_golang_go_and_2_more_sha256](../crypto/arm64/block/linux_golang_go_and_2_more_sha256/)、[blockAVX2/linux_golang_go_and_2_more_sha512](../crypto/arm64/blockAVX2/linux_golang_go_and_2_more_sha512/)
 - **CPU 特性**：sha1：block/linux_golang_go_and_tango_sha1；sha2：block/linux_golang_go_and_2_more_sha256；sha512：blockAVX2/linux_golang_go_and_2_more_sha512
 - **测试**：没有编译 tango：这三个包的汇编与 golang/go 逐字节相同，测试和速度见 golang/go 一节。
 - **接入时注意**：接法与 golang/go 相同，日常使用不必换。
@@ -160,7 +160,7 @@
 
 ### lib/golang.org/x/crypto/curve25519
 
-- **接入的函数**：`cswap/linux_bytom_and_4_more`、`freeze/linux_codeclass_and_2_more`、`mul/linux_codeclass_and_2_more_curve25519`、`square/linux_codeclass_and_2_more`、`ladderstep/linux_codeclass_and_2_more`
+- **接入的函数**：[cswap/linux_bytom_and_4_more](../crypto/arm64/cswap/linux_bytom_and_4_more/)、[freeze/linux_codeclass_and_2_more](../crypto/arm64/freeze/linux_codeclass_and_2_more/)、[mul/linux_codeclass_and_2_more_curve25519](../crypto/arm64/mul/linux_codeclass_and_2_more_curve25519/)、[square/linux_codeclass_and_2_more](../crypto/arm64/square/linux_codeclass_and_2_more/)、[ladderstep/linux_codeclass_and_2_more](../crypto/arm64/ladderstep/linux_codeclass_and_2_more/)
 - **测试**：用 x/crypto 2017-12-31 版的 curve25519 包测试，它的 Go 代码和汇编与本项目收录的相同。在 920B 上，包内测试、RFC 7748 向量和 1000 次迭代全部通过。对照测试 3.6 万次标量乘，含低阶点、未约减坐标和最高位为 1 的坐标，对照标准库 crypto/ecdh，移植版与 x86 原版结果相同。改错检查通过。
 - **接入时注意**：接法：mont25519_amd64.go 改为在 arm64 上也编译，curve25519.go 排除 arm64。上游这一版的纯 Go 代码没有忽略坐标的最高位，与 RFC 7748 不符；amd64 汇编和移植版忽略这一位，是对的，所以换上汇编后这类输入的结果会变。
 
@@ -170,7 +170,7 @@
 
 ### lib/golang.org/x/crypto/blake2b、lib/golang.org/x/crypto/blake2s、lib/golang.org/x/crypto/salsa20/salsa、lib/golang.org/x/crypto/poly1305、lib/golang.org/x/crypto/sha3
 
-- **接入的函数**：`hashBlocksSSE4/linux_bytom_and_2_more`、`hashBlocks/linux_bytom_and_2_more`、`keccakF1600/linux_bytom_and_3_more_sha3`、`salsa2020XORKeyStream/linux_bytom_and_codeclass`、`poly1305/linux_bytom_and_3_more`
+- **接入的函数**：[hashBlocksSSE4/linux_bytom_and_2_more](../crypto/arm64/hashBlocksSSE4/linux_bytom_and_2_more/)、[hashBlocks/linux_bytom_and_2_more](../crypto/arm64/hashBlocks/linux_bytom_and_2_more/)、[keccakF1600/linux_bytom_and_3_more_sha3](../crypto/arm64/keccakF1600/linux_bytom_and_3_more_sha3/)、[salsa2020XORKeyStream/linux_bytom_and_codeclass](../crypto/arm64/salsa2020XORKeyStream/linux_bytom_and_codeclass/)、[poly1305/linux_bytom_and_3_more](../crypto/arm64/poly1305/linux_bytom_and_3_more/)
 - **测试**：x/crypto 副本里这五个包，以及用到它们的 nacl/box、nacl/secretbox、chacha20poly1305，自带的测试在 920B 上通过。对照测试一致，与 x86 原汇编也一致，输入含被改坏的认证标签；只有 Salsa20 在 64 位计数器高半部分不为零时与 x86 原汇编不同。改错检查通过。整个节点程序没有编译。
 - **接入时注意**：接法：每个包把 *_amd64.go 的内容给 arm64 用，*_ref.go 排除 arm64。计数器高半部分不为零时，amd64 原版的 Salsa20 密钥流是错的，移植版与纯 Go 相同（见 [upstream-defects.md](upstream-defects.md)）。
 
@@ -183,7 +183,7 @@
 ## celo-org/celo-blockchain
 
 - **包**：crypto/bls12381、crypto/bls12377
-- **接入的函数**：`add/linux_quorum_and_go_wallet_sdk_bls12381`、`addAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`double/linux_quorum_and_go_wallet_sdk_bls12381`、`doubleAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`sub/linux_quorum_and_go_wallet_sdk_bls12381`、`subAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`neg/linux_quorum_and_go_wallet_sdk_bls12381`、`laddAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`lsubAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`mul/linux_quorum_and_go_wallet_sdk_bls12381`、`add/linux_celo_blockchain_bls12377`、`addAssign/linux_celo_blockchain_bls12377`、`double/linux_celo_blockchain_bls12377`、`doubleAssign/linux_celo_blockchain_bls12377`、`sub/linux_celo_blockchain_bls12377`、`subAssign/linux_celo_blockchain_bls12377`、`neg/linux_celo_blockchain_bls12377`
+- **接入的函数**：[add/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/add/linux_quorum_and_go_wallet_sdk_bls12381/)、[addAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/addAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[double/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/double/linux_quorum_and_go_wallet_sdk_bls12381/)、[doubleAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/doubleAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[sub/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/sub/linux_quorum_and_go_wallet_sdk_bls12381/)、[subAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/subAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[neg/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/neg/linux_quorum_and_go_wallet_sdk_bls12381/)、[laddAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/laddAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[lsubAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/lsubAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[mul/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/mul/linux_quorum_and_go_wallet_sdk_bls12381/)、[add/linux_celo_blockchain_bls12377](../crypto/arm64/add/linux_celo_blockchain_bls12377/)、[addAssign/linux_celo_blockchain_bls12377](../crypto/arm64/addAssign/linux_celo_blockchain_bls12377/)、[double/linux_celo_blockchain_bls12377](../crypto/arm64/double/linux_celo_blockchain_bls12377/)、[doubleAssign/linux_celo_blockchain_bls12377](../crypto/arm64/doubleAssign/linux_celo_blockchain_bls12377/)、[sub/linux_celo_blockchain_bls12377](../crypto/arm64/sub/linux_celo_blockchain_bls12377/)、[subAssign/linux_celo_blockchain_bls12377](../crypto/arm64/subAssign/linux_celo_blockchain_bls12377/)、[neg/linux_celo_blockchain_bls12377](../crypto/arm64/neg/linux_celo_blockchain_bls12377/)
 - **测试**：crypto/bls12381 和 crypto/bls12377 的全部测试在 920B 上通过。core/vm 依赖 cgo 库，没有整包编译；把其中 16 个 BLS 预编译合约的 Go 代码单独取出，跑上游的 2516 条向量（含 97 条应报错的），全部通过。对照测试：两条曲线各 48 万次，域运算对照 math/big，移植版、纯 Go 和 x86 原版结果相同。改错检查通过。
 - **接入时注意**：接法与 Consensys-inc-archive/quorum 相同。BLS12-377 与 BLS12-381 共用同一个 mul、laddAssign、lsubAssign，模数从各自包的变量 modulus 和 inp 读取。
 
@@ -228,7 +228,7 @@
 
 ### vendor/filippo.io/edwards25519、vendor/golang.org/x/crypto/curve25519/internal/field
 
-- **接入的函数**：`feMul/linux_cloudflare_go_and_cfssl`、`feSquare/linux_cloudflare_go_and_cfssl`
+- **接入的函数**：[feMul/linux_cloudflare_go_and_cfssl](../crypto/arm64/feMul/linux_cloudflare_go_and_cfssl/)、[feSquare/linux_cloudflare_go_and_cfssl](../crypto/arm64/feSquare/linux_cloudflare_go_and_cfssl/)
 - **测试**：用 vendor 里同一版本的完整包测试（filippo.io/edwards25519 v1.1.0、x/crypto v0.21.0 的 curve25519），在 920B 上全部通过。对照测试 25 万次：域运算用未约减的和、差作输入，对照 math/big；标量乘、公钥推导和非规范点编码对照标准库，移植版与 x86 原版结果相同。改错检查通过。
 - **接入时注意**：接法：fe_amd64_noasm.go 排除 arm64，声明文件照抄 fe_amd64.go。从 Go 1.20 起，x/crypto 的 curve25519 直接调用标准库，它的 internal/field 只有包内测试会执行；经公开接口走到这两个函数的是 edwards25519。
 
@@ -240,7 +240,7 @@
 
 ### scan/crypto/md5、scan/crypto/sha1、scan/crypto/sha256、scan/crypto/sha512
 
-- **接入的函数**：`block/linux_biscuit_and_golang_runtime_reading_md5`、`block/linux_cfssl_sha1`、`block/linux_cfssl_sha256`、`block/linux_cfssl_sha512`
+- **接入的函数**：[block/linux_biscuit_and_golang_runtime_reading_md5](../crypto/arm64/block/linux_biscuit_and_golang_runtime_reading_md5/)、[block/linux_cfssl_sha1](../crypto/arm64/block/linux_cfssl_sha1/)、[block/linux_cfssl_sha256](../crypto/arm64/block/linux_cfssl_sha256/)、[block/linux_cfssl_sha512](../crypto/arm64/block/linux_cfssl_sha512/)
 - **CPU 特性**：sha1：block/linux_cfssl_sha1；sha2：block/linux_cfssl_sha256；sha512：block/linux_cfssl_sha512
 - **测试**：四个包自带的测试在 920B 上通过。对照测试一致，与 x86 原汇编也一致。改错检查通过。导入它们的 scan/crypto/tls 没有跑。
 - **接入时注意**：这几个包是旧版 Go 标准库的副本。接法：*block_decl.go 的构建条件加上 arm64，通用版的文件排除 arm64。sha1、sha256、sha512 在缺少对应加密指令的机器上要走通用版。
@@ -254,15 +254,15 @@
 ## cloudflare/circl
 
 - **包**：dh/csidh、dh/sidh/internal/p434、dh/x25519、dh/x448、ecc/fourq、math/fp25519、math/fp448、pke/kyber/internal/common、sign/internal/dilithium、simd/keccakf1600
-- **接入的函数**：`f1600x4AVX2/linux_circl_and_2_more`、`addAmd64/linux_circl_and_3_more_fp25519`、`addsubAmd64/linux_circl_and_3_more_fp25519`、`cmovAmd64/linux_circl_and_3_more_fp25519`、`cswapAmd64/linux_circl_and_3_more_fp25519`、`mulAmd64/linux_circl_and_3_more_fp25519`、`sqrAmd64/linux_circl_and_3_more_fp25519`、`subAmd64/linux_circl_and_3_more_fp25519`、`modpAmd64/linux_circl_and_3_more`、`addAmd64/linux_circl_and_3_more_fp448`、`addsubAmd64/linux_circl_and_3_more_fp448`、`cmovAmd64/linux_circl_and_3_more_fp448`、`cswapAmd64/linux_circl_and_3_more_fp448`、`mulAmd64/linux_circl_and_3_more_fp448`、`sqrAmd64/linux_circl_and_3_more_fp448`、`subAmd64/linux_circl_and_3_more_fp448`、`diffAddAmd64/linux_circl_and_3_more_x25519`、`doubleAmd64/linux_circl_and_3_more_x25519`、`ladderStepAmd64/linux_circl_and_3_more_x25519`、`mulA24Amd64/linux_circl_and_3_more_x25519`、`diffAddAmd64/linux_circl_and_3_more_x448`、`doubleAmd64/linux_circl_and_3_more_x448`、`ladderStepAmd64/linux_circl_and_3_more_x448`、`mulA24Amd64/linux_circl_and_3_more_x448`、`fpAdd`、`fpHlf`、`fpMod`、`fpMul`、`fpSqr`、`fpSub`、`fqAdd/linux_circl`、`fqCmov/linux_circl`、`fqSub/linux_circl`、`fqMul/linux_circl`、`fqSqr/linux_circl`、`cswap512Amd64/linux_circl`、`mul512Amd64/linux_circl`、`mulBmiAsm/linux_circl`、`addP434/linux_circl`、`adlP434/linux_circl`、`cmovP434/linux_circl`、`cswapP434/linux_circl`、`modP434/linux_circl`、`mulP434/linux_circl`、`rdcP434/linux_circl`、`subP434/linux_circl`、`sulP434/linux_circl`、`addAVX2/linux_circl_and_buildah_dilithium`、`exceedsAVX2/linux_circl_and_buildah_dilithium`、`invNttAVX2/linux_circl_and_buildah_dilithium`、`le2qModQAVX2/linux_circl_and_buildah_dilithium`、`mulBy2toDAVX2/linux_circl_and_buildah_dilithium`、`mulHatAVX2/linux_circl_and_buildah_dilithium`、`nttAVX2/linux_circl_and_buildah_dilithium`、`packLe16AVX2/linux_circl_and_buildah_dilithium`、`reduceLe2QAVX2/linux_circl_and_buildah_dilithium`、`subAVX2/linux_circl_and_buildah_dilithium`、`addAVX2/linux_circl_and_2_more_common`、`invNttAVX2/linux_circl_and_2_more_common`、`mulHatAVX2/linux_circl_and_2_more_common`、`nttAVX2/linux_circl_and_2_more_common`、`subAVX2/linux_circl_and_2_more_common`、`barrettReduceAVX2/linux_circl_and_2_more`、`detangleAVX2/linux_circl_and_2_more`、`normalizeAVX2/linux_circl_and_2_more`、`tangleAVX2/linux_circl_and_2_more`
+- **接入的函数**：[f1600x4AVX2/linux_circl_and_2_more](../crypto/arm64/f1600x4AVX2/linux_circl_and_2_more/)、[addAmd64/linux_circl_and_3_more_fp25519](../crypto/arm64/addAmd64/linux_circl_and_3_more_fp25519/)、[addsubAmd64/linux_circl_and_3_more_fp25519](../crypto/arm64/addsubAmd64/linux_circl_and_3_more_fp25519/)、[cmovAmd64/linux_circl_and_3_more_fp25519](../crypto/arm64/cmovAmd64/linux_circl_and_3_more_fp25519/)、[cswapAmd64/linux_circl_and_3_more_fp25519](../crypto/arm64/cswapAmd64/linux_circl_and_3_more_fp25519/)、[mulAmd64/linux_circl_and_3_more_fp25519](../crypto/arm64/mulAmd64/linux_circl_and_3_more_fp25519/)、[sqrAmd64/linux_circl_and_3_more_fp25519](../crypto/arm64/sqrAmd64/linux_circl_and_3_more_fp25519/)、[subAmd64/linux_circl_and_3_more_fp25519](../crypto/arm64/subAmd64/linux_circl_and_3_more_fp25519/)、[modpAmd64/linux_circl_and_3_more](../crypto/arm64/modpAmd64/linux_circl_and_3_more/)、[addAmd64/linux_circl_and_3_more_fp448](../crypto/arm64/addAmd64/linux_circl_and_3_more_fp448/)、[addsubAmd64/linux_circl_and_3_more_fp448](../crypto/arm64/addsubAmd64/linux_circl_and_3_more_fp448/)、[cmovAmd64/linux_circl_and_3_more_fp448](../crypto/arm64/cmovAmd64/linux_circl_and_3_more_fp448/)、[cswapAmd64/linux_circl_and_3_more_fp448](../crypto/arm64/cswapAmd64/linux_circl_and_3_more_fp448/)、[mulAmd64/linux_circl_and_3_more_fp448](../crypto/arm64/mulAmd64/linux_circl_and_3_more_fp448/)、[sqrAmd64/linux_circl_and_3_more_fp448](../crypto/arm64/sqrAmd64/linux_circl_and_3_more_fp448/)、[subAmd64/linux_circl_and_3_more_fp448](../crypto/arm64/subAmd64/linux_circl_and_3_more_fp448/)、[diffAddAmd64/linux_circl_and_3_more_x25519](../crypto/arm64/diffAddAmd64/linux_circl_and_3_more_x25519/)、[doubleAmd64/linux_circl_and_3_more_x25519](../crypto/arm64/doubleAmd64/linux_circl_and_3_more_x25519/)、[ladderStepAmd64/linux_circl_and_3_more_x25519](../crypto/arm64/ladderStepAmd64/linux_circl_and_3_more_x25519/)、[mulA24Amd64/linux_circl_and_3_more_x25519](../crypto/arm64/mulA24Amd64/linux_circl_and_3_more_x25519/)、[diffAddAmd64/linux_circl_and_3_more_x448](../crypto/arm64/diffAddAmd64/linux_circl_and_3_more_x448/)、[doubleAmd64/linux_circl_and_3_more_x448](../crypto/arm64/doubleAmd64/linux_circl_and_3_more_x448/)、[ladderStepAmd64/linux_circl_and_3_more_x448](../crypto/arm64/ladderStepAmd64/linux_circl_and_3_more_x448/)、[mulA24Amd64/linux_circl_and_3_more_x448](../crypto/arm64/mulA24Amd64/linux_circl_and_3_more_x448/)、[fpAdd](../crypto/arm64/fpAdd/)、[fpHlf](../crypto/arm64/fpHlf/)、[fpMod](../crypto/arm64/fpMod/)、[fpMul](../crypto/arm64/fpMul/)、[fpSqr](../crypto/arm64/fpSqr/)、[fpSub](../crypto/arm64/fpSub/)、[fqAdd/linux_circl](../crypto/arm64/fqAdd/linux_circl/)、[fqCmov/linux_circl](../crypto/arm64/fqCmov/linux_circl/)、[fqSub/linux_circl](../crypto/arm64/fqSub/linux_circl/)、[fqMul/linux_circl](../crypto/arm64/fqMul/linux_circl/)、[fqSqr/linux_circl](../crypto/arm64/fqSqr/linux_circl/)、[cswap512Amd64/linux_circl](../crypto/arm64/cswap512Amd64/linux_circl/)、[mul512Amd64/linux_circl](../crypto/arm64/mul512Amd64/linux_circl/)、[mulBmiAsm/linux_circl](../crypto/arm64/mulBmiAsm/linux_circl/)、[addP434/linux_circl](../crypto/arm64/addP434/linux_circl/)、[adlP434/linux_circl](../crypto/arm64/adlP434/linux_circl/)、[cmovP434/linux_circl](../crypto/arm64/cmovP434/linux_circl/)、[cswapP434/linux_circl](../crypto/arm64/cswapP434/linux_circl/)、[modP434/linux_circl](../crypto/arm64/modP434/linux_circl/)、[mulP434/linux_circl](../crypto/arm64/mulP434/linux_circl/)、[rdcP434/linux_circl](../crypto/arm64/rdcP434/linux_circl/)、[subP434/linux_circl](../crypto/arm64/subP434/linux_circl/)、[sulP434/linux_circl](../crypto/arm64/sulP434/linux_circl/)、[addAVX2/linux_circl_and_buildah_dilithium](../crypto/arm64/addAVX2/linux_circl_and_buildah_dilithium/)、[exceedsAVX2/linux_circl_and_buildah_dilithium](../crypto/arm64/exceedsAVX2/linux_circl_and_buildah_dilithium/)、[invNttAVX2/linux_circl_and_buildah_dilithium](../crypto/arm64/invNttAVX2/linux_circl_and_buildah_dilithium/)、[le2qModQAVX2/linux_circl_and_buildah_dilithium](../crypto/arm64/le2qModQAVX2/linux_circl_and_buildah_dilithium/)、[mulBy2toDAVX2/linux_circl_and_buildah_dilithium](../crypto/arm64/mulBy2toDAVX2/linux_circl_and_buildah_dilithium/)、[mulHatAVX2/linux_circl_and_buildah_dilithium](../crypto/arm64/mulHatAVX2/linux_circl_and_buildah_dilithium/)、[nttAVX2/linux_circl_and_buildah_dilithium](../crypto/arm64/nttAVX2/linux_circl_and_buildah_dilithium/)、[packLe16AVX2/linux_circl_and_buildah_dilithium](../crypto/arm64/packLe16AVX2/linux_circl_and_buildah_dilithium/)、[reduceLe2QAVX2/linux_circl_and_buildah_dilithium](../crypto/arm64/reduceLe2QAVX2/linux_circl_and_buildah_dilithium/)、[subAVX2/linux_circl_and_buildah_dilithium](../crypto/arm64/subAVX2/linux_circl_and_buildah_dilithium/)、[addAVX2/linux_circl_and_2_more_common](../crypto/arm64/addAVX2/linux_circl_and_2_more_common/)、[invNttAVX2/linux_circl_and_2_more_common](../crypto/arm64/invNttAVX2/linux_circl_and_2_more_common/)、[mulHatAVX2/linux_circl_and_2_more_common](../crypto/arm64/mulHatAVX2/linux_circl_and_2_more_common/)、[nttAVX2/linux_circl_and_2_more_common](../crypto/arm64/nttAVX2/linux_circl_and_2_more_common/)、[subAVX2/linux_circl_and_2_more_common](../crypto/arm64/subAVX2/linux_circl_and_2_more_common/)、[barrettReduceAVX2/linux_circl_and_2_more](../crypto/arm64/barrettReduceAVX2/linux_circl_and_2_more/)、[detangleAVX2/linux_circl_and_2_more](../crypto/arm64/detangleAVX2/linux_circl_and_2_more/)、[normalizeAVX2/linux_circl_and_2_more](../crypto/arm64/normalizeAVX2/linux_circl_and_2_more/)、[tangleAVX2/linux_circl_and_2_more](../crypto/arm64/tangleAVX2/linux_circl_and_2_more/)
 - **CPU 特性**：sve：diffAddAmd64/linux_circl_and_3_more_x448、doubleAmd64/linux_circl_and_3_more_x448、ladderStepAmd64/linux_circl_and_3_more_x448；asimdrdm：invNttAVX2/linux_circl_and_buildah_dilithium、mulHatAVX2/linux_circl_and_buildah_dilithium、nttAVX2/linux_circl_and_buildah_dilithium；sha3：f1600x4AVX2/linux_circl_and_2_more
 - **测试**：./... 的 74 个测试包在 920B 上全部通过，与未改动的上游相同。其中有 ML-KEM、ML-DSA、SLH-DSA 的 ACVP 向量，Kyber、Dilithium、SIKE 的已知答案测试，以及 ML-KEM、ML-DSA、Ed25519、Ed448、X25519 的 Wycheproof 向量。X25519 和 X448 另加 -long 跑完了 RFC 7748 的长迭代测试；SLH-DSA 的 -long 用例超过 9 分钟限时，没有跑完，它不调用任何移植函数。对照测试一致，与 x86 原汇编也一致；另在 920B 上比较了移植版与纯 Go 的 215 万个用例，全部一致。输入含未约减的域元素、低阶点、损坏的公钥、密文和签名。
 - **接入时注意**：接法：把 .s 里的函数改成上游的名字，*_amd64.go 的分派代码改成 arm64 构建，*_noasm.go 排除 arm64。Dilithium 和 Kyber 要删掉上游自带的 arm64.go、arm64.s，整包换成 amd64 的分派代码：Kyber 的 NTT、点乘、逆变换使用交错的系数顺序，必须成套使用，不能与上游 NEON 版混用。四路 Keccak 的 IsEnabledX4 要改为检查 cpu.ARM64.HasSHA3；X448 的三个阶梯函数在没有 SVE 时改用同目录的 Scalar 版。p503、p751 上游已有 arm64 汇编，不用替换。KangarooTwelve 的输入只有一个完整叶子块时（约 10 KB），启用四路反而慢约 20%；100 KB 时快 1.5 倍。
 
 走不到的：
 
-- `mulA24Amd64/linux_circl_and_3_more_x25519`、`mulA24Amd64/linux_circl_and_3_more_x448`：上游只在包内测试里调用 mulA24，阶梯函数自带这一步乘法；包内单元测试执行过
-- `cmovP434/linux_circl`：公开接口的密钥交换和 SIKE 都不走条件移动，只有 fp2.go 里的辅助函数引用它；包内单元测试执行过
+- [mulA24Amd64/linux_circl_and_3_more_x25519](../crypto/arm64/mulA24Amd64/linux_circl_and_3_more_x25519/)、[mulA24Amd64/linux_circl_and_3_more_x448](../crypto/arm64/mulA24Amd64/linux_circl_and_3_more_x448/)：上游只在包内测试里调用 mulA24，阶梯函数自带这一步乘法；包内单元测试执行过
+- [cmovP434/linux_circl](../crypto/arm64/cmovP434/linux_circl/)：公开接口的密钥交换和 SIKE 都不走条件移动，只有 fp2.go 里的辅助函数引用它；包内单元测试执行过
 
 | 基准 | 纯 Go ns | 上游 arm64 ns | 移植版 ns | 相对纯 Go |
 |---|---:|---:|---:|---:|
@@ -296,7 +296,7 @@
 
 ### crypto/internal/edwards25519/field
 
-- **接入的函数**：`feMul/linux_cloudflare_go_and_cfssl`、`feSquare/linux_cloudflare_go_and_cfssl`
+- **接入的函数**：[feMul/linux_cloudflare_go_and_cfssl](../crypto/arm64/feMul/linux_cloudflare_go_and_cfssl/)、[feSquare/linux_cloudflare_go_and_cfssl](../crypto/arm64/feSquare/linux_cloudflare_go_and_cfssl/)
 - **测试**：语料没有收录完整的 edwards25519 包，用公开的 filippo.io/edwards25519 v1.1.0 测试，它的汇编与本项目相同。与 cloudflare/cfssl 一节是同一次运行，结果见那一节，全部通过。
 - **接入时注意**：接法：fe_amd64_noasm.go 排除 arm64，声明文件照抄 fe_amd64.go。
 
@@ -308,7 +308,7 @@
 
 ### crypto/sha256、cmd/internal/notsha256、vendor/golang.org/x/crypto/blake2b、vendor/golang.org/x/crypto/blake2s、vendor/golang.org/x/crypto/sha3
 
-- **接入的函数**：`block/linux_cloudflare_go_sha256`、`block/linux_cloudflare_go_notsha256`、`hashBlocksSSE4/linux_cloudflare_go`、`hashBlocks/linux_cloudflare_go`、`keccakF1600/linux_bytom_and_3_more_sha3`
+- **接入的函数**：[block/linux_cloudflare_go_sha256](../crypto/arm64/block/linux_cloudflare_go_sha256/)、[block/linux_cloudflare_go_notsha256](../crypto/arm64/block/linux_cloudflare_go_notsha256/)、[hashBlocksSSE4/linux_cloudflare_go](../crypto/arm64/hashBlocksSSE4/linux_cloudflare_go/)、[hashBlocks/linux_cloudflare_go](../crypto/arm64/hashBlocks/linux_cloudflare_go/)、[keccakF1600/linux_bytom_and_3_more_sha3](../crypto/arm64/keccakF1600/linux_bytom_and_3_more_sha3/)
 - **CPU 特性**：sha2：block/linux_cloudflare_go_sha256、block/linux_cloudflare_go_notsha256
 - **测试**：从 Go 工具链里取出这几个包单独编译，自带的测试在 920B 上通过。整个 cloudflare 工具链没有重新编译。对照测试一致，与 x86 原汇编也一致，只有 BLAKE2b 在计数器低 64 位到达 2^63 之后与 x86 原汇编不同。改错检查通过。
 - **接入时注意**：两个 sha256 要先判断 cpu.ARM64.HasSHA2，没有时走 blockGeneric。计数器到达 2^63 后，amd64 原版的 BLAKE2b 会算错进位，移植版与纯 Go 相同；真实消息到不了这个长度（见 [upstream-defects.md](upstream-defects.md)）。x/crypto v0.16 的 cSHAKE 在 bytepad 恰好对齐时多填一块，这是上游 Go 代码的问题，与汇编无关，新版标准库是对的。
@@ -322,7 +322,7 @@
 ## Consensys-inc-archive/quorum
 
 - **包**：crypto/bls12381、core/vm
-- **接入的函数**：`add/linux_quorum_and_go_wallet_sdk_bls12381`、`addAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`double/linux_quorum_and_go_wallet_sdk_bls12381`、`doubleAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`sub/linux_quorum_and_go_wallet_sdk_bls12381`、`subAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`neg/linux_quorum_and_go_wallet_sdk_bls12381`、`laddAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`lsubAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`mul/linux_quorum_and_go_wallet_sdk_bls12381`、`ladd`、`ldouble`
+- **接入的函数**：[add/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/add/linux_quorum_and_go_wallet_sdk_bls12381/)、[addAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/addAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[double/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/double/linux_quorum_and_go_wallet_sdk_bls12381/)、[doubleAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/doubleAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[sub/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/sub/linux_quorum_and_go_wallet_sdk_bls12381/)、[subAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/subAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[neg/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/neg/linux_quorum_and_go_wallet_sdk_bls12381/)、[laddAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/laddAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[lsubAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/lsubAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[mul/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/mul/linux_quorum_and_go_wallet_sdk_bls12381/)、[ladd](../crypto/arm64/ladd/)、[ldouble](../crypto/arm64/ldouble/)
 - **测试**：crypto/bls12381 的全部测试和 core/vm 的预编译合约测试（EIP-2537 向量，含应报错的输入）在 920B 上通过。对照测试 48 万次以上，域运算对照 math/big，点运算和配对含损坏的点，移植版、纯 Go（generic）和 x86 上的 ADX 原版结果相同。改错检查通过。
 - **接入时注意**：接法：arithmetic_decl.go 的内容复制到 arm64 文件，arithmetic_fallback.go 排除 arm64；带 generic 标签时仍用纯 Go。mul 读取包内的 Go 变量 modulus 和 inp，接入的包必须有这两个变量。
 
@@ -334,7 +334,7 @@
 ## Consensys-Incorporated/gnark-crypto
 
 - **包**：field/mamabear、field/babybear、field/koalabear、field/koalabear/extensions
-- **接入的函数**：`sumVec`、`sumVec16_AVX512/linux_gnark_crypto_babybear`、`sumVec24_AVX512/linux_gnark_crypto_babybear`、`vectorSum_avx512`、`vectorSum_E6_avx512`
+- **接入的函数**：[sumVec](../crypto/arm64/sumVec/)、[sumVec16_AVX512/linux_gnark_crypto_babybear](../crypto/arm64/sumVec16_AVX512/linux_gnark_crypto_babybear/)、[sumVec24_AVX512/linux_gnark_crypto_babybear](../crypto/arm64/sumVec24_AVX512/linux_gnark_crypto_babybear/)、[vectorSum_avx512](../crypto/arm64/vectorSum_avx512/)、[vectorSum_E6_avx512](../crypto/arm64/vectorSum_E6_avx512/)
 - **测试**：用 -short 跑 mamabear、babybear、koalabear 三个目录下的全部 23 个包，通过情况与未改动的上游相同。对照测试 6 万次向量求和，元素含 0 和 p-1，长度含 0 和非整倍数，移植版与 x86 上的 AVX-512 原版结果相同。改错检查通过。
 - **接入时注意**：接法：mamabear 的 Sum 按 amd64 的分块方式调用 sumVec；babybear、koalabear 的 Sum 在长度为 16、24 时改调两个定长函数，其余长度仍走上游自带的 NEON 代码；扩域的求和条件加上 arm64。mamabear 在长度 16 时比纯 Go 慢（42.9 对 30.2 ns），短向量宜走纯 Go。上游 go.mod 要求 Go 1.27.4，测试时改为 1.26。
 
@@ -348,7 +348,7 @@
 
 ### dcrec/secp256k1、dcrec/secp256k1/ecdsa、dcrec/secp256k1/schnorr、dcrec/secp256k1/field4x64
 
-- **接入的函数**：`mulReduceADX`、`squareReduceADX`
+- **接入的函数**：[mulReduceADX](../crypto/arm64/mulReduceADX/)、[squareReduceADX](../crypto/arm64/squareReduceADX/)
 - **测试**：dcrec/secp256k1 模块的全部测试在 920B 上通过，含 ecdsa 的 Wycheproof 向量和 schnorr。对照测试：域运算 90 万组，对照 math/big；公开接口 10.8 万次（签名、验签、恢复公钥、损坏的签名和公钥、ECDH、schnorr），移植版与 x86 上的 ADX 原版结果相同。改错检查通过。
 - **接入时注意**：接法：element_noasm.go 排除 arm64，新增一个声明文件，把乘法和平方直接指向移植函数，不用检查 CPU 特性。go.mod 的 Go 版本改为 1.21。
 
@@ -360,7 +360,7 @@
 
 ### crypto/blake256/internal/compress
 
-- **接入的函数**：`blocks/linux_dcrd_compress`
+- **接入的函数**：[blocks/linux_dcrd_compress](../crypto/arm64/blocks/linux_dcrd_compress/)
 - **测试**：crypto/blake256 自带的测试在 920B 上通过；把主模块的 vendor 副本换上移植版，internal/... 的全部测试（blockchain、mempool、mining、rpcserver 等）也通过。对照测试一致，与 x86 原汇编也一致。改错检查通过。
 - **接入时注意**：上游按 SSE2、SSE4.1、AVX 选三个函数，arm64 上接一个 blocks 即可，构建条件加上 arm64，blocks_noasm.go 排除 arm64。blake256 是独立模块，主模块要用 replace 才会用到改过的版本。
 
@@ -402,7 +402,7 @@
 ## EddieIvan01/iox
 
 - **包**：crypto/chacha20/internal/hardware
-- **接入的函数**：`blocks/linux_iox_hardware`、`hChaCha`
+- **接入的函数**：[blocks/linux_iox_hardware](../crypto/arm64/blocks/linux_iox_hardware/)、[hChaCha](../crypto/arm64/hChaCha/)
 - **测试**：上游没有任何测试。整个项目接上后在 920B 上能编译，没有运行它的程序。对照测试一致，与 x86 原汇编也一致，输入含 12、24 字节 nonce 和 HChaCha。改错检查通过。
 - **接入时注意**：两个函数接在 implAVX2、implSSSE3 的位置，arm64 版 hardware 包注册一个实现即可。go.mod 写的是 go 1.13，离线用 vendor 编译时要加 -mod=vendor。
 
@@ -415,7 +415,7 @@
 ## emmansun/gmsm
 
 - **包**：internal/keccakx4、internal/sm3、mldsa、mlkem
-- **接入的函数**：`copyOut4AVX2`、`permute4AVX2`、`xorIn4AVX2`、`internalInverseNTTAVX2/linux_gmsm_mlkem`、`internalNTTAVX2/linux_gmsm_mlkem`、`polyAddAssignAVX2/linux_gmsm_mlkem`、`polySubAssignAVX2/linux_gmsm_mlkem`、`internalNTTMulAVX2`、`internalNTTMulAccAVX2`、`internalNTTMulAccKeyGenAVX2`、`decodeAndDecompressU10AVX2`、`decodeAndDecompressU11AVX2`、`ringCompressAndEncode1AVX2`、`ringCompressAndEncode4AVX2`、`ringCompressAndEncode5AVX2`、`ringCompressAndEncode10AVX2`、`ringCompressAndEncode11AVX2`、`ringDecodeAndDecompress4AVX2`、`ringDecodeAndDecompress5AVX2`、`samplePolyCBD2AVX2`、`samplePolyCBD3AVX2`、`internalInverseNTTAVX2/linux_gmsm_mldsa`、`internalNTTAVX2/linux_gmsm_mldsa`、`polyAddAssignAVX2/linux_gmsm_mldsa`、`polySubAssignAVX2/linux_gmsm_mldsa`、`bitPackSignedTwoPower17AVX2`、`bitPackSignedTwoPower19AVX2`、`bitUnpackSignedTwoPower17AVX2`、`bitUnpackSignedTwoPower19AVX2`、`decomposeSubToR0Gamma32AVX2`、`decomposeSubToR0Gamma88AVX2`、`makeHintPolyGamma32AVX2`、`makeHintPolyGamma88AVX2`、`nttMatRowVecMulAVX2`、`nttMulAVX2`、`nttMulAccAVX2`、`polyInfinityNormAVX2`、`polyInfinityNormSignedAVX2`、`simpleBitPack4BitsAVX2`、`simpleBitPack4BitsHighBitsGamma32AVX2`、`simpleBitPack6BitsAVX2`、`simpleBitPack6BitsHighBitsGamma88AVX2`、`useHintPolyGamma32AVX2`、`useHintPolyGamma88AVX2`、`blockAVX2/linux_gmsm_sm3`、`blockSIMD`、`blockMultBy8`、`copyResultsBy8`、`transposeMatrix8x8`
+- **接入的函数**：[copyOut4AVX2](../crypto/arm64/copyOut4AVX2/)、[permute4AVX2](../crypto/arm64/permute4AVX2/)、[xorIn4AVX2](../crypto/arm64/xorIn4AVX2/)、[internalInverseNTTAVX2/linux_gmsm_mlkem](../crypto/arm64/internalInverseNTTAVX2/linux_gmsm_mlkem/)、[internalNTTAVX2/linux_gmsm_mlkem](../crypto/arm64/internalNTTAVX2/linux_gmsm_mlkem/)、[polyAddAssignAVX2/linux_gmsm_mlkem](../crypto/arm64/polyAddAssignAVX2/linux_gmsm_mlkem/)、[polySubAssignAVX2/linux_gmsm_mlkem](../crypto/arm64/polySubAssignAVX2/linux_gmsm_mlkem/)、[internalNTTMulAVX2](../crypto/arm64/internalNTTMulAVX2/)、[internalNTTMulAccAVX2](../crypto/arm64/internalNTTMulAccAVX2/)、[internalNTTMulAccKeyGenAVX2](../crypto/arm64/internalNTTMulAccKeyGenAVX2/)、[decodeAndDecompressU10AVX2](../crypto/arm64/decodeAndDecompressU10AVX2/)、[decodeAndDecompressU11AVX2](../crypto/arm64/decodeAndDecompressU11AVX2/)、[ringCompressAndEncode1AVX2](../crypto/arm64/ringCompressAndEncode1AVX2/)、[ringCompressAndEncode4AVX2](../crypto/arm64/ringCompressAndEncode4AVX2/)、[ringCompressAndEncode5AVX2](../crypto/arm64/ringCompressAndEncode5AVX2/)、[ringCompressAndEncode10AVX2](../crypto/arm64/ringCompressAndEncode10AVX2/)、[ringCompressAndEncode11AVX2](../crypto/arm64/ringCompressAndEncode11AVX2/)、[ringDecodeAndDecompress4AVX2](../crypto/arm64/ringDecodeAndDecompress4AVX2/)、[ringDecodeAndDecompress5AVX2](../crypto/arm64/ringDecodeAndDecompress5AVX2/)、[samplePolyCBD2AVX2](../crypto/arm64/samplePolyCBD2AVX2/)、[samplePolyCBD3AVX2](../crypto/arm64/samplePolyCBD3AVX2/)、[internalInverseNTTAVX2/linux_gmsm_mldsa](../crypto/arm64/internalInverseNTTAVX2/linux_gmsm_mldsa/)、[internalNTTAVX2/linux_gmsm_mldsa](../crypto/arm64/internalNTTAVX2/linux_gmsm_mldsa/)、[polyAddAssignAVX2/linux_gmsm_mldsa](../crypto/arm64/polyAddAssignAVX2/linux_gmsm_mldsa/)、[polySubAssignAVX2/linux_gmsm_mldsa](../crypto/arm64/polySubAssignAVX2/linux_gmsm_mldsa/)、[bitPackSignedTwoPower17AVX2](../crypto/arm64/bitPackSignedTwoPower17AVX2/)、[bitPackSignedTwoPower19AVX2](../crypto/arm64/bitPackSignedTwoPower19AVX2/)、[bitUnpackSignedTwoPower17AVX2](../crypto/arm64/bitUnpackSignedTwoPower17AVX2/)、[bitUnpackSignedTwoPower19AVX2](../crypto/arm64/bitUnpackSignedTwoPower19AVX2/)、[decomposeSubToR0Gamma32AVX2](../crypto/arm64/decomposeSubToR0Gamma32AVX2/)、[decomposeSubToR0Gamma88AVX2](../crypto/arm64/decomposeSubToR0Gamma88AVX2/)、[makeHintPolyGamma32AVX2](../crypto/arm64/makeHintPolyGamma32AVX2/)、[makeHintPolyGamma88AVX2](../crypto/arm64/makeHintPolyGamma88AVX2/)、[nttMatRowVecMulAVX2](../crypto/arm64/nttMatRowVecMulAVX2/)、[nttMulAVX2](../crypto/arm64/nttMulAVX2/)、[nttMulAccAVX2](../crypto/arm64/nttMulAccAVX2/)、[polyInfinityNormAVX2](../crypto/arm64/polyInfinityNormAVX2/)、[polyInfinityNormSignedAVX2](../crypto/arm64/polyInfinityNormSignedAVX2/)、[simpleBitPack4BitsAVX2](../crypto/arm64/simpleBitPack4BitsAVX2/)、[simpleBitPack4BitsHighBitsGamma32AVX2](../crypto/arm64/simpleBitPack4BitsHighBitsGamma32AVX2/)、[simpleBitPack6BitsAVX2](../crypto/arm64/simpleBitPack6BitsAVX2/)、[simpleBitPack6BitsHighBitsGamma88AVX2](../crypto/arm64/simpleBitPack6BitsHighBitsGamma88AVX2/)、[useHintPolyGamma32AVX2](../crypto/arm64/useHintPolyGamma32AVX2/)、[useHintPolyGamma88AVX2](../crypto/arm64/useHintPolyGamma88AVX2/)、[blockAVX2/linux_gmsm_sm3](../crypto/arm64/blockAVX2/linux_gmsm_sm3/)、[blockSIMD](../crypto/arm64/blockSIMD/)、[blockMultBy8](../crypto/arm64/blockMultBy8/)、[copyResultsBy8](../crypto/arm64/copyResultsBy8/)、[transposeMatrix8x8](../crypto/arm64/transposeMatrix8x8/)
 - **CPU 特性**：sm3：blockAVX2/linux_gmsm_sm3、blockSIMD、blockMultBy8；asimdrdm：nttMulAVX2、nttMulAccAVX2；sha3：permute4AVX2
 - **测试**：mlkem、mldsa、slhdsa、sm3、keccakx4、cipher、sm2、kdf、cfca、pkcs7、pkcs8、shake、drbg、padding、sm9 等包在 920B 上全部通过。其中 49 个包（全仓除去 slhdsa、pkcs7、pkcs8、cipher）与未改动的上游逐行对照，结果相同；上游的 AVX2 单元测试改接到移植版后也全部通过。对照测试一致，与 x86 原汇编也一致；另在 920B 上比较了移植版与纯 Go 的 114 万个用例，全部一致。
 - **随机输入**：12 个相关的原生 fuzz 目标（ML-DSA 5 个、ML-KEM 5 个、SM3 2 个）各跑 25 秒，全部通过。
@@ -423,9 +423,9 @@
 
 走不到的：
 
-- `nttMulAccAVX2`：ML-DSA 的矩阵乘向量改走 nttMatRowVecMul，除测试外没有调用者；包内单元测试执行过
-- `blockSIMD`：只在 CPU 没有更快的 SM3 路径时使用；有 SM3 指令时走 blockAVX2 的移植版；包内单元测试执行过
-- `transposeMatrix8x8`：上游只有声明和单元测试，blockMultBy8 内部自己完成转置；包内单元测试执行过
+- [nttMulAccAVX2](../crypto/arm64/nttMulAccAVX2/)：ML-DSA 的矩阵乘向量改走 nttMatRowVecMul，除测试外没有调用者；包内单元测试执行过
+- [blockSIMD](../crypto/arm64/blockSIMD/)：只在 CPU 没有更快的 SM3 路径时使用；有 SM3 指令时走 blockAVX2 的移植版；包内单元测试执行过
+- [transposeMatrix8x8](../crypto/arm64/transposeMatrix8x8/)：上游只有声明和单元测试，blockMultBy8 内部自己完成转置；包内单元测试执行过
 
 | 基准 | 纯 Go ns | 上游 arm64 ns | 移植版 ns | 相对纯 Go |
 |---|---:|---:|---:|---:|
@@ -462,7 +462,7 @@
 
 ### golang.org/x/crypto/curve25519
 
-- **接入的函数**：`cswap/linux_bytom_and_4_more`、`freeze/linux_codeclass_and_2_more`、`mul/linux_codeclass_and_2_more_curve25519`、`square/linux_codeclass_and_2_more`、`ladderstep/linux_goku_lite_and_ehoney`
+- **接入的函数**：[cswap/linux_bytom_and_4_more](../crypto/arm64/cswap/linux_bytom_and_4_more/)、[freeze/linux_codeclass_and_2_more](../crypto/arm64/freeze/linux_codeclass_and_2_more/)、[mul/linux_codeclass_and_2_more_curve25519](../crypto/arm64/mul/linux_codeclass_and_2_more_curve25519/)、[square/linux_codeclass_and_2_more](../crypto/arm64/square/linux_codeclass_and_2_more/)、[ladderstep/linux_goku_lite_and_ehoney](../crypto/arm64/ladderstep/linux_goku_lite_and_ehoney/)
 - **测试**：用 x/crypto v0.0.0-20200221231518-2aa609cf4a9d 的 curve25519 包测试，本项目用的就是这一版。在 920B 上，包内测试（含低阶点和标准向量）、RFC 7748 向量和 1000 次迭代全部通过。对照测试 3.6 万次标量乘，含低阶点、未约减坐标和最高位为 1 的坐标，对照标准库 crypto/ecdh，移植版与 x86 原版结果相同。改错检查通过。
 - **接入时注意**：接法：curve25519_amd64.go 改为在 arm64 上也编译，curve25519_noasm.go 排除 arm64。
 
@@ -472,7 +472,7 @@
 
 ### golang.org/x/crypto/blake2b、golang.org/x/crypto/blake2s、golang.org/x/crypto/salsa20/salsa、golang.org/x/crypto/sha3
 
-- **接入的函数**：`hashBlocksSSE4/linux_bytom_and_2_more`、`hashBlocks/linux_bytom_and_2_more`、`keccakF1600/linux_bytom_and_3_more_sha3`、`salsa2020XORKeyStream/linux_goku_lite`
+- **接入的函数**：[hashBlocksSSE4/linux_bytom_and_2_more](../crypto/arm64/hashBlocksSSE4/linux_bytom_and_2_more/)、[hashBlocks/linux_bytom_and_2_more](../crypto/arm64/hashBlocks/linux_bytom_and_2_more/)、[keccakF1600/linux_bytom_and_3_more_sha3](../crypto/arm64/keccakF1600/linux_bytom_and_3_more_sha3/)、[salsa2020XORKeyStream/linux_goku_lite](../crypto/arm64/salsa2020XORKeyStream/linux_goku_lite/)
 - **测试**：仓库里带的 x/crypto 副本单独编译，自带的测试在 920B 上通过。goku_lite 主程序没有编译。对照测试一致，与 x86 原汇编也一致，只有 BLAKE2b 在计数器低 64 位到达 2^63 之后与 x86 原汇编不同，移植版与纯 Go 相同，真实消息到不了这个长度。改错检查通过。
 - **接入时注意**：同一份 x/crypto 里的 argon2（mixBlocksSSE2/linux_goku_lite、xorBlocksSSE2/linux_goku_lite）没有接。
 
@@ -526,7 +526,7 @@
 ## golang/crypto
 
 - **包**：argon2、blake2b、blake2s、internal/poly1305、salsa20/salsa
-- **接入的函数**：`blamkaSSE4/linux_crypto_and_5_more`、`mixBlocksSSE2/linux_crypto_and_5_more`、`xorBlocksSSE2/linux_crypto_and_5_more`、`hashBlocksSSE4/linux_crypto_and_4_more`、`hashBlocks/linux_crypto_and_2_more`、`salsa2020XORKeyStream/linux_crypto_and_4_more`、`update/linux_crypto_and_7_more`
+- **接入的函数**：[blamkaSSE4/linux_crypto_and_5_more](../crypto/arm64/blamkaSSE4/linux_crypto_and_5_more/)、[mixBlocksSSE2/linux_crypto_and_5_more](../crypto/arm64/mixBlocksSSE2/linux_crypto_and_5_more/)、[xorBlocksSSE2/linux_crypto_and_5_more](../crypto/arm64/xorBlocksSSE2/linux_crypto_and_5_more/)、[hashBlocksSSE4/linux_crypto_and_4_more](../crypto/arm64/hashBlocksSSE4/linux_crypto_and_4_more/)、[hashBlocks/linux_crypto_and_2_more](../crypto/arm64/hashBlocks/linux_crypto_and_2_more/)、[salsa2020XORKeyStream/linux_crypto_and_4_more](../crypto/arm64/salsa2020XORKeyStream/linux_crypto_and_4_more/)、[update/linux_crypto_and_7_more](../crypto/arm64/update/linux_crypto_and_7_more/)
 - **CPU 特性**：sha3：blamkaSSE4/linux_crypto_and_5_more
 - **测试**：argon2、blake2b、blake2s、salsa20、internal/poly1305、nacl、chacha20poly1305、xts 的测试在 920B 上全部通过。全仓 ./... 与未改动的上游逐行结果相同：37 个包通过；ssh、acme 等包两边都失败，因为测试环境没有网络。对照测试一致，与 x86 原汇编也一致；另在 920B 上比较了移植版与纯 Go 的 88 万个用例，全部一致。输入含任意切分写入、中途保存和恢复状态、XOF、计数器进位、伪造的认证标签。
 - **接入时注意**：接法：*_amd64.go 改成 arm64 构建，对应的 *_ref.go、*_noasm.go 排除 arm64。上游的 BLAKE2b 按 AVX2、AVX、SSE4 分成几个入口，arm64 上只需要一个 hashBlocks。sha3 和 curve25519 已转到标准库，chacha20 上游已有 arm64 汇编，都不需要接。
@@ -556,7 +556,7 @@
 
 ### crypto/sha1、crypto/internal/fips140/sha256、crypto/internal/fips140/sha512、crypto/internal/fips140/sha3、crypto/md5、crypto/internal/fips140/mlkem
 
-- **接入的函数**：`block/linux_golang_go_and_tango_sha1`、`block/linux_golang_go_and_2_more_sha256`、`blockAVX2/linux_golang_go_and_2_more_sha512`、`block/linux_biscuit_and_golang_runtime_reading_md5`、`keccakF1600/linux_bytom_and_3_more_sha3`、`keccakF1600x4AVX2`
+- **接入的函数**：[block/linux_golang_go_and_tango_sha1](../crypto/arm64/block/linux_golang_go_and_tango_sha1/)、[block/linux_golang_go_and_2_more_sha256](../crypto/arm64/block/linux_golang_go_and_2_more_sha256/)、[blockAVX2/linux_golang_go_and_2_more_sha512](../crypto/arm64/blockAVX2/linux_golang_go_and_2_more_sha512/)、[block/linux_biscuit_and_golang_runtime_reading_md5](../crypto/arm64/block/linux_biscuit_and_golang_runtime_reading_md5/)、[keccakF1600/linux_bytom_and_3_more_sha3](../crypto/arm64/keccakF1600/linux_bytom_and_3_more_sha3/)、[keccakF1600x4AVX2](../crypto/arm64/keccakF1600x4AVX2/)
 - **CPU 特性**：sha1：block/linux_golang_go_and_tango_sha1；sha2：block/linux_golang_go_and_2_more_sha256；sha512：blockAVX2/linux_golang_go_and_2_more_sha512；sha3：keccakF1600x4AVX2
 - **测试**：920B 上用 -overlay 换掉标准库的汇编后，crypto/sha1、md5、sha256、sha512、sha3、mlkem、internal/fips140/...、hmac、hkdf、pbkdf2、rsa、ecdsa、ed25519、tls、x509 和 hash/... 的测试（-short）全部通过。公开接口的 16.9 万个用例没有差异：哈希、SHAKE、HMAC 与纯 Go 逐个比较，ML-KEM-768 和 1024 只比结果摘要；摘要与 x86 上的标准库相同。改错检查通过；只改坏四路 Keccak 时，crypto/mlkem 和 crypto/tls 的测试失败。
 - **接入时注意**：Go 自带的 sha1、sha256、sha512、md5、sha3 已有 arm64 汇编，这里换成移植版只为验证，日常使用不必换。md5 的移植对应 cfssl、biscuit 等项目收录的旧版汇编。真正有用的是 keccakF1600x4AVX2：上游在 arm64 上没有四路 Keccak，ML-KEM 生成矩阵时只能逐路算。与 Go 自带的 arm64 汇编比，换上后 ML-KEM-768 生成密钥从 62.0 微秒降到 40.2 微秒，解封装从 76.2 微秒降到 54.0 微秒。接法：照抄 sha3_amd64.go，把 AVX2 判断换成 cpu.ARM64HasSHA3。sha3 和 mlkem 取语料所在提交的源码，其余是 Go 1.26.10。
@@ -569,7 +569,7 @@
 
 ### crypto/internal/fips140/edwards25519、crypto/internal/fips140/edwards25519/field、crypto/ed25519、crypto/ecdh
 
-- **接入的函数**：`feMul/linux_golang_go_and_2_more`
+- **接入的函数**：[feMul/linux_golang_go_and_2_more](../crypto/arm64/feMul/linux_golang_go_and_2_more/)
 - **测试**：用 -overlay 把移植函数换进 Go 1.26.10 标准库（它的 feMul 汇编与收录版本相同）。920B 上 edwards25519、field、crypto/ecdh 的测试全部通过，ed25519 的 768 条边界签名向量结果符合预期。crypto/ed25519、crypto/x509、crypto/tls 有用例失败，都是因为测试环境没有网络，要下载数据或建立本机连接；crypto/tls 因此提前中止，不接汇编时也一样。对照测试和速度用公开模块 filippo.io/edwards25519 v1.2.0 测得，它的汇编相同：25 万次，域运算用未约减的和、差作输入，对照 math/big；标量乘、公钥推导和非规范点编码对照标准库，移植版与 x86 原版结果相同。改错检查通过。
 - **接入时注意**：接法：fe_amd64_noasm.go 排除 arm64，声明文件照抄 fe_amd64.go。收录的新版标准库只剩 feMul 一个汇编函数，平方已改为纯 Go；测试和速度中，平方也用了移植版。
 
@@ -620,7 +620,7 @@
 
 ### github.com/klauspost/reedsolomon、github.com/templexxx/xor、golang.org/x/crypto/curve25519
 
-- **接入的函数**：[galMulSlice](galMulSlice/)、[galMulSliceXor](galMulSliceXor/)、[sSE2XorSlice](sSE2XorSlice/)、[xorBytesMini](xorBytesMini/)、[xorBytesSmall](xorBytesSmall/)、[xorMatrixSmall](xorMatrixSmall/)、[xorSrc0](xorSrc0/)、[xorSrc1](xorSrc1/)、`cswap/linux_bytom_and_4_more`、`freeze/linux_codeclass_and_2_more`、`mul/linux_codeclass_and_2_more_curve25519`、`square/linux_codeclass_and_2_more`、`ladderstep/linux_codeclass_and_2_more`
+- **接入的函数**：[galMulSlice](galMulSlice/)、[galMulSliceXor](galMulSliceXor/)、[sSE2XorSlice](sSE2XorSlice/)、[xorBytesMini](xorBytesMini/)、[xorBytesSmall](xorBytesSmall/)、[xorMatrixSmall](xorMatrixSmall/)、[xorSrc0](xorSrc0/)、[xorSrc1](xorSrc1/)、[cswap/linux_bytom_and_4_more](../crypto/arm64/cswap/linux_bytom_and_4_more/)、[freeze/linux_codeclass_and_2_more](../crypto/arm64/freeze/linux_codeclass_and_2_more/)、[mul/linux_codeclass_and_2_more_curve25519](../crypto/arm64/mul/linux_codeclass_and_2_more_curve25519/)、[square/linux_codeclass_and_2_more](../crypto/arm64/square/linux_codeclass_and_2_more/)、[ladderstep/linux_codeclass_and_2_more](../crypto/arm64/ladderstep/linux_codeclass_and_2_more/)
 - **CPU 特性**：sve：xorBytesMini、xorBytesSmall、xorMatrixSmall、xorSrc0、xorSrc1；sha3：xorMatrixSmall
 - **测试**：reedsolomon：920B 上全部测试通过；对照测试 1.26 万次编码、校验、重建和更新，长度含非整倍数，移植版与 x86 原版结果相同。xor：全部测试通过；对照测试 6 万次，任意长度和对齐，确认只写目标范围，移植版与 x86 原版结果相同。改错检查通过。curve25519 的代码与 BytomDAO/bytom 收录的相同，没有重复运行，测试、接法和注意事项见那一节，速度是同一次测量。
 - **接入时注意**：reedsolomon 接法：上游自带的 arm64 文件换成 galois_amd64.go 的分派代码；移植函数处理到 16 字节的整数倍，余下的字节从 len&^15 处开始查表补齐，不能照抄 amd64 的 &^31。流式编码的提升不稳定：BenchmarkStreamEncode10x2x10000 测了两次，一次比纯 Go 慢，一次比纯 Go 快。xor 接法：不足 128 字节用 bytesSVEmini，更长的都用 bytesSVEsmall，不需要 amd64 的非临时写入版本。
@@ -633,7 +633,7 @@
 
 ### golang.org/x/crypto/blake2b、golang.org/x/crypto/blake2s、golang.org/x/crypto/salsa20/salsa、golang.org/x/crypto/poly1305、golang.org/x/crypto/sha3、github.com/Yawning/chacha20
 
-- **接入的函数**：`hashBlocksSSE4/linux_bytom_and_2_more`、`hashBlocks/linux_bytom_and_2_more`、`keccakF1600/linux_bytom_and_3_more_sha3`、`salsa2020XORKeyStream/linux_bytom_and_codeclass`、`poly1305/linux_bytom_and_3_more`、`blocksAmd64SSE2/linux_codeclass`
+- **接入的函数**：[hashBlocksSSE4/linux_bytom_and_2_more](../crypto/arm64/hashBlocksSSE4/linux_bytom_and_2_more/)、[hashBlocks/linux_bytom_and_2_more](../crypto/arm64/hashBlocks/linux_bytom_and_2_more/)、[keccakF1600/linux_bytom_and_3_more_sha3](../crypto/arm64/keccakF1600/linux_bytom_and_3_more_sha3/)、[salsa2020XORKeyStream/linux_bytom_and_codeclass](../crypto/arm64/salsa2020XORKeyStream/linux_bytom_and_codeclass/)、[poly1305/linux_bytom_and_3_more](../crypto/arm64/poly1305/linux_bytom_and_3_more/)、[blocksAmd64SSE2/linux_codeclass](../crypto/arm64/blocksAmd64SSE2/linux_codeclass/)
 - **测试**：仓库是教学代码，目录名含 interface{}，不能直接按模块编译，所以把这些包取出来单独编译。包自带的测试在 920B 上通过。对照测试一致，与 x86 原汇编也一致，只有 Salsa20 在 64 位计数器高半部分不为零时与 x86 原汇编不同。改错检查通过。
 - **接入时注意**：计数器高半部分不为零时，amd64 原版的 Salsa20 密钥流是错的，移植版与纯 Go 相同（见 [upstream-defects.md](upstream-defects.md)）。chacha20 在有 AVX2 的 amd64 机器上走另一条汇编，那条在 64 位计数器低 32 位回绕时丢掉进位，密钥流会重复；arm64 只接一个函数，没有这个问题。
 
@@ -776,7 +776,7 @@
 ## kubernetes-retired/contrib
 
 - **包**：rescheduler/vendor/golang.org/x/crypto/curve25519
-- **接入的函数**：`cswap/linux_bytom_and_4_more`、`freeze/linux_codeclass_and_2_more`、`mul/linux_codeclass_and_2_more_curve25519`、`square/linux_codeclass_and_2_more`、`ladderstep/linux_codeclass_and_2_more`
+- **接入的函数**：[cswap/linux_bytom_and_4_more](../crypto/arm64/cswap/linux_bytom_and_4_more/)、[freeze/linux_codeclass_and_2_more](../crypto/arm64/freeze/linux_codeclass_and_2_more/)、[mul/linux_codeclass_and_2_more_curve25519](../crypto/arm64/mul/linux_codeclass_and_2_more_curve25519/)、[square/linux_codeclass_and_2_more](../crypto/arm64/square/linux_codeclass_and_2_more/)、[ladderstep/linux_codeclass_and_2_more](../crypto/arm64/ladderstep/linux_codeclass_and_2_more/)
 - **测试**：vendor 里的 curve25519 与 BytomDAO/bytom 收录的代码相同，没有重复运行，测试结果见那一节，速度是同一次测量。
 - **接入时注意**：接法和注意事项见 BytomDAO/bytom 的 curve25519。
 
@@ -800,7 +800,7 @@
 ## minio/highwayhash
 
 - **包**：根目录
-- **接入的函数**：`initialize/linux_highwayhash`、`updateSSE4/linux_highwayhash`、`finalizeSSE4/linux_highwayhash`
+- **接入的函数**：[initialize/linux_highwayhash](../crypto/arm64/initialize/linux_highwayhash/)、[updateSSE4/linux_highwayhash](../crypto/arm64/updateSSE4/linux_highwayhash/)、[finalizeSSE4/linux_highwayhash](../crypto/arm64/finalizeSSE4/linux_highwayhash/)
 - **测试**：全部测试（含官方测试向量）在 920B 上通过。对照测试一致，与 x86 原汇编也一致；另在 920B 上比较了移植版与纯 Go 的 49 万个用例，全部一致。输入覆盖 0 到 1299 的每个长度、任意切分写入、中途取摘要和复位后重用。
 - **接入时注意**：把 highwayhash_arm64.go 的 initialize、update、finalize 改为调用移植版即可。移植版只用基本 NEON 指令，上游自带的 arm64 构建在 920B 上走 SVE 版。
 
@@ -846,7 +846,7 @@
 ## mit-dci/lit
 
 - **包**：crypto/fastsha256
-- **接入的函数**：`block/linux_cfssl_sha256`
+- **接入的函数**：[block/linux_cfssl_sha256](../crypto/arm64/block/linux_cfssl_sha256/)
 - **CPU 特性**：sha2：全部函数
 - **测试**：fastsha256 自带的测试在 920B 上通过，整个项目没有编译。对照测试一致，与 x86 原汇编也一致。改错检查通过。
 - **接入时注意**：上游的 amd64 版按 AVX2、AVX、SSSE3 分别选函数，arm64 上只需一个 block。与 cloudflare/cfssl 的 sha256 共用同一个移植。
@@ -859,7 +859,7 @@
 
 ### crypto/rc4、crypto/aes、crypto/elliptic、vendor/golang_org/x/crypto/curve25519
 
-- **接入的函数**：`aesEncBlock`、`xorKeyStream`、`p256Mul`、`p256Sqr`、`p256SelectBase`、`cswap/linux_bytom_and_4_more`、`freeze/linux_codeclass_and_2_more`、`mul/linux_codeclass_and_2_more_curve25519`、`square/linux_codeclass_and_2_more`、`ladderstep/linux_codeclass_and_2_more`
+- **接入的函数**：[aesEncBlock](../crypto/arm64/aesEncBlock/)、[xorKeyStream](../crypto/arm64/xorKeyStream/)、[p256Mul](../crypto/arm64/p256Mul/)、[p256Sqr](../crypto/arm64/p256Sqr/)、[p256SelectBase](../crypto/arm64/p256SelectBase/)、[cswap/linux_bytom_and_4_more](../crypto/arm64/cswap/linux_bytom_and_4_more/)、[freeze/linux_codeclass_and_2_more](../crypto/arm64/freeze/linux_codeclass_and_2_more/)、[mul/linux_codeclass_and_2_more_curve25519](../crypto/arm64/mul/linux_codeclass_and_2_more_curve25519/)、[square/linux_codeclass_and_2_more](../crypto/arm64/square/linux_codeclass_and_2_more/)、[ladderstep/linux_codeclass_and_2_more](../crypto/arm64/ladderstep/linux_codeclass_and_2_more/)
 - **CPU 特性**：aes：aesEncBlock
 - **测试**：这是内核项目，不能整体编译。它的 rc4、aes、elliptic 汇编和 P-256 的分派代码与 zboya/golang_runtime_reading 收录的相同（aes_gcm.go 只多一个 tagSize 参数），所以没有单独运行，测试结果见那一节，速度也是同一次测量。curve25519 的代码与 BytomDAO/bytom 收录的相同，没有重复运行，测试、接法和注意事项见那一节，速度是同一次测量。
 - **接入时注意**：见 zboya/golang_runtime_reading 一节。
@@ -872,7 +872,7 @@
 
 ### crypto/md5、crypto/sha256、crypto/sha512
 
-- **接入的函数**：`block/linux_biscuit_and_golang_runtime_reading_md5`、`block/linux_biscuit_and_2_more_sha256`、`block/linux_biscuit_and_2_more_sha512`
+- **接入的函数**：[block/linux_biscuit_and_golang_runtime_reading_md5](../crypto/arm64/block/linux_biscuit_and_golang_runtime_reading_md5/)、[block/linux_biscuit_and_2_more_sha256](../crypto/arm64/block/linux_biscuit_and_2_more_sha256/)、[block/linux_biscuit_and_2_more_sha512](../crypto/arm64/block/linux_biscuit_and_2_more_sha512/)
 - **CPU 特性**：sha2：block/linux_biscuit_and_2_more_sha256；sha512：block/linux_biscuit_and_2_more_sha512
 - **测试**：biscuit 是跑在裸机上的内核，不能在进程里运行，所以把它修改过的 Go 1.10 标准库里的三个包取出来单独编译。包自带的测试在 920B 上通过。对照测试一致，与 x86 原汇编也一致。改错检查通过。
 - **接入时注意**：上游内核只支持 amd64，这里只说明三个哈希包本身可以换。
@@ -942,14 +942,14 @@
 ## okx/go-wallet-sdk
 
 - **包**：crypto/go-ethereum/crypto/bls12381
-- **接入的函数**：`add/linux_quorum_and_go_wallet_sdk_bls12381`、`addAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`double/linux_quorum_and_go_wallet_sdk_bls12381`、`doubleAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`sub/linux_quorum_and_go_wallet_sdk_bls12381`、`subAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`neg/linux_quorum_and_go_wallet_sdk_bls12381`、`laddAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`lsubAssign/linux_quorum_and_go_wallet_sdk_bls12381`、`mul/linux_quorum_and_go_wallet_sdk_bls12381`、`ladd`、`ldouble`
+- **接入的函数**：[add/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/add/linux_quorum_and_go_wallet_sdk_bls12381/)、[addAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/addAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[double/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/double/linux_quorum_and_go_wallet_sdk_bls12381/)、[doubleAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/doubleAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[sub/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/sub/linux_quorum_and_go_wallet_sdk_bls12381/)、[subAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/subAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[neg/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/neg/linux_quorum_and_go_wallet_sdk_bls12381/)、[laddAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/laddAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[lsubAssign/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/lsubAssign/linux_quorum_and_go_wallet_sdk_bls12381/)、[mul/linux_quorum_and_go_wallet_sdk_bls12381](../crypto/arm64/mul/linux_quorum_and_go_wallet_sdk_bls12381/)、[ladd](../crypto/arm64/ladd/)、[ldouble](../crypto/arm64/ldouble/)
 - **测试**：没有运行：这个包没有自带测试，源码去掉回车符后，除空行和一处导入路径外与 Consensys-inc-archive/quorum 的 crypto/bls12381 相同，测试结果见那一节。
 - **接入时注意**：接法与 quorum 相同。在仓库里没有找到导入这个包的代码。
 
 ## parquet-go/parquet-go
 
 - **包**：根目录、bloom、bloom/xxhash、encoding/bytestreamsplit、encoding/delta、encoding/rle、hashprobe/aeshash、internal/bytealg、sparse
-- **接入的函数**：[Count](Count/)、`Hash128/linux_parquet_go_aeshash`、`Hash32`、`Hash64/linux_parquet_go_aeshash`、[MultiSum64Uint128](MultiSum64Uint128/)、[MultiSum64Uint16](MultiSum64Uint16/)、[MultiSum64Uint32](MultiSum64Uint32/)、[MultiSum64Uint64](MultiSum64Uint64/)、[MultiSum64Uint8](MultiSum64Uint8/)、[Sum64/linux_parquet_go](Sum64/linux_parquet_go/)、[blockBitWidthsInt32AVX2](blockBitWidthsInt32AVX2/)、[blockBitWidthsInt64AVX2](blockBitWidthsInt64AVX2/)、[blockCheck](blockCheck/)、[blockDeltaInt32AVX2](blockDeltaInt32AVX2/)、[blockDeltaInt64AVX2](blockDeltaInt64AVX2/)、[blockInsert](blockInsert/)、[blockMinInt32AVX2](blockMinInt32AVX2/)、[blockMinInt64AVX2](blockMinInt64AVX2/)、[blockSubInt32AVX2](blockSubInt32AVX2/)、[blockSubInt64AVX2](blockSubInt64AVX2/)、[broadcastAVX2](broadcastAVX2/)、[broadcastRangeInt32AVX2](broadcastRangeInt32AVX2/)、[combinedBoundsFloat32](combinedBoundsFloat32/)、[combinedBoundsFloat64](combinedBoundsFloat64/)、[combinedBoundsInt32](combinedBoundsInt32/)、[combinedBoundsInt64/avx512](combinedBoundsInt64/avx512/)、[combinedBoundsInt64/default](combinedBoundsInt64/default/)、[combinedBoundsUint32](combinedBoundsUint32/)、[combinedBoundsUint64](combinedBoundsUint64/)、[decodeBlockInt32](decodeBlockInt32/)、[decodeBlockInt64Default](decodeBlockInt64Default/)、[decodeByteArrayAVX2](decodeByteArrayAVX2/)、[decodeByteArrayAVX2x128bits](decodeByteArrayAVX2x128bits/)、[decodeByteArrayLengths](decodeByteArrayLengths/)、[decodeByteArrayOffsets](decodeByteArrayOffsets/)、[decodeBytesBitpackBMI2](decodeBytesBitpackBMI2/)、[decodeDouble](decodeDouble/)、[decodeFloat](decodeFloat/)、[dictionaryBoundsBE128](dictionaryBoundsBE128/)、[dictionaryBoundsFloat32](dictionaryBoundsFloat32/)、[dictionaryBoundsFloat64](dictionaryBoundsFloat64/)、[dictionaryBoundsInt32](dictionaryBoundsInt32/)、[dictionaryBoundsInt64](dictionaryBoundsInt64/)、[dictionaryBoundsUint32](dictionaryBoundsUint32/)、[dictionaryBoundsUint64](dictionaryBoundsUint64/)、[encodeByteArrayLengths](encodeByteArrayLengths/)、[encodeByteArraySuffixesAVX2](encodeByteArraySuffixesAVX2/)、[encodeBytesBitpackBMI2](encodeBytesBitpackBMI2/)、[encodeDouble](encodeDouble/)、[encodeFloat](encodeFloat/)、[encodeInt32Bitpack1to16bitsAVX2](encodeInt32Bitpack1to16bitsAVX2/)、[encodeInt32IndexEqual8Contiguous](encodeInt32IndexEqual8Contiguous/)、[encodeMiniBlockInt32Default](encodeMiniBlockInt32Default/)、[encodeMiniBlockInt32x1bitAVX2](encodeMiniBlockInt32x1bitAVX2/)、[encodeMiniBlockInt32x2bitsAVX2](encodeMiniBlockInt32x2bitsAVX2/)、[encodeMiniBlockInt32x32bitsAVX2](encodeMiniBlockInt32x32bitsAVX2/)、[encodeMiniBlockInt32x3to16bitsAVX2](encodeMiniBlockInt32x3to16bitsAVX2/)、[encodeMiniBlockInt64Default](encodeMiniBlockInt64Default/)、[encodeMiniBlockInt64x1bitAVX2](encodeMiniBlockInt64x1bitAVX2/)、[encodeMiniBlockInt64x2bitsAVX2](encodeMiniBlockInt64x2bitsAVX2/)、[encodeMiniBlockInt64x64bitsAVX2](encodeMiniBlockInt64x64bitsAVX2/)、[filterCheck](filterCheck/)、[filterInsert](filterInsert/)、[filterInsertBulk](filterInsertBulk/)、[gather128](gather128/)、[gather32AVX2](gather32AVX2/)、[gather64AVX2](gather64AVX2/)、[gatherBits](gatherBits/)、[maxBE128](maxBE128/)、[maxFloat32](maxFloat32/)、[maxFloat64](maxFloat64/)、[maxInt32](maxInt32/)、[maxInt64](maxInt64/)、[maxUint32](maxUint32/)、[maxUint64](maxUint64/)、[minBE128](minBE128/)、[minFloat32](minFloat32/)、[minFloat64](minFloat64/)、[minInt32](minInt32/)、[minInt64](minInt64/)、[minUint32](minUint32/)、[minUint64](minUint64/)、[orderOfFloat32](orderOfFloat32/)、[orderOfFloat64](orderOfFloat64/)、[orderOfInt32](orderOfInt32/)、[orderOfInt64](orderOfInt64/)、[orderOfUint32](orderOfUint32/)、[orderOfUint64](orderOfUint64/)、[validatePrefixAndSuffixLengthValuesAVX2](validatePrefixAndSuffixLengthValuesAVX2/)
+- **接入的函数**：[Count](Count/)、[Hash128/linux_parquet_go_aeshash](../crypto/arm64/Hash128/linux_parquet_go_aeshash/)、[Hash32](../crypto/arm64/Hash32/)、[Hash64/linux_parquet_go_aeshash](../crypto/arm64/Hash64/linux_parquet_go_aeshash/)、[MultiSum64Uint128](MultiSum64Uint128/)、[MultiSum64Uint16](MultiSum64Uint16/)、[MultiSum64Uint32](MultiSum64Uint32/)、[MultiSum64Uint64](MultiSum64Uint64/)、[MultiSum64Uint8](MultiSum64Uint8/)、[Sum64/linux_parquet_go](Sum64/linux_parquet_go/)、[blockBitWidthsInt32AVX2](blockBitWidthsInt32AVX2/)、[blockBitWidthsInt64AVX2](blockBitWidthsInt64AVX2/)、[blockCheck](blockCheck/)、[blockDeltaInt32AVX2](blockDeltaInt32AVX2/)、[blockDeltaInt64AVX2](blockDeltaInt64AVX2/)、[blockInsert](blockInsert/)、[blockMinInt32AVX2](blockMinInt32AVX2/)、[blockMinInt64AVX2](blockMinInt64AVX2/)、[blockSubInt32AVX2](blockSubInt32AVX2/)、[blockSubInt64AVX2](blockSubInt64AVX2/)、[broadcastAVX2](broadcastAVX2/)、[broadcastRangeInt32AVX2](broadcastRangeInt32AVX2/)、[combinedBoundsFloat32](combinedBoundsFloat32/)、[combinedBoundsFloat64](combinedBoundsFloat64/)、[combinedBoundsInt32](combinedBoundsInt32/)、[combinedBoundsInt64/avx512](combinedBoundsInt64/avx512/)、[combinedBoundsInt64/default](combinedBoundsInt64/default/)、[combinedBoundsUint32](combinedBoundsUint32/)、[combinedBoundsUint64](combinedBoundsUint64/)、[decodeBlockInt32](decodeBlockInt32/)、[decodeBlockInt64Default](decodeBlockInt64Default/)、[decodeByteArrayAVX2](decodeByteArrayAVX2/)、[decodeByteArrayAVX2x128bits](decodeByteArrayAVX2x128bits/)、[decodeByteArrayLengths](decodeByteArrayLengths/)、[decodeByteArrayOffsets](decodeByteArrayOffsets/)、[decodeBytesBitpackBMI2](decodeBytesBitpackBMI2/)、[decodeDouble](decodeDouble/)、[decodeFloat](decodeFloat/)、[dictionaryBoundsBE128](dictionaryBoundsBE128/)、[dictionaryBoundsFloat32](dictionaryBoundsFloat32/)、[dictionaryBoundsFloat64](dictionaryBoundsFloat64/)、[dictionaryBoundsInt32](dictionaryBoundsInt32/)、[dictionaryBoundsInt64](dictionaryBoundsInt64/)、[dictionaryBoundsUint32](dictionaryBoundsUint32/)、[dictionaryBoundsUint64](dictionaryBoundsUint64/)、[encodeByteArrayLengths](encodeByteArrayLengths/)、[encodeByteArraySuffixesAVX2](encodeByteArraySuffixesAVX2/)、[encodeBytesBitpackBMI2](encodeBytesBitpackBMI2/)、[encodeDouble](encodeDouble/)、[encodeFloat](encodeFloat/)、[encodeInt32Bitpack1to16bitsAVX2](encodeInt32Bitpack1to16bitsAVX2/)、[encodeInt32IndexEqual8Contiguous](encodeInt32IndexEqual8Contiguous/)、[encodeMiniBlockInt32Default](encodeMiniBlockInt32Default/)、[encodeMiniBlockInt32x1bitAVX2](encodeMiniBlockInt32x1bitAVX2/)、[encodeMiniBlockInt32x2bitsAVX2](encodeMiniBlockInt32x2bitsAVX2/)、[encodeMiniBlockInt32x32bitsAVX2](encodeMiniBlockInt32x32bitsAVX2/)、[encodeMiniBlockInt32x3to16bitsAVX2](encodeMiniBlockInt32x3to16bitsAVX2/)、[encodeMiniBlockInt64Default](encodeMiniBlockInt64Default/)、[encodeMiniBlockInt64x1bitAVX2](encodeMiniBlockInt64x1bitAVX2/)、[encodeMiniBlockInt64x2bitsAVX2](encodeMiniBlockInt64x2bitsAVX2/)、[encodeMiniBlockInt64x64bitsAVX2](encodeMiniBlockInt64x64bitsAVX2/)、[filterCheck](filterCheck/)、[filterInsert](filterInsert/)、[filterInsertBulk](filterInsertBulk/)、[gather128](gather128/)、[gather32AVX2](gather32AVX2/)、[gather64AVX2](gather64AVX2/)、[gatherBits](gatherBits/)、[maxBE128](maxBE128/)、[maxFloat32](maxFloat32/)、[maxFloat64](maxFloat64/)、[maxInt32](maxInt32/)、[maxInt64](maxInt64/)、[maxUint32](maxUint32/)、[maxUint64](maxUint64/)、[minBE128](minBE128/)、[minFloat32](minFloat32/)、[minFloat64](minFloat64/)、[minInt32](minInt32/)、[minInt64](minInt64/)、[minUint32](minUint32/)、[minUint64](minUint64/)、[orderOfFloat32](orderOfFloat32/)、[orderOfFloat64](orderOfFloat64/)、[orderOfInt32](orderOfInt32/)、[orderOfInt64](orderOfInt64/)、[orderOfUint32](orderOfUint32/)、[orderOfUint64](orderOfUint64/)、[validatePrefixAndSuffixLengthValuesAVX2](validatePrefixAndSuffixLengthValuesAVX2/)
 - **CPU 特性**：sve：45 个函数，见 [index.csv](index.csv) 的“需要的 CPU 特性”一列；aes：Hash128/linux_parquet_go_aeshash、Hash32、Hash64/linux_parquet_go_aeshash
 - **测试**：920B 上先原样跑上游全套测试，全部通过；接入 89 个 arm64 函数后再跑全套，25 个有测试的包全部通过。对照测试覆盖编码解码、布隆过滤器、哈希表、页和字典的边界、读写整个文件、损坏的文件，约 289 万条记录，没有差异（输入不含 NaN，不比较浮点零的符号和错误文字里的数字）。改错检查：81 个函数的错误被测试发现；Hash64 和 validatePrefixAndSuffixLengthValuesAVX2 改错后结果不变，只用计数确认会被调用；minFloat32、minFloat64、maxFloat32、maxFloat64 只由内存缓冲区的 ColumnIndex 调用，用 3000 个随机缓冲区（含 NaN）与 slices.Min、slices.Max 对照，结果相同；其余 2 个走不到。
 - **随机输入**：上游 39 个 fuzz 目标各跑 20 或 30 秒，33 个没有发现问题，6 个提前停止：FuzzEncodeFloat、FuzzEncodeDouble 是测试自己用 == 比较 NaN，bitpacked 的 FuzzEncodeLevels 在纯 Go 版也失败；RLE 的 3 个超出 5 GB 内存限制，纯 Go 版同样跑不下去，所以这 3 个几乎没有测到东西。另有同时比较两个版本的 fuzz 跑 60 秒、17164 次，没有差异。
@@ -991,7 +991,7 @@
 ## piotrnar/gocoin
 
 - **包**：lib/others/siphash
-- **接入的函数**：`Hash/linux_gocoin`、`Hash128/linux_gocoin_siphash`、`blocks/linux_psiphon_tunnel_core_siphash`、`once/linux_psiphon_tunnel_core`、`finalize/linux_psiphon_tunnel_core`
+- **接入的函数**：[Hash/linux_gocoin](../crypto/arm64/Hash/linux_gocoin/)、[Hash128/linux_gocoin_siphash](../crypto/arm64/Hash128/linux_gocoin_siphash/)、[blocks/linux_psiphon_tunnel_core_siphash](../crypto/arm64/blocks/linux_psiphon_tunnel_core_siphash/)、[once/linux_psiphon_tunnel_core](../crypto/arm64/once/linux_psiphon_tunnel_core/)、[finalize/linux_psiphon_tunnel_core](../crypto/arm64/finalize/linux_psiphon_tunnel_core/)
 - **测试**：整个项目接上后在 920B 上跑 ./...，siphash 和用到它的 client/network、lib/btc、lib/chain 等都通过。失败的包都不用这些函数：client/peersdb（要联网）、lib/others/cgo/sipadll（只能在 Windows 上编译）、memsize 和 speedups（vet 或编译不过）在未改动的上游上同样失败；lib/others/cgo/ec_bench 编译不过，没有拿上游对照。对照测试一致，与 x86 原汇编也一致。改错检查通过。
 - **接入时注意**：五个函数一起接：流式接口用 blocks、once、finalize，一次性接口用 Hash 和 Hash128。
 
@@ -1023,7 +1023,7 @@
 
 ### vendor/filippo.io/bigmod、vendor/filippo.io/edwards25519
 
-- **接入的函数**：`montgomeryLoop`、`feMul/linux_golang_go_and_2_more`、`feSquare/linux_tango_and_psiphon_tunnel_core`
+- **接入的函数**：[montgomeryLoop](../crypto/arm64/montgomeryLoop/)、[feMul/linux_golang_go_and_2_more](../crypto/arm64/feMul/linux_golang_go_and_2_more/)、[feSquare/linux_tango_and_psiphon_tunnel_core](../crypto/arm64/feSquare/linux_tango_and_psiphon_tunnel_core/)
 - **测试**：用 vendor 里同一版本的完整包测试（bigmod v0.0.1、edwards25519 v1.2.0），在 920B 上全部通过。对照测试：bigmod 5.4 万次模乘、平方和模幂，模数 2 至 4200 位，对照 math/big；edwards25519 25 万次，域运算用未约减的和、差作输入，对照 math/big，标量乘、公钥推导和非规范点编码对照标准库。移植版与 x86 原版结果相同。改错检查通过。
 - **接入时注意**：接法：nat_noasm.go 和 fe_amd64_noasm.go 排除 arm64，声明文件照抄 amd64 版。BenchmarkExpBig 走 math/big，不受影响。
 
@@ -1035,7 +1035,7 @@
 
 ### vendor/github.com/dchest/siphash、vendor/github.com/dgryski/go-metro、vendor/github.com/dgryski/go-farm、vendor/github.com/zeebo/blake3、vendor/github.com/minio/crc64nvme、vendor/github.com/pion/transport/v2/utils/xor、psiphon/common/crypto/Yawning/chacha20
 
-- **接入的函数**：`Hash/linux_psiphon_tunnel_core`、`Hash128/linux_psiphon_tunnel_core_siphash`、`blocks/linux_psiphon_tunnel_core_siphash`、`once/linux_psiphon_tunnel_core`、`finalize/linux_psiphon_tunnel_core`、[Hash64/linux_psiphon_tunnel_core_metro](Hash64/linux_psiphon_tunnel_core_metro/)、[Hash64Str](Hash64Str/)、[Fingerprint32](Fingerprint32/)、[Fingerprint64](Fingerprint64/)、`HashF`、`HashP`、`Compress`、[updateAsm512](updateAsm512/)、[xorBytesSSE2/linux_psiphon_tunnel_core_xor](xorBytesSSE2/linux_psiphon_tunnel_core_xor/)、`blocksAmd64SSE2/linux_psiphon_tunnel_core`
+- **接入的函数**：[Hash/linux_psiphon_tunnel_core](../crypto/arm64/Hash/linux_psiphon_tunnel_core/)、[Hash128/linux_psiphon_tunnel_core_siphash](../crypto/arm64/Hash128/linux_psiphon_tunnel_core_siphash/)、[blocks/linux_psiphon_tunnel_core_siphash](../crypto/arm64/blocks/linux_psiphon_tunnel_core_siphash/)、[once/linux_psiphon_tunnel_core](../crypto/arm64/once/linux_psiphon_tunnel_core/)、[finalize/linux_psiphon_tunnel_core](../crypto/arm64/finalize/linux_psiphon_tunnel_core/)、[Hash64/linux_psiphon_tunnel_core_metro](Hash64/linux_psiphon_tunnel_core_metro/)、[Hash64Str](Hash64Str/)、[Fingerprint32](Fingerprint32/)、[Fingerprint64](Fingerprint64/)、[HashF](../crypto/arm64/HashF/)、[HashP](../crypto/arm64/HashP/)、[Compress](../crypto/arm64/Compress/)、[updateAsm512](updateAsm512/)、[xorBytesSSE2/linux_psiphon_tunnel_core_xor](xorBytesSSE2/linux_psiphon_tunnel_core_xor/)、[blocksAmd64SSE2/linux_psiphon_tunnel_core](../crypto/arm64/blocksAmd64SSE2/linux_psiphon_tunnel_core/)
 - **CPU 特性**：pmull：updateAsm512；sve：xorBytesSSE2/linux_psiphon_tunnel_core_xor
 - **测试**：各依赖按 go.mod 里的版本取完整源码，自带的测试在 920B 上全部通过（chacha20 的副本没有测试，用 Yawning 原仓库的）。对照测试一致，与 x86 原汇编也一致。改错检查通过。没有跑 psiphon 主程序的测试。
 - **接入时注意**：siphash 包要五个函数一起接，流式接口才走得到 once 和 finalize。blake3 用 HashFNEON 一次算 8 块，接在上游选 AVX2 的位置。xorBytesSSE2 的移植用 SVE 实现，函数名是 xorBytesSVE。chacha20 在有 AVX2 的 amd64 机器上走另一条汇编，那条在 64 位计数器低 32 位回绕时丢掉进位，密钥流会重复；移植版没有这个问题。
@@ -1049,7 +1049,7 @@
 ## Ptkatz/OrcaC2
 
 - **包**：Orca_Server/pkg/go-engine/crypto、Orca_Server/pkg/go-engine/crypto/cryptonight、Orca_Server/pkg/go-engine/crypto/cryptonight/inter/aes
-- **接入的函数**：`CnRoundsAsm`、`CnSingleRoundAsm`、`mul128`、`v2Sqrt`
+- **接入的函数**：[CnRoundsAsm](../crypto/arm64/CnRoundsAsm/)、[CnSingleRoundAsm](../crypto/arm64/CnSingleRoundAsm/)、[mul128](../crypto/arm64/mul128/)、[v2Sqrt](../crypto/arm64/v2Sqrt/)
 - **CPU 特性**：aes：CnRoundsAsm、CnSingleRoundAsm
 - **测试**：go-engine/crypto 下全部包的测试在 920B 上通过。对照测试：18 种算法各算一遍，移植版与 x86 原版的哈希相同；mul128 和 v2Sqrt 另用随机数和边界值对照 math/bits 和整数定义。改错检查通过。
 - **接入时注意**：接法：密钥扩展用包内的 Go 代码，扩展后要把每个字的字节反转，因为两个轮函数按内存字节顺序读轮密钥。mul128 和 v2Sqrt 单独看比纯 Go 慢，因为多了函数调用；建议用 math/bits.Mul64 代替 mul128，v2Sqrt 直接写 Go。上游许可证是 GPL-3.0，移植按语义重写。
@@ -1062,7 +1062,7 @@
 ## qtgolang/SunnyNet
 
 - **包**：src/tlsClient/circl/ecc/fourq、src/tlsClient/circl/dh/curve4q
-- **接入的函数**：`fqMul/linux_sunnynet`、`fqSqr/linux_sunnynet`
+- **接入的函数**：[fqMul/linux_sunnynet](../crypto/arm64/fqMul/linux_sunnynet/)、[fqSqr/linux_sunnynet](../crypto/arm64/fqSqr/linux_sunnynet/)
 - **测试**：fourq 和 curve4q 的全部测试在 920B 上通过。对照测试 109 万次：域乘法和平方对照 math/big，标量乘和点解码含损坏的编码；公开接口的结果与 x86 原版相同。x86 原版的平方有 2634 次算错（两半低 64 位相等且前者较小时丢掉借位，见 [upstream-defects.md](upstream-defects.md)），移植版全部正确。改错检查通过。
 - **接入时注意**：接法：fq_noasm.go 排除 arm64。新文件中只有 fqMul 和 fqSqr 接移植函数，其余用纯 Go，所以倍数比 cloudflare/circl 整套接入小。仓库里其余的 circl 函数与 cloudflare/circl 相同，在那一节测过。
 
@@ -1101,7 +1101,7 @@
 ## seccome/Ehoney
 
 - **包**：tool/go/src/vendor/golang.org/x/crypto/curve25519
-- **接入的函数**：`cswap/linux_bytom_and_4_more`、`freeze/linux_codeclass_and_2_more`、`mul/linux_codeclass_and_2_more_curve25519`、`square/linux_codeclass_and_2_more`、`ladderstep/linux_goku_lite_and_ehoney`
+- **接入的函数**：[cswap/linux_bytom_and_4_more](../crypto/arm64/cswap/linux_bytom_and_4_more/)、[freeze/linux_codeclass_and_2_more](../crypto/arm64/freeze/linux_codeclass_and_2_more/)、[mul/linux_codeclass_and_2_more_curve25519](../crypto/arm64/mul/linux_codeclass_and_2_more_curve25519/)、[square/linux_codeclass_and_2_more](../crypto/arm64/square/linux_codeclass_and_2_more/)、[ladderstep/linux_goku_lite_and_ehoney](../crypto/arm64/ladderstep/linux_goku_lite_and_ehoney/)
 - **测试**：这份 curve25519 与 eolinker/goku_lite 用的是同一版代码，没有重复运行，测试结果见那一节，速度是同一次测量。
 - **接入时注意**：接法见 eolinker/goku_lite 的 curve25519。
 
@@ -1311,7 +1311,7 @@
 
 ### crypto/rc4、crypto/aes、crypto/elliptic、vendor/golang_org/x/crypto/curve25519
 
-- **接入的函数**：`aesEncBlock`、`xorKeyStream`、`p256Mul`、`p256Sqr`、`p256SelectBase`、`cswap/linux_bytom_and_4_more`、`freeze/linux_codeclass_and_2_more`、`mul/linux_codeclass_and_2_more_curve25519`、`square/linux_codeclass_and_2_more`、`ladderstep/linux_codeclass_and_2_more`
+- **接入的函数**：[aesEncBlock](../crypto/arm64/aesEncBlock/)、[xorKeyStream](../crypto/arm64/xorKeyStream/)、[p256Mul](../crypto/arm64/p256Mul/)、[p256Sqr](../crypto/arm64/p256Sqr/)、[p256SelectBase](../crypto/arm64/p256SelectBase/)、[cswap/linux_bytom_and_4_more](../crypto/arm64/cswap/linux_bytom_and_4_more/)、[freeze/linux_codeclass_and_2_more](../crypto/arm64/freeze/linux_codeclass_and_2_more/)、[mul/linux_codeclass_and_2_more_curve25519](../crypto/arm64/mul/linux_codeclass_and_2_more_curve25519/)、[square/linux_codeclass_and_2_more](../crypto/arm64/square/linux_codeclass_and_2_more/)、[ladderstep/linux_codeclass_and_2_more](../crypto/arm64/ladderstep/linux_codeclass_and_2_more/)
 - **CPU 特性**：aes：aesEncBlock
 - **测试**：取出仓库收录的旧版标准库 crypto/rc4、crypto/aes、crypto/elliptic，用其中的 Go 代码调用移植的函数，在 920B 上跑包内测试。rc4 和 elliptic 全部通过；aes 只有 TestGCMAble 失败，不接汇编时同样失败，原因是新版标准库不再接受这个测试的假分组密码。对照测试：RC4 21.6 万次（含重置后的状态），AES 和 GCM 3.6 万次，P-256 2400 次，对照当前标准库，移植版与 x86 原版结果相同。curve25519 的代码与 BytomDAO/bytom 收录的相同，没有重复运行，测试、接法和注意事项见那一节，速度是同一次测量。
 - **接入时注意**：接入的只是整套 amd64 汇编中的一部分，其余函数（密钥扩展、GHASH、P-256 点运算等）测试时用 Go 写成，所以这里的速度不代表整套移植。aesEncBlock 要求轮密钥按内存字节顺序存放，即 expandKeyGo 的结果逐字反转字节。

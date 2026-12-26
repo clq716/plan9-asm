@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_52d6d32405aa082e"
+ ],
+ "core": "dilithium.sub_plus2q.u32",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; refOp in port_test.go from cloudflare/circl (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "p[i]=a[i]+(2q-b[i]) for 256 uint32, wrapping.",
+ "notes": "不约减，按 2^32 回绕，与原版相同；p 可以与 a、b 相同。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/sub.c",
+   "func": "sub_neon",
+   "sig": "func subNEON(p *[256]uint32, a *[256]uint32, b *[256]uint32)",
+   "march": "armv8.2-a",
+   "out": "subNEON_arm64.s"
+  }
+ ]
+}

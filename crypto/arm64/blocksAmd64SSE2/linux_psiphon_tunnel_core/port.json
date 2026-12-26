@@ -1,0 +1,25 @@
+{
+ "amd64": [
+  "v_ffd433f54f972c4a"
+ ],
+ "core": "chacha20.xor_blocks",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; upstream/ (benchmark baseline only) and goQuarter and goBlocks in port_test.go from golang/crypto (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "XORs nrBlocks 64-byte blocks of inp with the 20-round ChaCha keystream generated from the 16-word state x, writes them to outp and advances the 64-bit block counter in x[12..13] by nrBlocks.",
+ "notes": "amd64 版在 nrBlocks 不小于 4 时要求状态 x 按 16 字节对齐，否则程序崩溃；arm64 版没有对齐要求（另有测试）。主循环一次算 9 个分组：8 个放在 NEON 寄存器（两组四路交错），第 9 个用通用寄存器，指令交错执行；剩 3 到 5 个分组用 4+1 的循环，1 到 2 个分组用标量逐个算。不满一轮的末尾经过栈上缓冲区。寄存器分配和暂存由 csrc/vec.py 完成。基准里的 asm:xcrypto 是 Go 官方扩展库 x/crypto 的四路 NEON 版，256 字节整时它比本实现快约一成，更长时本实现快。outp 可与 inp 重叠，只要起点不在 inp 之后，所以第 9 个分组最后才写出。",
+ "survivors": {
+  "nop stp x29, x30, [x20, #-8]": "Go 汇编器自动生成的帧指针保存，只供回溯使用"
+ },
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "whole"
+   ],
+   "out": "blocksNEON_arm64.s"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "variants": [
+  "v_9c9e4b8a2ae44fb5"
+ ],
+ "functions": [
+  "p256BigToLittle"
+ ],
+ "verdict": "keep",
+ "class": "inspection",
+ "why": "官方 2.43-2.55 ns，空调用本身约 2.4 ns；函数体只有三组 LDP、REV、STP，没有可优化的余地。",
+ "source": "amd64_arm64/p256BigToLittle/linux_gmsm_sm2ec"
+}

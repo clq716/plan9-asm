@@ -1,0 +1,45 @@
+//go:build arm64
+
+#include "textflag.h"
+
+// func adlP434(z, x, y *FpX2)
+TEXT ·adlP434(SB), NOSPLIT, $0-24
+	MOVD	z+0(FP), R0
+	MOVD	x+8(FP), R1
+	MOVD	y+16(FP), R2
+	LDP	0(R1), (R3, R4)
+	LDP	16(R1), (R5, R6)
+	LDP	32(R1), (R7, R8)
+	LDP	48(R1), (R9, R10)
+	LDP	0(R2), (R11, R12)
+	LDP	16(R2), (R13, R14)
+	LDP	32(R2), (R15, R16)
+	LDP	48(R2), (R17, R19)
+	ADDS	R11, R3
+	ADCS	R12, R4
+	ADCS	R13, R5
+	ADCS	R14, R6
+	ADCS	R15, R7
+	ADCS	R16, R8
+	ADCS	R17, R9
+	ADCS	R19, R10
+	STP	(R3, R4), 0(R0)
+	STP	(R5, R6), 16(R0)
+	STP	(R7, R8), 32(R0)
+	STP	(R9, R10), 48(R0)
+	LDP	64(R1), (R3, R4)
+	LDP	80(R1), (R5, R6)
+	LDP	96(R1), (R7, R8)
+	LDP	64(R2), (R11, R12)
+	LDP	80(R2), (R13, R14)
+	LDP	96(R2), (R15, R16)
+	ADCS	R11, R3
+	ADCS	R12, R4
+	ADCS	R13, R5
+	ADCS	R14, R6
+	ADCS	R15, R7
+	ADC	R16, R8
+	STP	(R3, R4), 64(R0)
+	STP	(R5, R6), 80(R0)
+	STP	(R7, R8), 96(R0)
+	RET

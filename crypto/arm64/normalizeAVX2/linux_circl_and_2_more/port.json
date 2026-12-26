@@ -1,0 +1,22 @@
+{
+ "amd64": [
+  "v_76c66c42b87e489e"
+ ],
+ "core": "kyber.normalize.i16",
+ "route": "neon",
+ "cpu": [],
+ "source": "written for this port; refValue in port_test.go from cloudflare/circl (BSD-3-Clause)",
+ "equality": "bit_exact",
+ "semantics": "Barrett reduction then one conditional subtraction: output in [0,q) for any int16.",
+ "notes": "结果是 [0,q) 内的唯一余数，与原版逐位相同；商改用四舍五入的 10/2^15（SQRDMULH），负余数加 q 只需 ADD 和 UMIN 两条指令（负数按无符号看比加 q 后的值大）。测试穷举全部 65536 个输入。",
+ "survivors": {},
+ "gen": [
+  {
+   "c": "csrc/normalize.c",
+   "func": "normalize_neon",
+   "sig": "func normalizeNEON(p *[256]int16)",
+   "march": "armv8.2-a",
+   "out": "normalizeNEON_arm64.s"
+  }
+ ]
+}

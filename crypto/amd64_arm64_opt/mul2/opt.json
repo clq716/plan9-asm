@@ -1,0 +1,14 @@
+{
+ "variants": [
+  "v_230eb12d865a9883"
+ ],
+ "functions": [
+  "mul2"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "为本移植编写，按 emmansun/gmsm xts_arm64.s 的语义（gmsm 为 MIT 许可）",
+ "how": "加倍改在通用寄存器里做：LDP 读两个 64 位字，ASR/EXTR/AND/EOR 四条（GB 变体另加 REV），STP 写回；官方在向量寄存器里算，中间要在向量和通用寄存器之间来回搬数据",
+ "notes": "isGB 只按公开参数分支；与 tweak 值无关的固定指令序列",
+ "gen": []
+}

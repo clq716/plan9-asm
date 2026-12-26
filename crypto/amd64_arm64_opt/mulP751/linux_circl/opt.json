@@ -1,0 +1,26 @@
+{
+ "variants": [
+  "v_42447f56d932ef3a"
+ ],
+ "functions": [
+  "mulP751"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py); semantics from cloudflare/circl (BSD-3-Clause)",
+ "how": "一层减法 Karatsuba：三个 6×6 字乘积各用 MUL/UMULH 行加两条进位链直接算（官方在 6×6 内再分块，加法多）。先算中间项 |xl-xh|·|yl-yh|，它与低半积的加减和高半积的乘法重叠执行；由 csrc/gen.py 生成，乘法前移最多 16 条指令，放不下的中间值暂存在 F 寄存器。",
+ "notes": "与官方所有输入逐位一致；只写 z 的 24 个字。z 与 x、y 不能重叠，官方同样把 z 当暂存。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "mulP751",
+    "--mfirst",
+    "--hoist",
+    "16"
+   ],
+   "out": "mulP751_arm64.s"
+  }
+ ]
+}

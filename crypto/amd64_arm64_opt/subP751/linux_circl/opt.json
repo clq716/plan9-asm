@@ -1,0 +1,23 @@
+{
+ "variants": [
+  "v_d3086f156b2d5e41"
+ ],
+ "functions": [
+  "subP751"
+ ],
+ "verdict": "replace",
+ "cpu": [],
+ "source": "written for this port (csrc/gen.py) from the semantics of cloudflare/circl (BSD-3-Clause); pattern of the P434 port in arm64/subP434/linux_circl of this repository",
+ "how": "x-y 的减法链和加 2p 的进位链重叠执行，借位存进寄存器后用 CSEL 选结果，不用官方等借位做掩码再加的链；2p 的低位字用 SUBS $2/SBCS ZR 代替，紧接的一个字用一条 MOVZ，其余从本地常量表取址一次后 LDP 读取。",
+ "notes": "与官方所有输入逐位一致（按 2^768 取模）；z 可与 x、y 重合；只读写前 12 个字。",
+ "gen": [
+  {
+   "cmd": [
+    "python3",
+    "csrc/gen.py",
+    "subP751"
+   ],
+   "out": "subP751_arm64.s"
+  }
+ ]
+}

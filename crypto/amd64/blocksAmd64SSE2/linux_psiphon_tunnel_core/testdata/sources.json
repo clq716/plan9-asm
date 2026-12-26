@@ -1,0 +1,76 @@
+{
+  "directory": "amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core",
+  "implementations": [
+    {
+      "implementation_id": "v_ffd433f54f972c4a",
+      "arch": "amd64",
+      "version_path": "amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core",
+      "symbol": "blocksAmd64SSE2",
+      "signature": "func(*uint32,*byte,*byte,uint)()",
+      "source": {
+        "projects": "Psiphon-Labs/psiphon-tunnel-core",
+        "commits": {
+          "Psiphon-Labs/psiphon-tunnel-core": "bdec6f5b0311d410afee50f7780391c75992e9f7"
+        },
+        "upstream_files": [
+          "psiphon/common/crypto/Yawning/chacha20/chacha20_amd64.s"
+        ]
+      },
+      "test": "TestBlocksAmd64SSE2",
+      "benchmark": "BenchmarkBlocksAmd64SSE2",
+      "measurement": "direct (asm kernel invoked through the same-version Go caller context reconstructed in the test)",
+      "records": [
+        {
+          "artifact": "amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core/chacha_test.go",
+          "target": "amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core/chacha_test.go",
+          "purpose": "Functional tests and benchmarks; see test comments for the upstream caller context, independent reference and assertions.",
+          "sha256": "bb070975f84af1f2a7977ed1b0b7ed63b97b143009706cf08923eb699677e639",
+          "size": 8054,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core/go.mod",
+          "target": "amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core/go.mod",
+          "purpose": "Module file (pre-existing from the previous round, unchanged).",
+          "sha256": "c1f0dfdbdaae5b5bbdcbd919b7595fa0827148e7af35e83844f3f348dbd2a85a",
+          "size": 76,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "Go test/module file",
+          "execution_path": "go test in amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        },
+        {
+          "artifact": "amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core/run_test.go",
+          "target": "amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core/run_test.go",
+          "purpose": "Unified entry point: manifest-driven dispatcher using only the standard library; verifies go list SFiles/GoFiles, child test/benchmark results and non-empty selection.",
+          "sha256": "eec289e9c42895218e8533fa612f3df06d89ff7eb8d93f4304af6b11e4c04d0e",
+          "size": 8798,
+          "license": "upstream project license (see project LICENSE); upstream copyright/source preserved",
+          "build_conditions": "//go:build ignore",
+          "execution_path": "go test in amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core",
+          "verification": "baseline check (non-test originals unchanged); unified run_test.go commands and direct go test"
+        }
+      ],
+      "originals": [
+        {
+          "path": "amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core/blocksAmd64SSE2_amd64.s",
+          "sha256": "b4449cebca78eb1263ac9611df68fed64b332fdc67b84366263422b2dd99fcf0",
+          "role": "frozen original (unchanged)"
+        },
+        {
+          "path": "amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core/chacha_test.go",
+          "sha256": "bb070975f84af1f2a7977ed1b0b7ed63b97b143009706cf08923eb699677e639",
+          "role": "test entry (current)"
+        },
+        {
+          "path": "amd64/blocksAmd64SSE2/linux_psiphon_tunnel_core/interface.go",
+          "sha256": "009a98a0385beab5cb68b4f540150ae64d0418c2e91627c4958def82fb3e1eeb",
+          "role": "frozen original (unchanged)"
+        }
+      ]
+    }
+  ]
+}

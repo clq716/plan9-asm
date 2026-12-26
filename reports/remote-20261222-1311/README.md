@@ -22,13 +22,13 @@
 
 | 影响的实现 | 数量 | 证据和原因 |
 |---|---:|---|
-| [Find](../../amd64/Find/) | 1 | AMD64 日志 0071。长度 8 的切片查找 9，期望 false，得到 true。汇编以 JG 结束遍历，在索引等于切片长度时仍读下一项。 |
-| [SumVec](../../amd64/SumVec/) | 1 | AMD64 日志 0127。第 0 个元素的两个 int32 输入均为 134217728，期望 268435456，得到 142606336。原实现使用 ADDPS 浮点加法，与接口要求的整数加法不符。 |
-| [SparseNeighbors32](../../amd64/SparseNeighbors32/) | 3 | AMD64 日志 0114。AVX、AVX512 和 AVX512VL 共用一个构建失败的包。 |
+| Find | 1 | AMD64 日志 0071。长度 8 的切片查找 9，期望 false，得到 true。汇编以 JG 结束遍历，在索引等于切片长度时仍读下一项。 |
+| SumVec | 1 | AMD64 日志 0127。第 0 个元素的两个 int32 输入均为 134217728，期望 268435456，得到 142606336。原实现使用 ADDPS 浮点加法，与接口要求的整数加法不符。 |
+| [SparseNeighbors32](../../upstream/amd64/SparseNeighbors32/) | 3 | AMD64 日志 0114。AVX、AVX512 和 AVX512VL 共用一个构建失败的包。 |
 | popcntAndSlice、popcntMaskSlice、popcntOrSlice、popcntSlice、popcntXorSlice | 10 | AMD64 日志 0267 至 0271。每组的 AVX2 文件被包含时触发构建标签报错，同包 AVX512 也被阻断。 |
-| [__sparseDot32Scalar_AVX](../../amd64/__sparseDot32Scalar_AVX/) 和 [amd64TrampolineBase](../../amd64/amd64TrampolineBase/) | 2 | AMD64 日志 0130、0142。入口包含带构建标签的汇编后，汇编器拒绝标签位置。 |
-| [PtrStaticText](../../amd64_arm64/PtrStaticText/) | 2 | 两个来源均遇到相同构建标签问题。AMD64 日志 0345、0346，ARM64 日志 0034、0035。 |
-| [RaceUncheckedAtomicCompareAndSwapUintptr](../../amd64_arm64/RaceUncheckedAtomicCompareAndSwapUintptr/) | 1 | AMD64 日志 0347。启用 -race 和 CGO 构建时，多个工具报告 open /dev/null: no such file or directory。ARM64 日志 0036 两项均通过。 |
+| [__sparseDot32Scalar_AVX](../../upstream/amd64/__sparseDot32Scalar_AVX/) 和 [amd64TrampolineBase](../../upstream/amd64/amd64TrampolineBase/) | 2 | AMD64 日志 0130、0142。入口包含带构建标签的汇编后，汇编器拒绝标签位置。 |
+| [PtrStaticText](../../crypto/amd64_arm64/PtrStaticText/) | 2 | 两个来源均遇到相同构建标签问题。AMD64 日志 0345、0346，ARM64 日志 0034、0035。 |
+| [RaceUncheckedAtomicCompareAndSwapUintptr](../../upstream/amd64_arm64/RaceUncheckedAtomicCompareAndSwapUintptr/) | 1 | AMD64 日志 0347。启用 -race 和 CGO 构建时，多个工具报告 open /dev/null: no such file or directory。ARM64 日志 0036 两项均通过。 |
 
 首轮 AMD64 共 10 个包、17 个实现因 `misplaced //go:build comment` 被阻断，ARM64 中 2 个版本也在这 17 个中。构建失败按整个包计，不能据此认定所有同包汇编都有缺陷。此前受本地 AVX-512 条件限制的 17 个实现中，shanghai 实测 10 个通过，7 个受上述构建问题阻断，没有因指令集不足跳过。
 
