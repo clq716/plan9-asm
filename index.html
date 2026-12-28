@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>plan9-asm — Go Plan 9 跨架构汇编语料与迁移增强</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Live Reading Progress Bar -->
+  <div class="progress-rail" aria-hidden="true">
+    <div id="read-progress" class="progress-bar"></div>
+  </div>
+
+  <!-- Sticky Chapter Navigation -->
+  <header id="topbar" class="topbar">
+    <div class="topbar-inner">
+      <a href="#sec-hero" class="brand" data-scroll="sec-hero">
+        <span class="brand-mark">P9</span>
+        <span class="brand-name">plan9-asm</span>
+      </a>
+
+      <nav class="chapter-nav" aria-label="章节导航">
+        <a href="#sec-corpus" class="chap-link" data-sec="sec-corpus"><span class="chap-idx">01</span>语料与指令</a>
+        <a href="#sec-verify" class="chap-link" data-sec="sec-verify"><span class="chap-idx">02</span>一致性验证</a>
+        <a href="#sec-bench" class="chap-link" data-sec="sec-bench"><span class="chap-idx">03</span>官方 vs 优化</a>
+        <a href="#sec-skill" class="chap-link" data-sec="sec-skill"><span class="chap-idx">04</span>Skill 沉淀</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <button id="open-workbench" class="ctrl-btn ctrl-primary" type="button" title="打开 1,189 项全量数据台 (⌘K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <span>全量数据台</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button id="motion-toggle" class="ctrl-btn" type="button" title="开启或关闭页面动态效果">动效：开</button>
+        <button id="theme-toggle" class="ctrl-btn" type="button" title="切换浅色 / 深色主题">深色</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Narrative Scroll Canvas -->
+  <main id="app-root" class="narrative-main">
+    <div class="loading-shell">
+      <div class="spinner"></div>
+      <p>正在装载语料库与 Skill 资产数据…</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>plan9-asm 开源语料与迁移增强展示台</strong> · 快捷键：<kbd>J</kbd> / <kbd>K</kbd> 切换章节 · <kbd>⌘K</kbd> 打开全量检索台 · <kbd>ESC</kbd> 关闭抽屉
+      </div>
+      <div class="footer-meta">
+        <span>数据来源：本仓库 <code>index.json</code> / <code>crypto/index.json</code> / <code>results.csv</code> 自动构建 · <a href="https://github.com/clq716/plan9-asm" target="_blank" rel="noopener">GitHub 仓库</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full Data Workbench Modal (On-Demand Deep Explorer) -->
+  <div id="wb-backdrop" class="wb-backdrop hidden" role="dialog" aria-modal="true" aria-label="全量数据探索台">
+    <div class="wb-panel">
+      <div class="wb-header">
+        <div class="wb-title-group">
+          <strong>全量数据探索台</strong>
+          <div class="seg-tabs" id="wb-tabs">
+            <button class="seg-btn active" data-wbtab="corpus">语料库 (1,189)</button>
+            <button class="seg-btn" data-wbtab="projects">官方对比 (67 项目)</button>
+            <button class="seg-btn" data-wbtab="hardware">920B 硬件 (382)</button>
+            <button class="seg-btn" data-wbtab="defects">上游缺陷 (65) & 回接 (70)</button>
+            <button class="seg-btn" data-wbtab="skill">迁移能力概览</button>
+          </div>
+        </div>
+        <button id="wb-close" class="ctrl-btn" type="button">关闭 ESC</button>
+      </div>
+      <div id="wb-body" class="wb-body"></div>
+    </div>
+  </div>
+
+  <!-- Function Detail Drawer (Stacks cleanly above Workbench too) -->
+  <div id="fn-drawer-backdrop" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="单函数完整档案">
+    <aside id="fn-drawer" class="drawer-panel">
+      <div id="fn-drawer-content" class="drawer-inner"></div>
+    </aside>
+  </div>
+
+  <!-- Floating Tooltip for SVG -->
+  <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
