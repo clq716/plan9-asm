@@ -11,8 +11,8 @@
       ],
       "path": "corpus/dotvnni/sourcegraph_public_snapshot_embeddings/upstream",
       "test_path": "corpus/dotvnni/sourcegraph_public_snapshot_embeddings/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,28 @@
           "amd64_files": [
             "internal/embeddings/dot_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "internal/embeddings/dot_amd64.s",
+            "line": 59,
+            "symbol": "dotVNNI"
+          },
+          "source_refs": [
+            "internal/embeddings/dot_amd64.go:18",
+            "internal/embeddings/dot_arm64.go:12"
+          ],
+          "review_note": "两端通过 dotArch 选择相同接口。",
+          "arm64_files": [
+            "internal/embeddings/dot_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "internal/embeddings/dot_arm64.s",
+              "line": 9,
+              "symbol": "dotSIMD"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/dotvnni/sourcegraph_public_snapshot_embeddings/arm64",

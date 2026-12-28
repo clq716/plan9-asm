@@ -11,8 +11,8 @@
       ],
       "path": "corpus/xorbytessse2/psiphon_tunnel_core_xor/upstream/linux_psiphon_tunnel_core_xor",
       "test_path": "corpus/xorbytessse2/psiphon_tunnel_core_xor/upstream/linux_psiphon_tunnel_core_xor",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,28 @@
           "amd64_files": [
             "vendor/github.com/pion/transport/v2/utils/xor/xor_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/pion/transport/v2/utils/xor/xor_amd64.s",
+            "line": 10,
+            "symbol": "xorBytesSSE2"
+          },
+          "source_refs": [
+            "vendor/github.com/pion/transport/v2/utils/xor/xor_amd64.go:24",
+            "vendor/github.com/pion/transport/v2/utils/xor/xor_arm64.go:26"
+          ],
+          "review_note": "XorBytes 在两个架构下分派到对应汇编。",
+          "arm64_files": [
+            "vendor/github.com/pion/transport/v2/utils/xor/xor_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/pion/transport/v2/utils/xor/xor_arm64.s",
+              "line": 10,
+              "symbol": "xorBytesARM64"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/xorbytessse2/psiphon_tunnel_core_xor/arm64",

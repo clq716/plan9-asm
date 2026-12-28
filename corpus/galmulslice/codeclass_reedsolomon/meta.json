@@ -11,8 +11,8 @@
       ],
       "path": "corpus/galmulslice/codeclass_reedsolomon/upstream",
       "test_path": "corpus/galmulslice/codeclass_reedsolomon/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,28 @@
           "amd64_files": [
             "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 178,
+            "symbol": "galMulAVX2"
+          },
+          "source_refs": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:45",
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:17"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 51,
+              "symbol": "galMulNEON"
+            }
+          ]
         },
         {
           "project": "Golangltd/codeclass",
@@ -32,8 +52,28 @@
           "amd64_files": [
             "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 178,
+            "symbol": "galMulAVX2"
+          },
+          "source_refs": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:45",
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:17"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 51,
+              "symbol": "galMulNEON"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/galmulslice/codeclass_reedsolomon/arm64",
@@ -56,8 +96,8 @@
       ],
       "path": "corpus/galmulslice/codeclass_reedsolomon/upstream",
       "test_path": "corpus/galmulslice/codeclass_reedsolomon/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -67,8 +107,28 @@
           "amd64_files": [
             "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 75,
+            "symbol": "galMulSSSE3"
+          },
+          "source_refs": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:48",
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:17"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 51,
+              "symbol": "galMulNEON"
+            }
+          ]
         },
         {
           "project": "Golangltd/codeclass",
@@ -77,8 +137,28 @@
           "amd64_files": [
             "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 75,
+            "symbol": "galMulSSSE3"
+          },
+          "source_refs": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:48",
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:17"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 51,
+              "symbol": "galMulNEON"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/galmulslice/codeclass_reedsolomon/arm64",

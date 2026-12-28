@@ -14,8 +14,8 @@
       ],
       "path": "corpus/subavx2/shared/upstream/linux_circl_and_2_more_common",
       "test_path": "corpus/subavx2/shared/upstream/linux_circl_and_2_more_common",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "partial",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -25,8 +25,28 @@
           "amd64_files": [
             "pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "pke/kyber/internal/common/amd64.s",
+            "line": 81,
+            "symbol": "subAVX2"
+          },
+          "source_refs": [
+            "pke/kyber/internal/common/amd64.go:201",
+            "pke/kyber/internal/common/arm64.go:13"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "pke/kyber/internal/common/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "pke/kyber/internal/common/arm64.s",
+              "line": 32,
+              "symbol": "polySubARM64"
+            }
+          ]
         },
         {
           "project": "cloudflare/go",
@@ -45,8 +65,28 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s",
+            "line": 81,
+            "symbol": "subAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.go:201",
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.go:13"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.s",
+              "line": 32,
+              "symbol": "polySubARM64"
+            }
+          ]
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -82,8 +122,8 @@
       ],
       "path": "corpus/subavx2/shared/upstream/linux_circl_and_buildah_dilithium",
       "test_path": "corpus/subavx2/shared/upstream/linux_circl_and_buildah_dilithium",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "partial",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -93,8 +133,28 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 7133,
+            "symbol": "subAVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:76",
+            "sign/internal/dilithium/arm64.go:43"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "sign/internal/dilithium/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "sign/internal/dilithium/arm64.s",
+              "line": 96,
+              "symbol": "polySubARM64"
+            }
+          ]
         },
         {
           "project": "podman-container-tools/buildah",
@@ -103,8 +163,28 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 7133,
+            "symbol": "subAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:76",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:43"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.s",
+              "line": 96,
+              "symbol": "polySubARM64"
+            }
+          ]
         },
         {
           "project": "cloudflare/go",

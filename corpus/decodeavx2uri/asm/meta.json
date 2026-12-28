@@ -12,8 +12,8 @@
       ],
       "path": "corpus/decodeavx2uri/asm/upstream/linux_asm",
       "test_path": "corpus/decodeavx2uri/asm/upstream/linux_asm",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "partial",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -23,8 +23,28 @@
           "amd64_files": [
             "base64/decode_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "base64/decode_amd64.s",
+            "line": 88,
+            "symbol": "decodeAVX2URI"
+          },
+          "source_refs": [
+            "base64/base64_amd64.go:73",
+            "base64/base64_arm64.go:39"
+          ],
+          "review_note": "按 Encoding 的编码或解码分派匹配。标准和 URL 字母表使用不同的解码入口。",
+          "arm64_files": [
+            "base64/decode_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "base64/decode_arm64.s",
+              "line": 115,
+              "symbol": "decodeARM64"
+            }
+          ]
         },
         {
           "project": "ccfos/huatuo",

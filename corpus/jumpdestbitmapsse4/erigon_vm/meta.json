@@ -11,8 +11,8 @@
       ],
       "path": "corpus/jumpdestbitmapsse4/erigon_vm/upstream",
       "test_path": "corpus/jumpdestbitmapsse4/erigon_vm/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,28 @@
           "amd64_files": [
             "execution/vm/analysis_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "execution/vm/analysis_amd64.s",
+            "line": 88,
+            "symbol": "jumpdestBitmapSSE4"
+          },
+          "source_refs": [
+            "execution/vm/analysis_amd64.go:37",
+            "execution/vm/analysis_arm64.go:37"
+          ],
+          "review_note": "两个架构的 Go 调用位置一致。",
+          "arm64_files": [
+            "execution/vm/analysis_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "execution/vm/analysis_arm64.s",
+              "line": 75,
+              "symbol": "jumpdestBitmapNEON"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/jumpdestbitmapsse4/erigon_vm/arm64",

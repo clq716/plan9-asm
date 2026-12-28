@@ -11,8 +11,8 @@
       ],
       "path": "corpus/encode32avx2/solana_go_base58/upstream",
       "test_path": "corpus/encode32avx2/solana_go_base58/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,18 @@
           "amd64_files": [
             "base58/avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "base58/avx2_amd64.s",
+            "line": 65,
+            "symbol": "encode32AVX2"
+          },
+          "source_refs": [
+            "base58/avx2_other.go:5",
+            "base58/matmul_arm64.go:10"
+          ],
+          "review_note": "非 AMD64 构建关闭整段 AVX2 路径。ARM64 的 MatMul32 只处理 32 字节版本的矩阵步骤，没有对应的完整编解码汇编。"
         }
       ],
       "arm64_path": "corpus/encode32avx2/solana_go_base58/arm64",

@@ -11,8 +11,8 @@
       ],
       "path": "corpus/fillleastsignificant16bitsvectorunchecked/roaring/upstream",
       "test_path": "corpus/fillleastsignificant16bitsvectorunchecked/roaring/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,17 @@
           "amd64_files": [
             "fillbits_vbmi2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "fillbits_vbmi2_amd64.s",
+            "line": 127,
+            "symbol": "fillLeastSignificant16bitsVectorUnchecked"
+          },
+          "source_refs": [
+            "fillbits_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建使用该函数的 Go 占位或回退路径，未提供 ARM64 汇编。"
         }
       ],
       "arm64_path": "corpus/fillleastsignificant16bitsvectorunchecked/roaring/arm64",

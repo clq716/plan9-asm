@@ -16,8 +16,8 @@
       ],
       "path": "corpus/mixblockssse2/argon2_shared/upstream/linux_crypto_and_5_more",
       "test_path": "corpus/mixblockssse2/argon2_shared/upstream/linux_crypto_and_5_more",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "partial",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -67,8 +67,28 @@
           "amd64_files": [
             "internal/crypto/argon2/blamka_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "internal/crypto/argon2/blamka_amd64.s",
+            "line": 2745,
+            "symbol": "mixBlocksSSE2"
+          },
+          "source_refs": [
+            "internal/crypto/argon2/blamka_amd64.go:16",
+            "internal/crypto/argon2/blamka_arm64.go:20"
+          ],
+          "review_note": "同包架构分派中存在对应的 NEON 汇编。",
+          "arm64_files": [
+            "internal/crypto/argon2/blamka_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "internal/crypto/argon2/blamka_arm64.s",
+              "line": 127,
+              "symbol": "mixBlocksNEON"
+            }
+          ]
         },
         {
           "project": "t8y2/motty",

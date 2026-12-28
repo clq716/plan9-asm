@@ -13,8 +13,8 @@
       ],
       "path": "corpus/testspwrite/runtime_shared/upstream",
       "test_path": "corpus/testspwrite/runtime_shared/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -24,8 +24,17 @@
           "amd64_files": [
             "src/runtime/test_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/runtime/test_amd64.s",
+            "line": 6,
+            "symbol": "testSPWrite"
+          },
+          "source_refs": [
+            "src/runtime/test_stubs.go:9"
+          ],
+          "review_note": "非 AMD64 构建为 Go 空函数。"
         },
         {
           "project": "cloudflare/go",
@@ -34,8 +43,17 @@
           "amd64_files": [
             "src/runtime/test_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/runtime/test_amd64.s",
+            "line": 6,
+            "symbol": "testSPWrite"
+          },
+          "source_refs": [
+            "src/runtime/test_stubs.go:9"
+          ],
+          "review_note": "非 AMD64 构建为 Go 空函数。"
         },
         {
           "project": "golang/go",
@@ -44,8 +62,17 @@
           "amd64_files": [
             "src/runtime/test_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/runtime/test_amd64.s",
+            "line": 6,
+            "symbol": "testSPWrite"
+          },
+          "source_refs": [
+            "src/runtime/test_stubs.go:9"
+          ],
+          "review_note": "非 AMD64 构建为 Go 空函数。"
         }
       ],
       "arm64_path": "corpus/testspwrite/runtime_shared/arm64",

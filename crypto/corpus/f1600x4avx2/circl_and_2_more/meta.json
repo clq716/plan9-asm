@@ -14,8 +14,8 @@
       ],
       "path": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more",
       "test_path": "corpus/f1600x4avx2/circl_and_2_more/upstream/linux_circl_and_2_more",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -25,8 +25,17 @@
           "amd64_files": [
             "simd/keccakf1600/f1600x4_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "simd/keccakf1600/f1600x4_amd64.s",
+            "line": 9,
+            "symbol": "f1600x4AVX2"
+          },
+          "source_refs": [
+            "simd/keccakf1600/f1600x2_arm64.go:10"
+          ],
+          "review_note": "ARM64 版本的四路包装调用标量实现，两路汇编属于另一个入口。"
         },
         {
           "project": "cloudflare/go",
@@ -35,8 +44,17 @@
           "amd64_files": [
             "src/vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s",
+            "line": 9,
+            "symbol": "f1600x4AVX2"
+          },
+          "source_refs": [
+            "src/vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x2_arm64.go:10"
+          ],
+          "review_note": "ARM64 版本的四路包装调用标量实现，两路汇编属于另一个入口。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -45,8 +63,17 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s",
+            "line": 9,
+            "symbol": "f1600x4AVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x2_arm64.go:10"
+          ],
+          "review_note": "ARM64 版本的四路包装调用标量实现，两路汇编属于另一个入口。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -55,8 +82,17 @@
           "amd64_files": [
             "src/tlsClient/circl/simd/keccakf1600/f1600x4_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/tlsClient/circl/simd/keccakf1600/f1600x4_amd64.s",
+            "line": 9,
+            "symbol": "f1600x4AVX2"
+          },
+          "source_refs": [
+            "src/tlsClient/circl/simd/keccakf1600/f1600x2_arm64.go:10"
+          ],
+          "review_note": "ARM64 版本的四路包装调用标量实现，两路汇编属于另一个入口。"
         }
       ],
       "arm64_path": "corpus/f1600x4avx2/circl_and_2_more/arm64",

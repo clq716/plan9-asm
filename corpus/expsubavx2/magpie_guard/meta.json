@@ -11,8 +11,8 @@
       ],
       "path": "corpus/expsubavx2/magpie_guard/upstream",
       "test_path": "corpus/expsubavx2/magpie_guard/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,19 @@
           "amd64_files": [
             "internal/pii/guard/kernel_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "internal/pii/guard/kernel_amd64.s",
+            "line": 390,
+            "symbol": "expSubAVX2"
+          },
+          "source_refs": [
+            "internal/pii/guard/kernel_amd64.go:84",
+            "internal/pii/guard/kernel.go:152",
+            "internal/pii/guard/kernel_arm64.go:25"
+          ],
+          "review_note": "ARM64 初始化未设置 expSubFast，公共入口走 Go 分支。"
         }
       ],
       "arm64_path": "corpus/expsubavx2/magpie_guard/arm64",

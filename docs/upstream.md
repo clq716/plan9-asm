@@ -32,6 +32,22 @@
 
 CSV 的“官方 ARM64”和 JSON 的 `upstream_arm64_status` 使用相同口径。`all` 为所有来源均确认有，`partial` 为仅部分来源确认有，`none` 为均确认无，`unknown` 为没有已确认的对应实现且仍有待核实来源。`has_upstream_arm64` 汇总为 true、false 或 null。最初配对状态与当前确认结果独立，`comparison_arm64` 是额外对照的来源。
 
+判断单位是**固定提交中该包的 Linux ARM64 函数入口**。同一操作由不同架构的 Go 分派选择不同汇编符号时，记为有对应实现。仅有子步骤、不同批宽的辅助入口或其他操作的汇编时，记录具体差异。此判断不保证两个符号的签名、指令或浮点结果逐位相同。
+
+此前未确认的 148 条实现已按 50 个项目的固定提交复核。下表只统计这批实现。
+
+| 分区 | 全部来源有 | 部分来源有 | 均无完整对应入口 | 合计 |
+|---|---:|---:|---:|---:|
+| 通用 | 24 | 3 | 59 | 86 |
+| 密码学 | 27 | 9 | 26 | 62 |
+| 合计 | 51 | 12 | 85 | 148 |
+
+在 `origins_by_package[]` 中，`amd64_entry` 和 `arm64_entries` 给出原项目的文件、符号和行号，`source_refs` 标出分派、声明或构建条件，`review_note` 说明结论。证据类型 `source_dispatch` 表示找到对应汇编，`source_go_fallback` 表示走 Go 或占位分支，`source_arch_specific` 是架构专用入口，`source_partial_only` 仅有相关步骤，`source_no_counterpart` 表示在适用的文件中没有对应入口。
+
+另有 13 条原标记为 `partial` 的实现包含 15 个待确认来源。逐项核对后，6 条改为 `all`，7 条保留 `partial`。两区合计 41 条 `partial` 均存在已确认的来源差异。
+
+“官方 ARM64 路径”仅指仓库已收录的本地文件。原项目有汇编而本地未收录时，该列留空，查看“官方 ARM64 源码链接”或查询结果的 `upstream_arm64_urls`。例如 `python3 tools/corpus.py decodeAVX2 --project segmentio/asm` 可以定位 ARM64 对应入口，切换到 `--project ccfos/huatuo` 可看到不同结论。
+
 `status` 与 `arm64_path` 记录最终去向。`benchmark` 记录测速表、目录键和输入数。`baseline` 为 `pure_go`、`official_arm64`、`stdlib`、`other_arm64` 或 `none`。没有计时记录时为 null。`results.csv` 的“本目录 ns”“倍数”给出统一读法，其他列保留原始测量值。无可比基线时倍数为空。
 
 ## 运行测试

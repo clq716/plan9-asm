@@ -11,8 +11,8 @@
       ],
       "path": "corpus/internalnttavx2/gmsm/upstream/linux_gmsm_mldsa",
       "test_path": "corpus/internalnttavx2/gmsm/upstream/linux_gmsm_mldsa",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,35 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 1892,
+            "symbol": "internalNTTAVX2"
+          },
+          "source_refs": [
+            "mldsa/field_amd64.go:133",
+            "mldsa/field_arm64.go:198",
+            "mldsa/field_arm64.go:201"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s",
+            "mldsa/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 335,
+              "symbol": "internalNTTNEON"
+            },
+            {
+              "file": "mldsa/field_base_arm64.s",
+              "line": 182,
+              "symbol": "internalNTTBaseNEON"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/internalnttavx2/gmsm/arm64/gmsm_mldsa",
@@ -46,8 +73,8 @@
       ],
       "path": "corpus/internalnttavx2/gmsm/upstream/linux_gmsm_mlkem",
       "test_path": "corpus/internalnttavx2/gmsm/upstream/linux_gmsm_mlkem",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -57,8 +84,35 @@
           "amd64_files": [
             "mlkem/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mlkem/field_amd64.s",
+            "line": 300,
+            "symbol": "internalNTTAVX2"
+          },
+          "source_refs": [
+            "mlkem/field_amd64.go:137",
+            "mlkem/field_arm64.go:194",
+            "mlkem/field_arm64.go:197"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mlkem/field_arm64.s",
+            "mlkem/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mlkem/field_arm64.s",
+              "line": 158,
+              "symbol": "internalNTTNEON"
+            },
+            {
+              "file": "mlkem/field_base_arm64.s",
+              "line": 162,
+              "symbol": "internalNTTBaseNEON"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/internalnttavx2/gmsm/arm64/gmsm_mlkem",

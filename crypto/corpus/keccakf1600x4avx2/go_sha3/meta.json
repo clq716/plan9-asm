@@ -11,8 +11,8 @@
       ],
       "path": "corpus/keccakf1600x4avx2/go_sha3/upstream",
       "test_path": "corpus/keccakf1600x4avx2/go_sha3/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,18 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha3/sha3_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha3/sha3_amd64.s",
+            "line": 5425,
+            "symbol": "keccakF1600x4AVX2"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha3/sha3_amd64.go:49",
+            "src/crypto/internal/fips140/sha3/sha3_arm64.go:42"
+          ],
+          "review_note": "ARM64 的多输入分派按两路循环调用汇编，没有独立的四路入口。"
         }
       ],
       "arm64_path": "corpus/keccakf1600x4avx2/go_sha3/arm64",

@@ -11,9 +11,9 @@
       ],
       "path": "corpus/scorest/magpie_guard_c19d4669/upstream",
       "test_path": "corpus/scorest/magpie_guard_c19d4669/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
-      "upstream_arm64_path": null,
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
+      "upstream_arm64_path": "corpus/scorest/magpie_guard_1bdd76fb/upstream/scoresT_arm64.s",
       "origins_by_package": [
         {
           "project": "yetone/magpie",
@@ -22,8 +22,28 @@
           "amd64_files": [
             "internal/pii/guard/kernel_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "internal/pii/guard/kernel_amd64.s",
+            "line": 293,
+            "symbol": "scoresAVX2"
+          },
+          "source_refs": [
+            "internal/pii/guard/kernel_amd64.go:82",
+            "internal/pii/guard/kernel_arm64.go:27"
+          ],
+          "review_note": "两端由 scoresFast 分派。匹配说明有官方实现，不表示逐位一致。",
+          "arm64_files": [
+            "internal/pii/guard/kernel_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "internal/pii/guard/kernel_arm64.s",
+              "line": 61,
+              "symbol": "scoresT"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/scorest/magpie_guard_c19d4669/arm64",

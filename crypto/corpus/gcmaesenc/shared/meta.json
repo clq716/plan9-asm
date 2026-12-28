@@ -26,8 +26,18 @@
           "amd64_files": [
             "src/crypto/aes/gcm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/crypto/aes/gcm_amd64.s",
+            "line": 498,
+            "symbol": "gcmAesEnc"
+          },
+          "source_refs": [
+            "src/crypto/aes/aes_gcm.go:5",
+            "src/crypto/aes/cipher_arm64.go:15"
+          ],
+          "review_note": "aes_gcm.go 仅在 AMD64 构建。该快照的 ARM64 包只提供普通分组汇编，没有对应的 GCM 入口。"
         },
         {
           "project": "zboya/golang_runtime_reading",

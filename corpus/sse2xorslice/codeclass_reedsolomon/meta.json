@@ -11,8 +11,8 @@
       ],
       "path": "corpus/sse2xorslice/codeclass_reedsolomon/upstream",
       "test_path": "corpus/sse2xorslice/codeclass_reedsolomon/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,17 @@
           "amd64_files": [
             "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 217,
+            "symbol": "sSE2XorSlice"
+          },
+          "source_refs": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:44"
+          ],
+          "review_note": "纯异或走 ARM64 文件中的 Go 循环。乘加路径的 NEON 函数不对应此入口。"
         },
         {
           "project": "Golangltd/codeclass",
@@ -32,8 +41,17 @@
           "amd64_files": [
             "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 217,
+            "symbol": "sSE2XorSlice"
+          },
+          "source_refs": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:44"
+          ],
+          "review_note": "纯异或走 ARM64 文件中的 Go 循环。乘加路径的 NEON 函数不对应此入口。"
         }
       ],
       "arm64_path": "corpus/sse2xorslice/codeclass_reedsolomon/arm64",

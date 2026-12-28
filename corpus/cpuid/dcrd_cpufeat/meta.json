@@ -39,8 +39,8 @@
       ],
       "path": "corpus/cpuid/dcrd_cpufeat/upstream/linux_dcrd_cpufeat",
       "test_path": "corpus/cpuid/dcrd_cpufeat/upstream/linux_dcrd_cpufeat",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -180,8 +180,18 @@
           "amd64_files": [
             "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_x86.s",
+            "line": 11,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:12",
+            "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "Psiphon-Labs/psiphon-tunnel-core",
@@ -190,8 +200,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "ZenGeekLabs/DJOneHub",
@@ -200,8 +220,18 @@
           "amd64_files": [
             "third_party/x-sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "third_party/x-sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "third_party/x-sys/cpu/cpu_gc_x86.go:11",
+            "third_party/x-sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "bytedance/tango",
@@ -210,8 +240,18 @@
           "amd64_files": [
             "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "ccfos/huatuo",
@@ -220,8 +260,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "cloudflare/cfssl",
@@ -230,8 +280,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "cloudflare/go",
@@ -240,8 +300,18 @@
           "amd64_files": [
             "src/vendor/golang.org/x/sys/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/vendor/golang.org/x/sys/cpu/cpu_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "src/vendor/golang.org/x/sys/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "emmansun/gmsm",
@@ -250,8 +320,18 @@
           "amd64_files": [
             "internal/deps/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "internal/deps/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "internal/deps/cpu/cpu_gc_x86.go:11",
+            "internal/deps/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "golang/go",
@@ -260,8 +340,18 @@
           "amd64_files": [
             "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "golang/sys",
@@ -270,8 +360,18 @@
           "amd64_files": [
             "cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "cpu/cpu_gc_x86.go:11",
+            "cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "moby/buildkit",
@@ -280,8 +380,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -290,8 +400,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "rogerbush007-a11y/DJOneHub-mac-enhanced",
@@ -300,8 +420,18 @@
           "amd64_files": [
             "third_party/x-sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "third_party/x-sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "third_party/x-sys/cpu/cpu_gc_x86.go:11",
+            "third_party/x-sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "skycoin/skycoin",
@@ -310,8 +440,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "u-root/u-root",
@@ -320,8 +460,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "dvyukov/go-fuzz",
@@ -350,8 +500,18 @@
           "amd64_files": [
             "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_x86.s",
+            "line": 11,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_gc_x86.go:12",
+            "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "skycoin/skycoin",
@@ -370,8 +530,17 @@
           "amd64_files": [
             "tvm/cell/cell_sha256_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "tvm/cell/cell_sha256_amd64.s",
+            "line": 225,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "tvm/cell/cell_sha256_amd64.go:28"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "gobwas/ws",
@@ -380,8 +549,17 @@
           "amd64_files": [
             "cipher_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "cipher_amd64.s",
+            "line": 94,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "cipher_amd64.go:60"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "nobiyou/wx_channel",
@@ -390,8 +568,18 @@
           "amd64_files": [
             "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.go:12",
+            "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -400,8 +588,18 @@
           "amd64_files": [
             "src/crypto/internal/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/crypto/internal/cpu/cpu_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "src/crypto/internal/cpu/cpu_x86.go:12",
+            "src/crypto/internal/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "seccome/Ehoney",
@@ -410,8 +608,18 @@
           "amd64_files": [
             "tool/go/src/internal/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "tool/go/src/internal/cpu/cpu_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "tool/go/src/internal/cpu/cpu_x86.go:12",
+            "tool/go/src/internal/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "arm64_path": null,

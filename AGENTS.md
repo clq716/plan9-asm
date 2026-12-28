@@ -12,7 +12,7 @@ python3 tools/corpus.py v_f043370235664ee1
 
 1. 查询支持原函数名、逻辑名、小写组名、ARM64 名、实现 ID 和已收录的合并 ID。用 `projects`、`package`、`signature` 区分同名函数。以 `variant` 为唯一键，保留符号大小写。旧 ID 有附加测试时，读 `test_contexts` 中对应的包、标签和路径。
 2. 每个 `corpus/<小写逻辑名>/<来源版本>/` 含 `meta.json`、`upstream/` 和可选的 `arm64/`。定位正文看查询结果中的 `amd64.file` 或 `arm64.file`，入口看 `entry`，声明看 `interface`。共用正文的来源必须保留目录关系。
-3. 判断官方实现先读 `origins_by_package`，按项目、提交和包目录核对。`has_upstream_arm64` 为 true 表示选定范围至少有一个来源确认对应汇编，false 表示全部确认没有，null 表示未确认。`category` 只描述最初收录的切片。`comparison_arm64` 可能来自其他项目。例如两个 `checksumAVX2` 共用 Nebula 的测速对照，但 Clash-Legacy 的包在 ARM64 上走 Go 回退。
+3. 判断官方实现先读 `origins_by_package`，按项目、提交和包目录核对。`has_upstream_arm64` 为 true 表示选定范围至少有一个来源确认对应汇编，false 表示全部确认没有，null 表示未确认。用 `upstream_arm64_urls` 找固定提交的源码，`upstream_arm64_path` 仅表示仓库内已有切片的位置。用 `source_refs` 和 `review_note` 查分派依据。`category` 只描述最初收录的切片。`comparison_arm64` 可能来自其他项目。例如两个 `checksumAVX2` 共用 Nebula 的测速对照，但 Clash-Legacy 的包在 ARM64 上走 Go 回退。
 4. 最终采用的代码看 `target.path`。`target.metadata` 指向 `port.json` 或 `opt.json`，含 CPU、实现方式及注意事项。未移植时查 `target.reason`。`arm64/upstream/` 是派生测试的对照副本。
 5. 按 `target.results` 打开测速表，精确匹配“目录”与 `target.directory`，再选“输入”。报告基线、输入、硬件和测量批次。多个 ID 可能共享计时，按目录去重。
 

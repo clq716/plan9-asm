@@ -11,8 +11,8 @@
       ],
       "path": "corpus/transposematrix8x8/gmsm_sm3/upstream",
       "test_path": "corpus/transposematrix8x8/gmsm_sm3/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,18 @@
           "amd64_files": [
             "internal/sm3/sm3blocks_avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "internal/sm3/sm3blocks_avx2_amd64.s",
+            "line": 255,
+            "symbol": "transposeMatrix8x8"
+          },
+          "source_refs": [
+            "internal/sm3/kdf_mult8_asm.go:5",
+            "internal/sm3/kdf_arm64.go:13"
+          ],
+          "review_note": "八路接口仅为 AMD64 和 Loong64 构建。ARM64 选择四路或通用路径，未提供对应的八路入口。"
         }
       ],
       "arm64_path": "corpus/transposematrix8x8/gmsm_sm3/arm64",

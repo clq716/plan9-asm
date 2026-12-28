@@ -11,8 +11,8 @@
       ],
       "path": "corpus/escapeutf8avx2/go_json_jsonstring/upstream",
       "test_path": "corpus/escapeutf8avx2/go_json_jsonstring/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,18 @@
           "amd64_files": [
             "internal/jsonstring/scan_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "internal/jsonstring/scan_amd64.s",
+            "line": 182,
+            "symbol": "escapeUTF8AVX2"
+          },
+          "source_refs": [
+            "internal/jsonstring/scan_amd64.go:43",
+            "internal/jsonstring/scan_arm64.go:33"
+          ],
+          "review_note": "ARM64 的 appendEscapedSIMD 返回零消费量，转义交给 Go。scanStringNEON 只负责扫描。"
         }
       ],
       "arm64_path": "corpus/escapeutf8avx2/go_json_jsonstring/arm64",

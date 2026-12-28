@@ -12,8 +12,8 @@
       ],
       "path": "corpus/hasgcmasm/aes_shared/upstream",
       "test_path": "corpus/hasgcmasm/aes_shared/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -23,8 +23,18 @@
           "amd64_files": [
             "src/crypto/aes/gcm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/crypto/aes/gcm_amd64.s",
+            "line": 76,
+            "symbol": "hasGCMAsm"
+          },
+          "source_refs": [
+            "src/crypto/aes/aes_gcm.go:5",
+            "src/crypto/aes/cipher_arm64.go:15"
+          ],
+          "review_note": "aes_gcm.go 仅在 AMD64 构建。ARM64 下的 encryptBlockAsm 对应普通分组接口，未实现该 GCM 专用入口。"
         },
         {
           "project": "zboya/golang_runtime_reading",

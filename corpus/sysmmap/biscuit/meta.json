@@ -11,8 +11,8 @@
       ],
       "path": "corpus/sysmmap/biscuit/upstream/linux_biscuit",
       "test_path": "corpus/sysmmap/biscuit/upstream/linux_biscuit/isolated/standalone",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,28 @@
           "amd64_files": [
             "src/runtime/sys_linux_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/runtime/sys_linux_amd64.s",
+            "line": 525,
+            "symbol": "sysMmap"
+          },
+          "source_refs": [
+            "src/runtime/cgo_mmap.go:51",
+            "src/runtime/mmap.go:20"
+          ],
+          "review_note": "Linux AMD64 在包装层下调用 sys 前缀入口，Linux ARM64 直接以系统调用名提供汇编。",
+          "arm64_files": [
+            "src/runtime/sys_linux_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/runtime/sys_linux_arm64.s",
+              "line": 260,
+              "symbol": "mmap"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/sysmmap/biscuit/arm64",

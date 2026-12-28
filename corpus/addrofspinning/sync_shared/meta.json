@@ -11,8 +11,8 @@
       ],
       "path": "corpus/addrofspinning/sync_shared/upstream/linux_clash_legacy",
       "test_path": "corpus/addrofspinning/sync_shared/upstream/linux_clash_legacy",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,18 @@
           "amd64_files": [
             "third_party/gvisor/pkg/sync/runtime_spinning_asm_impl_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "third_party/gvisor/pkg/sync/runtime_spinning_asm_impl_amd64.s",
+            "line": 21,
+            "symbol": "addrOfSpinning"
+          },
+          "source_refs": [
+            "third_party/gvisor/pkg/sync/runtime_amd64.go:17",
+            "third_party/gvisor/pkg/sync/runtime_other.go:14"
+          ],
+          "review_note": "非 AMD64 分支使用空的调度钩子，没有获取该地址的汇编。"
         }
       ],
       "arm64_path": "corpus/addrofspinning/sync_shared/arm64/clash_legacy",
@@ -46,8 +56,8 @@
       ],
       "path": "corpus/addrofspinning/sync_shared/upstream/linux_yaklang",
       "test_path": "corpus/addrofspinning/sync_shared/upstream/linux_yaklang",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -57,8 +67,18 @@
           "amd64_files": [
             "common/lowtun/netstack/gvisor/pkg/sync/runtime_spinning_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "common/lowtun/netstack/gvisor/pkg/sync/runtime_spinning_amd64.s",
+            "line": 21,
+            "symbol": "addrOfSpinning"
+          },
+          "source_refs": [
+            "common/lowtun/netstack/gvisor/pkg/sync/runtime_amd64.go:17",
+            "common/lowtun/netstack/gvisor/pkg/sync/runtime_other.go:13"
+          ],
+          "review_note": "非 AMD64 分支使用空的调度钩子，没有获取该地址的汇编。"
         }
       ],
       "arm64_path": "corpus/addrofspinning/sync_shared/arm64/yaklang",

@@ -24,8 +24,18 @@
           "amd64_files": [
             "src/syscall/asm_linux_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/syscall/asm_linux_amd64.s",
+            "line": 120,
+            "symbol": "rawVforkSyscall"
+          },
+          "source_refs": [
+            "src/syscall/syscall_linux_arm64.go:155",
+            "src/syscall/asm_linux_arm64.s:60"
+          ],
+          "review_note": "Linux ARM64 的同名 Go 函数是未实现的占位，RawSyscall 不是此专用入口。"
         },
         {
           "project": "zboya/golang_runtime_reading",
@@ -34,8 +44,18 @@
           "amd64_files": [
             "src/syscall/asm_linux_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/syscall/asm_linux_amd64.s",
+            "line": 115,
+            "symbol": "rawVforkSyscall"
+          },
+          "source_refs": [
+            "src/syscall/syscall_linux_arm64.go:152",
+            "src/syscall/asm_linux_arm64.s:61"
+          ],
+          "review_note": "Linux ARM64 的同名 Go 函数是未实现的占位，RawSyscall 不是此专用入口。"
         },
         {
           "project": "seccome/Ehoney",

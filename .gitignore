@@ -2,3 +2,4 @@
 /tools/.state/
 /tools/*/.state/
 *.test
+/site/

@@ -11,8 +11,8 @@
       ],
       "path": "corpus/amd64trampolinebase/gomonkey/upstream",
       "test_path": "corpus/amd64trampolinebase/gomonkey/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,18 @@
           "amd64_files": [
             "trampoline_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "trampoline_amd64.s",
+            "line": 15,
+            "symbol": "amd64TrampolineBase"
+          },
+          "source_refs": [
+            "core_trampoline_default.go:1",
+            "core_trampoline_darwin_arm64.go:1"
+          ],
+          "review_note": "Linux ARM64 选择默认分支。另一个 ARM64 跳板受 Darwin 构建条件限制。"
         }
       ],
       "arm64_path": null,

@@ -11,8 +11,8 @@
       ],
       "path": "corpus/scanstringavx2/go_json_jsonstring/upstream",
       "test_path": "corpus/scanstringavx2/go_json_jsonstring/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,28 @@
           "amd64_files": [
             "internal/jsonstring/scan_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "internal/jsonstring/scan_amd64.s",
+            "line": 22,
+            "symbol": "scanStringAVX2"
+          },
+          "source_refs": [
+            "internal/jsonstring/scan_amd64.go:72",
+            "internal/jsonstring/scan_arm64.go:25"
+          ],
+          "review_note": "scanBytesSIMD 在两端调用不同的汇编入口。",
+          "arm64_files": [
+            "internal/jsonstring/scan_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "internal/jsonstring/scan_arm64.s",
+              "line": 23,
+              "symbol": "scanStringNEON"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/scanstringavx2/go_json_jsonstring/arm64",

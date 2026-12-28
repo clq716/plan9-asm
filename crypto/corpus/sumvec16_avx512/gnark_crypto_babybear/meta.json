@@ -11,8 +11,8 @@
       ],
       "path": "corpus/sumvec16_avx512/gnark_crypto_babybear/upstream/linux_gnark_crypto_babybear",
       "test_path": "corpus/sumvec16_avx512/gnark_crypto_babybear/upstream/linux_gnark_crypto_babybear",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,18 @@
           "amd64_files": [
             "field/asm/element_31b/element_31b_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "field/asm/element_31b/element_31b_amd64.s",
+            "line": 102,
+            "symbol": "sumVec16_AVX512"
+          },
+          "source_refs": [
+            "field/babybear/vector_amd64.go:118",
+            "field/babybear/vector_arm64.go:89"
+          ],
+          "review_note": "ARM64 的 Vector.Sum 使用通用分块汇编和 Go 汇总，没有固定长度 16 的对应汇编入口。"
         }
       ],
       "arm64_path": "corpus/sumvec16_avx512/gnark_crypto_babybear/arm64",

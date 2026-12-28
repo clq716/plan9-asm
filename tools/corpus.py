@@ -8,6 +8,7 @@ import os
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
+from urllib.parse import quote
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +49,21 @@ def official_status(origins):
     return None, "unknown"
 
 
+def official_urls(origins):
+    """Use the exact source revision. A benchmark copy may belong to a different project."""
+    links = []
+    for origin in origins:
+        if not origin["has_upstream_arm64"]:
+            continue
+        base = f"https://github.com/{origin['project']}/blob/{origin['commit']}/"
+        entries = origin.get("arm64_entries", [])
+        if entries:
+            links.extend(f"{base}{quote(e['file'])}#L{e['line']}" for e in entries)
+        else:
+            links.extend(base + quote(path) for path in origin["arm64_files"])
+    return list(dict.fromkeys(links))
+
+
 def match(v, query):
     names = [s.split("（")[0] for s in (v["arm64_function"] or "").split("、")]
     return query in (v["variant"], v["function"], v["logical"], v["group"],
@@ -70,6 +86,9 @@ def describe(root, v, contexts, project):
 
     origins = [o for o in v["origins_by_package"] if not project or o["project"] == project]
     has_arm, status = official_status(origins)
+    # A shared ID may point to a local slice from a different project and symbol.
+    local = [o for o in v["origins_by_package"] if o["evidence"] in ("paired", "same_package_reference")]
+    show_local = not local or any(o in origins for o in local)
     record = {
         "corpus": "crypto" if root != ROOT else "general",
         "variant": v["variant"], "function": v["function"], "package": v["go_package"],
@@ -80,7 +99,9 @@ def describe(root, v, contexts, project):
         "origins_by_package": origins, "target": target,
     }
     if has_arm:
-        record["upstream_arm64_path"] = relative(root / v["upstream_arm64_path"])
+        record["upstream_arm64_urls"] = official_urls(origins)
+        if show_local and v["upstream_arm64_path"]:
+            record["upstream_arm64_path"] = relative(root / v["upstream_arm64_path"])
     if "comparison_arm64" in v:
         ref = v["comparison_arm64"]
         record["comparison_arm64"] = dict(ref, path=relative(root / ref["path"]),
@@ -88,7 +109,7 @@ def describe(root, v, contexts, project):
     if (entry / "run_test.go").is_file():
         record["entry_file"] = "run_test.go"
     for arch, info in v["files"].items():
-        if arch == "arm64" and not has_arm:
+        if arch == "arm64" and not (has_arm and show_local):
             continue
         record[arch] = dict(symbol=info["symbol"], file=relative(version / info["file"]),
                             entry=relative(version / info.get("assembly_entry", info["file"])),
@@ -141,6 +162,7 @@ def check_row(v, row):
         require(row[f"{arch} 文件名"] == info["file"], v["id"])
         require(row[f"{arch} 汇编入口"] == info.get("assembly_entry", info["file"]), v["id"])
     require(row["需要的 CPU 特性"].split() == v["cpu"], v["id"])
+    require(row["官方 ARM64 源码链接"] == " | ".join(official_urls(v["origins_by_package"])), v["id"])
 
 
 def check_target(root, v, inputs, row):
@@ -150,9 +172,21 @@ def check_target(root, v, inputs, row):
     has_arm, state = official_status(origins)
     require(state == v["upstream_arm64_status"], vid)
     require(v["has_upstream_arm64"] is has_arm, vid)
+    for origin in origins:
+        if not origin["evidence"].startswith("source_"):
+            continue
+        require(origin["amd64_entry"]["file"] in origin["amd64_files"], vid)
+        require(origin["amd64_entry"]["symbol"] == v["function"], vid)
+        require(origin["source_refs"] and origin["review_note"], vid)
+        entries = origin.get("arm64_entries", [])
+        require(bool(entries) == origin["has_upstream_arm64"], vid)
+        require(bool(entries) == (origin["evidence"] == "source_dispatch"), vid)
+        require({e["file"] for e in entries} == set(origin.get("arm64_files", [])), vid)
+        require(all(e["line"] > 0 and e["symbol"] for e in entries), vid)
     if v["upstream_arm64_path"]:
-        require((root / v["upstream_arm64_path"]).is_file(), vid)
-    require(bool(v["upstream_arm64_path"]) == bool(has_arm), vid)
+        require(has_arm and (root / v["upstream_arm64_path"]).is_file(), vid)
+    elif has_arm:
+        require(any(o.get("arm64_entries") for o in origins), vid)
     if "comparison_arm64" in v:
         ref = v["comparison_arm64"]
         require((root / ref["path"]).is_file() and ref["same_project"] == (ref["project"] in v["projects"]), vid)
@@ -252,6 +286,7 @@ def check(root, data, contexts):
                  implementations=len(variants), status=dict(Counter(v["status"] for v in variants)),
                  upstream_arm64=dict(Counter(v["upstream_arm64_status"] for v in variants)),
                  arm64_directories=len(targets), benchmark_inputs=len(results), bodies=len(assembly))
+    stats["upstream_arm64"].setdefault("unknown", 0)
     require(load(root / "statistics.json")["layout"] == stats, "statistics.json")
     paths = {}
     for path in tree.rglob("*"):

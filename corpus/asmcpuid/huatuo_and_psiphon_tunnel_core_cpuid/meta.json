@@ -15,8 +15,8 @@
       ],
       "path": "corpus/asmcpuid/huatuo_and_psiphon_tunnel_core_cpuid/upstream/linux_huatuo_and_psiphon_tunnel_core_cpuid",
       "test_path": "corpus/asmcpuid/huatuo_and_psiphon_tunnel_core_cpuid/upstream/linux_huatuo_and_psiphon_tunnel_core_cpuid",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -76,8 +76,18 @@
           "amd64_files": [
             "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s",
+            "line": 6,
+            "symbol": "asmCpuid"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/cpuid/v2/detect_x86.go:8",
+            "vendor/github.com/klauspost/cpuid/v2/detect_arm64.go:10"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "ccfos/huatuo",
@@ -86,8 +96,18 @@
           "amd64_files": [
             "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s",
+            "line": 6,
+            "symbol": "asmCpuid"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/cpuid/v2/detect_x86.go:8",
+            "vendor/github.com/klauspost/cpuid/v2/detect_arm64.go:10"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "klauspost/cpuid",
@@ -96,8 +116,18 @@
           "amd64_files": [
             "cpuid_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "cpuid_amd64.s",
+            "line": 6,
+            "symbol": "asmCpuid"
+          },
+          "source_refs": [
+            "detect_x86.go:7",
+            "detect_arm64.go:9"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "arm64_path": null,

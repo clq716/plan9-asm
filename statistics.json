@@ -520,10 +520,10 @@
       "optimized": 186
     },
     "upstream_arm64": {
-      "none": 354,
-      "unknown": 86,
-      "all": 359,
-      "partial": 16
+      "none": 413,
+      "unknown": 0,
+      "all": 385,
+      "partial": 17
     },
     "arm64_directories": 674,
     "benchmark_inputs": 3174,

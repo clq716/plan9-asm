@@ -1096,9 +1096,9 @@
       "bundle_path": "corpus/addrofloadssint3/gvisor_testutil",
       "id": "v_cbed39090f94f0bb",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "gvisor/gvisor",
@@ -1107,8 +1107,18 @@
           "amd64_files": [
             "pkg/sentry/platform/kvm/testutil/testutil_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/sentry/platform/kvm/testutil/testutil_amd64.s",
+            "line": 154,
+            "symbol": "AddrOfLoadSSInt3"
+          },
+          "source_refs": [
+            "pkg/sentry/platform/kvm/testutil/testutil_amd64.go:38",
+            "pkg/sentry/platform/kvm/testutil/testutil_arm64.s:25"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -1185,9 +1195,9 @@
       "bundle_path": "corpus/addrofloadsssyscall/gvisor_testutil",
       "id": "v_37a84e66e8f3777b",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "gvisor/gvisor",
@@ -1196,8 +1206,18 @@
           "amd64_files": [
             "pkg/sentry/platform/kvm/testutil/testutil_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/sentry/platform/kvm/testutil/testutil_amd64.s",
+            "line": 143,
+            "symbol": "AddrOfLoadSSSyscall"
+          },
+          "source_refs": [
+            "pkg/sentry/platform/kvm/testutil/testutil_amd64.go:33",
+            "pkg/sentry/platform/kvm/testutil/testutil_arm64.s:25"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -1275,9 +1295,9 @@
       "bundle_path": "corpus/addroftwiddlesegments/gvisor_testutil",
       "id": "v_b62a6993cfc54724",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "gvisor/gvisor",
@@ -1286,8 +1306,18 @@
           "amd64_files": [
             "pkg/sentry/platform/kvm/testutil/testutil_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/sentry/platform/kvm/testutil/testutil_amd64.s",
+            "line": 132,
+            "symbol": "AddrOfTwiddleSegments"
+          },
+          "source_refs": [
+            "pkg/sentry/platform/kvm/testutil/testutil_amd64.go:28",
+            "pkg/sentry/platform/kvm/testutil/testutil_arm64.s:25"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "gvisor/gvisor",
@@ -1372,9 +1402,9 @@
       "bundle_path": "corpus/and64/biscuit_runtime",
       "id": "v_99af21b8f39478f2",
       "arm64_path": "corpus/and64/biscuit_runtime/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -1383,8 +1413,19 @@
           "amd64_files": [
             "src/runtime/asm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/runtime/asm_amd64.s",
+            "line": 589,
+            "symbol": "And64"
+          },
+          "source_refs": [
+            "src/runtime/os_linux.go:425",
+            "src/runtime/atomic_arm64.s:7",
+            "src/runtime/asm_arm64.s:11"
+          ],
+          "review_note": "Biscuit 的 Linux runtime 包只在 AMD64 汇编中定义该入口。ARM64 端没有对应实现，其他包的通用原子操作不计入。"
         }
       ],
       "status": "ported",
@@ -4203,9 +4244,9 @@
       "bundle_path": "corpus/cpuid/shared",
       "id": "v_373ec2e4656a0699",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -4214,8 +4255,19 @@
           "amd64_files": [
             "src/runtime/asm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/runtime/asm_amd64.s",
+            "line": 512,
+            "symbol": "Cpuid"
+          },
+          "source_refs": [
+            "src/runtime/os_linux.go:385",
+            "src/runtime/atomic_arm64.s:7",
+            "src/runtime/asm_arm64.s:11"
+          ],
+          "review_note": "Biscuit 的 Linux runtime 包只在 AMD64 汇编中定义该入口。ARM64 端没有对应实现，其他包的通用原子操作不计入。"
         }
       ],
       "status": "unported",
@@ -10175,9 +10227,9 @@
       "bundle_path": "corpus/lfence/biscuit_runtime",
       "id": "v_e7c5d40a04192282",
       "arm64_path": "corpus/lfence/biscuit_runtime/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -10186,8 +10238,19 @@
           "amd64_files": [
             "src/runtime/asm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/runtime/asm_amd64.s",
+            "line": 1355,
+            "symbol": "Lfence"
+          },
+          "source_refs": [
+            "src/runtime/os_linux.go:446",
+            "src/runtime/atomic_arm64.s:7",
+            "src/runtime/asm_arm64.s:11"
+          ],
+          "review_note": "Biscuit 的 Linux runtime 包只在 AMD64 汇编中定义该入口。ARM64 端没有对应实现，其他包的通用原子操作不计入。"
         }
       ],
       "status": "ported",
@@ -10902,9 +10965,9 @@
       "bundle_path": "corpus/mfence/biscuit_runtime",
       "id": "v_57a55b5726aece60",
       "arm64_path": "corpus/mfence/biscuit_runtime/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -10913,8 +10976,19 @@
           "amd64_files": [
             "src/runtime/asm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/runtime/asm_amd64.s",
+            "line": 1363,
+            "symbol": "Mfence"
+          },
+          "source_refs": [
+            "src/runtime/os_linux.go:448",
+            "src/runtime/atomic_arm64.s:7",
+            "src/runtime/asm_arm64.s:11"
+          ],
+          "review_note": "Biscuit 的 Linux runtime 包只在 AMD64 汇编中定义该入口。ARM64 端没有对应实现，其他包的通用原子操作不计入。"
         }
       ],
       "status": "ported",
@@ -11820,9 +11894,9 @@
       "bundle_path": "corpus/objscmp/biscuit_runtime",
       "id": "v_d1b2e40055faa757",
       "arm64_path": "corpus/objscmp/biscuit_runtime/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -11831,8 +11905,19 @@
           "amd64_files": [
             "src/runtime/asm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/runtime/asm_amd64.s",
+            "line": 1406,
+            "symbol": "Objscmp"
+          },
+          "source_refs": [
+            "src/runtime/os_linux.go:444",
+            "src/runtime/atomic_arm64.s:7",
+            "src/runtime/asm_arm64.s:11"
+          ],
+          "review_note": "Biscuit 的 Linux runtime 包只在 AMD64 汇编中定义该入口。ARM64 端没有对应实现，其他包的通用原子操作不计入。"
         }
       ],
       "status": "ported",
@@ -11910,9 +11995,9 @@
       "bundle_path": "corpus/or64/biscuit_runtime",
       "id": "v_7054c22533cdce76",
       "arm64_path": "corpus/or64/biscuit_runtime/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -11921,8 +12006,19 @@
           "amd64_files": [
             "src/runtime/asm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/runtime/asm_amd64.s",
+            "line": 582,
+            "symbol": "Or64"
+          },
+          "source_refs": [
+            "src/runtime/os_linux.go:424",
+            "src/runtime/atomic_arm64.s:7",
+            "src/runtime/asm_arm64.s:11"
+          ],
+          "review_note": "Biscuit 的 Linux runtime 包只在 AMD64 汇编中定义该入口。ARM64 端没有对应实现，其他包的通用原子操作不计入。"
         }
       ],
       "status": "ported",
@@ -12391,9 +12487,9 @@
       "bundle_path": "corpus/sfence/biscuit_runtime",
       "id": "v_753ca7e37cbcf40a",
       "arm64_path": "corpus/sfence/biscuit_runtime/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -12402,8 +12498,19 @@
           "amd64_files": [
             "src/runtime/asm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/runtime/asm_amd64.s",
+            "line": 1359,
+            "symbol": "Sfence"
+          },
+          "source_refs": [
+            "src/runtime/os_linux.go:447",
+            "src/runtime/atomic_arm64.s:7",
+            "src/runtime/asm_arm64.s:11"
+          ],
+          "review_note": "Biscuit 的 Linux runtime 包只在 AMD64 汇编中定义该入口。ARM64 端没有对应实现，其他包的通用原子操作不计入。"
         }
       ],
       "status": "ported",
@@ -12774,9 +12881,9 @@
       "bundle_path": "corpus/store64/biscuit_runtime",
       "id": "v_2471be7bf025cdad",
       "arm64_path": "corpus/store64/biscuit_runtime/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -12785,8 +12892,19 @@
           "amd64_files": [
             "src/runtime/asm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/runtime/asm_amd64.s",
+            "line": 576,
+            "symbol": "Store64"
+          },
+          "source_refs": [
+            "src/runtime/os_linux.go:423",
+            "src/runtime/atomic_arm64.s:7",
+            "src/runtime/asm_arm64.s:11"
+          ],
+          "review_note": "Biscuit 的 Linux runtime 包只在 AMD64 汇编中定义该入口。ARM64 端没有对应实现，其他包的通用原子操作不计入。"
         }
       ],
       "status": "ported",
@@ -15689,9 +15807,9 @@
       "bundle_path": "corpus/fn_hasavx2/roaring",
       "id": "v_cace00d545afea94",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -15700,8 +15818,18 @@
           "amd64_files": [
             "popcnt_avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "popcnt_avx2_amd64.s",
+            "line": 335,
+            "symbol": "_hasAVX2"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:13",
+            "popcnt_neon_arm64.go:30"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -17009,9 +17137,9 @@
       "bundle_path": "corpus/addrofbluepilluserhandler/gvisor_kvm",
       "id": "v_1bd4ec27f873c3be",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "gvisor/gvisor",
@@ -17020,8 +17148,18 @@
           "amd64_files": [
             "pkg/sentry/platform/kvm/bluepill_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "pkg/sentry/platform/kvm/bluepill_amd64.s",
+            "line": 67,
+            "symbol": "addrOfBluepillUserHandler"
+          },
+          "source_refs": [
+            "pkg/sentry/platform/kvm/bluepill_arm64.go:52",
+            "pkg/sentry/platform/kvm/bluepill_arm64.s:33"
+          ],
+          "review_note": "该 KVM 辅助入口仅由 AMD64 版本提供。ARM64 的 bluepill 代码使用不同的架构接口。"
         }
       ],
       "status": "unported",
@@ -17096,9 +17234,9 @@
       "bundle_path": "corpus/addrofcheckxstate/safecopy_shared",
       "id": "v_df0145177f97ac70",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "ProjectClash/Clash-Legacy",
@@ -17107,8 +17245,18 @@
           "amd64_files": [
             "third_party/gvisor/pkg/safecopy/xrstor_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "third_party/gvisor/pkg/safecopy/xrstor_amd64.s",
+            "line": 56,
+            "symbol": "addrOfCheckXstate"
+          },
+          "source_refs": [
+            "third_party/gvisor/pkg/safecopy/safecopy_amd64_unsafe.go:30",
+            "third_party/gvisor/pkg/safecopy/safecopy_arm64.go:20"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "gvisor/gvisor",
@@ -17117,8 +17265,18 @@
           "amd64_files": [
             "pkg/safecopy/xrstor_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/safecopy/xrstor_amd64.s",
+            "line": 56,
+            "symbol": "addrOfCheckXstate"
+          },
+          "source_refs": [
+            "pkg/safecopy/safecopy_amd64_unsafe.go:35",
+            "pkg/safecopy/safecopy_arm64.go:26"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -17628,9 +17786,9 @@
       "bundle_path": "corpus/addrofspinning/sync_shared",
       "id": "v_24511a332d9c723c",
       "arm64_path": "corpus/addrofspinning/sync_shared/arm64/clash_legacy",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "ProjectClash/Clash-Legacy",
@@ -17639,8 +17797,18 @@
           "amd64_files": [
             "third_party/gvisor/pkg/sync/runtime_spinning_asm_impl_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "third_party/gvisor/pkg/sync/runtime_spinning_asm_impl_amd64.s",
+            "line": 21,
+            "symbol": "addrOfSpinning"
+          },
+          "source_refs": [
+            "third_party/gvisor/pkg/sync/runtime_amd64.go:17",
+            "third_party/gvisor/pkg/sync/runtime_other.go:14"
+          ],
+          "review_note": "非 AMD64 分支使用空的调度钩子，没有获取该地址的汇编。"
         }
       ],
       "status": "ported",
@@ -17720,9 +17888,9 @@
       "bundle_path": "corpus/addrofspinning/sync_shared",
       "id": "v_131c90aa96cde68b",
       "arm64_path": "corpus/addrofspinning/sync_shared/arm64/yaklang",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "yaklang/yaklang",
@@ -17731,8 +17899,18 @@
           "amd64_files": [
             "common/lowtun/netstack/gvisor/pkg/sync/runtime_spinning_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "common/lowtun/netstack/gvisor/pkg/sync/runtime_spinning_amd64.s",
+            "line": 21,
+            "symbol": "addrOfSpinning"
+          },
+          "source_refs": [
+            "common/lowtun/netstack/gvisor/pkg/sync/runtime_amd64.go:17",
+            "common/lowtun/netstack/gvisor/pkg/sync/runtime_other.go:13"
+          ],
+          "review_note": "非 AMD64 分支使用空的调度钩子，没有获取该地址的汇编。"
         }
       ],
       "status": "ported",
@@ -17989,9 +18167,9 @@
       "bundle_path": "corpus/amd64trampolinebase/gomonkey",
       "id": "v_a32d0e7777f5e7c2",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "agiledragon/gomonkey",
@@ -18000,8 +18178,18 @@
           "amd64_files": [
             "trampoline_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "trampoline_amd64.s",
+            "line": 15,
+            "symbol": "amd64TrampolineBase"
+          },
+          "source_refs": [
+            "core_trampoline_default.go:1",
+            "core_trampoline_darwin_arm64.go:1"
+          ],
+          "review_note": "Linux ARM64 选择默认分支。另一个 ARM64 跳板受 Darwin 构建条件限制。"
         }
       ],
       "status": "unported",
@@ -18074,9 +18262,9 @@
       "bundle_path": "corpus/andcardsliceavx512/roaring",
       "id": "v_1c1cdf3eacaa36b2",
       "arm64_path": "corpus/andcardsliceavx512/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -18085,8 +18273,17 @@
           "amd64_files": [
             "bitsetops_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "bitsetops_avx512_amd64.s",
+            "line": 299,
+            "symbol": "andCardSliceAVX512"
+          },
+          "source_refs": [
+            "bitsetops_generic.go:12"
+          ],
+          "review_note": "非 AMD64 构建将位图运算分派至 Go 版本。独立的 NEON 计数函数不处理这里的输出切片。"
         }
       ],
       "status": "ported",
@@ -18164,9 +18361,9 @@
       "bundle_path": "corpus/andnotsliceavx512/roaring",
       "id": "v_6fb71e030b18b743",
       "arm64_path": "corpus/andnotsliceavx512/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -18175,8 +18372,17 @@
           "amd64_files": [
             "bitsetops_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "bitsetops_avx512_amd64.s",
+            "line": 183,
+            "symbol": "andNotSliceAVX512"
+          },
+          "source_refs": [
+            "bitsetops_generic.go:9"
+          ],
+          "review_note": "非 AMD64 构建将位图运算分派至 Go 版本。独立的 NEON 计数函数不处理这里的输出切片。"
         }
       ],
       "status": "ported",
@@ -18254,9 +18460,9 @@
       "bundle_path": "corpus/andsliceavx512/roaring",
       "id": "v_ec9f2277afa9951c",
       "arm64_path": "corpus/andsliceavx512/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -18265,8 +18471,17 @@
           "amd64_files": [
             "bitsetops_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "bitsetops_avx512_amd64.s",
+            "line": 84,
+            "symbol": "andSliceAVX512"
+          },
+          "source_refs": [
+            "bitsetops_generic.go:7"
+          ],
+          "review_note": "非 AMD64 构建将位图运算分派至 Go 版本。独立的 NEON 计数函数不处理这里的输出切片。"
         }
       ],
       "status": "ported",
@@ -18344,9 +18559,9 @@
       "bundle_path": "corpus/archhypot/golang_go",
       "id": "v_795b3842dbb82ed4",
       "arm64_path": "corpus/archhypot/golang_go/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "golang/go",
@@ -18355,8 +18570,18 @@
           "amd64_files": [
             "src/math/hypot_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/math/hypot_amd64.s",
+            "line": 11,
+            "symbol": "archHypot"
+          },
+          "source_refs": [
+            "src/math/hypot_noasm.go:9",
+            "src/math/hypot.go:21"
+          ],
+          "review_note": "ARM64 构建关闭对应的 haveArch 开关，调用 math 包的 Go 实现。"
         }
       ],
       "status": "ported",
@@ -18432,9 +18657,9 @@
       "bundle_path": "corpus/archlog/golang_go",
       "id": "v_dd58d2e2f1b4c824",
       "arm64_path": "corpus/archlog/golang_go/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "golang/go",
@@ -18443,8 +18668,18 @@
           "amd64_files": [
             "src/math/log_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/math/log_amd64.s",
+            "line": 22,
+            "symbol": "archLog"
+          },
+          "source_refs": [
+            "src/math/log_stub.go:9",
+            "src/math/log.go:82"
+          ],
+          "review_note": "ARM64 构建关闭对应的 haveArch 开关，调用 math 包的 Go 实现。"
         }
       ],
       "status": "ported",
@@ -18542,9 +18777,9 @@
       "bundle_path": "corpus/asmcpuid/huatuo_and_psiphon_tunnel_core_cpuid",
       "id": "v_32c5fe05230e33a2",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "Golangltd/codeclass",
@@ -18603,8 +18838,18 @@
           "amd64_files": [
             "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s",
+            "line": 6,
+            "symbol": "asmCpuid"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/cpuid/v2/detect_x86.go:8",
+            "vendor/github.com/klauspost/cpuid/v2/detect_arm64.go:10"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "ccfos/huatuo",
@@ -18613,8 +18858,18 @@
           "amd64_files": [
             "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s",
+            "line": 6,
+            "symbol": "asmCpuid"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/cpuid/v2/detect_x86.go:8",
+            "vendor/github.com/klauspost/cpuid/v2/detect_arm64.go:10"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "klauspost/cpuid",
@@ -18623,8 +18878,18 @@
           "amd64_files": [
             "cpuid_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "cpuid_amd64.s",
+            "line": 6,
+            "symbol": "asmCpuid"
+          },
+          "source_refs": [
+            "detect_x86.go:7",
+            "detect_arm64.go:9"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -18715,9 +18980,9 @@
       "bundle_path": "corpus/asmcpuidex/huatuo_and_psiphon_tunnel_core",
       "id": "v_58b9875dbfba994a",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "Golangltd/codeclass",
@@ -18766,8 +19031,18 @@
           "amd64_files": [
             "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s",
+            "line": 17,
+            "symbol": "asmCpuidex"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/cpuid/v2/detect_x86.go:9",
+            "vendor/github.com/klauspost/cpuid/v2/detect_arm64.go:10"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "ccfos/huatuo",
@@ -18776,8 +19051,18 @@
           "amd64_files": [
             "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/cpuid/v2/cpuid_amd64.s",
+            "line": 17,
+            "symbol": "asmCpuidex"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/cpuid/v2/detect_x86.go:9",
+            "vendor/github.com/klauspost/cpuid/v2/detect_arm64.go:10"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "klauspost/cpuid",
@@ -18786,8 +19071,18 @@
           "amd64_files": [
             "cpuid_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "cpuid_amd64.s",
+            "line": 17,
+            "symbol": "asmCpuidex"
+          },
+          "source_refs": [
+            "detect_x86.go:8",
+            "detect_arm64.go:9"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -20411,9 +20706,9 @@
       "bundle_path": "corpus/checkavx/main_shared",
       "id": "v_033b80bc380fda58",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "bytedance/tango",
@@ -20422,8 +20717,18 @@
           "amd64_files": [
             "src/runtime/testdata/testprog/cpuflags_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/runtime/testdata/testprog/cpuflags_amd64.s",
+            "line": 7,
+            "symbol": "checkAVX"
+          },
+          "source_refs": [
+            "src/runtime/testdata/testprog/cpuflags_amd64.go:18",
+            "src/runtime/testdata/testprog/framepointer_arm64.s:7"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "golang/go",
@@ -20432,8 +20737,18 @@
           "amd64_files": [
             "src/runtime/testdata/testprog/cpuflags_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/runtime/testdata/testprog/cpuflags_amd64.s",
+            "line": 7,
+            "symbol": "checkAVX"
+          },
+          "source_refs": [
+            "src/runtime/testdata/testprog/cpuflags_amd64.go:24",
+            "src/runtime/testdata/testprog/framepointer_arm64.s:7"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -22138,9 +22453,9 @@
       "bundle_path": "corpus/cpuhasavx2/lz4_lz4block",
       "id": "v_d16f212c38d5467f",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "pierrec/lz4",
@@ -22149,8 +22464,18 @@
           "amd64_files": [
             "internal/lz4block/cpu_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "internal/lz4block/cpu_amd64.s",
+            "line": 6,
+            "symbol": "cpuHasAVX2"
+          },
+          "source_refs": [
+            "internal/lz4block/cpu_amd64.go:17",
+            "internal/lz4block/decode_arm64.s:55"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -22223,9 +22548,9 @@
       "bundle_path": "corpus/cpuhasprefetchw/lz4_lz4block",
       "id": "v_0b1090c0160d4657",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "pierrec/lz4",
@@ -22234,8 +22559,18 @@
           "amd64_files": [
             "internal/lz4block/cpu_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "internal/lz4block/cpu_amd64.s",
+            "line": 43,
+            "symbol": "cpuHasPrefetchW"
+          },
+          "source_refs": [
+            "internal/lz4block/cpu_amd64.go:23",
+            "internal/lz4block/decode_arm64.s:55"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -22412,9 +22747,9 @@
       "bundle_path": "corpus/cpuid/dcrd_cpufeat",
       "id": "v_74d00074869c550a",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -22553,8 +22888,18 @@
           "amd64_files": [
             "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_x86.s",
+            "line": 11,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:12",
+            "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "Psiphon-Labs/psiphon-tunnel-core",
@@ -22563,8 +22908,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "ZenGeekLabs/DJOneHub",
@@ -22573,8 +22928,18 @@
           "amd64_files": [
             "third_party/x-sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "third_party/x-sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "third_party/x-sys/cpu/cpu_gc_x86.go:11",
+            "third_party/x-sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "bytedance/tango",
@@ -22583,8 +22948,18 @@
           "amd64_files": [
             "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "ccfos/huatuo",
@@ -22593,8 +22968,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "cloudflare/cfssl",
@@ -22603,8 +22988,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "cloudflare/go",
@@ -22613,8 +23008,18 @@
           "amd64_files": [
             "src/vendor/golang.org/x/sys/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/vendor/golang.org/x/sys/cpu/cpu_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "src/vendor/golang.org/x/sys/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "emmansun/gmsm",
@@ -22623,8 +23028,18 @@
           "amd64_files": [
             "internal/deps/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "internal/deps/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "internal/deps/cpu/cpu_gc_x86.go:11",
+            "internal/deps/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "golang/go",
@@ -22633,8 +23048,18 @@
           "amd64_files": [
             "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "golang/sys",
@@ -22643,8 +23068,18 @@
           "amd64_files": [
             "cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "cpu/cpu_gc_x86.go:11",
+            "cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "moby/buildkit",
@@ -22653,8 +23088,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -22663,8 +23108,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "rogerbush007-a11y/DJOneHub-mac-enhanced",
@@ -22673,8 +23128,18 @@
           "amd64_files": [
             "third_party/x-sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "third_party/x-sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "third_party/x-sys/cpu/cpu_gc_x86.go:11",
+            "third_party/x-sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "skycoin/skycoin",
@@ -22683,8 +23148,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "u-root/u-root",
@@ -22693,8 +23168,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:11",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "dvyukov/go-fuzz",
@@ -22723,8 +23208,18 @@
           "amd64_files": [
             "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_x86.s",
+            "line": 11,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_gc_x86.go:12",
+            "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "skycoin/skycoin",
@@ -22743,8 +23238,17 @@
           "amd64_files": [
             "tvm/cell/cell_sha256_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "tvm/cell/cell_sha256_amd64.s",
+            "line": 225,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "tvm/cell/cell_sha256_amd64.go:28"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "gobwas/ws",
@@ -22753,8 +23257,17 @@
           "amd64_files": [
             "cipher_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "cipher_amd64.s",
+            "line": 94,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "cipher_amd64.go:60"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "nobiyou/wx_channel",
@@ -22763,8 +23276,18 @@
           "amd64_files": [
             "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.go:12",
+            "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -22773,8 +23296,18 @@
           "amd64_files": [
             "src/crypto/internal/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/crypto/internal/cpu/cpu_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "src/crypto/internal/cpu/cpu_x86.go:12",
+            "src/crypto/internal/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "seccome/Ehoney",
@@ -22783,8 +23316,18 @@
           "amd64_files": [
             "tool/go/src/internal/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "tool/go/src/internal/cpu/cpu_x86.s",
+            "line": 10,
+            "symbol": "cpuid"
+          },
+          "source_refs": [
+            "tool/go/src/internal/cpu/cpu_x86.go:12",
+            "tool/go/src/internal/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -23131,9 +23674,9 @@
       "bundle_path": "corpus/currentcpu/gvisor_kvm",
       "id": "v_a32576fb7042f1b4",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "gvisor/gvisor",
@@ -23142,8 +23685,18 @@
           "amd64_files": [
             "pkg/sentry/platform/kvm/bluepill_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "pkg/sentry/platform/kvm/bluepill_amd64.s",
+            "line": 90,
+            "symbol": "currentCPU"
+          },
+          "source_refs": [
+            "pkg/sentry/platform/kvm/bluepill_arm64.go:52",
+            "pkg/sentry/platform/kvm/bluepill_arm64.s:33"
+          ],
+          "review_note": "该 KVM 辅助入口仅由 AMD64 版本提供。ARM64 的 bluepill 代码使用不同的架构接口。"
         }
       ],
       "status": "unported",
@@ -23216,9 +23769,9 @@
       "bundle_path": "corpus/decode32avx2/solana_go_base58",
       "id": "v_465274ae04a61133",
       "arm64_path": "corpus/decode32avx2/solana_go_base58/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "solana-foundation/solana-go",
@@ -23227,8 +23780,18 @@
           "amd64_files": [
             "base58/avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "base58/avx2_amd64.s",
+            "line": 493,
+            "symbol": "decode32AVX2"
+          },
+          "source_refs": [
+            "base58/avx2_other.go:5",
+            "base58/matmul_arm64.go:13"
+          ],
+          "review_note": "非 AMD64 构建关闭整段 AVX2 路径。ARM64 的 MatMul32 只处理 32 字节版本的矩阵步骤，没有对应的完整编解码汇编。"
         }
       ],
       "status": "ported",
@@ -23306,9 +23869,9 @@
       "bundle_path": "corpus/decode64avx2/solana_go_base58",
       "id": "v_9ab16234795a0db7",
       "arm64_path": "corpus/decode64avx2/solana_go_base58/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "solana-foundation/solana-go",
@@ -23317,8 +23880,18 @@
           "amd64_files": [
             "base58/avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "base58/avx2_amd64.s",
+            "line": 591,
+            "symbol": "decode64AVX2"
+          },
+          "source_refs": [
+            "base58/avx2_other.go:5",
+            "base58/matmul_arm64.go:13"
+          ],
+          "review_note": "非 AMD64 构建关闭整段 AVX2 路径。ARM64 的 MatMul32 只处理 32 字节版本的矩阵步骤，没有对应的完整编解码汇编。"
         }
       ],
       "status": "ported",
@@ -23405,9 +23978,9 @@
       "bundle_path": "corpus/decodeavx2/asm",
       "id": "v_48c067ca655eaa14",
       "arm64_path": "corpus/decodeavx2/asm/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "segmentio/asm",
@@ -23416,8 +23989,28 @@
           "amd64_files": [
             "base64/decode_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "base64/decode_amd64.s",
+            "line": 37,
+            "symbol": "decodeAVX2"
+          },
+          "source_refs": [
+            "base64/base64_amd64.go:75",
+            "base64/base64_arm64.go:37"
+          ],
+          "review_note": "按 Encoding 的编码或解码分派匹配。标准和 URL 字母表使用不同的解码入口。",
+          "arm64_files": [
+            "base64/decode_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "base64/decode_arm64.s",
+              "line": 142,
+              "symbol": "decodeStdARM64"
+            }
+          ]
         },
         {
           "project": "ccfos/huatuo",
@@ -23512,9 +24105,9 @@
       "bundle_path": "corpus/decodeavx2uri/asm",
       "id": "v_7d97aa2dbd6ef0b8",
       "arm64_path": "corpus/decodeavx2uri/asm/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "segmentio/asm",
@@ -23523,8 +24116,28 @@
           "amd64_files": [
             "base64/decode_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "base64/decode_amd64.s",
+            "line": 88,
+            "symbol": "decodeAVX2URI"
+          },
+          "source_refs": [
+            "base64/base64_amd64.go:73",
+            "base64/base64_arm64.go:39"
+          ],
+          "review_note": "按 Encoding 的编码或解码分派匹配。标准和 URL 字母表使用不同的解码入口。",
+          "arm64_files": [
+            "base64/decode_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "base64/decode_arm64.s",
+              "line": 115,
+              "symbol": "decodeARM64"
+            }
+          ]
         },
         {
           "project": "ccfos/huatuo",
@@ -27103,9 +27716,9 @@
       "bundle_path": "corpus/dotavx2/shared",
       "id": "v_200d7293b3f12cf7",
       "arm64_path": "corpus/dotavx2/shared/arm64/sourcegraph_public_snapshot_embeddings",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "sourcegraph/sourcegraph-public-snapshot",
@@ -27114,8 +27727,28 @@
           "amd64_files": [
             "internal/embeddings/dot_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "internal/embeddings/dot_amd64.s",
+            "line": 3,
+            "symbol": "dotAVX2"
+          },
+          "source_refs": [
+            "internal/embeddings/dot_amd64.go:20",
+            "internal/embeddings/dot_arm64.go:12"
+          ],
+          "review_note": "两端通过 dotArch 选择相同接口。",
+          "arm64_files": [
+            "internal/embeddings/dot_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "internal/embeddings/dot_arm64.s",
+              "line": 9,
+              "symbol": "dotSIMD"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -27292,9 +27925,9 @@
       "bundle_path": "corpus/dotvnni/sourcegraph_public_snapshot_embeddings",
       "id": "v_be934bb98a643558",
       "arm64_path": "corpus/dotvnni/sourcegraph_public_snapshot_embeddings/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "sourcegraph/sourcegraph-public-snapshot",
@@ -27303,8 +27936,28 @@
           "amd64_files": [
             "internal/embeddings/dot_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "internal/embeddings/dot_amd64.s",
+            "line": 59,
+            "symbol": "dotVNNI"
+          },
+          "source_refs": [
+            "internal/embeddings/dot_amd64.go:18",
+            "internal/embeddings/dot_arm64.go:12"
+          ],
+          "review_note": "两端通过 dotArch 选择相同接口。",
+          "arm64_files": [
+            "internal/embeddings/dot_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "internal/embeddings/dot_arm64.s",
+              "line": 9,
+              "symbol": "dotSIMD"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -27382,9 +28035,9 @@
       "bundle_path": "corpus/encode32avx2/solana_go_base58",
       "id": "v_db0b0462934258f4",
       "arm64_path": "corpus/encode32avx2/solana_go_base58/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "solana-foundation/solana-go",
@@ -27393,8 +28046,18 @@
           "amd64_files": [
             "base58/avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "base58/avx2_amd64.s",
+            "line": 65,
+            "symbol": "encode32AVX2"
+          },
+          "source_refs": [
+            "base58/avx2_other.go:5",
+            "base58/matmul_arm64.go:10"
+          ],
+          "review_note": "非 AMD64 构建关闭整段 AVX2 路径。ARM64 的 MatMul32 只处理 32 字节版本的矩阵步骤，没有对应的完整编解码汇编。"
         }
       ],
       "status": "ported",
@@ -27470,9 +28133,9 @@
       "bundle_path": "corpus/encode64avx2/solana_go_base58",
       "id": "v_4637b9d4e0d4c7a1",
       "arm64_path": "corpus/encode64avx2/solana_go_base58/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "solana-foundation/solana-go",
@@ -27481,8 +28144,18 @@
           "amd64_files": [
             "base58/avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "base58/avx2_amd64.s",
+            "line": 213,
+            "symbol": "encode64AVX2"
+          },
+          "source_refs": [
+            "base58/avx2_other.go:5",
+            "base58/matmul_arm64.go:10"
+          ],
+          "review_note": "非 AMD64 构建关闭整段 AVX2 路径。ARM64 的 MatMul32 只处理 32 字节版本的矩阵步骤，没有对应的完整编解码汇编。"
         }
       ],
       "status": "ported",
@@ -27567,9 +28240,9 @@
       "bundle_path": "corpus/encodeavx2/asm",
       "id": "v_568d741cece05613",
       "arm64_path": "corpus/encodeavx2/asm/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "segmentio/asm",
@@ -27578,8 +28251,28 @@
           "amd64_files": [
             "base64/encode_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "base64/encode_amd64.s",
+            "line": 9,
+            "symbol": "encodeAVX2"
+          },
+          "source_refs": [
+            "base64/base64_amd64.go:43",
+            "base64/base64_arm64.go:31"
+          ],
+          "review_note": "按 Encoding 的编码或解码分派匹配。标准和 URL 字母表使用不同的解码入口。",
+          "arm64_files": [
+            "base64/encode_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "base64/encode_arm64.s",
+              "line": 28,
+              "symbol": "encodeARM64"
+            }
+          ]
         },
         {
           "project": "ccfos/huatuo",
@@ -29525,9 +30218,9 @@
       "bundle_path": "corpus/escapestringavx2/go_json_jsonstring",
       "id": "v_633d7a60a4729145",
       "arm64_path": "corpus/escapestringavx2/go_json_jsonstring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "goccy/go-json",
@@ -29536,8 +30229,18 @@
           "amd64_files": [
             "internal/jsonstring/scan_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "internal/jsonstring/scan_amd64.s",
+            "line": 91,
+            "symbol": "escapeStringAVX2"
+          },
+          "source_refs": [
+            "internal/jsonstring/scan_amd64.go:45",
+            "internal/jsonstring/scan_arm64.go:33"
+          ],
+          "review_note": "ARM64 的 appendEscapedSIMD 返回零消费量，转义交给 Go。scanStringNEON 只负责扫描。"
         }
       ],
       "status": "ported",
@@ -29613,9 +30316,9 @@
       "bundle_path": "corpus/escapeutf8avx2/go_json_jsonstring",
       "id": "v_c4cb2ddfb408fb6c",
       "arm64_path": "corpus/escapeutf8avx2/go_json_jsonstring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "goccy/go-json",
@@ -29624,8 +30327,18 @@
           "amd64_files": [
             "internal/jsonstring/scan_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "internal/jsonstring/scan_amd64.s",
+            "line": 182,
+            "symbol": "escapeUTF8AVX2"
+          },
+          "source_refs": [
+            "internal/jsonstring/scan_amd64.go:43",
+            "internal/jsonstring/scan_arm64.go:33"
+          ],
+          "review_note": "ARM64 的 appendEscapedSIMD 返回零消费量，转义交给 Go。scanStringNEON 只负责扫描。"
         }
       ],
       "status": "ported",
@@ -29701,9 +30414,9 @@
       "bundle_path": "corpus/expsubavx2/magpie_guard",
       "id": "v_9d8d6bd9b88638e8",
       "arm64_path": "corpus/expsubavx2/magpie_guard/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "yetone/magpie",
@@ -29712,8 +30425,19 @@
           "amd64_files": [
             "internal/pii/guard/kernel_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "internal/pii/guard/kernel_amd64.s",
+            "line": 390,
+            "symbol": "expSubAVX2"
+          },
+          "source_refs": [
+            "internal/pii/guard/kernel_amd64.go:84",
+            "internal/pii/guard/kernel.go:152",
+            "internal/pii/guard/kernel_arm64.go:25"
+          ],
+          "review_note": "ARM64 初始化未设置 expSubFast，公共入口走 Go 分支。"
         }
       ],
       "status": "ported",
@@ -29791,9 +30515,9 @@
       "bundle_path": "corpus/fillarrayandnotvector/roaring",
       "id": "v_5052aa6d92f2bd2a",
       "arm64_path": "corpus/fillarrayandnotvector/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -29802,8 +30526,17 @@
           "amd64_files": [
             "fillarray_vbmi2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "fillarray_vbmi2_amd64.s",
+            "line": 133,
+            "symbol": "fillArrayANDNOTVector"
+          },
+          "source_refs": [
+            "fillarray_generic.go:24"
+          ],
+          "review_note": "非 AMD64 构建使用该函数的 Go 占位或回退路径，未提供 ARM64 汇编。"
         }
       ],
       "status": "ported",
@@ -29881,9 +30614,9 @@
       "bundle_path": "corpus/fillarrayandvector/roaring",
       "id": "v_b3a89cd5c521e59f",
       "arm64_path": "corpus/fillarrayandvector/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -29892,8 +30625,17 @@
           "amd64_files": [
             "fillarray_vbmi2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "fillarray_vbmi2_amd64.s",
+            "line": 105,
+            "symbol": "fillArrayANDVector"
+          },
+          "source_refs": [
+            "fillarray_generic.go:20"
+          ],
+          "review_note": "非 AMD64 构建使用该函数的 Go 占位或回退路径，未提供 ARM64 汇编。"
         }
       ],
       "status": "ported",
@@ -29971,9 +30713,9 @@
       "bundle_path": "corpus/fillarrayskipvector/roaring",
       "id": "v_5fc6f0e18e8443f7",
       "arm64_path": "corpus/fillarrayskipvector/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -29982,8 +30724,17 @@
           "amd64_files": [
             "fillarray_vbmi2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "fillarray_vbmi2_amd64.s",
+            "line": 193,
+            "symbol": "fillArraySkipVector"
+          },
+          "source_refs": [
+            "fillarray_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建使用该函数的 Go 占位或回退路径，未提供 ARM64 汇编。"
         }
       ],
       "status": "ported",
@@ -30061,9 +30812,9 @@
       "bundle_path": "corpus/fillarrayvector/roaring",
       "id": "v_c3586bc6e144dc8c",
       "arm64_path": "corpus/fillarrayvector/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -30072,8 +30823,17 @@
           "amd64_files": [
             "fillarray_vbmi2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "fillarray_vbmi2_amd64.s",
+            "line": 80,
+            "symbol": "fillArrayVector"
+          },
+          "source_refs": [
+            "fillarray_generic.go:12"
+          ],
+          "review_note": "非 AMD64 构建使用该函数的 Go 占位或回退路径，未提供 ARM64 汇编。"
         }
       ],
       "status": "ported",
@@ -30151,9 +30911,9 @@
       "bundle_path": "corpus/fillarrayxorvector/roaring",
       "id": "v_a507b445a48c4363",
       "arm64_path": "corpus/fillarrayxorvector/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -30162,8 +30922,17 @@
           "amd64_files": [
             "fillarray_vbmi2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "fillarray_vbmi2_amd64.s",
+            "line": 162,
+            "symbol": "fillArrayXORVector"
+          },
+          "source_refs": [
+            "fillarray_generic.go:28"
+          ],
+          "review_note": "非 AMD64 构建使用该函数的 Go 占位或回退路径，未提供 ARM64 汇编。"
         }
       ],
       "status": "ported",
@@ -30241,9 +31010,9 @@
       "bundle_path": "corpus/fillleastsignificant16bitsvector/roaring",
       "id": "v_1f41144979e66773",
       "arm64_path": "corpus/fillleastsignificant16bitsvector/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -30252,8 +31021,17 @@
           "amd64_files": [
             "fillbits_vbmi2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "fillbits_vbmi2_amd64.s",
+            "line": 35,
+            "symbol": "fillLeastSignificant16bitsVector"
+          },
+          "source_refs": [
+            "fillbits_generic.go:10"
+          ],
+          "review_note": "非 AMD64 构建使用该函数的 Go 占位或回退路径，未提供 ARM64 汇编。"
         }
       ],
       "status": "ported",
@@ -30331,9 +31109,9 @@
       "bundle_path": "corpus/fillleastsignificant16bitsvectorunchecked/roaring",
       "id": "v_d89d4c600bcbaace",
       "arm64_path": "corpus/fillleastsignificant16bitsvectorunchecked/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -30342,8 +31120,17 @@
           "amd64_files": [
             "fillbits_vbmi2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "fillbits_vbmi2_amd64.s",
+            "line": 127,
+            "symbol": "fillLeastSignificant16bitsVectorUnchecked"
+          },
+          "source_refs": [
+            "fillbits_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建使用该函数的 Go 占位或回退路径，未提供 ARM64 汇编。"
         }
       ],
       "status": "ported",
@@ -30687,9 +31474,9 @@
       "bundle_path": "corpus/finit/biscuit_runtime",
       "id": "v_67ee1163b2fe39af",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -30698,8 +31485,19 @@
           "amd64_files": [
             "src/runtime/asm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/runtime/asm_amd64.s",
+            "line": 524,
+            "symbol": "finit"
+          },
+          "source_refs": [
+            "src/runtime/os_linux.go:387",
+            "src/runtime/atomic_arm64.s:7",
+            "src/runtime/asm_arm64.s:11"
+          ],
+          "review_note": "Biscuit 的 Linux runtime 包只在 AMD64 汇编中定义该入口。ARM64 端没有对应实现，其他包的通用原子操作不计入。"
         }
       ],
       "status": "unported",
@@ -31493,9 +32291,9 @@
       "bundle_path": "corpus/galmulslice/codeclass_reedsolomon",
       "id": "v_327baad9e3d898b1",
       "arm64_path": "corpus/galmulslice/codeclass_reedsolomon/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "Golangltd/codeclass",
@@ -31504,8 +32302,28 @@
           "amd64_files": [
             "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 178,
+            "symbol": "galMulAVX2"
+          },
+          "source_refs": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:45",
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:17"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 51,
+              "symbol": "galMulNEON"
+            }
+          ]
         },
         {
           "project": "Golangltd/codeclass",
@@ -31514,8 +32332,28 @@
           "amd64_files": [
             "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 178,
+            "symbol": "galMulAVX2"
+          },
+          "source_refs": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:45",
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:17"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 51,
+              "symbol": "galMulNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -31592,9 +32430,9 @@
       "bundle_path": "corpus/galmulslice/codeclass_reedsolomon",
       "id": "v_78e250912d2cf726",
       "arm64_path": "corpus/galmulslice/codeclass_reedsolomon/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "Golangltd/codeclass",
@@ -31603,8 +32441,28 @@
           "amd64_files": [
             "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 75,
+            "symbol": "galMulSSSE3"
+          },
+          "source_refs": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:48",
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:17"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 51,
+              "symbol": "galMulNEON"
+            }
+          ]
         },
         {
           "project": "Golangltd/codeclass",
@@ -31613,8 +32471,28 @@
           "amd64_files": [
             "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 75,
+            "symbol": "galMulSSSE3"
+          },
+          "source_refs": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:48",
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:17"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 51,
+              "symbol": "galMulNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -31691,9 +32569,9 @@
       "bundle_path": "corpus/galmulslicexor/codeclass_reedsolomon",
       "id": "v_396a2ae88521c70a",
       "arm64_path": "corpus/galmulslicexor/codeclass_reedsolomon/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "Golangltd/codeclass",
@@ -31702,8 +32580,28 @@
           "amd64_files": [
             "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 137,
+            "symbol": "galMulAVX2Xor"
+          },
+          "source_refs": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:63",
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:31"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 91,
+              "symbol": "galMulXorNEON"
+            }
+          ]
         },
         {
           "project": "Golangltd/codeclass",
@@ -31712,8 +32610,28 @@
           "amd64_files": [
             "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 137,
+            "symbol": "galMulAVX2Xor"
+          },
+          "source_refs": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:63",
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:31"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 91,
+              "symbol": "galMulXorNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -31790,9 +32708,9 @@
       "bundle_path": "corpus/galmulslicexor/codeclass_reedsolomon",
       "id": "v_ff6c38c9f7001465",
       "arm64_path": "corpus/galmulslicexor/codeclass_reedsolomon/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "Golangltd/codeclass",
@@ -31801,8 +32719,28 @@
           "amd64_files": [
             "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 9,
+            "symbol": "galMulSSSE3Xor"
+          },
+          "source_refs": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:66",
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:31"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 91,
+              "symbol": "galMulXorNEON"
+            }
+          ]
         },
         {
           "project": "Golangltd/codeclass",
@@ -31811,8 +32749,28 @@
           "amd64_files": [
             "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 9,
+            "symbol": "galMulSSSE3Xor"
+          },
+          "source_refs": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.go:66",
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:31"
+          ],
+          "review_note": "同一个切片操作的架构分派，Go 层传参方式不同。",
+          "arm64_files": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.s",
+              "line": 91,
+              "symbol": "galMulXorNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -32336,9 +33294,9 @@
       "bundle_path": "corpus/geluavx2/magpie_guard",
       "id": "v_0a596aa111dd9c34",
       "arm64_path": "corpus/geluavx2/magpie_guard/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "yetone/magpie",
@@ -32347,8 +33305,19 @@
           "amd64_files": [
             "internal/pii/guard/kernel_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "internal/pii/guard/kernel_amd64.s",
+            "line": 411,
+            "symbol": "geluAVX2"
+          },
+          "source_refs": [
+            "internal/pii/guard/kernel_amd64.go:68",
+            "internal/pii/guard/kernel.go:166",
+            "internal/pii/guard/kernel_arm64.go:25"
+          ],
+          "review_note": "ARM64 初始化未设置 geluFast，公共入口走 Go 分支。"
         }
       ],
       "status": "ported",
@@ -32430,9 +33399,9 @@
       "bundle_path": "corpus/getcs/gvisor_kvm",
       "id": "v_04d11fcfbb44e28b",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "gvisor/gvisor",
@@ -32441,8 +33410,18 @@
           "amd64_files": [
             "pkg/sentry/platform/kvm/bluepill_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "pkg/sentry/platform/kvm/bluepill_amd64.s",
+            "line": 62,
+            "symbol": "getcs"
+          },
+          "source_refs": [
+            "pkg/sentry/platform/kvm/bluepill_arm64.go:52",
+            "pkg/sentry/platform/kvm/bluepill_arm64.s:33"
+          ],
+          "review_note": "该 KVM 辅助入口仅由 AMD64 版本提供。ARM64 的 bluepill 代码使用不同的架构接口。"
         }
       ],
       "status": "unported",
@@ -33609,9 +34588,9 @@
       "bundle_path": "corpus/indexstringspecialavx2/go_json_decoder",
       "id": "v_6d399ef94cc94479",
       "arm64_path": "corpus/indexstringspecialavx2/go_json_decoder/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "goccy/go-json",
@@ -33620,8 +34599,18 @@
           "amd64_files": [
             "internal/decoder/string_scan_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "internal/decoder/string_scan_amd64.s",
+            "line": 21,
+            "symbol": "indexStringSpecialAVX2"
+          },
+          "source_refs": [
+            "internal/decoder/string_scan_other.go:11",
+            "internal/decoder/scan_arm64.go:6"
+          ],
+          "review_note": "非 AMD64 的字符串特殊字符查找回退到 Go。scanBlockNEON 属于另一个扫描入口。"
         }
       ],
       "status": "ported",
@@ -34048,9 +35037,9 @@
       "bundle_path": "corpus/jumpdestbitmapsse4/erigon_vm",
       "id": "v_322bd82446cc7c9a",
       "arm64_path": "corpus/jumpdestbitmapsse4/erigon_vm/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "erigontech/erigon",
@@ -34059,8 +35048,28 @@
           "amd64_files": [
             "execution/vm/analysis_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "execution/vm/analysis_amd64.s",
+            "line": 88,
+            "symbol": "jumpdestBitmapSSE4"
+          },
+          "source_refs": [
+            "execution/vm/analysis_amd64.go:37",
+            "execution/vm/analysis_arm64.go:37"
+          ],
+          "review_note": "两个架构的 Go 调用位置一致。",
+          "arm64_files": [
+            "execution/vm/analysis_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "execution/vm/analysis_arm64.s",
+              "line": 75,
+              "symbol": "jumpdestBitmapNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -34235,9 +35244,9 @@
       "bundle_path": "corpus/ldmxcsr/gvisor_ring0",
       "id": "v_ce591c4b42d30d90",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "gvisor/gvisor",
@@ -34246,8 +35255,18 @@
           "amd64_files": [
             "pkg/ring0/lib_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/ring0/lib_amd64.s",
+            "line": 233,
+            "symbol": "ldmxcsr"
+          },
+          "source_refs": [
+            "pkg/ring0/lib_amd64.go:62",
+            "pkg/ring0/lib_arm64.s:20"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -35621,9 +36640,9 @@
       "bundle_path": "corpus/matchlen/buildah_and_2_more",
       "id": "v_53585a5bef28d6c8",
       "arm64_path": "corpus/matchlen/buildah_and_2_more/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "Psiphon-Labs/psiphon-tunnel-core",
@@ -35632,8 +36651,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -35642,8 +36670,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "skycoin/skycoin",
@@ -35652,8 +36689,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "moby/buildkit",
@@ -35662,8 +36708,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "neuvector/neuvector",
@@ -35672,8 +36727,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "u-root/u-root",
@@ -35682,8 +36746,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "ccfos/huatuo",
@@ -37136,9 +38209,9 @@
       "bundle_path": "corpus/orcardsliceavx512/roaring",
       "id": "v_69292277932d10ef",
       "arm64_path": "corpus/orcardsliceavx512/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -37147,8 +38220,17 @@
           "amd64_files": [
             "bitsetops_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "bitsetops_avx512_amd64.s",
+            "line": 232,
+            "symbol": "orCardSliceAVX512"
+          },
+          "source_refs": [
+            "bitsetops_generic.go:11"
+          ],
+          "review_note": "非 AMD64 构建将位图运算分派至 Go 版本。独立的 NEON 计数函数不处理这里的输出切片。"
         }
       ],
       "status": "ported",
@@ -37226,9 +38308,9 @@
       "bundle_path": "corpus/orsliceavx512/roaring",
       "id": "v_81830b1dc5c4edff",
       "arm64_path": "corpus/orsliceavx512/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -37237,8 +38319,17 @@
           "amd64_files": [
             "bitsetops_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "bitsetops_avx512_amd64.s",
+            "line": 36,
+            "symbol": "orSliceAVX512"
+          },
+          "source_refs": [
+            "bitsetops_generic.go:6"
+          ],
+          "review_note": "非 AMD64 构建将位图运算分派至 Go 版本。独立的 NEON 计数函数不处理这里的输出切片。"
         }
       ],
       "status": "ported",
@@ -38036,9 +39127,9 @@
       "bundle_path": "corpus/popcntandslice/roaring",
       "id": "v_19946de6003f2afd",
       "arm64_path": "corpus/popcntandslice/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -38047,8 +39138,28 @@
           "amd64_files": [
             "popcnt_avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx2_amd64.s",
+            "line": 169,
+            "symbol": "_popcntAndSliceAVX2"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:59",
+            "popcnt_neon_arm64.go:48"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 147,
+              "symbol": "_popcntAndSliceNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -38126,9 +39237,9 @@
       "bundle_path": "corpus/popcntandslice/roaring",
       "id": "v_5c3e7ab82b02917c",
       "arm64_path": "corpus/popcntandslice/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -38137,8 +39248,28 @@
           "amd64_files": [
             "popcnt_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx512_amd64.s",
+            "line": 93,
+            "symbol": "popcntAndSliceAVX512"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:56",
+            "popcnt_neon_arm64.go:48"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 147,
+              "symbol": "_popcntAndSliceNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -38220,9 +39351,9 @@
       "bundle_path": "corpus/popcntmaskslice/roaring",
       "id": "v_95b1a2e852ab3852",
       "arm64_path": "corpus/popcntmaskslice/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -38231,8 +39362,28 @@
           "amd64_files": [
             "popcnt_avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx2_amd64.s",
+            "line": 287,
+            "symbol": "_popcntMaskSliceAVX2"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:49",
+            "popcnt_neon_arm64.go:41"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 298,
+              "symbol": "_popcntMaskSliceNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -38310,9 +39461,9 @@
       "bundle_path": "corpus/popcntmaskslice/roaring",
       "id": "v_fb2e78cd80505ba8",
       "arm64_path": "corpus/popcntmaskslice/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -38321,8 +39472,28 @@
           "amd64_files": [
             "popcnt_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx512_amd64.s",
+            "line": 259,
+            "symbol": "popcntMaskSliceAVX512"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:46",
+            "popcnt_neon_arm64.go:41"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 298,
+              "symbol": "_popcntMaskSliceNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -38404,9 +39575,9 @@
       "bundle_path": "corpus/popcntorslice/roaring",
       "id": "v_6073bb86bf360822",
       "arm64_path": "corpus/popcntorslice/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -38415,8 +39586,28 @@
           "amd64_files": [
             "popcnt_avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx2_amd64.s",
+            "line": 207,
+            "symbol": "_popcntOrSliceAVX2"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:69",
+            "popcnt_neon_arm64.go:55"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 193,
+              "symbol": "_popcntOrSliceNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -38494,9 +39685,9 @@
       "bundle_path": "corpus/popcntorslice/roaring",
       "id": "v_05f19075e6a00d81",
       "arm64_path": "corpus/popcntorslice/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -38505,8 +39696,28 @@
           "amd64_files": [
             "popcnt_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx512_amd64.s",
+            "line": 147,
+            "symbol": "popcntOrSliceAVX512"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:66",
+            "popcnt_neon_arm64.go:55"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 193,
+              "symbol": "_popcntOrSliceNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -38588,9 +39799,9 @@
       "bundle_path": "corpus/popcntslice/roaring",
       "id": "v_7ba3991c6970f9d7",
       "arm64_path": "corpus/popcntslice/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -38599,8 +39810,28 @@
           "amd64_files": [
             "popcnt_avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx2_amd64.s",
+            "line": 136,
+            "symbol": "_popcntSliceAVX2"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:39",
+            "popcnt_neon_arm64.go:34"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 108,
+              "symbol": "_popcntSliceNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -38678,9 +39909,9 @@
       "bundle_path": "corpus/popcntslice/roaring",
       "id": "v_a4563eb612dcdddb",
       "arm64_path": "corpus/popcntslice/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -38689,8 +39920,28 @@
           "amd64_files": [
             "popcnt_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx512_amd64.s",
+            "line": 52,
+            "symbol": "popcntSliceAVX512"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:36",
+            "popcnt_neon_arm64.go:34"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 108,
+              "symbol": "_popcntSliceNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -38772,9 +40023,9 @@
       "bundle_path": "corpus/popcntxorslice/roaring",
       "id": "v_976b1849597ce2ad",
       "arm64_path": "corpus/popcntxorslice/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -38783,8 +40034,28 @@
           "amd64_files": [
             "popcnt_avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx2_amd64.s",
+            "line": 245,
+            "symbol": "_popcntXorSliceAVX2"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:79",
+            "popcnt_neon_arm64.go:62"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 239,
+              "symbol": "_popcntXorSliceNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -38862,9 +40133,9 @@
       "bundle_path": "corpus/popcntxorslice/roaring",
       "id": "v_60863fc39bfdde76",
       "arm64_path": "corpus/popcntxorslice/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -38873,8 +40144,28 @@
           "amd64_files": [
             "popcnt_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx512_amd64.s",
+            "line": 201,
+            "symbol": "popcntXorSliceAVX512"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:76",
+            "popcnt_neon_arm64.go:62"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 239,
+              "symbol": "_popcntXorSliceNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -39042,9 +40333,9 @@
       "bundle_path": "corpus/rflags/biscuit_runtime",
       "id": "v_b78f6ec9221e598e",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -39053,8 +40344,19 @@
           "amd64_files": [
             "src/runtime/asm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/runtime/asm_amd64.s",
+            "line": 711,
+            "symbol": "rflags"
+          },
+          "source_refs": [
+            "src/runtime/os_linux.go:413",
+            "src/runtime/atomic_arm64.s:7",
+            "src/runtime/asm_arm64.s:11"
+          ],
+          "review_note": "Biscuit 的 Linux runtime 包只在 AMD64 汇编中定义该入口。ARM64 端没有对应实现，其他包的通用原子操作不计入。"
         }
       ],
       "status": "unported",
@@ -39128,9 +40430,9 @@
       "bundle_path": "corpus/sse2xorslice/codeclass_reedsolomon",
       "id": "v_8369503c91e85f40",
       "arm64_path": "corpus/sse2xorslice/codeclass_reedsolomon/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "Golangltd/codeclass",
@@ -39139,8 +40441,17 @@
           "amd64_files": [
             "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 217,
+            "symbol": "sSE2XorSlice"
+          },
+          "source_refs": [
+            "Go语言贪吃蛇/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:44"
+          ],
+          "review_note": "纯异或走 ARM64 文件中的 Go 循环。乘加路径的 NEON 函数不对应此入口。"
         },
         {
           "project": "Golangltd/codeclass",
@@ -39149,8 +40460,17 @@
           "amd64_files": [
             "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_amd64.s",
+            "line": 217,
+            "symbol": "sSE2XorSlice"
+          },
+          "source_refs": [
+            "第一季 从零开始写游戏服务器 第二期/最新课节--课程代码/vender/src/github.com/klauspost/reedsolomon/galois_arm64.go:44"
+          ],
+          "review_note": "纯异或走 ARM64 文件中的 Go 循环。乘加路径的 NEON 函数不对应此入口。"
         }
       ],
       "status": "ported",
@@ -39322,9 +40642,9 @@
       "bundle_path": "corpus/scanstringavx2/go_json_jsonstring",
       "id": "v_5023a6ac3dd3bff7",
       "arm64_path": "corpus/scanstringavx2/go_json_jsonstring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "goccy/go-json",
@@ -39333,8 +40653,28 @@
           "amd64_files": [
             "internal/jsonstring/scan_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "internal/jsonstring/scan_amd64.s",
+            "line": 22,
+            "symbol": "scanStringAVX2"
+          },
+          "source_refs": [
+            "internal/jsonstring/scan_amd64.go:72",
+            "internal/jsonstring/scan_arm64.go:25"
+          ],
+          "review_note": "scanBytesSIMD 在两端调用不同的汇编入口。",
+          "arm64_files": [
+            "internal/jsonstring/scan_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "internal/jsonstring/scan_arm64.s",
+              "line": 23,
+              "symbol": "scanStringNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -39412,9 +40752,9 @@
       "bundle_path": "corpus/scorest/magpie_guard_c19d4669",
       "id": "v_c19d46693309ca27",
       "arm64_path": "corpus/scorest/magpie_guard_c19d4669/arm64",
-      "has_upstream_arm64": null,
-      "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_path": "corpus/scorest/magpie_guard_1bdd76fb/upstream/scoresT_arm64.s",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "yetone/magpie",
@@ -39423,8 +40763,28 @@
           "amd64_files": [
             "internal/pii/guard/kernel_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "internal/pii/guard/kernel_amd64.s",
+            "line": 293,
+            "symbol": "scoresAVX2"
+          },
+          "source_refs": [
+            "internal/pii/guard/kernel_amd64.go:82",
+            "internal/pii/guard/kernel_arm64.go:27"
+          ],
+          "review_note": "两端由 scoresFast 分派。匹配说明有官方实现，不表示逐位一致。",
+          "arm64_files": [
+            "internal/pii/guard/kernel_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "internal/pii/guard/kernel_arm64.s",
+              "line": 61,
+              "symbol": "scoresT"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -40534,9 +41894,9 @@
       "bundle_path": "corpus/stmxcsr/gvisor",
       "id": "v_f2d2518d87352708",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "gvisor/gvisor",
@@ -40545,8 +41905,18 @@
           "amd64_files": [
             "pkg/sentry/platform/kvm/kvm_amd64_test.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "pkg/sentry/platform/kvm/kvm_amd64_test.s",
+            "line": 18,
+            "symbol": "stmxcsr"
+          },
+          "source_refs": [
+            "pkg/sentry/platform/kvm/bluepill_arm64.go:52",
+            "pkg/sentry/platform/kvm/bluepill_arm64.s:33"
+          ],
+          "review_note": "该 KVM 辅助入口仅由 AMD64 版本提供。ARM64 的 bluepill 代码使用不同的架构接口。"
         }
       ],
       "status": "unported",
@@ -40630,9 +42000,9 @@
       "bundle_path": "corpus/stmxcsr/gvisor",
       "id": "v_4806c4137bec9863",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "gvisor/gvisor",
@@ -40641,8 +42011,18 @@
           "amd64_files": [
             "pkg/ring0/lib_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/ring0/lib_amd64.s",
+            "line": 227,
+            "symbol": "stmxcsr"
+          },
+          "source_refs": [
+            "pkg/ring0/lib_amd64.go:59",
+            "pkg/ring0/lib_arm64.s:20"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -40715,9 +42095,9 @@
       "bundle_path": "corpus/storerelease/go_disruptor_disruptor",
       "id": "v_84a99561099e5dfd",
       "arm64_path": "corpus/storerelease/go_disruptor_disruptor/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "smarty/go-disruptor",
@@ -40726,8 +42106,17 @@
           "amd64_files": [
             "store_release_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "store_release_amd64.s",
+            "line": 10,
+            "symbol": "storeRelease"
+          },
+          "source_refs": [
+            "store_release_atomic.go:9"
+          ],
+          "review_note": "非 AMD64 构建由 Go 的原子存储实现，没有该包自己的 ARM64 汇编。"
         }
       ],
       "status": "ported",
@@ -41706,9 +43095,9 @@
       "bundle_path": "corpus/sysmmap/biscuit",
       "id": "v_ae09ba76aae14dde",
       "arm64_path": "corpus/sysmmap/biscuit/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -41717,8 +43106,28 @@
           "amd64_files": [
             "src/runtime/sys_linux_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/runtime/sys_linux_amd64.s",
+            "line": 525,
+            "symbol": "sysMmap"
+          },
+          "source_refs": [
+            "src/runtime/cgo_mmap.go:51",
+            "src/runtime/mmap.go:20"
+          ],
+          "review_note": "Linux AMD64 在包装层下调用 sys 前缀入口，Linux ARM64 直接以系统调用名提供汇编。",
+          "arm64_files": [
+            "src/runtime/sys_linux_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/runtime/sys_linux_arm64.s",
+              "line": 260,
+              "symbol": "mmap"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -41807,9 +43216,9 @@
       "bundle_path": "corpus/sysmunmap/biscuit",
       "id": "v_6ab226d876157bd3",
       "arm64_path": "corpus/sysmunmap/biscuit/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -41818,8 +43227,28 @@
           "amd64_files": [
             "src/runtime/sys_linux_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/runtime/sys_linux_amd64.s",
+            "line": 570,
+            "symbol": "sysMunmap"
+          },
+          "source_refs": [
+            "src/runtime/cgo_mmap.go:58",
+            "src/runtime/mmap.go:23"
+          ],
+          "review_note": "Linux AMD64 在包装层下调用 sys 前缀入口，Linux ARM64 直接以系统调用名提供汇编。",
+          "arm64_files": [
+            "src/runtime/sys_linux_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/runtime/sys_linux_arm64.s",
+              "line": 281,
+              "symbol": "munmap"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -41898,9 +43327,9 @@
       "bundle_path": "corpus/syssigaction/golang_runtime_reading_runtime",
       "id": "v_67f593ee3c7ee17b",
       "arm64_path": "corpus/syssigaction/golang_runtime_reading_runtime/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "zboya/golang_runtime_reading",
@@ -41909,8 +43338,28 @@
           "amd64_files": [
             "src/runtime/sys_linux_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/runtime/sys_linux_amd64.s",
+            "line": 301,
+            "symbol": "sysSigaction"
+          },
+          "source_refs": [
+            "src/runtime/cgo_sigaction.go:84",
+            "src/runtime/sigaction_linux.go:11"
+          ],
+          "review_note": "Linux AMD64 在包装层下调用 sys 前缀入口，Linux ARM64 直接以系统调用名提供汇编。",
+          "arm64_files": [
+            "src/runtime/sys_linux_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/runtime/sys_linux_arm64.s",
+              "line": 232,
+              "symbol": "rt_sigaction"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -41992,9 +43441,9 @@
       "bundle_path": "corpus/testspwrite/runtime_shared",
       "id": "v_370462f0da81bf7a",
       "arm64_path": "corpus/testspwrite/runtime_shared/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "bytedance/tango",
@@ -42003,8 +43452,17 @@
           "amd64_files": [
             "src/runtime/test_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/runtime/test_amd64.s",
+            "line": 6,
+            "symbol": "testSPWrite"
+          },
+          "source_refs": [
+            "src/runtime/test_stubs.go:9"
+          ],
+          "review_note": "非 AMD64 构建为 Go 空函数。"
         },
         {
           "project": "cloudflare/go",
@@ -42013,8 +43471,17 @@
           "amd64_files": [
             "src/runtime/test_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/runtime/test_amd64.s",
+            "line": 6,
+            "symbol": "testSPWrite"
+          },
+          "source_refs": [
+            "src/runtime/test_stubs.go:9"
+          ],
+          "review_note": "非 AMD64 构建为 Go 空函数。"
         },
         {
           "project": "golang/go",
@@ -42023,8 +43490,17 @@
           "amd64_files": [
             "src/runtime/test_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/runtime/test_amd64.s",
+            "line": 6,
+            "symbol": "testSPWrite"
+          },
+          "source_refs": [
+            "src/runtime/test_stubs.go:9"
+          ],
+          "review_note": "非 AMD64 构建为 Go 空函数。"
         }
       ],
       "status": "ported",
@@ -42193,9 +43669,9 @@
         "path": "corpus/updateasm512/psiphon_tunnel_core_crc64nvme/arm64/upstream/updateAsm_arm64.s",
         "same_project": false
       },
-      "has_upstream_arm64": null,
-      "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_path": "corpus/updateasm/psiphon_tunnel_core_crc64nvme/upstream/updateAsm_arm64.s",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "Psiphon-Labs/psiphon-tunnel-core",
@@ -42204,8 +43680,29 @@
           "amd64_files": [
             "vendor/github.com/minio/crc64nvme/crc64_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/minio/crc64nvme/crc64_amd64.s",
+            "line": 179,
+            "symbol": "updateAsm512"
+          },
+          "source_refs": [
+            "vendor/github.com/minio/crc64nvme/crc64.go:130",
+            "vendor/github.com/minio/crc64nvme/crc64.go:132",
+            "vendor/github.com/minio/crc64nvme/crc64_arm64.go:14"
+          ],
+          "review_note": "同一包的 CRC 更新在 ARM64 使用 updateAsm。updateAsm512 本身在 ARM64 是不可达的 Go 占位，另存的其他项目对照未作为判据。",
+          "arm64_files": [
+            "vendor/github.com/minio/crc64nvme/crc64_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/minio/crc64nvme/crc64_arm64.s",
+              "line": 9,
+              "symbol": "updateAsm"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -43018,9 +44515,9 @@
       "bundle_path": "corpus/xgetbv/cpu_shared",
       "id": "v_659f1fd1e028ff98",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "BytomDAO/bytom",
@@ -43069,8 +44566,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:15",
+            "vendor/golang.org/x/sys/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "cloudflare/go",
@@ -43079,8 +44586,18 @@
           "amd64_files": [
             "src/vendor/golang.org/x/sys/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/vendor/golang.org/x/sys/cpu/cpu_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:15",
+            "src/vendor/golang.org/x/sys/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "seccome/Ehoney",
@@ -43089,8 +44606,18 @@
           "amd64_files": [
             "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_x86.s",
+            "line": 22,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:16",
+            "tool/go/src/vendor/golang.org/x/sys/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "Psiphon-Labs/psiphon-tunnel-core",
@@ -43099,8 +44626,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:15",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "ZenGeekLabs/DJOneHub",
@@ -43109,8 +44646,18 @@
           "amd64_files": [
             "third_party/x-sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "third_party/x-sys/cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "third_party/x-sys/cpu/cpu_gc_x86.go:15",
+            "third_party/x-sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "bytedance/tango",
@@ -43119,8 +44666,18 @@
           "amd64_files": [
             "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:15",
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "ccfos/huatuo",
@@ -43129,8 +44686,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:15",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "emmansun/gmsm",
@@ -43139,8 +44706,18 @@
           "amd64_files": [
             "internal/deps/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "internal/deps/cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "internal/deps/cpu/cpu_gc_x86.go:15",
+            "internal/deps/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "golang/go",
@@ -43149,8 +44726,18 @@
           "amd64_files": [
             "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:15",
+            "src/vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "golang/sys",
@@ -43159,8 +44746,18 @@
           "amd64_files": [
             "cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "cpu/cpu_gc_x86.go:15",
+            "cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "moby/buildkit",
@@ -43169,8 +44766,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:15",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -43179,8 +44786,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:15",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "rogerbush007-a11y/DJOneHub-mac-enhanced",
@@ -43189,8 +44806,18 @@
           "amd64_files": [
             "third_party/x-sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "third_party/x-sys/cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "third_party/x-sys/cpu/cpu_gc_x86.go:15",
+            "third_party/x-sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "skycoin/skycoin",
@@ -43199,8 +44826,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:15",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "u-root/u-root",
@@ -43209,8 +44846,18 @@
           "amd64_files": [
             "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.go:15",
+            "vendor/golang.org/x/sys/cpu/cpu_gc_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "goccy/go-json",
@@ -43229,8 +44876,18 @@
           "amd64_files": [
             "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_x86.s",
+            "line": 22,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_gc_x86.go:16",
+            "pkg/mod/golang.org/x/sys@v0.0.0-20200124204421-9fbb57f87de9/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "skycoin/skycoin",
@@ -43249,8 +44906,17 @@
           "amd64_files": [
             "cipher_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "cipher_amd64.s",
+            "line": 105,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "cipher_amd64.go:62"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "nobiyou/wx_channel",
@@ -43259,8 +44925,18 @@
           "amd64_files": [
             "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.go:15",
+            "pkg/sunnynet/src/crypto/internal/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -43269,8 +44945,18 @@
           "amd64_files": [
             "src/crypto/internal/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "src/crypto/internal/cpu/cpu_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "src/crypto/internal/cpu/cpu_x86.go:15",
+            "src/crypto/internal/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         },
         {
           "project": "seccome/Ehoney",
@@ -43279,8 +44965,18 @@
           "amd64_files": [
             "tool/go/src/internal/cpu/cpu_x86.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "tool/go/src/internal/cpu/cpu_x86.s",
+            "line": 21,
+            "symbol": "xgetbv"
+          },
+          "source_refs": [
+            "tool/go/src/internal/cpu/cpu_x86.go:15",
+            "tool/go/src/internal/cpu/cpu_x86.s:5"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "status": "unported",
@@ -43454,9 +45150,9 @@
       "bundle_path": "corpus/xorbytessse2/psiphon_tunnel_core_xor",
       "id": "v_05ea7b1d0c4d64eb",
       "arm64_path": "corpus/xorbytessse2/psiphon_tunnel_core_xor/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "Psiphon-Labs/psiphon-tunnel-core",
@@ -43465,8 +45161,28 @@
           "amd64_files": [
             "vendor/github.com/pion/transport/v2/utils/xor/xor_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/pion/transport/v2/utils/xor/xor_amd64.s",
+            "line": 10,
+            "symbol": "xorBytesSSE2"
+          },
+          "source_refs": [
+            "vendor/github.com/pion/transport/v2/utils/xor/xor_amd64.go:24",
+            "vendor/github.com/pion/transport/v2/utils/xor/xor_arm64.go:26"
+          ],
+          "review_note": "XorBytes 在两个架构下分派到对应汇编。",
+          "arm64_files": [
+            "vendor/github.com/pion/transport/v2/utils/xor/xor_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/pion/transport/v2/utils/xor/xor_arm64.s",
+              "line": 10,
+              "symbol": "xorBytesARM64"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -43950,9 +45666,9 @@
       "bundle_path": "corpus/xorsliceavx512/roaring",
       "id": "v_b09fb67f03d27a7e",
       "arm64_path": "corpus/xorsliceavx512/roaring/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "RoaringBitmap/roaring",
@@ -43961,8 +45677,17 @@
           "amd64_files": [
             "bitsetops_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "bitsetops_avx512_amd64.s",
+            "line": 132,
+            "symbol": "xorSliceAVX512"
+          },
+          "source_refs": [
+            "bitsetops_generic.go:8"
+          ],
+          "review_note": "非 AMD64 构建将位图运算分派至 Go 版本。独立的 NEON 计数函数不处理这里的输出切片。"
         }
       ],
       "status": "ported",
@@ -74317,8 +76042,18 @@
           "amd64_files": [
             "src/syscall/asm_linux_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/syscall/asm_linux_amd64.s",
+            "line": 120,
+            "symbol": "rawVforkSyscall"
+          },
+          "source_refs": [
+            "src/syscall/syscall_linux_arm64.go:155",
+            "src/syscall/asm_linux_arm64.s:60"
+          ],
+          "review_note": "Linux ARM64 的同名 Go 函数是未实现的占位，RawSyscall 不是此专用入口。"
         },
         {
           "project": "zboya/golang_runtime_reading",
@@ -74327,8 +76062,18 @@
           "amd64_files": [
             "src/syscall/asm_linux_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/syscall/asm_linux_amd64.s",
+            "line": 115,
+            "symbol": "rawVforkSyscall"
+          },
+          "source_refs": [
+            "src/syscall/syscall_linux_arm64.go:152",
+            "src/syscall/asm_linux_arm64.s:61"
+          ],
+          "review_note": "Linux ARM64 的同名 Go 函数是未实现的占位，RawSyscall 不是此专用入口。"
         },
         {
           "project": "seccome/Ehoney",
@@ -83663,7 +85408,7 @@
       "arm64_path": "corpus/sysmmap/tango_and_cloudflare_go/arm64",
       "has_upstream_arm64": true,
       "upstream_arm64_path": "corpus/sysmmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/sysMmap_arm64.s",
-      "upstream_arm64_status": "partial",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "zboya/golang_runtime_reading",
@@ -83672,8 +85417,28 @@
           "amd64_files": [
             "src/runtime/sys_linux_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/runtime/sys_linux_amd64.s",
+            "line": 448,
+            "symbol": "sysMmap"
+          },
+          "source_refs": [
+            "src/runtime/cgo_mmap.go:51",
+            "src/runtime/mmap.go:20"
+          ],
+          "review_note": "Linux AMD64 在包装层下调用 sys 前缀入口，Linux ARM64 直接以系统调用名提供汇编。",
+          "arm64_files": [
+            "src/runtime/sys_linux_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/runtime/sys_linux_arm64.s",
+              "line": 270,
+              "symbol": "mmap"
+            }
+          ]
         },
         {
           "project": "seccome/Ehoney",
@@ -83842,7 +85607,7 @@
       "arm64_path": "corpus/sysmunmap/tango_and_cloudflare_go/arm64",
       "has_upstream_arm64": true,
       "upstream_arm64_path": "corpus/sysmunmap/tango_and_cloudflare_go/upstream/linux_tango_and_cloudflare_go/sysMunmap_arm64.s",
-      "upstream_arm64_status": "partial",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "zboya/golang_runtime_reading",
@@ -83851,8 +85616,28 @@
           "amd64_files": [
             "src/runtime/sys_linux_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/runtime/sys_linux_amd64.s",
+            "line": 488,
+            "symbol": "sysMunmap"
+          },
+          "source_refs": [
+            "src/runtime/cgo_mmap.go:58",
+            "src/runtime/mmap.go:23"
+          ],
+          "review_note": "Linux AMD64 在包装层下调用 sys 前缀入口，Linux ARM64 直接以系统调用名提供汇编。",
+          "arm64_files": [
+            "src/runtime/sys_linux_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/runtime/sys_linux_arm64.s",
+              "line": 291,
+              "symbol": "munmap"
+            }
+          ]
         },
         {
           "project": "seccome/Ehoney",

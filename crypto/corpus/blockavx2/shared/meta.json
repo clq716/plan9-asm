@@ -58,8 +58,8 @@
       ],
       "path": "corpus/blockavx2/shared/upstream/linux_golang_go_and_2_more_sha512",
       "test_path": "corpus/blockavx2/shared/upstream/linux_golang_go_and_2_more_sha512",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -69,8 +69,27 @@
           "amd64_files": [
             "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha512/sha512block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha512/sha512block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha512/sha512block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha512/sha512block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha512/sha512block_arm64.s",
+              "line": 44,
+              "symbol": "blockSHA512"
+            }
+          ]
         },
         {
           "project": "bytedance/tango",
@@ -79,8 +98,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha512/sha512block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha512/sha512block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha512/sha512block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha512/sha512block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha512/sha512block_arm64.s",
+              "line": 44,
+              "symbol": "blockSHA512"
+            }
+          ]
         },
         {
           "project": "golang/go",
@@ -89,8 +127,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha512/sha512block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha512/sha512block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha512/sha512block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha512/sha512block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha512/sha512block_arm64.s",
+              "line": 44,
+              "symbol": "blockSHA512"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/blockavx2/shared/arm64/golang_go_and_2_more_sha512",

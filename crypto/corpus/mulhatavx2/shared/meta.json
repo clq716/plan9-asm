@@ -14,8 +14,8 @@
       ],
       "path": "corpus/mulhatavx2/shared/upstream/linux_circl_and_2_more_common",
       "test_path": "corpus/mulhatavx2/shared/upstream/linux_circl_and_2_more_common",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -25,8 +25,18 @@
           "amd64_files": [
             "pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "pke/kyber/internal/common/amd64.s",
+            "line": 1443,
+            "symbol": "mulHatAVX2"
+          },
+          "source_refs": [
+            "pke/kyber/internal/common/amd64.go:254",
+            "pke/kyber/internal/common/arm64.go:49"
+          ],
+          "review_note": "ARM64 版本的 MulHat 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -45,8 +55,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s",
+            "line": 1443,
+            "symbol": "mulHatAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.go:254",
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.go:49"
+          ],
+          "review_note": "ARM64 版本的 MulHat 使用 Go 通用实现或空方法。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -82,8 +102,8 @@
       ],
       "path": "corpus/mulhatavx2/shared/upstream/linux_circl_and_buildah_dilithium",
       "test_path": "corpus/mulhatavx2/shared/upstream/linux_circl_and_buildah_dilithium",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -93,8 +113,18 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 6247,
+            "symbol": "mulHatAVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:47",
+            "sign/internal/dilithium/arm64.go:29"
+          ],
+          "review_note": "ARM64 版本的 MulHat 使用 Go 通用实现或空方法。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -103,8 +133,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 6247,
+            "symbol": "mulHatAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:47",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:29"
+          ],
+          "review_note": "ARM64 版本的 MulHat 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",

@@ -12,8 +12,8 @@
       ],
       "path": "corpus/fesquare/field_shared/upstream/linux_cloudflare_go_and_cfssl",
       "test_path": "corpus/fesquare/field_shared/upstream/linux_cloudflare_go_and_cfssl",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -23,8 +23,18 @@
           "amd64_files": [
             "vendor/filippo.io/edwards25519/field/fe_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/filippo.io/edwards25519/field/fe_amd64.s",
+            "line": 225,
+            "symbol": "feSquare"
+          },
+          "source_refs": [
+            "vendor/filippo.io/edwards25519/field/fe_amd64_noasm.go:12",
+            "vendor/filippo.io/edwards25519/field/fe_arm64.go:11"
+          ],
+          "review_note": "非 AMD64 选择该函数的通用实现，ARM64 汇编只覆盖另一个辅助步骤。"
         },
         {
           "project": "cloudflare/cfssl",
@@ -33,8 +43,18 @@
           "amd64_files": [
             "vendor/golang.org/x/crypto/curve25519/internal/field/fe_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/crypto/curve25519/internal/field/fe_amd64.s",
+            "line": 224,
+            "symbol": "feSquare"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/crypto/curve25519/internal/field/fe_amd64_noasm.go:11",
+            "vendor/golang.org/x/crypto/curve25519/internal/field/fe_arm64.go:10"
+          ],
+          "review_note": "非 AMD64 选择该函数的通用实现，ARM64 汇编只覆盖另一个辅助步骤。"
         },
         {
           "project": "cloudflare/go",
@@ -43,8 +63,18 @@
           "amd64_files": [
             "src/crypto/internal/edwards25519/field/fe_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/crypto/internal/edwards25519/field/fe_amd64.s",
+            "line": 224,
+            "symbol": "feSquare"
+          },
+          "source_refs": [
+            "src/crypto/internal/edwards25519/field/fe_amd64_noasm.go:11",
+            "src/crypto/internal/edwards25519/field/fe_arm64.go:10"
+          ],
+          "review_note": "非 AMD64 选择该函数的通用实现，ARM64 汇编只覆盖另一个辅助步骤。"
         }
       ],
       "arm64_path": "corpus/fesquare/field_shared/arm64/cloudflare_go_and_cfssl",

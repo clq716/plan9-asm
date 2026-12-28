@@ -11,8 +11,8 @@
       ],
       "path": "corpus/or64/biscuit_runtime/upstream",
       "test_path": "corpus/or64/biscuit_runtime/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,19 @@
           "amd64_files": [
             "src/runtime/asm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/runtime/asm_amd64.s",
+            "line": 582,
+            "symbol": "Or64"
+          },
+          "source_refs": [
+            "src/runtime/os_linux.go:424",
+            "src/runtime/atomic_arm64.s:7",
+            "src/runtime/asm_arm64.s:11"
+          ],
+          "review_note": "Biscuit 的 Linux runtime 包只在 AMD64 汇编中定义该入口。ARM64 端没有对应实现，其他包的通用原子操作不计入。"
         }
       ],
       "arm64_path": "corpus/or64/biscuit_runtime/arm64",

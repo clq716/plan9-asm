@@ -11,8 +11,8 @@
       ],
       "path": "corpus/getcs/gvisor_kvm/upstream",
       "test_path": "corpus/getcs/gvisor_kvm/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,18 @@
           "amd64_files": [
             "pkg/sentry/platform/kvm/bluepill_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "pkg/sentry/platform/kvm/bluepill_amd64.s",
+            "line": 62,
+            "symbol": "getcs"
+          },
+          "source_refs": [
+            "pkg/sentry/platform/kvm/bluepill_arm64.go:52",
+            "pkg/sentry/platform/kvm/bluepill_arm64.s:33"
+          ],
+          "review_note": "该 KVM 辅助入口仅由 AMD64 版本提供。ARM64 的 bluepill 代码使用不同的架构接口。"
         }
       ],
       "arm64_path": null,

@@ -11,8 +11,8 @@
       ],
       "path": "corpus/addrofloadsssyscall/gvisor_testutil/upstream",
       "test_path": "corpus/addrofloadsssyscall/gvisor_testutil/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,18 @@
           "amd64_files": [
             "pkg/sentry/platform/kvm/testutil/testutil_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_arch_specific",
+          "amd64_entry": {
+            "file": "pkg/sentry/platform/kvm/testutil/testutil_amd64.s",
+            "line": 143,
+            "symbol": "AddrOfLoadSSSyscall"
+          },
+          "source_refs": [
+            "pkg/sentry/platform/kvm/testutil/testutil_amd64.go:33",
+            "pkg/sentry/platform/kvm/testutil/testutil_arm64.s:25"
+          ],
+          "review_note": "该入口依赖 x86 专属指令或状态。Linux ARM64 版本没有对应汇编入口。"
         }
       ],
       "arm64_path": null,

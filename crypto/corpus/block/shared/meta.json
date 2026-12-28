@@ -13,8 +13,8 @@
       ],
       "path": "corpus/block/shared/upstream/linux_biscuit_and_2_more_sha256",
       "test_path": "corpus/block/shared/upstream/linux_biscuit_and_2_more_sha256",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -24,8 +24,27 @@
           "amd64_files": [
             "src/crypto/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha256/sha256block_amd64.s",
+            "line": 553,
+            "symbol": "block"
+          },
+          "source_refs": [
+            "src/crypto/sha256/sha256block_arm64.go:21"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha256/sha256block_arm64.s",
+              "line": 13,
+              "symbol": "sha256block"
+            }
+          ]
         },
         {
           "project": "seccome/Ehoney",
@@ -34,8 +53,27 @@
           "amd64_files": [
             "tool/go/src/crypto/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "tool/go/src/crypto/sha256/sha256block_amd64.s",
+            "line": 553,
+            "symbol": "block"
+          },
+          "source_refs": [
+            "tool/go/src/crypto/sha256/sha256block_arm64.go:19"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "tool/go/src/crypto/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "tool/go/src/crypto/sha256/sha256block_arm64.s",
+              "line": 13,
+              "symbol": "sha256block"
+            }
+          ]
         },
         {
           "project": "zboya/golang_runtime_reading",
@@ -44,8 +82,27 @@
           "amd64_files": [
             "src/crypto/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha256/sha256block_amd64.s",
+            "line": 553,
+            "symbol": "block"
+          },
+          "source_refs": [
+            "src/crypto/sha256/sha256block_arm64.go:21"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha256/sha256block_arm64.s",
+              "line": 13,
+              "symbol": "sha256block"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/block/shared/arm64/biscuit_and_2_more_sha256",
@@ -404,8 +461,8 @@
       ],
       "path": "corpus/block/shared/upstream/linux_cloudflare_go_sha256",
       "test_path": "corpus/block/shared/upstream/linux_cloudflare_go_sha256",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -415,8 +472,27 @@
           "amd64_files": [
             "src/crypto/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha256/sha256block_amd64.s",
+            "line": 622,
+            "symbol": "block"
+          },
+          "source_refs": [
+            "src/crypto/sha256/sha256block_arm64.go:19"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha256/sha256block_arm64.s",
+              "line": 13,
+              "symbol": "sha256block"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/block/shared/arm64/cloudflare_go_sha256",
@@ -443,8 +519,8 @@
       ],
       "path": "corpus/block/shared/upstream/linux_golang_go_and_2_more_sha256",
       "test_path": "corpus/block/shared/upstream/linux_golang_go_and_2_more_sha256",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -454,8 +530,27 @@
           "amd64_files": [
             "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         },
         {
           "project": "bytedance/tango",
@@ -464,8 +559,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         },
         {
           "project": "golang/go",
@@ -474,8 +588,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/block/shared/arm64/golang_go_and_2_more_sha256",
@@ -502,8 +635,8 @@
       ],
       "path": "corpus/block/shared/upstream/linux_golang_go_and_2_more_sha256",
       "test_path": "corpus/block/shared/upstream/linux_golang_go_and_2_more_sha256",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -513,8 +646,27 @@
           "amd64_files": [
             "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 1291,
+            "symbol": "blockSHANI"
+          },
+          "source_refs": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         },
         {
           "project": "bytedance/tango",
@@ -523,8 +675,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 1291,
+            "symbol": "blockSHANI"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         },
         {
           "project": "golang/go",
@@ -533,8 +704,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 1291,
+            "symbol": "blockSHANI"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/block/shared/arm64/golang_go_and_2_more_sha256",
@@ -560,8 +750,8 @@
       ],
       "path": "corpus/block/shared/upstream/linux_golang_go_and_tango_sha1",
       "test_path": "corpus/block/shared/upstream/linux_golang_go_and_tango_sha1",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -571,8 +761,27 @@
           "amd64_files": [
             "src/crypto/sha1/sha1block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha1/sha1block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/sha1/sha1block_arm64.go:33"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha1/sha1block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha1/sha1block_arm64.s",
+              "line": 25,
+              "symbol": "sha1block"
+            }
+          ]
         },
         {
           "project": "golang/go",
@@ -581,8 +790,27 @@
           "amd64_files": [
             "src/crypto/sha1/sha1block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha1/sha1block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/sha1/sha1block_arm64.go:33"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha1/sha1block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha1/sha1block_arm64.s",
+              "line": 25,
+              "symbol": "sha1block"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/block/shared/arm64/golang_go_and_tango_sha1",
@@ -608,8 +836,8 @@
       ],
       "path": "corpus/block/shared/upstream/linux_golang_go_and_tango_sha1",
       "test_path": "corpus/block/shared/upstream/linux_golang_go_and_tango_sha1",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -619,8 +847,27 @@
           "amd64_files": [
             "src/crypto/sha1/sha1block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha1/sha1block_amd64.s",
+            "line": 1783,
+            "symbol": "blockSHANI"
+          },
+          "source_refs": [
+            "src/crypto/sha1/sha1block_arm64.go:33"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha1/sha1block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha1/sha1block_arm64.s",
+              "line": 25,
+              "symbol": "sha1block"
+            }
+          ]
         },
         {
           "project": "golang/go",
@@ -629,8 +876,27 @@
           "amd64_files": [
             "src/crypto/sha1/sha1block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha1/sha1block_amd64.s",
+            "line": 1783,
+            "symbol": "blockSHANI"
+          },
+          "source_refs": [
+            "src/crypto/sha1/sha1block_arm64.go:33"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha1/sha1block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha1/sha1block_arm64.s",
+              "line": 25,
+              "symbol": "sha1block"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/block/shared/arm64/golang_go_and_tango_sha1",

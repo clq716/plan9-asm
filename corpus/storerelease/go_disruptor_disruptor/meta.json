@@ -11,8 +11,8 @@
       ],
       "path": "corpus/storerelease/go_disruptor_disruptor/upstream",
       "test_path": "corpus/storerelease/go_disruptor_disruptor/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,17 @@
           "amd64_files": [
             "store_release_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "store_release_amd64.s",
+            "line": 10,
+            "symbol": "storeRelease"
+          },
+          "source_refs": [
+            "store_release_atomic.go:9"
+          ],
+          "review_note": "非 AMD64 构建由 Go 的原子存储实现，没有该包自己的 ARM64 汇编。"
         }
       ],
       "arm64_path": "corpus/storerelease/go_disruptor_disruptor/arm64",

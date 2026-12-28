@@ -11,8 +11,8 @@
       ],
       "path": "corpus/polyinfinitynormsignedavx2/gmsm_mldsa/upstream",
       "test_path": "corpus/polyinfinitynormsignedavx2/gmsm_mldsa/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,28 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 733,
+            "symbol": "polyInfinityNormSignedAVX2"
+          },
+          "source_refs": [
+            "mldsa/field_amd64.go:112",
+            "mldsa/field_arm64.go:156"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 243,
+              "symbol": "polyInfinityNormSignedNEON"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/polyinfinitynormsignedavx2/gmsm_mldsa/arm64",

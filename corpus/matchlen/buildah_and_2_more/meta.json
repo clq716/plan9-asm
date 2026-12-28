@@ -17,8 +17,8 @@
       ],
       "path": "corpus/matchlen/buildah_and_2_more/upstream/linux_buildah_and_2_more",
       "test_path": "corpus/matchlen/buildah_and_2_more/upstream/linux_buildah_and_2_more",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -28,8 +28,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -38,8 +47,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "skycoin/skycoin",
@@ -48,8 +66,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "moby/buildkit",
@@ -58,8 +85,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "neuvector/neuvector",
@@ -68,8 +104,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "u-root/u-root",
@@ -78,8 +123,17 @@
           "amd64_files": [
             "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/klauspost/compress/zstd/matchlen_amd64.s",
+            "line": 8,
+            "symbol": "matchLen"
+          },
+          "source_refs": [
+            "vendor/github.com/klauspost/compress/zstd/matchlen_generic.go:16"
+          ],
+          "review_note": "非 AMD64 构建选用 matchLen 的 Go 实现。"
         },
         {
           "project": "ccfos/huatuo",

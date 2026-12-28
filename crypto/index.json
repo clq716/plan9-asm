@@ -1660,9 +1660,9 @@
       "bundle_path": "corpus/addavx2/shared",
       "id": "v_e8f92a5ecc2ac9e6",
       "arm64_path": "corpus/addavx2/shared/arm64/circl_and_2_more_common",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -1671,8 +1671,28 @@
           "amd64_files": [
             "pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "pke/kyber/internal/common/amd64.s",
+            "line": 9,
+            "symbol": "addAVX2"
+          },
+          "source_refs": [
+            "pke/kyber/internal/common/amd64.go:188",
+            "pke/kyber/internal/common/arm64.go:8"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "pke/kyber/internal/common/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "pke/kyber/internal/common/arm64.s",
+              "line": 7,
+              "symbol": "polyAddARM64"
+            }
+          ]
         },
         {
           "project": "cloudflare/go",
@@ -1691,8 +1711,28 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s",
+            "line": 9,
+            "symbol": "addAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.go:188",
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.go:8"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.s",
+              "line": 7,
+              "symbol": "polyAddARM64"
+            }
+          ]
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -1794,9 +1834,9 @@
       "bundle_path": "corpus/addavx2/shared",
       "id": "v_60769a9ed53f24b9",
       "arm64_path": "corpus/addavx2/shared/arm64/circl_and_buildah_dilithium",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -1805,8 +1845,28 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 6997,
+            "symbol": "addAVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:60",
+            "sign/internal/dilithium/arm64.go:35"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "sign/internal/dilithium/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "sign/internal/dilithium/arm64.s",
+              "line": 7,
+              "symbol": "polyAddARM64"
+            }
+          ]
         },
         {
           "project": "podman-container-tools/buildah",
@@ -1815,8 +1875,28 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 6997,
+            "symbol": "addAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:60",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:35"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.s",
+              "line": 7,
+              "symbol": "polyAddARM64"
+            }
+          ]
         },
         {
           "project": "cloudflare/go",
@@ -2979,9 +3059,9 @@
       "bundle_path": "corpus/aesencblock/aes_shared",
       "id": "v_0400be7941783863",
       "arm64_path": "corpus/aesencblock/aes_shared/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -2990,8 +3070,18 @@
           "amd64_files": [
             "src/crypto/aes/gcm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/crypto/aes/gcm_amd64.s",
+            "line": 89,
+            "symbol": "aesEncBlock"
+          },
+          "source_refs": [
+            "src/crypto/aes/aes_gcm.go:5",
+            "src/crypto/aes/cipher_arm64.go:15"
+          ],
+          "review_note": "aes_gcm.go 仅在 AMD64 构建。ARM64 下的 encryptBlockAsm 对应普通分组接口，未实现该 GCM 专用入口。"
         },
         {
           "project": "zboya/golang_runtime_reading",
@@ -3094,9 +3184,9 @@
       "bundle_path": "corpus/barrettreduceavx2/circl_and_2_more",
       "id": "v_1beb104bc7ef1318",
       "arm64_path": "corpus/barrettreduceavx2/circl_and_2_more/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -3105,8 +3195,18 @@
           "amd64_files": [
             "pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "pke/kyber/internal/common/amd64.s",
+            "line": 2078,
+            "symbol": "barrettReduceAVX2"
+          },
+          "source_refs": [
+            "pke/kyber/internal/common/amd64.go:287",
+            "pke/kyber/internal/common/arm64.go:68"
+          ],
+          "review_note": "ARM64 版本的 BarrettReduce 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -3125,8 +3225,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s",
+            "line": 2078,
+            "symbol": "barrettReduceAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.go:287",
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.go:68"
+          ],
+          "review_note": "ARM64 版本的 BarrettReduce 使用 Go 通用实现或空方法。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -3635,9 +3745,9 @@
       "bundle_path": "corpus/blamkasse4/crypto_and_5_more",
       "id": "v_9bef046efc77787f",
       "arm64_path": "corpus/blamkasse4/crypto_and_5_more/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "golang/crypto",
@@ -3686,8 +3796,28 @@
           "amd64_files": [
             "internal/crypto/argon2/blamka_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "internal/crypto/argon2/blamka_amd64.s",
+            "line": 9,
+            "symbol": "blamkaSSE4"
+          },
+          "source_refs": [
+            "internal/crypto/argon2/blamka_amd64.go:22",
+            "internal/crypto/argon2/blamka_arm64.go:21"
+          ],
+          "review_note": "同包架构分派中存在对应的 NEON 汇编。",
+          "arm64_files": [
+            "internal/crypto/argon2/blamka_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "internal/crypto/argon2/blamka_arm64.s",
+              "line": 78,
+              "symbol": "blamkaNEON"
+            }
+          ]
         },
         {
           "project": "t8y2/motty",
@@ -3792,9 +3922,9 @@
       "bundle_path": "corpus/block/shared",
       "id": "v_a711110f99fa4ee8",
       "arm64_path": "corpus/block/shared/arm64/biscuit_and_2_more_sha256",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -3803,8 +3933,27 @@
           "amd64_files": [
             "src/crypto/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha256/sha256block_amd64.s",
+            "line": 553,
+            "symbol": "block"
+          },
+          "source_refs": [
+            "src/crypto/sha256/sha256block_arm64.go:21"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha256/sha256block_arm64.s",
+              "line": 13,
+              "symbol": "sha256block"
+            }
+          ]
         },
         {
           "project": "seccome/Ehoney",
@@ -3813,8 +3962,27 @@
           "amd64_files": [
             "tool/go/src/crypto/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "tool/go/src/crypto/sha256/sha256block_amd64.s",
+            "line": 553,
+            "symbol": "block"
+          },
+          "source_refs": [
+            "tool/go/src/crypto/sha256/sha256block_arm64.go:19"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "tool/go/src/crypto/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "tool/go/src/crypto/sha256/sha256block_arm64.s",
+              "line": 13,
+              "symbol": "sha256block"
+            }
+          ]
         },
         {
           "project": "zboya/golang_runtime_reading",
@@ -3823,8 +3991,27 @@
           "amd64_files": [
             "src/crypto/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha256/sha256block_amd64.s",
+            "line": 553,
+            "symbol": "block"
+          },
+          "source_refs": [
+            "src/crypto/sha256/sha256block_arm64.go:21"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha256/sha256block_arm64.s",
+              "line": 13,
+              "symbol": "sha256block"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -4668,9 +4855,9 @@
       "bundle_path": "corpus/block/shared",
       "id": "v_368d62b291895f71",
       "arm64_path": "corpus/block/shared/arm64/cloudflare_go_sha256",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "cloudflare/go",
@@ -4679,8 +4866,27 @@
           "amd64_files": [
             "src/crypto/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha256/sha256block_amd64.s",
+            "line": 622,
+            "symbol": "block"
+          },
+          "source_refs": [
+            "src/crypto/sha256/sha256block_arm64.go:19"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha256/sha256block_arm64.s",
+              "line": 13,
+              "symbol": "sha256block"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -4761,9 +4967,9 @@
       "bundle_path": "corpus/block/shared",
       "id": "v_9e39aa9061168949",
       "arm64_path": "corpus/block/shared/arm64/golang_go_and_2_more_sha256",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "Psiphon-Labs/psiphon-tunnel-core",
@@ -4772,8 +4978,27 @@
           "amd64_files": [
             "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         },
         {
           "project": "bytedance/tango",
@@ -4782,8 +5007,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         },
         {
           "project": "golang/go",
@@ -4792,8 +5036,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -4874,9 +5137,9 @@
       "bundle_path": "corpus/block/shared",
       "id": "v_6a0a2c4e75011ee0",
       "arm64_path": "corpus/block/shared/arm64/golang_go_and_2_more_sha256",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "Psiphon-Labs/psiphon-tunnel-core",
@@ -4885,8 +5148,27 @@
           "amd64_files": [
             "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 1291,
+            "symbol": "blockSHANI"
+          },
+          "source_refs": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         },
         {
           "project": "bytedance/tango",
@@ -4895,8 +5177,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 1291,
+            "symbol": "blockSHANI"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         },
         {
           "project": "golang/go",
@@ -4905,8 +5206,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha256/sha256block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha256/sha256block_amd64.s",
+            "line": 1291,
+            "symbol": "blockSHANI"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha256/sha256block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha256/sha256block_arm64.s",
+              "line": 15,
+              "symbol": "blockSHA2"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -4985,9 +5305,9 @@
       "bundle_path": "corpus/block/shared",
       "id": "v_cfce721ce1067bac",
       "arm64_path": "corpus/block/shared/arm64/golang_go_and_tango_sha1",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "bytedance/tango",
@@ -4996,8 +5316,27 @@
           "amd64_files": [
             "src/crypto/sha1/sha1block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha1/sha1block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/sha1/sha1block_arm64.go:33"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha1/sha1block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha1/sha1block_arm64.s",
+              "line": 25,
+              "symbol": "sha1block"
+            }
+          ]
         },
         {
           "project": "golang/go",
@@ -5006,8 +5345,27 @@
           "amd64_files": [
             "src/crypto/sha1/sha1block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha1/sha1block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/sha1/sha1block_arm64.go:33"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha1/sha1block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha1/sha1block_arm64.s",
+              "line": 25,
+              "symbol": "sha1block"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -5086,9 +5444,9 @@
       "bundle_path": "corpus/block/shared",
       "id": "v_7b3dff4098e307ec",
       "arm64_path": "corpus/block/shared/arm64/golang_go_and_tango_sha1",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "bytedance/tango",
@@ -5097,8 +5455,27 @@
           "amd64_files": [
             "src/crypto/sha1/sha1block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha1/sha1block_amd64.s",
+            "line": 1783,
+            "symbol": "blockSHANI"
+          },
+          "source_refs": [
+            "src/crypto/sha1/sha1block_arm64.go:33"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha1/sha1block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha1/sha1block_arm64.s",
+              "line": 25,
+              "symbol": "sha1block"
+            }
+          ]
         },
         {
           "project": "golang/go",
@@ -5107,8 +5484,27 @@
           "amd64_files": [
             "src/crypto/sha1/sha1block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/sha1/sha1block_amd64.s",
+            "line": 1783,
+            "symbol": "blockSHANI"
+          },
+          "source_refs": [
+            "src/crypto/sha1/sha1block_arm64.go:33"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/sha1/sha1block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/sha1/sha1block_arm64.s",
+              "line": 25,
+              "symbol": "sha1block"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -5287,9 +5683,9 @@
       "bundle_path": "corpus/blockavx2/shared",
       "id": "v_bc15118365195f99",
       "arm64_path": "corpus/blockavx2/shared/arm64/golang_go_and_2_more_sha512",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "Psiphon-Labs/psiphon-tunnel-core",
@@ -5298,8 +5694,27 @@
           "amd64_files": [
             "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha512/sha512block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha512/sha512block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha512/sha512block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha512/sha512block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha512/sha512block_arm64.s",
+              "line": 44,
+              "symbol": "blockSHA512"
+            }
+          ]
         },
         {
           "project": "bytedance/tango",
@@ -5308,8 +5723,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha512/sha512block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha512/sha512block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha512/sha512block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha512/sha512block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha512/sha512block_arm64.s",
+              "line": 44,
+              "symbol": "blockSHA512"
+            }
+          ]
         },
         {
           "project": "golang/go",
@@ -5318,8 +5752,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha512/sha512block_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha512/sha512block_amd64.s",
+            "line": 9,
+            "symbol": "blockAVX2"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha512/sha512block_arm64.go:25"
+          ],
+          "review_note": "ARM64 的 block 包装在满足 CPU 条件时调用本包汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha512/sha512block_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha512/sha512block_arm64.s",
+              "line": 44,
+              "symbol": "blockSHA512"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -5401,9 +5854,9 @@
       "bundle_path": "corpus/blockmultby8/gmsm_sm3",
       "id": "v_3ed8c2ac98a75620",
       "arm64_path": "corpus/blockmultby8/gmsm_sm3/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -5412,8 +5865,18 @@
           "amd64_files": [
             "internal/sm3/sm3blocks_avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "internal/sm3/sm3blocks_avx2_amd64.s",
+            "line": 301,
+            "symbol": "blockMultBy8"
+          },
+          "source_refs": [
+            "internal/sm3/kdf_mult8_asm.go:5",
+            "internal/sm3/kdf_arm64.go:13"
+          ],
+          "review_note": "八路接口仅为 AMD64 和 Loong64 构建。ARM64 选择四路或通用路径，未提供对应的八路入口。"
         }
       ],
       "status": "ported",
@@ -6843,9 +7306,9 @@
       "bundle_path": "corpus/copyresultsby8/gmsm_sm3",
       "id": "v_6af51f2ace3b4a66",
       "arm64_path": "corpus/copyresultsby8/gmsm_sm3/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -6854,8 +7317,18 @@
           "amd64_files": [
             "internal/sm3/sm3blocks_avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "internal/sm3/sm3blocks_avx2_amd64.s",
+            "line": 462,
+            "symbol": "copyResultsBy8"
+          },
+          "source_refs": [
+            "internal/sm3/kdf_mult8_asm.go:5",
+            "internal/sm3/kdf_arm64.go:13"
+          ],
+          "review_note": "八路接口仅为 AMD64 和 Loong64 构建。ARM64 选择四路或通用路径，未提供对应的八路入口。"
         }
       ],
       "status": "ported",
@@ -8155,9 +8628,9 @@
       "bundle_path": "corpus/detangleavx2/circl_and_2_more",
       "id": "v_d2f269e319b7639e",
       "arm64_path": "corpus/detangleavx2/circl_and_2_more/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -8166,8 +8639,18 @@
           "amd64_files": [
             "pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "pke/kyber/internal/common/amd64.s",
+            "line": 1746,
+            "symbol": "detangleAVX2"
+          },
+          "source_refs": [
+            "pke/kyber/internal/common/amd64.go:276",
+            "pke/kyber/internal/common/arm64.go:60"
+          ],
+          "review_note": "ARM64 版本的 Detangle 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -8186,8 +8669,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s",
+            "line": 1746,
+            "symbol": "detangleAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.go:276",
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.go:60"
+          ],
+          "review_note": "ARM64 版本的 Detangle 使用 Go 通用实现或空方法。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -9377,9 +9870,9 @@
       "bundle_path": "corpus/exceedsavx2/circl_and_buildah_dilithium",
       "id": "v_e7363bfc61145fba",
       "arm64_path": "corpus/exceedsavx2/circl_and_buildah_dilithium/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -9388,8 +9881,18 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 7933,
+            "symbol": "exceedsAVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:137",
+            "sign/internal/dilithium/arm64.go:76"
+          ],
+          "review_note": "ARM64 版本的 Exceeds 使用 Go 通用实现或空方法。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -9398,8 +9901,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 7933,
+            "symbol": "exceedsAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:137",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:76"
+          ],
+          "review_note": "ARM64 版本的 Exceeds 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -9510,9 +10023,9 @@
       "bundle_path": "corpus/f1600x4avx2/circl_and_2_more",
       "id": "v_be76802aaecf362e",
       "arm64_path": "corpus/f1600x4avx2/circl_and_2_more/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -9521,8 +10034,17 @@
           "amd64_files": [
             "simd/keccakf1600/f1600x4_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "simd/keccakf1600/f1600x4_amd64.s",
+            "line": 9,
+            "symbol": "f1600x4AVX2"
+          },
+          "source_refs": [
+            "simd/keccakf1600/f1600x2_arm64.go:10"
+          ],
+          "review_note": "ARM64 版本的四路包装调用标量实现，两路汇编属于另一个入口。"
         },
         {
           "project": "cloudflare/go",
@@ -9531,8 +10053,17 @@
           "amd64_files": [
             "src/vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s",
+            "line": 9,
+            "symbol": "f1600x4AVX2"
+          },
+          "source_refs": [
+            "src/vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x2_arm64.go:10"
+          ],
+          "review_note": "ARM64 版本的四路包装调用标量实现，两路汇编属于另一个入口。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -9541,8 +10072,17 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x4_amd64.s",
+            "line": 9,
+            "symbol": "f1600x4AVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/simd/keccakf1600/f1600x2_arm64.go:10"
+          ],
+          "review_note": "ARM64 版本的四路包装调用标量实现，两路汇编属于另一个入口。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -9551,8 +10091,17 @@
           "amd64_files": [
             "src/tlsClient/circl/simd/keccakf1600/f1600x4_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/tlsClient/circl/simd/keccakf1600/f1600x4_amd64.s",
+            "line": 9,
+            "symbol": "f1600x4AVX2"
+          },
+          "source_refs": [
+            "src/tlsClient/circl/simd/keccakf1600/f1600x2_arm64.go:10"
+          ],
+          "review_note": "ARM64 版本的四路包装调用标量实现，两路汇编属于另一个入口。"
         }
       ],
       "status": "ported",
@@ -9842,9 +10391,9 @@
       "bundle_path": "corpus/femul/field_shared",
       "id": "v_18527b0fc44ff7c6",
       "arm64_path": "corpus/femul/field_shared/arm64/cloudflare_go_and_cfssl",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/cfssl",
@@ -9853,8 +10402,18 @@
           "amd64_files": [
             "vendor/filippo.io/edwards25519/field/fe_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/filippo.io/edwards25519/field/fe_amd64.s",
+            "line": 9,
+            "symbol": "feMul"
+          },
+          "source_refs": [
+            "vendor/filippo.io/edwards25519/field/fe_amd64_noasm.go:10",
+            "vendor/filippo.io/edwards25519/field/fe_arm64.go:11"
+          ],
+          "review_note": "非 AMD64 选择该函数的通用实现，ARM64 汇编只覆盖另一个辅助步骤。"
         },
         {
           "project": "cloudflare/cfssl",
@@ -9863,8 +10422,18 @@
           "amd64_files": [
             "vendor/golang.org/x/crypto/curve25519/internal/field/fe_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/crypto/curve25519/internal/field/fe_amd64.s",
+            "line": 8,
+            "symbol": "feMul"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/crypto/curve25519/internal/field/fe_amd64_noasm.go:9",
+            "vendor/golang.org/x/crypto/curve25519/internal/field/fe_arm64.go:10"
+          ],
+          "review_note": "非 AMD64 选择该函数的通用实现，ARM64 汇编只覆盖另一个辅助步骤。"
         },
         {
           "project": "cloudflare/go",
@@ -9873,8 +10442,18 @@
           "amd64_files": [
             "src/crypto/internal/edwards25519/field/fe_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/crypto/internal/edwards25519/field/fe_amd64.s",
+            "line": 8,
+            "symbol": "feMul"
+          },
+          "source_refs": [
+            "src/crypto/internal/edwards25519/field/fe_amd64_noasm.go:9",
+            "src/crypto/internal/edwards25519/field/fe_arm64.go:10"
+          ],
+          "review_note": "非 AMD64 选择该函数的通用实现，ARM64 汇编只覆盖另一个辅助步骤。"
         }
       ],
       "status": "ported",
@@ -10075,9 +10654,9 @@
       "bundle_path": "corpus/fesquare/field_shared",
       "id": "v_9f0928e16817e378",
       "arm64_path": "corpus/fesquare/field_shared/arm64/cloudflare_go_and_cfssl",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/cfssl",
@@ -10086,8 +10665,18 @@
           "amd64_files": [
             "vendor/filippo.io/edwards25519/field/fe_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/filippo.io/edwards25519/field/fe_amd64.s",
+            "line": 225,
+            "symbol": "feSquare"
+          },
+          "source_refs": [
+            "vendor/filippo.io/edwards25519/field/fe_amd64_noasm.go:12",
+            "vendor/filippo.io/edwards25519/field/fe_arm64.go:11"
+          ],
+          "review_note": "非 AMD64 选择该函数的通用实现，ARM64 汇编只覆盖另一个辅助步骤。"
         },
         {
           "project": "cloudflare/cfssl",
@@ -10096,8 +10685,18 @@
           "amd64_files": [
             "vendor/golang.org/x/crypto/curve25519/internal/field/fe_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/golang.org/x/crypto/curve25519/internal/field/fe_amd64.s",
+            "line": 224,
+            "symbol": "feSquare"
+          },
+          "source_refs": [
+            "vendor/golang.org/x/crypto/curve25519/internal/field/fe_amd64_noasm.go:11",
+            "vendor/golang.org/x/crypto/curve25519/internal/field/fe_arm64.go:10"
+          ],
+          "review_note": "非 AMD64 选择该函数的通用实现，ARM64 汇编只覆盖另一个辅助步骤。"
         },
         {
           "project": "cloudflare/go",
@@ -10106,8 +10705,18 @@
           "amd64_files": [
             "src/crypto/internal/edwards25519/field/fe_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "src/crypto/internal/edwards25519/field/fe_amd64.s",
+            "line": 224,
+            "symbol": "feSquare"
+          },
+          "source_refs": [
+            "src/crypto/internal/edwards25519/field/fe_amd64_noasm.go:11",
+            "src/crypto/internal/edwards25519/field/fe_arm64.go:10"
+          ],
+          "review_note": "非 AMD64 选择该函数的通用实现，ARM64 汇编只覆盖另一个辅助步骤。"
         }
       ],
       "status": "ported",
@@ -10406,7 +11015,7 @@
       },
       "has_upstream_arm64": true,
       "upstream_arm64_path": "corpus/finalizesse4/highwayhash/arm64/upstream/highwayhash_arm64.s",
-      "upstream_arm64_status": "partial",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "minio/highwayhash",
@@ -10428,8 +11037,27 @@
           "amd64_files": [
             "go/vt/vthash/highway/highwayhash_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "go/vt/vthash/highway/highwayhash_amd64.s",
+            "line": 191,
+            "symbol": "finalizeSSE4"
+          },
+          "source_refs": [
+            "go/vt/vthash/highway/highwayhash_arm64.go:59"
+          ],
+          "review_note": "在该快照的同一包中，ARM64 的 Go 分派调用其自带汇编。",
+          "arm64_files": [
+            "go/vt/vthash/highway/highwayhash_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "go/vt/vthash/highway/highwayhash_arm64.s",
+              "line": 167,
+              "symbol": "finalizeArm64"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -12236,9 +12864,9 @@
       "bundle_path": "corpus/hasgcmasm/aes_shared",
       "id": "v_4c346a4ee9c506fd",
       "arm64_path": null,
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "mit-pdos/biscuit",
@@ -12247,8 +12875,18 @@
           "amd64_files": [
             "src/crypto/aes/gcm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/crypto/aes/gcm_amd64.s",
+            "line": 76,
+            "symbol": "hasGCMAsm"
+          },
+          "source_refs": [
+            "src/crypto/aes/aes_gcm.go:5",
+            "src/crypto/aes/cipher_arm64.go:15"
+          ],
+          "review_note": "aes_gcm.go 仅在 AMD64 构建。ARM64 下的 encryptBlockAsm 对应普通分组接口，未实现该 GCM 专用入口。"
         },
         {
           "project": "zboya/golang_runtime_reading",
@@ -13614,7 +14252,7 @@
       },
       "has_upstream_arm64": true,
       "upstream_arm64_path": "corpus/initialize/highwayhash/arm64/upstream/highwayhash_arm64.s",
-      "upstream_arm64_status": "partial",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "minio/highwayhash",
@@ -13636,8 +14274,27 @@
           "amd64_files": [
             "go/vt/vthash/highway/highwayhashAVX2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "go/vt/vthash/highway/highwayhashAVX2_amd64.s",
+            "line": 85,
+            "symbol": "initializeAVX2"
+          },
+          "source_refs": [
+            "go/vt/vthash/highway/highwayhash_arm64.go:43"
+          ],
+          "review_note": "在该快照的同一包中，ARM64 的 Go 分派调用其自带汇编。",
+          "arm64_files": [
+            "go/vt/vthash/highway/highwayhash_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "go/vt/vthash/highway/highwayhash_arm64.s",
+              "line": 103,
+              "symbol": "initializeArm64"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -13729,7 +14386,7 @@
       },
       "has_upstream_arm64": true,
       "upstream_arm64_path": "corpus/initialize/highwayhash/arm64/upstream/highwayhash_arm64.s",
-      "upstream_arm64_status": "partial",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "minio/highwayhash",
@@ -13751,8 +14408,27 @@
           "amd64_files": [
             "go/vt/vthash/highway/highwayhash_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "go/vt/vthash/highway/highwayhash_amd64.s",
+            "line": 117,
+            "symbol": "initializeSSE4"
+          },
+          "source_refs": [
+            "go/vt/vthash/highway/highwayhash_arm64.go:43"
+          ],
+          "review_note": "在该快照的同一包中，ARM64 的 Go 分派调用其自带汇编。",
+          "arm64_files": [
+            "go/vt/vthash/highway/highwayhash_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "go/vt/vthash/highway/highwayhash_arm64.s",
+              "line": 103,
+              "symbol": "initializeArm64"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -13833,9 +14509,9 @@
       "bundle_path": "corpus/internalinversenttavx2/gmsm",
       "id": "v_2989d72b4f20964c",
       "arm64_path": "corpus/internalinversenttavx2/gmsm/arm64/gmsm_mldsa",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -13844,8 +14520,35 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 1912,
+            "symbol": "internalInverseNTTAVX2"
+          },
+          "source_refs": [
+            "mldsa/field_amd64.go:205",
+            "mldsa/field_arm64.go:206",
+            "mldsa/field_arm64.go:209"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s",
+            "mldsa/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 514,
+              "symbol": "internalInverseNTTNEON"
+            },
+            {
+              "file": "mldsa/field_base_arm64.s",
+              "line": 361,
+              "symbol": "internalInverseNTTBaseNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -13925,9 +14628,9 @@
       "bundle_path": "corpus/internalinversenttavx2/gmsm",
       "id": "v_89ef76243e44be47",
       "arm64_path": "corpus/internalinversenttavx2/gmsm/arm64/gmsm_mlkem",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -13936,8 +14639,35 @@
           "amd64_files": [
             "mlkem/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mlkem/field_amd64.s",
+            "line": 516,
+            "symbol": "internalInverseNTTAVX2"
+          },
+          "source_refs": [
+            "mlkem/field_amd64.go:140",
+            "mlkem/field_arm64.go:210",
+            "mlkem/field_arm64.go:213"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mlkem/field_arm64.s",
+            "mlkem/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mlkem/field_arm64.s",
+              "line": 380,
+              "symbol": "internalInverseNTTNEON"
+            },
+            {
+              "file": "mlkem/field_base_arm64.s",
+              "line": 384,
+              "symbol": "internalInverseNTTBaseNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -14018,9 +14748,9 @@
       "bundle_path": "corpus/internalnttavx2/gmsm",
       "id": "v_1a21e72cf0d6625b",
       "arm64_path": "corpus/internalnttavx2/gmsm/arm64/gmsm_mldsa",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -14029,8 +14759,35 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 1892,
+            "symbol": "internalNTTAVX2"
+          },
+          "source_refs": [
+            "mldsa/field_amd64.go:133",
+            "mldsa/field_arm64.go:198",
+            "mldsa/field_arm64.go:201"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s",
+            "mldsa/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 335,
+              "symbol": "internalNTTNEON"
+            },
+            {
+              "file": "mldsa/field_base_arm64.s",
+              "line": 182,
+              "symbol": "internalNTTBaseNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -14110,9 +14867,9 @@
       "bundle_path": "corpus/internalnttavx2/gmsm",
       "id": "v_c797816bc914319d",
       "arm64_path": "corpus/internalnttavx2/gmsm/arm64/gmsm_mlkem",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -14121,8 +14878,35 @@
           "amd64_files": [
             "mlkem/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mlkem/field_amd64.s",
+            "line": 300,
+            "symbol": "internalNTTAVX2"
+          },
+          "source_refs": [
+            "mlkem/field_amd64.go:137",
+            "mlkem/field_arm64.go:194",
+            "mlkem/field_arm64.go:197"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mlkem/field_arm64.s",
+            "mlkem/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mlkem/field_arm64.s",
+              "line": 158,
+              "symbol": "internalNTTNEON"
+            },
+            {
+              "file": "mlkem/field_base_arm64.s",
+              "line": 162,
+              "symbol": "internalNTTBaseNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -14198,9 +14982,9 @@
       "bundle_path": "corpus/internalnttmulavx2/gmsm_mlkem",
       "id": "v_6cea2b842d8aa21a",
       "arm64_path": "corpus/internalnttmulavx2/gmsm_mlkem/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -14209,8 +14993,35 @@
           "amd64_files": [
             "mlkem/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mlkem/field_amd64.s",
+            "line": 788,
+            "symbol": "internalNTTMulAVX2"
+          },
+          "source_refs": [
+            "mlkem/field_amd64.go:143",
+            "mlkem/field_arm64.go:178",
+            "mlkem/field_arm64.go:181"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mlkem/field_arm64.s",
+            "mlkem/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mlkem/field_arm64.s",
+              "line": 707,
+              "symbol": "internalNTTMulNEON"
+            },
+            {
+              "file": "mlkem/field_base_arm64.s",
+              "line": 711,
+              "symbol": "internalNTTMulBaseNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -14291,9 +15102,9 @@
       "bundle_path": "corpus/internalnttmulaccavx2/gmsm_mlkem",
       "id": "v_72fd8ed365f38dea",
       "arm64_path": "corpus/internalnttmulaccavx2/gmsm_mlkem/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -14302,8 +15113,35 @@
           "amd64_files": [
             "mlkem/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mlkem/field_amd64.s",
+            "line": 714,
+            "symbol": "internalNTTMulAccAVX2"
+          },
+          "source_refs": [
+            "mlkem/field_amd64.go:146",
+            "mlkem/field_arm64.go:186",
+            "mlkem/field_arm64.go:189"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mlkem/field_arm64.s",
+            "mlkem/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mlkem/field_arm64.s",
+              "line": 635,
+              "symbol": "internalNTTMulAccNEON"
+            },
+            {
+              "file": "mlkem/field_base_arm64.s",
+              "line": 639,
+              "symbol": "internalNTTMulAccBaseNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -14379,9 +15217,9 @@
       "bundle_path": "corpus/internalnttmulacckeygenavx2/gmsm_mlkem",
       "id": "v_53a4e3b3027d45a7",
       "arm64_path": "corpus/internalnttmulacckeygenavx2/gmsm_mlkem/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -14390,8 +15228,35 @@
           "amd64_files": [
             "mlkem/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mlkem/field_amd64.s",
+            "line": 864,
+            "symbol": "internalNTTMulAccKeyGenAVX2"
+          },
+          "source_refs": [
+            "mlkem/field_amd64.go:149",
+            "mlkem/field_arm64.go:202",
+            "mlkem/field_arm64.go:205"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mlkem/field_arm64.s",
+            "mlkem/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mlkem/field_arm64.s",
+              "line": 777,
+              "symbol": "internalNTTMulAccKeyGenNEON"
+            },
+            {
+              "file": "mlkem/field_base_arm64.s",
+              "line": 781,
+              "symbol": "internalNTTMulAccKeyGenBaseNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -14482,9 +15347,9 @@
       "bundle_path": "corpus/invnttavx2/shared",
       "id": "v_9d43e6ac26c37460",
       "arm64_path": "corpus/invnttavx2/shared/arm64/circl_and_2_more_common",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -14493,8 +15358,18 @@
           "amd64_files": [
             "pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "pke/kyber/internal/common/amd64.s",
+            "line": 737,
+            "symbol": "invNttAVX2"
+          },
+          "source_refs": [
+            "pke/kyber/internal/common/amd64.go:237",
+            "pke/kyber/internal/common/arm64.go:36"
+          ],
+          "review_note": "ARM64 版本的 InvNTT 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -14513,8 +15388,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s",
+            "line": 737,
+            "symbol": "invNttAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.go:237",
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.go:36"
+          ],
+          "review_note": "ARM64 版本的 InvNTT 使用 Go 通用实现或空方法。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -14616,9 +15501,9 @@
       "bundle_path": "corpus/invnttavx2/shared",
       "id": "v_f8f6c2ae036e318a",
       "arm64_path": "corpus/invnttavx2/shared/arm64/circl_and_buildah_dilithium",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -14627,8 +15512,18 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 2796,
+            "symbol": "invNttAVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:32",
+            "sign/internal/dilithium/arm64.go:20"
+          ],
+          "review_note": "ARM64 版本的 InvNTT 使用 Go 通用实现或空方法。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -14637,8 +15532,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 2796,
+            "symbol": "invNttAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:32",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:20"
+          ],
+          "review_note": "ARM64 版本的 InvNTT 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -14954,8 +15859,27 @@
           "amd64_files": [
             "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha3/sha3_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha3/sha3_amd64.s",
+            "line": 6,
+            "symbol": "keccakF1600"
+          },
+          "source_refs": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha3/sha3_arm64.go:29"
+          ],
+          "review_note": "同名 Go 包装在支持的 CPU 上调用本包的 NEON 汇编。",
+          "arm64_files": [
+            "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha3/sha3_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/Psiphon-Labs/psiphon-tls/internal/fips140/sha3/sha3_arm64.s",
+              "line": 10,
+              "symbol": "keccakF1600NEON"
+            }
+          ]
         },
         {
           "project": "bytedance/tango",
@@ -14964,8 +15888,27 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha3/sha3_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha3/sha3_amd64.s",
+            "line": 6,
+            "symbol": "keccakF1600"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha3/sha3_arm64.go:29"
+          ],
+          "review_note": "同名 Go 包装在支持的 CPU 上调用本包的 NEON 汇编。",
+          "arm64_files": [
+            "src/crypto/internal/fips140/sha3/sha3_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "src/crypto/internal/fips140/sha3/sha3_arm64.s",
+              "line": 10,
+              "symbol": "keccakF1600NEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -15041,9 +15984,9 @@
       "bundle_path": "corpus/keccakf1600x4avx2/go_sha3",
       "id": "v_eb0d0af322e64f5c",
       "arm64_path": "corpus/keccakf1600x4avx2/go_sha3/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "golang/go",
@@ -15052,8 +15995,18 @@
           "amd64_files": [
             "src/crypto/internal/fips140/sha3/sha3_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "src/crypto/internal/fips140/sha3/sha3_amd64.s",
+            "line": 5425,
+            "symbol": "keccakF1600x4AVX2"
+          },
+          "source_refs": [
+            "src/crypto/internal/fips140/sha3/sha3_amd64.go:49",
+            "src/crypto/internal/fips140/sha3/sha3_arm64.go:42"
+          ],
+          "review_note": "ARM64 的多输入分派按两路循环调用汇编，没有独立的四路入口。"
         }
       ],
       "status": "ported",
@@ -16077,9 +17030,9 @@
       "bundle_path": "corpus/le2qmodqavx2/circl_and_buildah_dilithium",
       "id": "v_7fbbe963029ba58d",
       "arm64_path": "corpus/le2qmodqavx2/circl_and_buildah_dilithium/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -16088,8 +17041,18 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 7732,
+            "symbol": "le2qModQAVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:125",
+            "sign/internal/dilithium/arm64.go:68"
+          ],
+          "review_note": "ARM64 版本的 NormalizeAssumingLe2Q 使用 Go 通用实现或空方法。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -16098,8 +17061,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 7732,
+            "symbol": "le2qModQAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:125",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:68"
+          ],
+          "review_note": "ARM64 版本的 NormalizeAssumingLe2Q 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -16550,9 +17523,9 @@
       "bundle_path": "corpus/mixblockssse2/argon2_shared",
       "id": "v_c4ee55373d75644c",
       "arm64_path": "corpus/mixblockssse2/argon2_shared/arm64/crypto_and_5_more",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "golang/crypto",
@@ -16601,8 +17574,28 @@
           "amd64_files": [
             "internal/crypto/argon2/blamka_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "internal/crypto/argon2/blamka_amd64.s",
+            "line": 2745,
+            "symbol": "mixBlocksSSE2"
+          },
+          "source_refs": [
+            "internal/crypto/argon2/blamka_amd64.go:16",
+            "internal/crypto/argon2/blamka_arm64.go:20"
+          ],
+          "review_note": "同包架构分派中存在对应的 NEON 汇编。",
+          "arm64_files": [
+            "internal/crypto/argon2/blamka_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "internal/crypto/argon2/blamka_arm64.s",
+              "line": 127,
+              "symbol": "mixBlocksNEON"
+            }
+          ]
         },
         {
           "project": "t8y2/motty",
@@ -18549,9 +19542,9 @@
       "bundle_path": "corpus/mulby2todavx2/circl_and_buildah_dilithium",
       "id": "v_21a087658c61b1e3",
       "arm64_path": "corpus/mulby2todavx2/circl_and_buildah_dilithium/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -18560,8 +19553,28 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 8308,
+            "symbol": "mulBy2toDAVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:147",
+            "sign/internal/dilithium/arm64.go:84"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "sign/internal/dilithium/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "sign/internal/dilithium/arm64.s",
+              "line": 74,
+              "symbol": "polyMulBy2toDARM64"
+            }
+          ]
         },
         {
           "project": "podman-container-tools/buildah",
@@ -18570,8 +19583,28 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 8308,
+            "symbol": "mulBy2toDAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:147",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:84"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.s",
+              "line": 74,
+              "symbol": "polyMulBy2toDARM64"
+            }
+          ]
         },
         {
           "project": "cloudflare/go",
@@ -18682,9 +19715,9 @@
       "bundle_path": "corpus/mulhatavx2/shared",
       "id": "v_64d25b6a25631c5a",
       "arm64_path": "corpus/mulhatavx2/shared/arm64/circl_and_2_more_common",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -18693,8 +19726,18 @@
           "amd64_files": [
             "pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "pke/kyber/internal/common/amd64.s",
+            "line": 1443,
+            "symbol": "mulHatAVX2"
+          },
+          "source_refs": [
+            "pke/kyber/internal/common/amd64.go:254",
+            "pke/kyber/internal/common/arm64.go:49"
+          ],
+          "review_note": "ARM64 版本的 MulHat 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -18713,8 +19756,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s",
+            "line": 1443,
+            "symbol": "mulHatAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.go:254",
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.go:49"
+          ],
+          "review_note": "ARM64 版本的 MulHat 使用 Go 通用实现或空方法。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -18816,9 +19869,9 @@
       "bundle_path": "corpus/mulhatavx2/shared",
       "id": "v_8b785becd08c6c83",
       "arm64_path": "corpus/mulhatavx2/shared/arm64/circl_and_buildah_dilithium",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -18827,8 +19880,18 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 6247,
+            "symbol": "mulHatAVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:47",
+            "sign/internal/dilithium/arm64.go:29"
+          ],
+          "review_note": "ARM64 版本的 MulHat 使用 Go 通用实现或空方法。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -18837,8 +19900,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 6247,
+            "symbol": "mulHatAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:47",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:29"
+          ],
+          "review_note": "ARM64 版本的 MulHat 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -19146,9 +20219,9 @@
       "bundle_path": "corpus/normalizeavx2/circl_and_2_more",
       "id": "v_76c66c42b87e489e",
       "arm64_path": "corpus/normalizeavx2/circl_and_2_more/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -19157,8 +20230,18 @@
           "amd64_files": [
             "pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "pke/kyber/internal/common/amd64.s",
+            "line": 2186,
+            "symbol": "normalizeAVX2"
+          },
+          "source_refs": [
+            "pke/kyber/internal/common/amd64.go:298",
+            "pke/kyber/internal/common/arm64.go:75"
+          ],
+          "review_note": "ARM64 版本的 Normalize 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -19177,8 +20260,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s",
+            "line": 2186,
+            "symbol": "normalizeAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.go:298",
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.go:75"
+          ],
+          "review_note": "ARM64 版本的 Normalize 使用 Go 通用实现或空方法。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -19279,9 +20372,9 @@
       "bundle_path": "corpus/nttavx2/shared",
       "id": "v_7f11332103416ff6",
       "arm64_path": "corpus/nttavx2/shared/arm64/circl_and_2_more_common",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -19290,8 +20383,18 @@
           "amd64_files": [
             "pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "pke/kyber/internal/common/amd64.s",
+            "line": 153,
+            "symbol": "nttAVX2"
+          },
+          "source_refs": [
+            "pke/kyber/internal/common/amd64.go:221",
+            "pke/kyber/internal/common/arm64.go:24"
+          ],
+          "review_note": "ARM64 版本的 NTT 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -19310,8 +20413,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s",
+            "line": 153,
+            "symbol": "nttAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.go:221",
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.go:24"
+          ],
+          "review_note": "ARM64 版本的 NTT 使用 Go 通用实现或空方法。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -19413,9 +20526,9 @@
       "bundle_path": "corpus/nttavx2/shared",
       "id": "v_d4908f9c0e262ea9",
       "arm64_path": "corpus/nttavx2/shared/arm64/circl_and_buildah_dilithium",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -19424,8 +20537,18 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 9,
+            "symbol": "nttAVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:17",
+            "sign/internal/dilithium/arm64.go:11"
+          ],
+          "review_note": "ARM64 版本的 NTT 使用 Go 通用实现或空方法。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -19434,8 +20557,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 9,
+            "symbol": "nttAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:17",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:11"
+          ],
+          "review_note": "ARM64 版本的 NTT 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -19537,9 +20670,9 @@
       "bundle_path": "corpus/nttmatrowvecmulavx2/gmsm_mldsa",
       "id": "v_b8cb1376c26d5142",
       "arm64_path": "corpus/nttmatrowvecmulavx2/gmsm_mldsa/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -19548,8 +20681,35 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 555,
+            "symbol": "nttMatRowVecMulAVX2"
+          },
+          "source_refs": [
+            "mldsa/field_amd64.go:100",
+            "mldsa/field_arm64.go:135",
+            "mldsa/field_arm64.go:138"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s",
+            "mldsa/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 1961,
+              "symbol": "nttMatRowVecMulNEON"
+            },
+            {
+              "file": "mldsa/field_base_arm64.s",
+              "line": 567,
+              "symbol": "nttMatRowVecMulBaseNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -19630,9 +20790,9 @@
       "bundle_path": "corpus/nttmulavx2/gmsm_mldsa",
       "id": "v_70271bcd35b22765",
       "arm64_path": "corpus/nttmulavx2/gmsm_mldsa/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -19641,8 +20801,35 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 446,
+            "symbol": "nttMulAVX2"
+          },
+          "source_refs": [
+            "mldsa/field_amd64.go:94",
+            "mldsa/field_arm64.go:119",
+            "mldsa/field_arm64.go:122"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s",
+            "mldsa/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 10,
+              "symbol": "nttMulNEON"
+            },
+            {
+              "file": "mldsa/field_base_arm64.s",
+              "line": 13,
+              "symbol": "nttMulBaseNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -19720,9 +20907,9 @@
       "bundle_path": "corpus/nttmulaccavx2/gmsm_mldsa",
       "id": "v_07501e38c7c4c0aa",
       "arm64_path": "corpus/nttmulaccavx2/gmsm_mldsa/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -19731,8 +20918,35 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 493,
+            "symbol": "nttMulAccAVX2"
+          },
+          "source_refs": [
+            "mldsa/field_amd64.go:97",
+            "mldsa/field_arm64.go:127",
+            "mldsa/field_arm64.go:130"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s",
+            "mldsa/field_base_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 54,
+              "symbol": "nttMulAccNEON"
+            },
+            {
+              "file": "mldsa/field_base_arm64.s",
+              "line": 59,
+              "symbol": "nttMulAccBaseNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -20245,9 +21459,9 @@
       "bundle_path": "corpus/packle16avx2/circl_and_buildah_dilithium",
       "id": "v_730bfd8357af5193",
       "arm64_path": "corpus/packle16avx2/circl_and_buildah_dilithium/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -20256,8 +21470,28 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 7304,
+            "symbol": "packLe16AVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:93",
+            "sign/internal/dilithium/arm64.go:53"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "sign/internal/dilithium/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "sign/internal/dilithium/arm64.s",
+              "line": 32,
+              "symbol": "polyPackLe16ARM64"
+            }
+          ]
         },
         {
           "project": "podman-container-tools/buildah",
@@ -20266,8 +21500,28 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 7304,
+            "symbol": "packLe16AVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:93",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:53"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.s",
+              "line": 32,
+              "symbol": "polyPackLe16ARM64"
+            }
+          ]
         },
         {
           "project": "cloudflare/go",
@@ -20603,9 +21857,9 @@
       "bundle_path": "corpus/polyaddassignavx2/gmsm",
       "id": "v_d9c2cd4a2111bd2a",
       "arm64_path": "corpus/polyaddassignavx2/gmsm/arm64/gmsm_mldsa",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -20614,8 +21868,28 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 646,
+            "symbol": "polyAddAssignAVX2"
+          },
+          "source_refs": [
+            "mldsa/field_amd64.go:103",
+            "mldsa/field_arm64.go:142"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 112,
+              "symbol": "polyAddAssignNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -20695,9 +21969,9 @@
       "bundle_path": "corpus/polyaddassignavx2/gmsm",
       "id": "v_c73fd1af8cba72f0",
       "arm64_path": "corpus/polyaddassignavx2/gmsm/arm64/gmsm_mlkem",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -20706,8 +21980,28 @@
           "amd64_files": [
             "mlkem/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mlkem/field_amd64.s",
+            "line": 1250,
+            "symbol": "polyAddAssignAVX2"
+          },
+          "source_refs": [
+            "mlkem/field_amd64.go:161",
+            "mlkem/field_arm64.go:249"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mlkem/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mlkem/field_arm64.s",
+              "line": 1481,
+              "symbol": "polyAddAssignNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -20788,9 +22082,9 @@
       "bundle_path": "corpus/polyinfinitynormavx2/gmsm_mldsa",
       "id": "v_f82c34322c0f1644",
       "arm64_path": "corpus/polyinfinitynormavx2/gmsm_mldsa/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -20799,8 +22093,28 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 699,
+            "symbol": "polyInfinityNormAVX2"
+          },
+          "source_refs": [
+            "mldsa/field_amd64.go:109",
+            "mldsa/field_arm64.go:151"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 185,
+              "symbol": "polyInfinityNormNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -20881,9 +22195,9 @@
       "bundle_path": "corpus/polyinfinitynormsignedavx2/gmsm_mldsa",
       "id": "v_81e54f5e87e47feb",
       "arm64_path": "corpus/polyinfinitynormsignedavx2/gmsm_mldsa/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -20892,8 +22206,28 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 733,
+            "symbol": "polyInfinityNormSignedAVX2"
+          },
+          "source_refs": [
+            "mldsa/field_amd64.go:112",
+            "mldsa/field_arm64.go:156"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 243,
+              "symbol": "polyInfinityNormSignedNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -20974,9 +22308,9 @@
       "bundle_path": "corpus/polysubassignavx2/gmsm",
       "id": "v_8415be79c3a96c54",
       "arm64_path": "corpus/polysubassignavx2/gmsm/arm64/gmsm_mldsa",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -20985,8 +22319,28 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 672,
+            "symbol": "polySubAssignAVX2"
+          },
+          "source_refs": [
+            "mldsa/field_amd64.go:106",
+            "mldsa/field_arm64.go:146"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 139,
+              "symbol": "polySubAssignNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -21066,9 +22420,9 @@
       "bundle_path": "corpus/polysubassignavx2/gmsm",
       "id": "v_1d18519b17ea0a0b",
       "arm64_path": "corpus/polysubassignavx2/gmsm/arm64/gmsm_mlkem",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -21077,8 +22431,28 @@
           "amd64_files": [
             "mlkem/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mlkem/field_amd64.s",
+            "line": 1290,
+            "symbol": "polySubAssignAVX2"
+          },
+          "source_refs": [
+            "mlkem/field_amd64.go:164",
+            "mlkem/field_arm64.go:253"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mlkem/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mlkem/field_arm64.s",
+              "line": 1526,
+              "symbol": "polySubAssignNEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -21281,9 +22655,9 @@
       "bundle_path": "corpus/reducele2qavx2/circl_and_buildah_dilithium",
       "id": "v_657d09a451a03871",
       "arm64_path": "corpus/reducele2qavx2/circl_and_buildah_dilithium/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -21292,8 +22666,18 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 7499,
+            "symbol": "reduceLe2QAVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:105",
+            "sign/internal/dilithium/arm64.go:57"
+          ],
+          "review_note": "ARM64 版本的 ReduceLe2Q 使用 Go 通用实现或空方法。"
         },
         {
           "project": "podman-container-tools/buildah",
@@ -21302,8 +22686,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 7499,
+            "symbol": "reduceLe2QAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:105",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:57"
+          ],
+          "review_note": "ARM64 版本的 ReduceLe2Q 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -22426,9 +23820,9 @@
       "bundle_path": "corpus/samplepolycbd2avx2/gmsm_mlkem",
       "id": "v_13f3ed71d4aaf330",
       "arm64_path": "corpus/samplepolycbd2avx2/gmsm_mlkem/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -22437,8 +23831,28 @@
           "amd64_files": [
             "mlkem/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mlkem/field_amd64.s",
+            "line": 1088,
+            "symbol": "samplePolyCBD2AVX2"
+          },
+          "source_refs": [
+            "mlkem/field_amd64.go:155",
+            "mlkem/field_arm64.go:235"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mlkem/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mlkem/field_arm64.s",
+              "line": 852,
+              "symbol": "samplePolyCBD2NEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -22519,9 +23933,9 @@
       "bundle_path": "corpus/samplepolycbd3avx2/gmsm_mlkem",
       "id": "v_a2ea4a7e8efb6048",
       "arm64_path": "corpus/samplepolycbd3avx2/gmsm_mlkem/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -22530,8 +23944,28 @@
           "amd64_files": [
             "mlkem/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mlkem/field_amd64.s",
+            "line": 1168,
+            "symbol": "samplePolyCBD3AVX2"
+          },
+          "source_refs": [
+            "mlkem/field_amd64.go:158",
+            "mlkem/field_arm64.go:240"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mlkem/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mlkem/field_arm64.s",
+              "line": 932,
+              "symbol": "samplePolyCBD3NEON"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -22611,9 +24045,9 @@
       "bundle_path": "corpus/simplebitpack4bitsavx2/gmsm_mldsa",
       "id": "v_c41b6cda67265c53",
       "arm64_path": "corpus/simplebitpack4bitsavx2/gmsm_mldsa/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -22622,8 +24056,28 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 134,
+            "symbol": "simpleBitPack4BitsAVX2"
+          },
+          "source_refs": [
+            "mldsa/encoder_amd64.go:12",
+            "mldsa/encoder_arm64.go:41"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 1167,
+              "symbol": "simpleBitPack4BitsARM64"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -22803,9 +24257,9 @@
       "bundle_path": "corpus/simplebitpack6bitsavx2/gmsm_mldsa",
       "id": "v_c55728705a521224",
       "arm64_path": "corpus/simplebitpack6bitsavx2/gmsm_mldsa/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -22814,8 +24268,28 @@
           "amd64_files": [
             "mldsa/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mldsa/field_amd64.s",
+            "line": 305,
+            "symbol": "simpleBitPack6BitsAVX2"
+          },
+          "source_refs": [
+            "mldsa/encoder_amd64.go:18",
+            "mldsa/encoder_arm64.go:61"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mldsa/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mldsa/field_arm64.s",
+              "line": 1314,
+              "symbol": "simpleBitPack6BitsARM64"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -23803,9 +25277,9 @@
       "bundle_path": "corpus/subavx2/shared",
       "id": "v_084be0a0999d4d1e",
       "arm64_path": "corpus/subavx2/shared/arm64/circl_and_2_more_common",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -23814,8 +25288,28 @@
           "amd64_files": [
             "pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "pke/kyber/internal/common/amd64.s",
+            "line": 81,
+            "symbol": "subAVX2"
+          },
+          "source_refs": [
+            "pke/kyber/internal/common/amd64.go:201",
+            "pke/kyber/internal/common/arm64.go:13"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "pke/kyber/internal/common/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "pke/kyber/internal/common/arm64.s",
+              "line": 32,
+              "symbol": "polySubARM64"
+            }
+          ]
         },
         {
           "project": "cloudflare/go",
@@ -23834,8 +25328,28 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s",
+            "line": 81,
+            "symbol": "subAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.go:201",
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.go:13"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.s",
+              "line": 32,
+              "symbol": "polySubARM64"
+            }
+          ]
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -23937,9 +25451,9 @@
       "bundle_path": "corpus/subavx2/shared",
       "id": "v_52d6d32405aa082e",
       "arm64_path": "corpus/subavx2/shared/arm64/circl_and_buildah_dilithium",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -23948,8 +25462,28 @@
           "amd64_files": [
             "sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "sign/internal/dilithium/amd64.s",
+            "line": 7133,
+            "symbol": "subAVX2"
+          },
+          "source_refs": [
+            "sign/internal/dilithium/amd64.go:76",
+            "sign/internal/dilithium/arm64.go:43"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "sign/internal/dilithium/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "sign/internal/dilithium/arm64.s",
+              "line": 96,
+              "symbol": "polySubARM64"
+            }
+          ]
         },
         {
           "project": "podman-container-tools/buildah",
@@ -23958,8 +25492,28 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.s",
+            "line": 7133,
+            "symbol": "subAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/amd64.go:76",
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.go:43"
+          ],
+          "review_note": "同一个包方法在 ARM64 构建中调用对应汇编。",
+          "arm64_files": [
+            "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "vendor/github.com/cloudflare/circl/sign/internal/dilithium/arm64.s",
+              "line": 96,
+              "symbol": "polySubARM64"
+            }
+          ]
         },
         {
           "project": "cloudflare/go",
@@ -24903,9 +26457,9 @@
       "bundle_path": "corpus/sumvec16_avx512/gnark_crypto_babybear",
       "id": "v_eb8e99448cb7192c",
       "arm64_path": "corpus/sumvec16_avx512/gnark_crypto_babybear/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "Consensys-Incorporated/gnark-crypto",
@@ -24914,8 +26468,18 @@
           "amd64_files": [
             "field/asm/element_31b/element_31b_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "field/asm/element_31b/element_31b_amd64.s",
+            "line": 102,
+            "symbol": "sumVec16_AVX512"
+          },
+          "source_refs": [
+            "field/babybear/vector_amd64.go:118",
+            "field/babybear/vector_arm64.go:89"
+          ],
+          "review_note": "ARM64 的 Vector.Sum 使用通用分块汇编和 Go 汇总，没有固定长度 16 的对应汇编入口。"
         }
       ],
       "status": "ported",
@@ -24997,9 +26561,9 @@
       "bundle_path": "corpus/sumvec24_avx512/gnark_crypto_babybear",
       "id": "v_5c1700abac5030da",
       "arm64_path": "corpus/sumvec24_avx512/gnark_crypto_babybear/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "Consensys-Incorporated/gnark-crypto",
@@ -25008,8 +26572,18 @@
           "amd64_files": [
             "field/asm/element_31b/element_31b_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "field/asm/element_31b/element_31b_amd64.s",
+            "line": 119,
+            "symbol": "sumVec24_AVX512"
+          },
+          "source_refs": [
+            "field/babybear/vector_amd64.go:123",
+            "field/babybear/vector_arm64.go:89"
+          ],
+          "review_note": "ARM64 的 Vector.Sum 使用通用分块汇编和 Go 汇总，没有固定长度 24 的对应汇编入口。"
         }
       ],
       "status": "ported",
@@ -25476,9 +27050,9 @@
       "bundle_path": "corpus/tangleavx2/circl_and_2_more",
       "id": "v_684b0b7129e02b6d",
       "arm64_path": "corpus/tangleavx2/circl_and_2_more/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "cloudflare/circl",
@@ -25487,8 +27061,18 @@
           "amd64_files": [
             "pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "pke/kyber/internal/common/amd64.s",
+            "line": 1912,
+            "symbol": "tangleAVX2"
+          },
+          "source_refs": [
+            "pke/kyber/internal/common/amd64.go:267",
+            "pke/kyber/internal/common/arm64.go:54"
+          ],
+          "review_note": "ARM64 版本的 Tangle 使用 Go 通用实现或空方法。"
         },
         {
           "project": "cloudflare/go",
@@ -25507,8 +27091,18 @@
           "amd64_files": [
             "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.s",
+            "line": 1912,
+            "symbol": "tangleAVX2"
+          },
+          "source_refs": [
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/amd64.go:267",
+            "vendor/github.com/cloudflare/circl/pke/kyber/internal/common/arm64.go:54"
+          ],
+          "review_note": "ARM64 版本的 Tangle 使用 Go 通用实现或空方法。"
         },
         {
           "project": "qtgolang/SunnyNet",
@@ -25598,9 +27192,9 @@
       "bundle_path": "corpus/transposematrix8x8/gmsm_sm3",
       "id": "v_5dc74364e803e19b",
       "arm64_path": "corpus/transposematrix8x8/gmsm_sm3/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "emmansun/gmsm",
@@ -25609,8 +27203,18 @@
           "amd64_files": [
             "internal/sm3/sm3blocks_avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_partial_only",
+          "amd64_entry": {
+            "file": "internal/sm3/sm3blocks_avx2_amd64.s",
+            "line": 255,
+            "symbol": "transposeMatrix8x8"
+          },
+          "source_refs": [
+            "internal/sm3/kdf_mult8_asm.go:5",
+            "internal/sm3/kdf_arm64.go:13"
+          ],
+          "review_note": "八路接口仅为 AMD64 和 Loong64 构建。ARM64 选择四路或通用路径，未提供对应的八路入口。"
         }
       ],
       "status": "ported",
@@ -25976,7 +27580,7 @@
       },
       "has_upstream_arm64": true,
       "upstream_arm64_path": "corpus/updatesse4/highwayhash/arm64/upstream/highwayhash_arm64.s",
-      "upstream_arm64_status": "partial",
+      "upstream_arm64_status": "all",
       "origins_by_package": [
         {
           "project": "minio/highwayhash",
@@ -25998,8 +27602,27 @@
           "amd64_files": [
             "go/vt/vthash/highway/highwayhash_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "go/vt/vthash/highway/highwayhash_amd64.s",
+            "line": 149,
+            "symbol": "updateSSE4"
+          },
+          "source_refs": [
+            "go/vt/vthash/highway/highwayhash_arm64.go:51"
+          ],
+          "review_note": "在该快照的同一包中，ARM64 的 Go 分派调用其自带汇编。",
+          "arm64_files": [
+            "go/vt/vthash/highway/highwayhash_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "go/vt/vthash/highway/highwayhash_arm64.s",
+              "line": 123,
+              "symbol": "updateArm64"
+            }
+          ]
         }
       ],
       "status": "ported",
@@ -26380,9 +28003,9 @@
       "bundle_path": "corpus/vectorsum_e6_avx512/gnark_crypto_extensions",
       "id": "v_cb2c9c8aa4c1840f",
       "arm64_path": "corpus/vectorsum_e6_avx512/gnark_crypto_extensions/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "Consensys-Incorporated/gnark-crypto",
@@ -26391,8 +28014,18 @@
           "amd64_files": [
             "field/koalabear/extensions/ext_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "field/koalabear/extensions/ext_amd64.s",
+            "line": 2447,
+            "symbol": "vectorSum_E6_avx512"
+          },
+          "source_refs": [
+            "field/koalabear/extensions/e6.go:1126",
+            "field/koalabear/extensions/ext_purego.go:114"
+          ],
+          "review_note": "ARM64 的扩展域汇编没有求和入口，非 AVX-512 分支采用 Go 实现。"
         }
       ],
       "status": "ported",
@@ -26468,9 +28101,9 @@
       "bundle_path": "corpus/vectorsum_avx512/gnark_crypto_extensions",
       "id": "v_e607518e4896acd6",
       "arm64_path": "corpus/vectorsum_avx512/gnark_crypto_extensions/arm64",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": false,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "none",
       "origins_by_package": [
         {
           "project": "Consensys-Incorporated/gnark-crypto",
@@ -26479,8 +28112,18 @@
           "amd64_files": [
             "field/koalabear/extensions/ext_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "field/koalabear/extensions/ext_amd64.s",
+            "line": 427,
+            "symbol": "vectorSum_avx512"
+          },
+          "source_refs": [
+            "field/koalabear/extensions/vector.go:184",
+            "field/koalabear/extensions/ext_purego.go:30"
+          ],
+          "review_note": "ARM64 的扩展域汇编没有求和入口，非 AVX-512 分支采用 Go 实现。"
         }
       ],
       "status": "ported",
@@ -26650,9 +28293,9 @@
       "bundle_path": "corpus/xorblockssse2/argon2_shared",
       "id": "v_f18e49ecc233c23f",
       "arm64_path": "corpus/xorblockssse2/argon2_shared/arm64/crypto_and_5_more",
-      "has_upstream_arm64": null,
+      "has_upstream_arm64": true,
       "upstream_arm64_path": null,
-      "upstream_arm64_status": "unknown",
+      "upstream_arm64_status": "partial",
       "origins_by_package": [
         {
           "project": "golang/crypto",
@@ -26701,8 +28344,28 @@
           "amd64_files": [
             "internal/crypto/argon2/blamka_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "internal/crypto/argon2/blamka_amd64.s",
+            "line": 2769,
+            "symbol": "xorBlocksSSE2"
+          },
+          "source_refs": [
+            "internal/crypto/argon2/blamka_amd64.go:19",
+            "internal/crypto/argon2/blamka_arm64.go:23"
+          ],
+          "review_note": "同包架构分派中存在对应的 NEON 汇编。",
+          "arm64_files": [
+            "internal/crypto/argon2/blamka_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "internal/crypto/argon2/blamka_arm64.s",
+              "line": 152,
+              "symbol": "xorBlocksNEON"
+            }
+          ]
         },
         {
           "project": "t8y2/motty",
@@ -33163,8 +34826,18 @@
           "amd64_files": [
             "src/crypto/aes/gcm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/crypto/aes/gcm_amd64.s",
+            "line": 321,
+            "symbol": "gcmAesData"
+          },
+          "source_refs": [
+            "src/crypto/aes/aes_gcm.go:5",
+            "src/crypto/aes/cipher_arm64.go:15"
+          ],
+          "review_note": "aes_gcm.go 仅在 AMD64 构建。该快照的 ARM64 包只提供普通分组汇编，没有对应的 GCM 入口。"
         },
         {
           "project": "zboya/golang_runtime_reading",
@@ -33462,8 +35135,18 @@
           "amd64_files": [
             "src/crypto/aes/gcm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/crypto/aes/gcm_amd64.s",
+            "line": 1008,
+            "symbol": "gcmAesDec"
+          },
+          "source_refs": [
+            "src/crypto/aes/aes_gcm.go:5",
+            "src/crypto/aes/cipher_arm64.go:15"
+          ],
+          "review_note": "aes_gcm.go 仅在 AMD64 构建。该快照的 ARM64 包只提供普通分组汇编，没有对应的 GCM 入口。"
         },
         {
           "project": "zboya/golang_runtime_reading",
@@ -33743,8 +35426,18 @@
           "amd64_files": [
             "src/crypto/aes/gcm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/crypto/aes/gcm_amd64.s",
+            "line": 498,
+            "symbol": "gcmAesEnc"
+          },
+          "source_refs": [
+            "src/crypto/aes/aes_gcm.go:5",
+            "src/crypto/aes/cipher_arm64.go:15"
+          ],
+          "review_note": "aes_gcm.go 仅在 AMD64 构建。该快照的 ARM64 包只提供普通分组汇编，没有对应的 GCM 入口。"
         },
         {
           "project": "zboya/golang_runtime_reading",
@@ -34016,8 +35709,18 @@
           "amd64_files": [
             "src/crypto/aes/gcm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/crypto/aes/gcm_amd64.s",
+            "line": 139,
+            "symbol": "gcmAesFinish"
+          },
+          "source_refs": [
+            "src/crypto/aes/aes_gcm.go:5",
+            "src/crypto/aes/cipher_arm64.go:15"
+          ],
+          "review_note": "aes_gcm.go 仅在 AMD64 构建。该快照的 ARM64 包只提供普通分组汇编，没有对应的 GCM 入口。"
         },
         {
           "project": "zboya/golang_runtime_reading",
@@ -34305,8 +36008,18 @@
           "amd64_files": [
             "src/crypto/aes/gcm_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_no_counterpart",
+          "amd64_entry": {
+            "file": "src/crypto/aes/gcm_amd64.s",
+            "line": 208,
+            "symbol": "gcmAesInit"
+          },
+          "source_refs": [
+            "src/crypto/aes/aes_gcm.go:5",
+            "src/crypto/aes/cipher_arm64.go:15"
+          ],
+          "review_note": "aes_gcm.go 仅在 AMD64 构建。该快照的 ARM64 包只提供普通分组汇编，没有对应的 GCM 入口。"
         },
         {
           "project": "zboya/golang_runtime_reading",

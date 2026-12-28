@@ -11,8 +11,8 @@
       ],
       "path": "corpus/andcardsliceavx512/roaring/upstream",
       "test_path": "corpus/andcardsliceavx512/roaring/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,17 @@
           "amd64_files": [
             "bitsetops_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "bitsetops_avx512_amd64.s",
+            "line": 299,
+            "symbol": "andCardSliceAVX512"
+          },
+          "source_refs": [
+            "bitsetops_generic.go:12"
+          ],
+          "review_note": "非 AMD64 构建将位图运算分派至 Go 版本。独立的 NEON 计数函数不处理这里的输出切片。"
         }
       ],
       "arm64_path": "corpus/andcardsliceavx512/roaring/arm64",

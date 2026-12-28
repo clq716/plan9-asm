@@ -11,8 +11,8 @@
       ],
       "path": "corpus/samplepolycbd3avx2/gmsm_mlkem/upstream",
       "test_path": "corpus/samplepolycbd3avx2/gmsm_mlkem/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,28 @@
           "amd64_files": [
             "mlkem/field_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "mlkem/field_amd64.s",
+            "line": 1168,
+            "symbol": "samplePolyCBD3AVX2"
+          },
+          "source_refs": [
+            "mlkem/field_amd64.go:158",
+            "mlkem/field_arm64.go:240"
+          ],
+          "review_note": "对应的 Go 入口在 ARM64 构建中调用本包的架构专用符号。",
+          "arm64_files": [
+            "mlkem/field_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "mlkem/field_arm64.s",
+              "line": 932,
+              "symbol": "samplePolyCBD3NEON"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/samplepolycbd3avx2/gmsm_mlkem/arm64",

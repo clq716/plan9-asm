@@ -11,8 +11,8 @@
       ],
       "path": "corpus/popcntorslice/roaring/upstream",
       "test_path": "corpus/popcntorslice/roaring/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,28 @@
           "amd64_files": [
             "popcnt_avx2_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx2_amd64.s",
+            "line": 207,
+            "symbol": "_popcntOrSliceAVX2"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:69",
+            "popcnt_neon_arm64.go:55"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 193,
+              "symbol": "_popcntOrSliceNEON"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/popcntorslice/roaring/arm64",
@@ -48,8 +68,8 @@
       ],
       "path": "corpus/popcntorslice/roaring/upstream",
       "test_path": "corpus/popcntorslice/roaring/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": true,
+      "upstream_arm64_status": "all",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -59,8 +79,28 @@
           "amd64_files": [
             "popcnt_avx512_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": true,
+          "evidence": "source_dispatch",
+          "amd64_entry": {
+            "file": "popcnt_avx512_amd64.s",
+            "line": 147,
+            "symbol": "popcntOrSliceAVX512"
+          },
+          "source_refs": [
+            "popcnt_avx2_amd64.go:66",
+            "popcnt_neon_arm64.go:55"
+          ],
+          "review_note": "同一计数操作的 AVX2 和 AVX-512 分支在 ARM64 上共用 NEON 入口。",
+          "arm64_files": [
+            "popcnt_neon_arm64.s"
+          ],
+          "arm64_entries": [
+            {
+              "file": "popcnt_neon_arm64.s",
+              "line": 193,
+              "symbol": "_popcntOrSliceNEON"
+            }
+          ]
         }
       ],
       "arm64_path": "corpus/popcntorslice/roaring/arm64",

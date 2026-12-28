@@ -11,8 +11,8 @@
       ],
       "path": "corpus/indexstringspecialavx2/go_json_decoder/upstream",
       "test_path": "corpus/indexstringspecialavx2/go_json_decoder/upstream",
-      "has_upstream_arm64": null,
-      "upstream_arm64_status": "unknown",
+      "has_upstream_arm64": false,
+      "upstream_arm64_status": "none",
       "upstream_arm64_path": null,
       "origins_by_package": [
         {
@@ -22,8 +22,18 @@
           "amd64_files": [
             "internal/decoder/string_scan_amd64.s"
           ],
-          "has_upstream_arm64": null,
-          "evidence": "unresolved"
+          "has_upstream_arm64": false,
+          "evidence": "source_go_fallback",
+          "amd64_entry": {
+            "file": "internal/decoder/string_scan_amd64.s",
+            "line": 21,
+            "symbol": "indexStringSpecialAVX2"
+          },
+          "source_refs": [
+            "internal/decoder/string_scan_other.go:11",
+            "internal/decoder/scan_arm64.go:6"
+          ],
+          "review_note": "非 AMD64 的字符串特殊字符查找回退到 Go。scanBlockNEON 属于另一个扫描入口。"
         }
       ],
       "arm64_path": "corpus/indexstringspecialavx2/go_json_decoder/arm64",
